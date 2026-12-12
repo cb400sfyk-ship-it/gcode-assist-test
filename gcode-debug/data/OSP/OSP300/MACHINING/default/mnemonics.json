@@ -1,0 +1,462 @@
+{
+    "EIN": {
+        "title": "割り込みプログラム機能有効",
+        "desc": ""
+    },
+    "DIN": {
+        "title": "割り込みプログラム機能無効",
+        "desc": ""
+    },
+    "RTI": {
+        "title": "割り込みプログラム機能終了コード",
+        "desc": ""
+    },
+    "READ": {
+        "title": "READ/WRITEGET/PUT機能外部機器から読込み",
+        "desc": ""
+    },
+    "WRITE": {
+        "title": "READ/WRITEGET/PUT機能外部機器への書込み",
+        "desc": ""
+    },
+    "FOPENA": {
+        "title": "READ/WRITEGET/PUT機能ファイルAのオープン",
+        "desc": ""
+    },
+    "FOPENB": {
+        "title": "READ/WRITEGET/PUT機能ファイルBのオープン",
+        "desc": ""
+    },
+    "FWRITC": {
+        "title": "READ/WRITEGET/PUT機能ファイルへの書込み",
+        "desc": ""
+    },
+    "CLOSE": {
+        "title": "READ/WRITEGET/PUT機能ファイルのクローズ",
+        "desc": ""
+    },
+    "NURBS": {
+        "title": "NURBS曲線補間",
+        "desc": ""
+    },
+    "NOINC": {
+        "title": "1ブロック有効なG90（アブソリュート）指令（システムのみで使用）",
+        "desc": ""
+    },
+    "MITCAN": {
+        "title": "手動シフト量キャンセル",
+        "desc": ""
+    },
+    "TRDL": {
+        "title": "ネジ切り複合固定サイクル平面第一軸方向",
+        "desc": ""
+    },
+    "TRDT": {
+        "title": "ネジ切り複合固定サイクル平面第二軸方向",
+        "desc": ""
+    },
+    "OMIT": {
+        "title": "座標計算機能オミット",
+        "desc": ""
+    },
+    "RSTRT": {
+        "title": "座標計算機能リスタート",
+        "desc": ""
+    },
+    "LAA": {
+        "title": "座標計算機能ラインアットアングル",
+        "desc": ""
+    },
+    "ARC": {
+        "title": "座標計算機能アーク",
+        "desc": ""
+    },
+    "GRDX": {
+        "title": "座標計算機能グリッドX",
+        "desc": ""
+    },
+    "GRDY": {
+        "title": "座標計算機能グリッドY",
+        "desc": ""
+    },
+    "DGRDX": {
+        "title": "座標計算機能ダブルグリッドX",
+        "desc": ""
+    },
+    "DGRDY": {
+        "title": "座標計算機能ダブルグリッドY",
+        "desc": ""
+    },
+    "SQRX": {
+        "title": "座標計算機能スクウェアX",
+        "desc": ""
+    },
+    "SQRY": {
+        "title": "座標計算機能スクウェアY",
+        "desc": ""
+    },
+    "BHC": {
+        "title": "座標計算機能ボルトホールサークル",
+        "desc": ""
+    },
+    "GRON": {
+        "title": "軌跡画グラフィック高速描画“入”",
+        "desc": ""
+    },
+    "GROF": {
+        "title": "軌跡画グラフィック高速描画“切”",
+        "desc": ""
+    },
+    "GRSK": {
+        "title": "軌跡画グラフィック軌跡表示スキップ（表示しない）",
+        "desc": ""
+    },
+    "GRER": {
+        "title": "軌跡画グラフィック軌跡消去",
+        "desc": ""
+    },
+    "GRST": {
+        "title": "軌跡画グラフィック軌跡データ設定",
+        "desc": ""
+    },
+    "GRCI": {
+        "title": "軌跡画グラフィック軌跡描画グラフィック座標系無効（ワーク座標）",
+        "desc": ""
+    },
+    "GRCV": {
+        "title": "軌跡画グラフィック軌跡描画グラフィック座標系有効（指定座標）",
+        "desc": ""
+    },
+    "RTMCR": {
+        "title": "マクロ処理終了（システム内部発生）",
+        "desc": ""
+    },
+    "NOEX": {
+        "title": "読込みだけで､実行しないシーケンスを指令",
+        "desc": ""
+    },
+    "CALL": {
+        "title": "サブプログラム単純呼び出し",
+        "desc": ""
+    },
+    "RTS": {
+        "title": "サブプログラム単純呼び出し終了コード",
+        "desc": ""
+    },
+    "MODIN": {
+        "title": "サブプログラム軸移動呼び出しモード“入”",
+        "desc": ""
+    },
+    "MODOUT": {
+        "title": "サブプログラム軸移動呼び出しモード“切”",
+        "desc": ""
+    },
+    "GOTO": {
+        "title": "分岐命令無条件ジャンプ",
+        "desc": ""
+    },
+    "IF": {
+        "title": "分岐命令条件ジャンプ",
+        "desc": ""
+    },
+    "DEF": {
+        "title": "動画グラフィック機能UGC（ユーザーグラフィックコマンド）登録宣言文",
+        "desc": ""
+    },
+    "DELETE": {
+        "title": "動画グラフィック機能UGC（ユーザーグラフィックコマンド）削除文",
+        "desc": ""
+    },
+    "SAVE": {
+        "title": "動画グラフィック機能UGC（ユーザーグラフィックコマンド）バンクバックアップ",
+        "desc": ""
+    },
+    "PMIL": {
+        "title": "領域加工機能ポケットミル（ジグザグ）",
+        "desc": ""
+    },
+    "PMILR": {
+        "title": "領域加工機能ポケットミル（渦巻）",
+        "desc": ""
+    },
+    "FMILR": {
+        "title": "領域加工機能フェイスミル（荒）",
+        "desc": ""
+    },
+    "FMILF": {
+        "title": "領域加工機能フェイスミル（仕上げ）",
+        "desc": ""
+    },
+    "RMILO": {
+        "title": "領域加工機能ラウンドミル（外周）",
+        "desc": ""
+    },
+    "RMILI": {
+        "title": "領域加工機能ラウンドミル（内周）",
+        "desc": ""
+    },
+    "COPY": {
+        "title": "ローカル座標系の平行･回転移動機能“入”（初期値）",
+        "desc": ""
+    },
+    "COPYE": {
+        "title": "ローカル座標系の平行･回転移動機能“切”（増分量）",
+        "desc": ""
+    },
+    "CLEAR": {
+        "title": "動画グラフィック機能グラフィック消去",
+        "desc": ""
+    },
+    "DRAW": {
+        "title": "動画グラフィック機能素材描画",
+        "desc": ""
+    },
+    "MOPLD": {
+        "title": "MOP－TOOL機能工具データファイル読み込み要求",
+        "desc": ""
+    },
+    "MSG": {
+        "title": "メッセージ表示",
+        "desc": ""
+    },
+    "NMSG": {
+        "title": "メッセージ表示を元の画面に戻す",
+        "desc": ""
+    },
+    "PRINT": {
+        "title": "プリント機能機能",
+        "desc": ""
+    },
+    "LPRINT": {
+        "title": "プリント機能機能（倍角指定）",
+        "desc": ""
+    },
+    "SPRINT": {
+        "title": "プリント機能機能（改行なし）",
+        "desc": ""
+    },
+    "CHFC": {
+        "title": "任意角度面取り機能C面取り",
+        "desc": ""
+    },
+    "CHFR": {
+        "title": "任意角度面取り機能R面取り",
+        "desc": ""
+    },
+    "LMW": {
+        "title": "ネジピッチ誤差補正値自動設定",
+        "desc": ""
+    },
+    "LMV": {
+        "title": "ネジピッチ誤差補正値照合",
+        "desc": ""
+    },
+    "MHPS": {
+        "title": "ロボット及びローダーのプログラム選択",
+        "desc": ""
+    },
+    "RQNFL": {
+        "title": "マルチボリューム次ファイルプログラム選択要求（システムのみで使用）",
+        "desc": ""
+    },
+    "NCYL": {
+        "title": "固定サイクルサイクル軸動作なし",
+        "desc": ""
+    },
+    "RTMDI": {
+        "title": "MDI終了コード（システムのみで使用）",
+        "desc": ""
+    },
+    "PREG": {
+        "title": "サブプログラム登録",
+        "desc": ""
+    },
+    "PRINTF": {
+        "title": "フォーマット付きプリント機能",
+        "desc": ""
+    },
+    "SPRINTF": {
+        "title": "フォーマット付きプリント機能（改行なし）",
+        "desc": ""
+    },
+    "PRMDO": {
+        "title": "I-MAP-B機能立体形状加工（四角錘凸）",
+        "desc": ""
+    },
+    "PRMDI": {
+        "title": "I-MAP-B機能立体形状加工（四角錘凹）",
+        "desc": ""
+    },
+    "CONEO": {
+        "title": "I-MAP-B機能立体形状加工（円錐凸）",
+        "desc": ""
+    },
+    "CAMCV": {
+        "title": "I-MAP-B機能立体形状加工（カム曲線補間）",
+        "desc": ""
+    },
+    "PGEND": {
+        "title": "I-MAP-B機能稜線加工（終了設定）",
+        "desc": ""
+    },
+    "PCIR": {
+        "title": "I-MAP-A機能領域加工サイクル（円ポケットミル）",
+        "desc": ""
+    },
+    "RCIRO": {
+        "title": "I-MAP-A機能領域加工サイクル（円ラウンドミル：外側）",
+        "desc": ""
+    },
+    "RCIRI": {
+        "title": "I-MAP-A機能領域加工サイクル（円ラウンドミル：内側）",
+        "desc": ""
+    },
+    "RSQRO": {
+        "title": "I-MAP-A機能領域加工サイクル（ラウンドミルコーナーR：外側）",
+        "desc": ""
+    },
+    "RSQRI": {
+        "title": "I-MAP-A機能領域加工サイクル（ラウンドミルコーナーR：内側）",
+        "desc": ""
+    },
+    "RSQCO": {
+        "title": "I-MAP-A機能領域加工サイクル（ラウンドミルコーナー面取：外側）",
+        "desc": ""
+    },
+    "TAPR": {
+        "title": "I-MAP-B機能稜線加工（直線）",
+        "desc": ""
+    },
+    "PRSOL": {
+        "title": "I-MAP-B機能稜線加工（円弧凸）",
+        "desc": ""
+    },
+    "HORN": {
+        "title": "I-MAP-B機能稜線加工（円弧凹）",
+        "desc": ""
+    },
+    "BOUNS": {
+        "title": "I-MAP-B機能稜線加工（直線＋上部接円）",
+        "desc": ""
+    },
+    "CONEI": {
+        "title": "I-MAP-B機能立体形状加工（円錘凹）",
+        "desc": ""
+    },
+    "SPHRO": {
+        "title": "I-MAP-B機能立体形状加工（半球凸）",
+        "desc": ""
+    },
+    "SPHRI": {
+        "title": "I-MAP-B機能立体形状加工（半球凹）",
+        "desc": ""
+    },
+    "LCONO": {
+        "title": "I-MAP-B機能立体形状加工（横円錐凸）",
+        "desc": ""
+    },
+    "LCONI": {
+        "title": "I-MAP-B機能立体形状加工（横円錐凹）",
+        "desc": ""
+    },
+    "RLDPN": {
+        "title": "I-MAP-B機能立体形状加工（三次元傾斜補間）",
+        "desc": ""
+    },
+    "SCRIPT": {
+        "title": "スクリプト機能",
+        "desc": ""
+    },
+    "SLOAD": {
+        "title": "スクリプト機能",
+        "desc": ""
+    },
+    "SCALL": {
+        "title": "スクリプト機能",
+        "desc": ""
+    },
+    "SCALLS": {
+        "title": "スクリプト機能",
+        "desc": ""
+    },
+    "SCALLE": {
+        "title": "スクリプト機能",
+        "desc": ""
+    },
+    "SCALLSE": {
+        "title": "スクリプト機能",
+        "desc": ""
+    },
+    "TLFON": {
+        "title": "工具寿命管理機能“入”",
+        "desc": ""
+    },
+    "TLFOFF": {
+        "title": "工具寿命管理機能“切”",
+        "desc": ""
+    },
+    "TLFR": {
+        "title": "工具寿命管理機能全ての工具番号の残り時間に設定値を転送",
+        "desc": ""
+    },
+    "TLOK": {
+        "title": "工具寿命管理機能NGをOKに変える",
+        "desc": ""
+    },
+    "TLCO": {
+        "title": "工具寿命管理機能カウント数指令",
+        "desc": ""
+    },
+    "TLID": {
+        "title": "工具寿命管理機能使用工具カウント",
+        "desc": ""
+    },
+    "TLDC": {
+        "title": "工具寿命管理機能使用工具カウントクリア",
+        "desc": ""
+    },
+    "DA": {
+        "title": "第一工具径補正番号",
+        "desc": ""
+    },
+    "DB": {
+        "title": "第二工具径補正番号",
+        "desc": ""
+    },
+    "DC": {
+        "title": "第三工具径補正番号",
+        "desc": ""
+    },
+    "HA": {
+        "title": "第一工具長補正番号",
+        "desc": ""
+    },
+    "HB": {
+        "title": "第二工具長補正番号",
+        "desc": ""
+    },
+    "HC": {
+        "title": "第三工具長補正番号",
+        "desc": ""
+    },
+    "WHILE": {
+        "title": "WHILE DO m～END m指令",
+        "desc": ""
+    },
+    "DO": {
+        "title": "WHILE DO m～END m指令",
+        "desc": ""
+    },
+    "END": {
+        "title": "WHILE DO m～END m指令",
+        "desc": ""
+    },
+    "CASCME": {
+        "title": "素材モデルファイル指定（アンチクラッシュシステム）",
+        "desc": ""
+    },
+    "CASCTL": {
+        "title": "工具モデルファイル指定（アンチクラッシュシステム）",
+        "desc": ""
+    }
+}

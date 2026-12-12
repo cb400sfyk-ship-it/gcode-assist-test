@@ -1,0 +1,36 @@
+{
+    "CALL": {
+        "title": "サブプログラム呼び出し",
+        "desc": "変数の引き渡し可能",
+        "example": "CALL O***",
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "O"
+        }
+    },
+    "GOTO": {
+        "title": "ジャンプ指令",
+        "desc": "スペース後のNから始まるシーケンスへジャンプ",
+        "example": "GOTO N****",
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": " N"
+        }
+    },
+    "MSG": {
+        "title": "ポップアップメッセージ開始",
+        "desc": "機械は停止はしない",
+        "example": "MSG(***)|\n|M00|\n|NMSG",
+        "exampleStyle": "00000"
+    },
+    "N": {
+        "title": "シーケンスナンバー",
+        "desc": "N0~NZZZZZまで"
+    },
+    "NMSG": {
+        "title": "ポップアップメッセージ停止",
+        "desc": "機械は停止はしない",
+        "example": "MSG(***)|\n|M00|\n|NMSG",
+        "exampleStyle": "00000"
+    }
+}

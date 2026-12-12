@@ -1,0 +1,2954 @@
+{
+    "VACMD": {
+        "title": "アンチクラッシュ干渉チェックモード",
+        "desc": ""
+    },
+    "VAEHR": {
+        "title": "AEセンサー平坦度検知",
+        "desc": ""
+    },
+    "VAHMX": {
+        "title": "X軸ATCホームポジション移動順",
+        "desc": ""
+    },
+    "VAHMY": {
+        "title": "Y軸ATCホームポジション移動順",
+        "desc": ""
+    },
+    "VAHMZ": {
+        "title": "Z軸ATCホームポジション移動順",
+        "desc": ""
+    },
+    "VAHPX": {
+        "title": "X軸ATCホームポジション位置",
+        "desc": ""
+    },
+    "VAHPY": {
+        "title": "Y軸ATCホームポジション位置",
+        "desc": ""
+    },
+    "VAHPZ": {
+        "title": "Z軸ATCホームポジション位置",
+        "desc": ""
+    },
+    "VAPAB": {
+        "title": "B軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPAC": {
+        "title": "C軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPAS": {
+        "title": "主軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPAT": {
+        "title": "T軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPAW": {
+        "title": "W軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPAX": {
+        "title": "X軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPAZ": {
+        "title": "Z軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPPB": {
+        "title": "工具退避割込点B軸 (プログラム座標 )",
+        "desc": ""
+    },
+    "VAPPC": {
+        "title": "工具退避割込点C軸 (プログラム座標 )",
+        "desc": ""
+    },
+    "VAPPW": {
+        "title": "工具退避割込点W軸 (プログラム座標 )",
+        "desc": ""
+    },
+    "VAPPX": {
+        "title": "工具退避割込点X軸 (プログラム座標 )",
+        "desc": ""
+    },
+    "VAPPY": {
+        "title": "工具退避割込点Y軸 (プログラム座標 )",
+        "desc": ""
+    },
+    "VAPPZ": {
+        "title": "工具退避割込点Z軸 (プログラム座標 )",
+        "desc": ""
+    },
+    "VAPXD": {
+        "title": "XD軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPXE": {
+        "title": "XE軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPXF": {
+        "title": "XF軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPYI": {
+        "title": "YI軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPYS": {
+        "title": "YS軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPZD": {
+        "title": "ZD軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPZE": {
+        "title": "ZE軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VAPZF": {
+        "title": "ZF軸現在位置(機械座標 )",
+        "desc": ""
+    },
+    "VASDL": {
+        "title": "球への第 2 アプローチ距離",
+        "desc": ""
+    },
+    "VASDS": {
+        "title": "球への第 1 アプローチ距離",
+        "desc": ""
+    },
+    "VASTP": {
+        "title": "ATCシーケンス番号",
+        "desc": ""
+    },
+    "VATAT": {
+        "title": "アタッチメント情報",
+        "desc": ""
+    },
+    "VATNO": {
+        "title": "指令アタッチメント番号",
+        "desc": ""
+    },
+    "VATNT": {
+        "title": "アタッチメント番号",
+        "desc": ""
+    },
+    "VAUXT": {
+        "title": "補助工具番号",
+        "desc": ""
+    },
+    "VAVEX": {
+        "title": "X'+方向アプローチベクトル",
+        "desc": ""
+    },
+    "VAVEZ": {
+        "title": "Z'+方向アプローチベクトル",
+        "desc": ""
+    },
+    "VBCDE": {
+        "title": "BCDエラー",
+        "desc": ""
+    },
+    "VBCOV": {
+        "title": "支柱ベクトル(MesSys毎)",
+        "desc": ""
+    },
+    "VBFXD": {
+        "title": "XD軸基準原点オフセット",
+        "desc": ""
+    },
+    "VBFXE": {
+        "title": "XE軸基準原点オフセット",
+        "desc": ""
+    },
+    "VBFXF": {
+        "title": "XF軸基準原点オフセット",
+        "desc": ""
+    },
+    "VBFZD": {
+        "title": "ZD軸基準原点オフセット",
+        "desc": ""
+    },
+    "VBFZE": {
+        "title": "ZE軸基準原点オフセット",
+        "desc": ""
+    },
+    "VBFZF": {
+        "title": "ZF軸基準原点オフセット",
+        "desc": ""
+    },
+    "VBINE": {
+        "title": "B軸独立検出器APA",
+        "desc": ""
+    },
+    "VBLCS": {
+        "title": "振れ止め台バックラッシュ",
+        "desc": ""
+    },
+    "VBMEX": {
+        "title": "B軸モードで計測を実施",
+        "desc": ""
+    },
+    "VBMOD": {
+        "title": "B軸モード中",
+        "desc": ""
+    },
+    "VBNCT": {
+        "title": "ブロック数カウントする/しない",
+        "desc": ""
+    },
+    "VBRDR": {
+        "title": "X,Y,Z,A,B,C,W軸基本動作方向",
+        "desc": ""
+    },
+    "VBTSN": {
+        "title": "下刃物台旋回制限刃物台番号",
+        "desc": ""
+    },
+    "VBZOB": {
+        "title": "B軸基準原点オフセット",
+        "desc": ""
+    },
+    "VBZOC": {
+        "title": "C軸基準原点オフセット",
+        "desc": ""
+    },
+    "VBZOW": {
+        "title": "W軸基準原点オフセット",
+        "desc": ""
+    },
+    "VBZOX": {
+        "title": "X軸基準原点オフセット",
+        "desc": ""
+    },
+    "VBZOY": {
+        "title": "Y軸基準原点オフセット",
+        "desc": ""
+    },
+    "VBZOZ": {
+        "title": "Z軸基準原点オフセット",
+        "desc": ""
+    },
+    "VCAC1": {
+        "title": "第1C軸接続中",
+        "desc": ""
+    },
+    "VCAC2": {
+        "title": "第2C軸接続中",
+        "desc": ""
+    },
+    "VCDIR": {
+        "title": "C軸移動方向指令",
+        "desc": ""
+    },
+    "VCHIO": {
+        "title": "チャック内/外径切換",
+        "desc": ""
+    },
+    "VCHKD": {
+        "title": "チャック爪寸法D1",
+        "desc": ""
+    },
+    "VCHKL": {
+        "title": "チャック爪寸法L1",
+        "desc": ""
+    },
+    "VCHKX": {
+        "title": "プログラム原点からの距離X軸",
+        "desc": ""
+    },
+    "VCHKZ": {
+        "title": "プログラム原点からの距離Z軸",
+        "desc": ""
+    },
+    "VCHSW": {
+        "title": "チャック/センターワーク切換",
+        "desc": ""
+    },
+    "VCINR": {
+        "title": "加工ナビL-gイナーシャ設定",
+        "desc": ""
+    },
+    "VCKD1": {
+        "title": "第1主軸チャック爪寸法D1",
+        "desc": ""
+    },
+    "VCKD2": {
+        "title": "第2主軸チャック爪寸法D1",
+        "desc": ""
+    },
+    "VCKL1": {
+        "title": "第1主軸チャック爪寸法L1",
+        "desc": ""
+    },
+    "VCKL2": {
+        "title": "第2主軸チャック爪寸法L1",
+        "desc": ""
+    },
+    "VCKX1": {
+        "title": "第1主軸プログラム原点からの距離X軸",
+        "desc": ""
+    },
+    "VCKX2": {
+        "title": "第2主軸プログラム原点からの距離X軸",
+        "desc": ""
+    },
+    "VCKZ1": {
+        "title": "第1主軸プログラム原点からの距離Z軸",
+        "desc": ""
+    },
+    "VCKZ2": {
+        "title": "第2主軸プログラム原点からの距離Z軸",
+        "desc": ""
+    },
+    "VCMPR": {
+        "title": "仮初期位置計測の回転軸割出角度",
+        "desc": ""
+    },
+    "VCMPS": {
+        "title": "仮初期位置計測の球中心座標",
+        "desc": ""
+    },
+    "VCNGC": {
+        "title": "機外計測NG連続カウンター",
+        "desc": ""
+    },
+    "VCNZB": {
+        "title": "ZB指令目標値(機械座標)",
+        "desc": ""
+    },
+    "VCONB": {
+        "title": "B軸/T軸指令目標値(機械座標)",
+        "desc": ""
+    },
+    "VCPCK": {
+        "title": "刃先位置確認計測完了状態",
+        "desc": ""
+    },
+    "VCPFI": {
+        "title": "G30スキップサイクルでのセンサー接触フラグ",
+        "desc": ""
+    },
+    "VCPPH": {
+        "title": "対向主軸C軸位相差",
+        "desc": ""
+    },
+    "VCTFN": {
+        "title": "ワーク加工完了",
+        "desc": ""
+    },
+    "VDGID": {
+        "title": "TD指令モード用グループの工具インデックス発生フラ\nグ",
+        "desc": ""
+    },
+    "VDGSL": {
+        "title": "TD指令モード用グループで選択している工具番号",
+        "desc": ""
+    },
+    "VDGTP": {
+        "title": "TD指令モード用グループで選択している刃先番号",
+        "desc": ""
+    },
+    "VDIFX": {
+        "title": "X軸のDIF",
+        "desc": ""
+    },
+    "VDIFZ": {
+        "title": "Z軸のDIF",
+        "desc": ""
+    },
+    "VDLFG": {
+        "title": "①同定計算番号/②逆転計測データフラグ/③計測無\n視フラグ/④位置決めタイプ",
+        "desc": ""
+    },
+    "VDLNO": {
+        "title": "割出計測点数カウンタ",
+        "desc": ""
+    },
+    "VDNRP": {
+        "title": "TD指令モード用ノーズR補正パターン番号",
+        "desc": ""
+    },
+    "VDNRR": {
+        "title": "TD指令モード用ノーズR補正R",
+        "desc": ""
+    },
+    "VDNRX": {
+        "title": "TD指令モード用X軸ノーズR補正",
+        "desc": ""
+    },
+    "VDNRY": {
+        "title": "TD指令モード用YI軸ノーズR補正",
+        "desc": ""
+    },
+    "VDNRZ": {
+        "title": "TD指令モード用Z軸ノーズR補正",
+        "desc": ""
+    },
+    "VDOFW": {
+        "title": "ドリル長補正量",
+        "desc": ""
+    },
+    "VDOMS": {
+        "title": "オフセット後初期位置計測の直径計測値",
+        "desc": ""
+    },
+    "VDOUT": {
+        "title": "コード出力",
+        "desc": "VDOUT[＊] にコード番号（1〜9999）を設定して出力する出力変数。＊=991〜993 はアラーム出力（991: アラームC、992: アラームB、993: アラームA）で、VUACM の文字列と組み合わせて使う。コメント文の画面表示にも使用する。"
+    },
+    "VDPCW": {
+        "title": "バイト幅(W)位置補正",
+        "desc": ""
+    },
+    "VDPCX": {
+        "title": "TD指令モード用X軸位置補正",
+        "desc": ""
+    },
+    "VDPCY": {
+        "title": "TD指令モード用YI軸位置補正",
+        "desc": ""
+    },
+    "VDPCZ": {
+        "title": "TD指令モード用Z軸位置補正",
+        "desc": ""
+    },
+    "VDRMA": {
+        "title": "ボールネジ駆動前面ドア仕様ドア中間位置",
+        "desc": ""
+    },
+    "VDTCA": {
+        "title": "TD指令モード用工具の寿命の実摩耗量",
+        "desc": ""
+    },
+    "VDTFW": {
+        "title": "TD指令モード用バイト幅(W)工具オフセット",
+        "desc": ""
+    },
+    "VDTFX": {
+        "title": "TD指令モード用X軸工具オフセット",
+        "desc": ""
+    },
+    "VDTFY": {
+        "title": "TD指令モード用YI軸工具オフセット",
+        "desc": ""
+    },
+    "VDTFZ": {
+        "title": "TD指令モード用Z軸工具オフセット",
+        "desc": ""
+    },
+    "VDTIM": {
+        "title": "NC稼働時間計システム変数",
+        "desc": ""
+    },
+    "VDTNG": {
+        "title": "TD指令モード用計測でNGであったことを示す",
+        "desc": ""
+    },
+    "VDTWX": {
+        "title": "TD指令モード用X軸工具摩耗量",
+        "desc": ""
+    },
+    "VDTWZ": {
+        "title": "TD指令モード用Z軸工具摩耗量",
+        "desc": ""
+    },
+    "VECWM": {
+        "title": "クロスレール自動位置決めMコード",
+        "desc": ""
+    },
+    "VEINT": {
+        "title": "割り込み許可軸コマンド",
+        "desc": ""
+    },
+    "VERPS": {
+        "title": "想定される球中心座標指令値",
+        "desc": ""
+    },
+    "VETFX": {
+        "title": "X軸の現在使用している工具オフセット量",
+        "desc": ""
+    },
+    "VETFY": {
+        "title": "Y軸の現在使用している工具オフセット量",
+        "desc": ""
+    },
+    "VETFZ": {
+        "title": "Z軸の現在使用している工具オフセット量",
+        "desc": ""
+    },
+    "VETLN": {
+        "title": "現在使用している工具番号",
+        "desc": ""
+    },
+    "VETLP": {
+        "title": "現在使用している刃先番号",
+        "desc": ""
+    },
+    "VETON": {
+        "title": "現在使用している工具オフセット番号",
+        "desc": ""
+    },
+    "VETZB": {
+        "title": "ZBで現在使用している工具オフセット量",
+        "desc": ""
+    },
+    "VEXAX": {
+        "title": "RS232C機外計測軸",
+        "desc": ""
+    },
+    "VEXDR": {
+        "title": "RS232C機外計測データ終了フラグ",
+        "desc": ""
+    },
+    "VEXFB": {
+        "title": "RS232C機外計測フィードバック値",
+        "desc": ""
+    },
+    "VEXGF": {
+        "title": "RS232C機外計測グループフラグ",
+        "desc": ""
+    },
+    "VEXOG": {
+        "title": "RS232C機外計測オフセットグループ番号",
+        "desc": ""
+    },
+    "VEXOK": {
+        "title": "RS232C機外計測計測結果",
+        "desc": ""
+    },
+    "VEXPO": {
+        "title": "RS232C機外計測測定点",
+        "desc": ""
+    },
+    "VEXTO": {
+        "title": "RS232C機外計測工具オフセット番号",
+        "desc": ""
+    },
+    "VEXTR": {
+        "title": "RS232C機外計測タレット",
+        "desc": ""
+    },
+    "VFDEF": {
+        "title": "制御点のデフォルト速度[直進軸のみ]",
+        "desc": ""
+    },
+    "VFEED": {
+        "title": "送り速度[直進軸or回転軸]",
+        "desc": ""
+    },
+    "VFLTC": {
+        "title": "同一回転速度切削パス数",
+        "desc": ""
+    },
+    "VFLTP": {
+        "title": "主軸回転数変動周期",
+        "desc": ""
+    },
+    "VFLTQ": {
+        "title": "主軸回転数変動振幅",
+        "desc": ""
+    },
+    "VFLTR": {
+        "title": "主軸回転数変動インターバルタイマー",
+        "desc": ""
+    },
+    "VFLTW": {
+        "title": "主軸回転速度変更幅(W) (O.P.WNo.139/140)",
+        "desc": ""
+    },
+    "VFOCM": {
+        "title": "初期計測の共通送り速度[直進軸or回転軸]",
+        "desc": ""
+    },
+    "VFROT": {
+        "title": "回転軸の 大速度[回転軸のみ]",
+        "desc": ""
+    },
+    "VGCNT": {
+        "title": "シーケンスカウンタ",
+        "desc": ""
+    },
+    "VGIDB": {
+        "title": "工具インデックス(サブマガジン仕様)",
+        "desc": ""
+    },
+    "VGRA1": {
+        "title": "グループ指定刃先角",
+        "desc": ""
+    },
+    "VGRA2": {
+        "title": "グループ指定切刃角",
+        "desc": ""
+    },
+    "VGRAG": {
+        "title": "ホルダ傾斜角度",
+        "desc": ""
+    },
+    "VGRD": {
+        "title": "グループ指定ホルダ径/ドリル径",
+        "desc": ""
+    },
+    "VGRFB": {
+        "title": "グループ指定ATC第2ポジション工具形状コード",
+        "desc": ""
+    },
+    "VGRFN": {
+        "title": "グループ指定工具形状コード",
+        "desc": ""
+    },
+    "VGRIB": {
+        "title": "グループ指定ATC第2ポジション工具分類コード",
+        "desc": ""
+    },
+    "VGRID": {
+        "title": "グループの工具インデックス発生フラグ",
+        "desc": ""
+    },
+    "VGRIN": {
+        "title": "グループ指定工具分類コード",
+        "desc": ""
+    },
+    "VGRL": {
+        "title": "グループ指定ホルダ長/突出し量/ドリル長",
+        "desc": ""
+    },
+    "VGRLF": {
+        "title": "グループの工具寿命フラグ",
+        "desc": ""
+    },
+    "VGRND": {
+        "title": "グループ指定先端径",
+        "desc": ""
+    },
+    "VGRNR": {
+        "title": "グループ指定丸コマバイト刃先半径",
+        "desc": ""
+    },
+    "VGRPA": {
+        "title": "工具形状ポジション基準位置",
+        "desc": ""
+    },
+    "VGRPB": {
+        "title": "工具形状ポジション直交位置",
+        "desc": ""
+    },
+    "VGRSL": {
+        "title": "グループで選択している工具番号",
+        "desc": ""
+    },
+    "VGRTP": {
+        "title": "グループで選択している刃先番号",
+        "desc": ""
+    },
+    "VGRW": {
+        "title": "グループ指定バイト巾",
+        "desc": ""
+    },
+    "VGTPN": {
+        "title": "幾何誤差計測用工具姿勢番号",
+        "desc": ""
+    },
+    "VHPIX": {
+        "title": "X軸システムホームポジション用インポジション量",
+        "desc": ""
+    },
+    "VHPIY": {
+        "title": "Y軸システムホームポジション用インポジション量",
+        "desc": ""
+    },
+    "VHPIZ": {
+        "title": "Z軸システムホームポジション用インポジション量",
+        "desc": ""
+    },
+    "VHPMX": {
+        "title": "X軸システムホームポジション移動順",
+        "desc": ""
+    },
+    "VHPMY": {
+        "title": "Y軸システムホームポジション移動順",
+        "desc": ""
+    },
+    "VHPMZ": {
+        "title": "Z軸システムホームポジション移動順",
+        "desc": ""
+    },
+    "VHPPX": {
+        "title": "X軸システムホームポジション位置",
+        "desc": ""
+    },
+    "VHPPY": {
+        "title": "Y軸システムホームポジション位置",
+        "desc": ""
+    },
+    "VHPPZ": {
+        "title": "Z軸システムホームポジション位置",
+        "desc": ""
+    },
+    "VIMCP": {
+        "title": "初期計測の共通球接触パターン",
+        "desc": ""
+    },
+    "VIMDR": {
+        "title": "センサー接触信号",
+        "desc": ""
+    },
+    "VIMDX": {
+        "title": "機内計測の計測データ画面表示用X軸",
+        "desc": ""
+    },
+    "VIMDY": {
+        "title": "機内計測の計測データ画面表示用Y軸",
+        "desc": ""
+    },
+    "VIMDZ": {
+        "title": "機内計測の計測データ画面表示用Z軸",
+        "desc": ""
+    },
+    "VIMPB": {
+        "title": "機内計測パネル入力(押釦用)",
+        "desc": ""
+    },
+    "VIMPR": {
+        "title": "初期位置確認計測時の回転軸割出角度",
+        "desc": ""
+    },
+    "VIMPS": {
+        "title": "初期位置確認計測時の球中心座標",
+        "desc": ""
+    },
+    "VIMSA": {
+        "title": "初期計測の共通傾斜軸角度",
+        "desc": ""
+    },
+    "VIMSD": {
+        "title": "初期位置確認計測の直径計測値",
+        "desc": ""
+    },
+    "VINPB": {
+        "title": "B軸ドゥループ量",
+        "desc": ""
+    },
+    "VINPC": {
+        "title": "C軸ドゥループ量",
+        "desc": ""
+    },
+    "VINPW": {
+        "title": "W軸ドゥループ量",
+        "desc": ""
+    },
+    "VINPX": {
+        "title": "X軸ドゥループ量",
+        "desc": ""
+    },
+    "VINPY": {
+        "title": "YI軸ドゥループ量",
+        "desc": ""
+    },
+    "VINPZ": {
+        "title": "Z軸ドゥループ量",
+        "desc": ""
+    },
+    "VIPXD": {
+        "title": "XD軸ドゥループ量",
+        "desc": ""
+    },
+    "VIPXE": {
+        "title": "XE軸ドゥループ量",
+        "desc": ""
+    },
+    "VIPXF": {
+        "title": "XF軸ドゥループ量",
+        "desc": ""
+    },
+    "VIPZD": {
+        "title": "ZD軸ドゥループ量",
+        "desc": ""
+    },
+    "VIPZE": {
+        "title": "ZE軸ドゥループ量",
+        "desc": ""
+    },
+    "VIPZF": {
+        "title": "ZF軸ドゥループ量",
+        "desc": ""
+    },
+    "VIRD": {
+        "title": "I/O入力ビット読込み",
+        "desc": "パネル入出力・EC 入出力の入力ビットの状態を読み込む I/O 読込み変数。添字で I/O アドレスとビット位置を指定する。読み込んだデータは ON で 1、OFF で 0。"
+    },
+    "VITD1": {
+        "title": "TOOL-IDノーズR補正1",
+        "desc": ""
+    },
+    "VITD2": {
+        "title": "TOOL-IDノーズR補正2",
+        "desc": ""
+    },
+    "VITF1": {
+        "title": "TOOL-ID形状補正1X",
+        "desc": ""
+    },
+    "VITF2": {
+        "title": "TOOL-ID形状補正1Y",
+        "desc": ""
+    },
+    "VITF3": {
+        "title": "TOOL-ID形状補正1Z",
+        "desc": ""
+    },
+    "VITF4": {
+        "title": "TOOL-ID形状補正2X",
+        "desc": ""
+    },
+    "VITF5": {
+        "title": "TOOL-ID形状補正2Y",
+        "desc": ""
+    },
+    "VITF6": {
+        "title": "TOOL-ID形状補正2Z",
+        "desc": ""
+    },
+    "VITGN": {
+        "title": "TOOL-ID内部工具グループ番号",
+        "desc": ""
+    },
+    "VITOL": {
+        "title": "TOOL-ID内部工具番号",
+        "desc": ""
+    },
+    "VITP1": {
+        "title": "TOOL-IDノーズRパターン1",
+        "desc": ""
+    },
+    "VITP2": {
+        "title": "TOOL-IDノーズRパターン2",
+        "desc": ""
+    },
+    "VIWF1": {
+        "title": "TOOL-ID工具摩耗補正1X",
+        "desc": ""
+    },
+    "VIWF2": {
+        "title": "TOOL-ID工具摩耗補正1Z",
+        "desc": ""
+    },
+    "VIWF3": {
+        "title": "TOOL-ID工具摩耗補正2X",
+        "desc": ""
+    },
+    "VIWF4": {
+        "title": "TOOL-ID工具摩耗補正2Z",
+        "desc": ""
+    },
+    "VKND1": {
+        "title": "装着工具情報1",
+        "desc": ""
+    },
+    "VKND2": {
+        "title": "装着工具情報2",
+        "desc": ""
+    },
+    "VLMB1": {
+        "title": "Sb軸負荷監視データ第1制限値",
+        "desc": ""
+    },
+    "VLMB2": {
+        "title": "Sb軸負荷監視データ第2制限値",
+        "desc": ""
+    },
+    "VLMBB": {
+        "title": "Sb軸負荷監視データ基準値",
+        "desc": ""
+    },
+    "VLMC1": {
+        "title": "C軸負荷監視データ第1制限値",
+        "desc": ""
+    },
+    "VLMC2": {
+        "title": "C軸負荷監視データ第2制限値",
+        "desc": ""
+    },
+    "VLMCB": {
+        "title": "C軸負荷監視データ基準値",
+        "desc": ""
+    },
+    "VLMCX": {
+        "title": "可変型ロストモーション補正X軸円弧パターン指定",
+        "desc": ""
+    },
+    "VLMCY": {
+        "title": "可変型ロストモーション補正Ys軸円弧パターン指定",
+        "desc": ""
+    },
+    "VLMCZ": {
+        "title": "可変型ロストモーション補正Z軸円弧パターン指定",
+        "desc": ""
+    },
+    "VLMD1": {
+        "title": "Cb軸負荷監視データ第1制限値",
+        "desc": ""
+    },
+    "VLMD2": {
+        "title": "Cb軸負荷監視データ第2制限値",
+        "desc": ""
+    },
+    "VLMDB": {
+        "title": "Cb軸負荷監視データ基準値",
+        "desc": ""
+    },
+    "VLMM1": {
+        "title": "M軸負荷監視データ第1制限値",
+        "desc": ""
+    },
+    "VLMM2": {
+        "title": "M軸負荷監視データ第2制限値",
+        "desc": ""
+    },
+    "VLMMB": {
+        "title": "M軸負荷監視データ基準値",
+        "desc": ""
+    },
+    "VLMON": {
+        "title": "負荷監視軸コマンド",
+        "desc": ""
+    },
+    "VLMS1": {
+        "title": "主軸負荷監視データ第1制限値",
+        "desc": ""
+    },
+    "VLMS2": {
+        "title": "主軸負荷監視データ第2制限値",
+        "desc": ""
+    },
+    "VLMSB": {
+        "title": "主軸負荷監視データ基準値",
+        "desc": ""
+    },
+    "VLMT1": {
+        "title": "B軸負荷監視データ第1制限値",
+        "desc": ""
+    },
+    "VLMT2": {
+        "title": "B軸負荷監視データ第2制限値",
+        "desc": ""
+    },
+    "VLMTB": {
+        "title": "B軸負荷監視データ基準値",
+        "desc": ""
+    },
+    "VLMW1": {
+        "title": "W軸負荷監視データ第1制限値",
+        "desc": ""
+    },
+    "VLMW2": {
+        "title": "W軸負荷監視データ第2制限値",
+        "desc": ""
+    },
+    "VLMWB": {
+        "title": "W軸負荷監視データ基準値",
+        "desc": ""
+    },
+    "VLMX1": {
+        "title": "X軸負荷監視データ第1制限値",
+        "desc": ""
+    },
+    "VLMX2": {
+        "title": "X軸負荷監視データ第2制限値",
+        "desc": ""
+    },
+    "VLMXB": {
+        "title": "X軸負荷監視データ基準値",
+        "desc": ""
+    },
+    "VLMY1": {
+        "title": "Y軸負荷監視データ第1制限値",
+        "desc": ""
+    },
+    "VLMY2": {
+        "title": "Y軸負荷監視データ第2制限値",
+        "desc": ""
+    },
+    "VLMYB": {
+        "title": "Y軸負荷監視データ基準値",
+        "desc": ""
+    },
+    "VLMZ1": {
+        "title": "Z軸負荷監視データ第1制限値",
+        "desc": ""
+    },
+    "VLMZ2": {
+        "title": "Z軸負荷監視データ第2制限値",
+        "desc": ""
+    },
+    "VLMZB": {
+        "title": "Z軸負荷監視データ基準値",
+        "desc": ""
+    },
+    "VLRG": {
+        "title": "ローダーレジスタデータ",
+        "desc": ""
+    },
+    "VLVV": {
+        "title": "ローダーポイントデータV",
+        "desc": ""
+    },
+    "VLXV": {
+        "title": "ローダーポイントデータX",
+        "desc": ""
+    },
+    "VLYV": {
+        "title": "ローダーポイントデータY",
+        "desc": ""
+    },
+    "VLZV": {
+        "title": "ローダーポイントデータZ",
+        "desc": ""
+    },
+    "VMCBP": {
+        "title": "M軸定位置停止原点(機械座標)",
+        "desc": ""
+    },
+    "VMCN": {
+        "title": "計測用カウンター",
+        "desc": ""
+    },
+    "VMCNO": {
+        "title": "DNC-C機械番号",
+        "desc": ""
+    },
+    "VMCNT": {
+        "title": "M軸位置制御モード状態",
+        "desc": ""
+    },
+    "VMDIR": {
+        "title": "M軸移動方向指令",
+        "desc": ""
+    },
+    "VMDNM": {
+        "title": "現在の計測モード番号",
+        "desc": ""
+    },
+    "VMDT": {
+        "title": "A刃物B刃物データ引き渡し変数",
+        "desc": ""
+    },
+    "VMENG": {
+        "title": "計測結果NG",
+        "desc": ""
+    },
+    "VMFLP": {
+        "title": "M主軸回転数変動制御周期",
+        "desc": ""
+    },
+    "VMFLQ": {
+        "title": "M主軸回転数変動制御振幅",
+        "desc": ""
+    },
+    "VMFLR": {
+        "title": "M主軸回転数変動制御インターバルタイマ",
+        "desc": ""
+    },
+    "VMIRX": {
+        "title": "X軸座標系方向一致フラグ(0:一致、$80:不一致)",
+        "desc": ""
+    },
+    "VMIRY": {
+        "title": "Y軸座標系方向一致フラグ(0:一致、$80:不一致)",
+        "desc": ""
+    },
+    "VMIRZ": {
+        "title": "Z軸座標系方向一致フラグ(0:一致、$80:不一致)",
+        "desc": ""
+    },
+    "VMIXD": {
+        "title": "XD軸座標系方向一致フラグ",
+        "desc": ""
+    },
+    "VMIXE": {
+        "title": "XE軸座標系方向一致フラグ",
+        "desc": ""
+    },
+    "VMIXF": {
+        "title": "XF軸座標系方向一致フラグ",
+        "desc": ""
+    },
+    "VMIZD": {
+        "title": "ZD軸座標系方向一致フラグ",
+        "desc": ""
+    },
+    "VMIZE": {
+        "title": "ZE軸座標系方向一致フラグ",
+        "desc": ""
+    },
+    "VMIZF": {
+        "title": "ZF軸座標系方向一致フラグ",
+        "desc": ""
+    },
+    "VMLCK": {
+        "title": "マシンロック中",
+        "desc": ""
+    },
+    "VMLP1": {
+        "title": "M軸軸受寿命カウンタパラメータ1(M軸 高回転数)",
+        "desc": ""
+    },
+    "VMLP2": {
+        "title": "M軸軸受寿命カウンタパラメータ2(M軸寿命係数A)",
+        "desc": ""
+    },
+    "VMLP3": {
+        "title": "M軸軸受寿命カウンタパラメータ3(M軸寿命係数B1)",
+        "desc": ""
+    },
+    "VMLP4": {
+        "title": "M軸軸受寿命カウンタパラメータ4(M軸寿命係数B2)",
+        "desc": ""
+    },
+    "VMLP5": {
+        "title": "M軸軸受寿命カウンタパラメータ5(M軸寿命初期値)",
+        "desc": ""
+    },
+    "VMNA1": {
+        "title": "刃先形状コード決定テーブルA1のMIN",
+        "desc": ""
+    },
+    "VMNA2": {
+        "title": "刃先形状コード決定テーブルA2のMIN",
+        "desc": ""
+    },
+    "VMNTP": {
+        "title": "M602割出位置(機械座標)",
+        "desc": ""
+    },
+    "VMOXD": {
+        "title": "XD軸機械原点オフセット",
+        "desc": ""
+    },
+    "VMOXE": {
+        "title": "XE軸機械原点オフセット",
+        "desc": ""
+    },
+    "VMOXF": {
+        "title": "XF軸機械原点オフセット",
+        "desc": ""
+    },
+    "VMOZD": {
+        "title": "ZD軸機械原点オフセット",
+        "desc": ""
+    },
+    "VMOZE": {
+        "title": "ZE軸機械原点オフセット",
+        "desc": ""
+    },
+    "VMOZF": {
+        "title": "ZF軸機械原点オフセット",
+        "desc": ""
+    },
+    "VMRSD": {
+        "title": "球直径計測値",
+        "desc": ""
+    },
+    "VMSCH": {
+        "title": "加工ST側チャック確認/パレット確認",
+        "desc": ""
+    },
+    "VMSDL": {
+        "title": "幾何誤差計測する刃物台番号",
+        "desc": ""
+    },
+    "VMSPD": {
+        "title": "仮初期位置計測で算出した球の直径値",
+        "desc": ""
+    },
+    "VMSPN": {
+        "title": "幾何誤差計測する主軸番号",
+        "desc": ""
+    },
+    "VMSPS": {
+        "title": "球中心座標計測値",
+        "desc": ""
+    },
+    "VMSRA": {
+        "title": "M軸軸受寿命カウンタリセット(アタッチメント対応)",
+        "desc": ""
+    },
+    "VMSRT": {
+        "title": "M軸軸受寿命カウンタリセット",
+        "desc": ""
+    },
+    "VMTTL": {
+        "title": "MT指令工具番号",
+        "desc": ""
+    },
+    "VMTTR": {
+        "title": "MT指令タレット番号",
+        "desc": ""
+    },
+    "VMXA1": {
+        "title": "刃先形状コード決定テーブルA1のMAX",
+        "desc": ""
+    },
+    "VMXA2": {
+        "title": "刃先形状コード決定テーブルA2のMAX",
+        "desc": ""
+    },
+    "VMXPH": {
+        "title": "M軸位相データ",
+        "desc": ""
+    },
+    "VNCOM": {
+        "title": "無人化NCソフト通信用",
+        "desc": ""
+    },
+    "VNINR": {
+        "title": "加工ナビL-gイナーシャ設定値(L-gアプリ側)",
+        "desc": ""
+    },
+    "VNLXD": {
+        "title": "XD軸マイナス可変リミット(機械座標)",
+        "desc": ""
+    },
+    "VNLXE": {
+        "title": "XE軸マイナス可変リミット(機械座標)",
+        "desc": ""
+    },
+    "VNLXF": {
+        "title": "XF軸マイナス可変リミット(機械座標)",
+        "desc": ""
+    },
+    "VNLZD": {
+        "title": "ZD軸マイナス可変リミット(機械座標)",
+        "desc": ""
+    },
+    "VNLZE": {
+        "title": "ZE軸マイナス可変リミット(機械座標)",
+        "desc": ""
+    },
+    "VNLZF": {
+        "title": "ZF軸マイナス可変リミット(機械座標)",
+        "desc": ""
+    },
+    "VNRPA": {
+        "title": "第1主軸基準位置AポジションノーズRパターン",
+        "desc": ""
+    },
+    "VNRPB": {
+        "title": "第1主軸直交位置AポジションノーズRパターン",
+        "desc": ""
+    },
+    "VNRPC": {
+        "title": "第2主軸基準位置AポジションノーズRパターン",
+        "desc": ""
+    },
+    "VNRPD": {
+        "title": "第2主軸直交位置AポジションノーズRパターン",
+        "desc": ""
+    },
+    "VNRPE": {
+        "title": "第1主軸基準位置BポジションノーズRパターン",
+        "desc": ""
+    },
+    "VNRPF": {
+        "title": "第1主軸直交位置BポジションノーズRパターン",
+        "desc": ""
+    },
+    "VNRPG": {
+        "title": "第2主軸基準位置BポジションノーズRパターン",
+        "desc": ""
+    },
+    "VNRPH": {
+        "title": "第2主軸直交位置BポジションノーズRパターン",
+        "desc": ""
+    },
+    "VNRPN": {
+        "title": "ノーズRパターンデータ",
+        "desc": ""
+    },
+    "VNRXA": {
+        "title": "第1主軸基準位置AポジションノーズR補正X軸",
+        "desc": ""
+    },
+    "VNRXB": {
+        "title": "第1主軸直交位置AポジションノーズR補正X軸",
+        "desc": ""
+    },
+    "VNRXC": {
+        "title": "第2主軸基準位置AポジションノーズR補正X軸",
+        "desc": ""
+    },
+    "VNRXD": {
+        "title": "第2主軸直交位置AポジションノーズR補正X軸",
+        "desc": ""
+    },
+    "VNRXE": {
+        "title": "第1主軸基準位置BポジションノーズR補正X軸",
+        "desc": ""
+    },
+    "VNRXF": {
+        "title": "第1主軸直交位置BポジションノーズR補正X軸",
+        "desc": ""
+    },
+    "VNRXG": {
+        "title": "第2主軸基準位置BポジションノーズR補正X軸",
+        "desc": ""
+    },
+    "VNRXH": {
+        "title": "第2主軸直交位置BポジションノーズR補正X軸",
+        "desc": ""
+    },
+    "VNRYA": {
+        "title": "第1主軸基準位置AポジションノーズR補正Y軸",
+        "desc": ""
+    },
+    "VNRYB": {
+        "title": "第1主軸直交位置AポジションノーズR補正Y軸",
+        "desc": ""
+    },
+    "VNRYC": {
+        "title": "第2主軸基準位置AポジションノーズR補正Y軸",
+        "desc": ""
+    },
+    "VNRYD": {
+        "title": "第2主軸直交位置AポジションノーズR補正Y軸",
+        "desc": ""
+    },
+    "VNRYE": {
+        "title": "第1主軸基準位置BポジションノーズR補正Y軸",
+        "desc": ""
+    },
+    "VNRYF": {
+        "title": "第1主軸直交位置BポジションノーズR補正Y軸",
+        "desc": ""
+    },
+    "VNRYG": {
+        "title": "第2主軸基準位置BポジションノーズR補正Y軸",
+        "desc": ""
+    },
+    "VNRYH": {
+        "title": "第2主軸直交位置BポジションノーズR補正Y軸",
+        "desc": ""
+    },
+    "VNRZA": {
+        "title": "第1主軸基準位置AポジションノーズR補正Z軸",
+        "desc": ""
+    },
+    "VNRZB": {
+        "title": "第1主軸直交位置AポジションノーズR補正Z軸",
+        "desc": ""
+    },
+    "VNRZC": {
+        "title": "第2主軸基準位置AポジションノーズR補正Z軸",
+        "desc": ""
+    },
+    "VNRZD": {
+        "title": "第2主軸直交位置AポジションノーズR補正Z軸",
+        "desc": ""
+    },
+    "VNRZE": {
+        "title": "第1主軸基準位置BポジションノーズR補正Z軸",
+        "desc": ""
+    },
+    "VNRZF": {
+        "title": "第1主軸直交位置BポジションノーズR補正Z軸",
+        "desc": ""
+    },
+    "VNRZG": {
+        "title": "第2主軸基準位置BポジションノーズR補正Z軸",
+        "desc": ""
+    },
+    "VNRZH": {
+        "title": "第2主軸直交位置BポジションノーズR補正Z軸",
+        "desc": ""
+    },
+    "VNSRX": {
+        "title": "X軸ノーズR補正量",
+        "desc": ""
+    },
+    "VNSRY": {
+        "title": "YI軸ノーズR補正量",
+        "desc": ""
+    },
+    "VNSRZ": {
+        "title": "Z軸ノーズR補正量",
+        "desc": ""
+    },
+    "VNVLB": {
+        "title": "B軸マイナス可変リミット(機械)",
+        "desc": ""
+    },
+    "VNVLW": {
+        "title": "W軸マイナス可変リミット(機械)",
+        "desc": ""
+    },
+    "VNVLX": {
+        "title": "X軸マイナス可変リミット(機械)",
+        "desc": ""
+    },
+    "VNVLY": {
+        "title": "YI軸マイナス可変リミット(機械)",
+        "desc": ""
+    },
+    "VNVLZ": {
+        "title": "Z軸マイナス可変リミット(機械)",
+        "desc": ""
+    },
+    "VNXTL": {
+        "title": "ATC次工具番号",
+        "desc": ""
+    },
+    "VOFXD": {
+        "title": "XD軸原点オフセット",
+        "desc": ""
+    },
+    "VOFXE": {
+        "title": "XE軸原点オフセット",
+        "desc": ""
+    },
+    "VOFXF": {
+        "title": "XF軸原点オフセット",
+        "desc": ""
+    },
+    "VOFZD": {
+        "title": "ZD軸原点オフセット",
+        "desc": ""
+    },
+    "VOFZE": {
+        "title": "ZE軸原点オフセット",
+        "desc": ""
+    },
+    "VOFZF": {
+        "title": "ZF軸原点オフセット",
+        "desc": ""
+    },
+    "VOKF": {
+        "title": "加工完了の区別",
+        "desc": ""
+    },
+    "VOLPR": {
+        "title": "過負荷検知の処理切替",
+        "desc": ""
+    },
+    "VORD": {
+        "title": "I/O出力ビット読込み",
+        "desc": "パネル入出力・EC 入出力の出力ビットの状態を読み込む I/O 読込み変数。添字は論理アドレスから 512 を引いた値とビット位置で指定する。読み込んだデータは ON で 1、OFF で 0。"
+    },
+    "VOSER": {
+        "title": "光学式センサーエラー",
+        "desc": ""
+    },
+    "VOVST": {
+        "title": "オーバーシュート量(角度データ)",
+        "desc": ""
+    },
+    "VPA": {
+        "title": "熱変位補正推定用温度",
+        "desc": ""
+    },
+    "VPAI": {
+        "title": "円周率",
+        "desc": ""
+    },
+    "VPB": {
+        "title": "熱変位補正伸び量",
+        "desc": ""
+    },
+    "VPC": {
+        "title": "熱変位補正変位量A",
+        "desc": ""
+    },
+    "VPCHB": {
+        "title": "B軸ピッチ量",
+        "desc": ""
+    },
+    "VPCHW": {
+        "title": "ZC軸ピッチ量",
+        "desc": ""
+    },
+    "VPCHX": {
+        "title": "X軸ピッチ量",
+        "desc": ""
+    },
+    "VPCHY": {
+        "title": "YS軸ピッチ量",
+        "desc": ""
+    },
+    "VPCHZ": {
+        "title": "Z軸ピッチ量",
+        "desc": ""
+    },
+    "VPCLB": {
+        "title": "タッチプローブの径補正キャリブレーションの実行の\n選択",
+        "desc": ""
+    },
+    "VPD": {
+        "title": "熱変位補正変位量B",
+        "desc": ""
+    },
+    "VPE": {
+        "title": "熱変位補正総合変位量",
+        "desc": ""
+    },
+    "VPFVB": {
+        "title": "B軸ピッチ補正量",
+        "desc": ""
+    },
+    "VPFVC": {
+        "title": "C軸ピッチ補正量",
+        "desc": ""
+    },
+    "VPFVW": {
+        "title": "ZC軸ピッチ補正量",
+        "desc": ""
+    },
+    "VPFVX": {
+        "title": "X軸ピッチ補正量",
+        "desc": ""
+    },
+    "VPFVY": {
+        "title": "YS軸ピッチ補正量",
+        "desc": ""
+    },
+    "VPFVZ": {
+        "title": "Z軸ピッチ補正量",
+        "desc": ""
+    },
+    "VPLOF": {
+        "title": "フラットターニングのM軸原点オフセット",
+        "desc": ""
+    },
+    "VPLTK": {
+        "title": "パレット状態確認",
+        "desc": ""
+    },
+    "VPLXD": {
+        "title": "XD軸プラス可変リミット(機械座標)",
+        "desc": ""
+    },
+    "VPLXE": {
+        "title": "XE軸プラス可変リミット(機械座標)",
+        "desc": ""
+    },
+    "VPLXF": {
+        "title": "XF軸プラス可変リミット(機械座標)",
+        "desc": ""
+    },
+    "VPLZD": {
+        "title": "ZD軸プラス可変リミット(機械座標)",
+        "desc": ""
+    },
+    "VPLZE": {
+        "title": "ZE軸プラス可変リミット(機械座標)",
+        "desc": ""
+    },
+    "VPLZF": {
+        "title": "ZF軸プラス可変リミット(機械座標)",
+        "desc": ""
+    },
+    "VPMRX": {
+        "title": "X軸座標系方向一致フラグ(プログラム座標)",
+        "desc": ""
+    },
+    "VPMRY": {
+        "title": "Y軸座標系方向一致フラグ(プログラム座標)",
+        "desc": ""
+    },
+    "VPMRZ": {
+        "title": "Z軸座標系方向一致フラグ(プログラム座標)",
+        "desc": ""
+    },
+    "VPMX1": {
+        "title": "補正モニタ位置第1主軸X軸",
+        "desc": ""
+    },
+    "VPMX2": {
+        "title": "補正モニタ位置第2主軸X軸",
+        "desc": ""
+    },
+    "VPMXD": {
+        "title": "XD軸座標系方向一致フラグ(プログラム座標)",
+        "desc": ""
+    },
+    "VPMXE": {
+        "title": "XE軸座標系方向一致フラグ(プログラム座標)",
+        "desc": ""
+    },
+    "VPMXF": {
+        "title": "XF軸座標系方向一致フラグ(プログラム座標)",
+        "desc": ""
+    },
+    "VPMY1": {
+        "title": "補正モニタ位置第1主軸Y軸",
+        "desc": ""
+    },
+    "VPMY2": {
+        "title": "補正モニタ位置第2主軸Y軸",
+        "desc": ""
+    },
+    "VPMZ1": {
+        "title": "補正モニタ位置第1主軸Z軸",
+        "desc": ""
+    },
+    "VPMZ2": {
+        "title": "補正モニタ位置第2主軸Z軸",
+        "desc": ""
+    },
+    "VPMZD": {
+        "title": "ZD軸座標系方向一致フラグ(プログラム座標)",
+        "desc": ""
+    },
+    "VPMZE": {
+        "title": "ZE軸座標系方向一致フラグ(プログラム座標)",
+        "desc": ""
+    },
+    "VPMZF": {
+        "title": "ZF軸座標系方向一致フラグ(プログラム座標)",
+        "desc": ""
+    },
+    "VPOCH": {
+        "title": "工具補正系統指定",
+        "desc": ""
+    },
+    "VPOCM": {
+        "title": "オフセット後初期位置の球中心座標の指令値",
+        "desc": ""
+    },
+    "VPOCR": {
+        "title": "オフセット後初期位置の回転軸割出角度の指令値",
+        "desc": ""
+    },
+    "VPOMS": {
+        "title": "オフセット後初期位置の球中心座標の計測値",
+        "desc": ""
+    },
+    "VPOPX": {
+        "title": "X軸原点シフト量復元",
+        "desc": ""
+    },
+    "VPOPY": {
+        "title": "Y軸原点シフト量復元",
+        "desc": ""
+    },
+    "VPOPZ": {
+        "title": "Z軸原点シフト量復元",
+        "desc": ""
+    },
+    "VPPXD": {
+        "title": "工具退避割込点XD軸(プログラム座標)",
+        "desc": ""
+    },
+    "VPPXE": {
+        "title": "工具退避割込点XE軸(プログラム座標)",
+        "desc": ""
+    },
+    "VPPXF": {
+        "title": "工具退避割込点XF軸(プログラム座標)",
+        "desc": ""
+    },
+    "VPPZD": {
+        "title": "工具退避割込点ZD軸(プログラム座標)",
+        "desc": ""
+    },
+    "VPPZE": {
+        "title": "工具退避割込点ZE軸(プログラム座標)",
+        "desc": ""
+    },
+    "VPPZF": {
+        "title": "工具退避割込点ZF軸(プログラム座標)",
+        "desc": ""
+    },
+    "VPRBR": {
+        "title": "計測工具用のスタイラス球半径",
+        "desc": ""
+    },
+    "VPSHX": {
+        "title": "X軸原点シフト量記憶",
+        "desc": ""
+    },
+    "VPSHY": {
+        "title": "Y軸原点シフト量記憶",
+        "desc": ""
+    },
+    "VPSHZ": {
+        "title": "Z軸原点シフト量記憶",
+        "desc": ""
+    },
+    "VPTC1": {
+        "title": "チャック高さ第1主軸",
+        "desc": ""
+    },
+    "VPTC2": {
+        "title": "チャック高さ第2主軸",
+        "desc": ""
+    },
+    "VPTMP": {
+        "title": "熱変位補正計測温度データ",
+        "desc": ""
+    },
+    "VPTSB": {
+        "title": "B軸補正開始位置",
+        "desc": ""
+    },
+    "VPTSP": {
+        "title": "心押台切り離し位置",
+        "desc": ""
+    },
+    "VPTWH": {
+        "title": "ワーク高さ",
+        "desc": ""
+    },
+    "VPTWK": {
+        "title": "ワークNo",
+        "desc": ""
+    },
+    "VPVEC": {
+        "title": "初期位置計測実行時の共通X'+、Z'方向+アプローチベクトル",
+        "desc": ""
+    },
+    "VPVLB": {
+        "title": "B軸プラス可変リミット(機械)",
+        "desc": ""
+    },
+    "VPVLW": {
+        "title": "W軸プラス可変リミット(機械)",
+        "desc": ""
+    },
+    "VPVLX": {
+        "title": "X軸プラス可変リミット(機械)",
+        "desc": ""
+    },
+    "VPVLY": {
+        "title": "YI軸プラス可変リミット(機械)",
+        "desc": ""
+    },
+    "VPVLZ": {
+        "title": "Z軸プラス可変リミット(機械)",
+        "desc": ""
+    },
+    "VPWTP": {
+        "title": "W軸ワーク受渡し位置",
+        "desc": ""
+    },
+    "VPXA1": {
+        "title": "基準工具長さ第1主軸XA軸",
+        "desc": ""
+    },
+    "VPXA2": {
+        "title": "基準工具長さ第2主軸XA軸",
+        "desc": ""
+    },
+    "VPXB1": {
+        "title": "基準工具長さ第1主軸XB軸",
+        "desc": ""
+    },
+    "VPXB2": {
+        "title": "基準工具長さ第2主軸XB軸",
+        "desc": ""
+    },
+    "VPXC1": {
+        "title": "基準工具長さ第1主軸XC軸",
+        "desc": ""
+    },
+    "VPXC2": {
+        "title": "基準工具長さ第2主軸XC軸",
+        "desc": ""
+    },
+    "VPYA1": {
+        "title": "基準工具長さ第1主軸YA軸",
+        "desc": ""
+    },
+    "VPYA2": {
+        "title": "基準工具長さ第2主軸YA軸",
+        "desc": ""
+    },
+    "VPYB1": {
+        "title": "基準工具長さ第1主軸YB軸",
+        "desc": ""
+    },
+    "VPYB2": {
+        "title": "基準工具長さ第2主軸YB軸",
+        "desc": ""
+    },
+    "VPYC1": {
+        "title": "基準工具長さ第1主軸YC軸",
+        "desc": ""
+    },
+    "VPYC2": {
+        "title": "基準工具長さ第2主軸YC軸",
+        "desc": ""
+    },
+    "VPZA1": {
+        "title": "基準工具長さ第1主軸ZA軸",
+        "desc": ""
+    },
+    "VPZA2": {
+        "title": "基準工具長さ第2主軸ZA軸",
+        "desc": ""
+    },
+    "VPZB1": {
+        "title": "基準工具長さ第1主軸ZB軸",
+        "desc": ""
+    },
+    "VPZB2": {
+        "title": "基準工具長さ第2主軸ZB軸",
+        "desc": ""
+    },
+    "VPZC1": {
+        "title": "基準工具長さ第1主軸ZC軸",
+        "desc": ""
+    },
+    "VPZC2": {
+        "title": "基準工具長さ第2主軸ZC軸",
+        "desc": ""
+    },
+    "VRCDG": {
+        "title": "想定される球回転軸割出角度指令値",
+        "desc": ""
+    },
+    "VRCDR": {
+        "title": "回転軸の割出方向",
+        "desc": ""
+    },
+    "VRLW": {
+        "title": "ローダW軸指定位置",
+        "desc": ""
+    },
+    "VRLXB": {
+        "title": "ローダXB軸指定位置",
+        "desc": ""
+    },
+    "VRLZ": {
+        "title": "ローダZA/ZB/ZC軸指定位置",
+        "desc": ""
+    },
+    "VRLZA": {
+        "title": "ローダZA軸指定位置",
+        "desc": ""
+    },
+    "VRLZB": {
+        "title": "ローダZB軸指定位置",
+        "desc": ""
+    },
+    "VRLZC": {
+        "title": "ローダW軸指定位置",
+        "desc": ""
+    },
+    "VRMTM": {
+        "title": "加工残り時間(分)",
+        "desc": ""
+    },
+    "VRMTS": {
+        "title": "加工残り時間(秒)",
+        "desc": ""
+    },
+    "VRNGX": {
+        "title": "基準リング位置X(プログラム座標)",
+        "desc": ""
+    },
+    "VRNGZ": {
+        "title": "基準リング位置Z(プログラム座標)",
+        "desc": ""
+    },
+    "VRSTT": {
+        "title": "シーケンス復帰リスタートフラグ",
+        "desc": ""
+    },
+    "VRTCN": {
+        "title": "回転軸旋回中心位置",
+        "desc": ""
+    },
+    "VRTFT": {
+        "title": "LBB旋回完了タイマー",
+        "desc": ""
+    },
+    "VRUND": {
+        "title": "360°定数データ",
+        "desc": ""
+    },
+    "VRZBM": {
+        "title": "ローダZB軸マイナス側位置",
+        "desc": ""
+    },
+    "VSATC": {
+        "title": "ATC仕様",
+        "desc": ""
+    },
+    "VSBSD": {
+        "title": "第2主軸台下位置",
+        "desc": ""
+    },
+    "VSBSU": {
+        "title": "第2主軸台上位置",
+        "desc": ""
+    },
+    "VSCTA": {
+        "title": "断面表示指定",
+        "desc": ""
+    },
+    "VSCTX": {
+        "title": "X軸断面位置",
+        "desc": ""
+    },
+    "VSCTY": {
+        "title": "Y軸断面位置",
+        "desc": ""
+    },
+    "VSCTZ": {
+        "title": "Z軸断面位置",
+        "desc": ""
+    },
+    "VSENS": {
+        "title": "接触センサ番号",
+        "desc": ""
+    },
+    "VSFXD": {
+        "title": "XD軸原点オフセット(基準座標)",
+        "desc": ""
+    },
+    "VSFXE": {
+        "title": "XE軸原点オフセット(基準座標)",
+        "desc": ""
+    },
+    "VSFXF": {
+        "title": "XF軸原点オフセット(基準座標)",
+        "desc": ""
+    },
+    "VSFZD": {
+        "title": "ZD軸原点オフセット(基準座標)",
+        "desc": ""
+    },
+    "VSFZE": {
+        "title": "ZE軸原点オフセット(基準座標)",
+        "desc": ""
+    },
+    "VSFZF": {
+        "title": "ZF軸原点オフセット(基準座標)",
+        "desc": ""
+    },
+    "VSHEA": {
+        "title": "刃物台旋回位置の選択XI/YI/ZI",
+        "desc": ""
+    },
+    "VSHEL": {
+        "title": "刃物台旋回位置の退避量XI/YI/ZI",
+        "desc": ""
+    },
+    "VSHXD": {
+        "title": "XD軸原点シフト",
+        "desc": ""
+    },
+    "VSHXE": {
+        "title": "XE軸原点シフト",
+        "desc": ""
+    },
+    "VSHXF": {
+        "title": "XF軸原点シフト",
+        "desc": ""
+    },
+    "VSHZD": {
+        "title": "ZD軸原点シフト",
+        "desc": ""
+    },
+    "VSHZE": {
+        "title": "ZE軸原点シフト",
+        "desc": ""
+    },
+    "VSHZF": {
+        "title": "ZF軸原点シフト",
+        "desc": ""
+    },
+    "VSIOC": {
+        "title": "C軸指令目標点(プログラム座標)",
+        "desc": ""
+    },
+    "VSIOM": {
+        "title": "M軸目標位置(プログラム座標)",
+        "desc": ""
+    },
+    "VSIOW": {
+        "title": "W軸指令目標点(プログラム座標)",
+        "desc": ""
+    },
+    "VSIOX": {
+        "title": "X軸指令目標点(プログラム座標)",
+        "desc": ""
+    },
+    "VSIOY": {
+        "title": "Y軸指令目標点(プログラム座標)",
+        "desc": ""
+    },
+    "VSIOZ": {
+        "title": "Z軸指令目標点(プログラム座標)",
+        "desc": ""
+    },
+    "VSKFA": {
+        "title": "計測の2度当たりの際の1度目の速度",
+        "desc": ""
+    },
+    "VSKFB": {
+        "title": "スキップ送りスピード",
+        "desc": ""
+    },
+    "VSKFC": {
+        "title": "M軸計測送り速度2",
+        "desc": ""
+    },
+    "VSKFD": {
+        "title": "M軸計測送り速度1",
+        "desc": ""
+    },
+    "VSKPC": {
+        "title": "C軸センサー接触位置(機械座標)",
+        "desc": ""
+    },
+    "VSKPM": {
+        "title": "M軸スキップ位置",
+        "desc": ""
+    },
+    "VSKPX": {
+        "title": "X軸センサー接触位置(機械座標)",
+        "desc": ""
+    },
+    "VSKPY": {
+        "title": "Y軸センサー接触位置(機械座標)",
+        "desc": ""
+    },
+    "VSKPZ": {
+        "title": "Z軸センサー接触位置(機械座標)",
+        "desc": ""
+    },
+    "VSKXP": {
+        "title": "傾斜加工X軸センサー接触位置(プログラム座標)",
+        "desc": ""
+    },
+    "VSKYP": {
+        "title": "傾斜加工Y軸センサー接触位置(プログラム座標)",
+        "desc": ""
+    },
+    "VSKZP": {
+        "title": "傾斜加工Z軸センサー接触位置(プログラム座標)",
+        "desc": ""
+    },
+    "VSLMD": {
+        "title": "傾斜加工モード中",
+        "desc": ""
+    },
+    "VSMDR": {
+        "title": "接触方向Bitパターン",
+        "desc": ""
+    },
+    "VSNMX": {
+        "title": "Xセンサー位置(機械)",
+        "desc": ""
+    },
+    "VSNMY": {
+        "title": "Yセンサー位置(機械)",
+        "desc": ""
+    },
+    "VSNMZ": {
+        "title": "Zセンサー位置(機械)",
+        "desc": ""
+    },
+    "VSNTU": {
+        "title": "センサー中心からセンサー右端までの距離",
+        "desc": ""
+    },
+    "VSNWD": {
+        "title": "センサー中心からセンサー左端までの距離",
+        "desc": ""
+    },
+    "VSNX": {
+        "title": "X軸センサー位置",
+        "desc": ""
+    },
+    "VSNX2": {
+        "title": "X軸センサー位置(2基目)",
+        "desc": ""
+    },
+    "VSNYP": {
+        "title": "YI軸センサー位置(プログラム座標)",
+        "desc": ""
+    },
+    "VSNZ": {
+        "title": "Z軸センサー位置",
+        "desc": ""
+    },
+    "VSNZ2": {
+        "title": "Z軸センサー位置(2基目)",
+        "desc": ""
+    },
+    "VSOXD": {
+        "title": "振止XD指令目標位置(プログラム座標)",
+        "desc": ""
+    },
+    "VSOXE": {
+        "title": "振止XE指令目標位置(プログラム座標)",
+        "desc": ""
+    },
+    "VSOXF": {
+        "title": "振止XF指令目標位置(プログラム座標)",
+        "desc": ""
+    },
+    "VSOZB": {
+        "title": "ZB指令目標値(プログラム座標)",
+        "desc": ""
+    },
+    "VSOZD": {
+        "title": "振止ZD指令目標位置(プログラム座標)",
+        "desc": ""
+    },
+    "VSOZE": {
+        "title": "振止ZE指令目標位置(プログラム座標)",
+        "desc": ""
+    },
+    "VSOZF": {
+        "title": "振止ZF指令目標位置(プログラム座標)",
+        "desc": ""
+    },
+    "VSPCF": {
+        "title": "初期位置確認計測実行フラグ",
+        "desc": ""
+    },
+    "VSPCK": {
+        "title": "主軸系統読出し(並行2スピンドル仕様)",
+        "desc": ""
+    },
+    "VSPMD": {
+        "title": "主軸モード情報",
+        "desc": ""
+    },
+    "VSPOF": {
+        "title": "主軸定位置停止原点オフセット",
+        "desc": ""
+    },
+    "VSPPH": {
+        "title": "主軸位相同期位相差",
+        "desc": ""
+    },
+    "VSRP": {
+        "title": "振れ止め台切り離し位置",
+        "desc": ""
+    },
+    "VSSNO": {
+        "title": "ストッカー番号",
+        "desc": ""
+    },
+    "VSSOF": {
+        "title": "第2主軸定位置停止原点オフセット",
+        "desc": ""
+    },
+    "VSTOD": {
+        "title": "タッチプローブ補正用パラメータ",
+        "desc": ""
+    },
+    "VSYOF": {
+        "title": "第2主軸原点オフセット",
+        "desc": ""
+    },
+    "VSZOB": {
+        "title": "B軸原点オフセット(基準)",
+        "desc": ""
+    },
+    "VSZOC": {
+        "title": "C軸原点オフセット(基準)",
+        "desc": ""
+    },
+    "VSZOW": {
+        "title": "W軸原点オフセット(基準)",
+        "desc": ""
+    },
+    "VSZOX": {
+        "title": "X軸原点オフセット(基準)",
+        "desc": ""
+    },
+    "VSZOY": {
+        "title": "Y軸原点オフセット(基準)",
+        "desc": ""
+    },
+    "VSZOZ": {
+        "title": "Z軸原点オフセット(基準)",
+        "desc": ""
+    },
+    "VSZSB": {
+        "title": "B軸原点シフト(基準)",
+        "desc": ""
+    },
+    "VSZSC": {
+        "title": "C軸原点シフト(基準)",
+        "desc": ""
+    },
+    "VSZSW": {
+        "title": "W軸原点シフト(基準)",
+        "desc": ""
+    },
+    "VSZSX": {
+        "title": "X軸原点シフト(基準)",
+        "desc": ""
+    },
+    "VSZSY": {
+        "title": "Y軸原点シフト(基準)",
+        "desc": ""
+    },
+    "VSZSZ": {
+        "title": "Z軸原点シフト(基準)",
+        "desc": ""
+    },
+    "VTAOR": {
+        "title": "A刃物台旋回オーバーライド",
+        "desc": ""
+    },
+    "VTBDT": {
+        "title": "工具折損",
+        "desc": ""
+    },
+    "VTBNC": {
+        "title": "TD指令中ブロック数カウントしない",
+        "desc": ""
+    },
+    "VTBOR": {
+        "title": "B刃物台旋回オーバーライド",
+        "desc": ""
+    },
+    "VTCMD": {
+        "title": "TD/TL指令モード選択",
+        "desc": ""
+    },
+    "VTCOR": {
+        "title": "C刃物台旋回オーバーライド",
+        "desc": ""
+    },
+    "VTCPF": {
+        "title": "追従動作実行フラグ",
+        "desc": ""
+    },
+    "VTCPT": {
+        "title": "追従位置決め動作割出ピッチ",
+        "desc": ""
+    },
+    "VTD52": {
+        "title": "G52\n1:G52出力しない\n2:G52出力する",
+        "desc": ""
+    },
+    "VTDBA": {
+        "title": "BA角度",
+        "desc": ""
+    },
+    "VTDBT": {
+        "title": "基準/直交\n1:基準\n2:直交",
+        "desc": ""
+    },
+    "VTDIN": {
+        "title": "工具姿勢番号",
+        "desc": ""
+    },
+    "VTDMD": {
+        "title": "加工モード\n1:L(旋削)\n2:C(回転)",
+        "desc": ""
+    },
+    "VTDMI": {
+        "title": "M軸割出\n1:A\n2:B",
+        "desc": ""
+    },
+    "VTDSP": {
+        "title": "主軸モード\n1:第1主軸\n2:第2主軸",
+        "desc": ""
+    },
+    "VTFXA": {
+        "title": "第1主軸基準位置Aポジション工具オフセットX軸",
+        "desc": ""
+    },
+    "VTFXB": {
+        "title": "第1主軸直交位置Aポジション工具オフセットX軸",
+        "desc": ""
+    },
+    "VTFXC": {
+        "title": "第2主軸基準位置Aポジション工具オフセットX軸",
+        "desc": ""
+    },
+    "VTFXD": {
+        "title": "第2主軸直交位置Aポジション工具オフセットX軸",
+        "desc": ""
+    },
+    "VTFXE": {
+        "title": "第1主軸基準位置Bポジション工具オフセットX軸",
+        "desc": ""
+    },
+    "VTFXF": {
+        "title": "第1主軸直交位置Bポジション工具オフセットX軸",
+        "desc": ""
+    },
+    "VTFXG": {
+        "title": "第2主軸基準位置Bポジション工具オフセットX軸",
+        "desc": ""
+    },
+    "VTFXH": {
+        "title": "第2主軸直交位置Bポジション工具オフセットX軸",
+        "desc": ""
+    },
+    "VTFYA": {
+        "title": "第1主軸基準位置Aポジション工具オフセットY軸",
+        "desc": ""
+    },
+    "VTFYB": {
+        "title": "第1主軸直交位置Aポジション工具オフセットY軸",
+        "desc": ""
+    },
+    "VTFYC": {
+        "title": "第2主軸基準位置Aポジション工具オフセットY軸",
+        "desc": ""
+    },
+    "VTFYD": {
+        "title": "第2主軸直交位置Aポジション工具オフセットY軸",
+        "desc": ""
+    },
+    "VTFYE": {
+        "title": "第1主軸基準位置Bポジション工具オフセットY軸",
+        "desc": ""
+    },
+    "VTFYF": {
+        "title": "第1主軸直交位置Bポジション工具オフセットY軸",
+        "desc": ""
+    },
+    "VTFYG": {
+        "title": "第2主軸基準位置Bポジション工具オフセットY軸",
+        "desc": ""
+    },
+    "VTFYH": {
+        "title": "第2主軸直交位置Bポジション工具オフセットY軸",
+        "desc": ""
+    },
+    "VTFZA": {
+        "title": "第1主軸基準位置Aポジション工具オフセットZ軸",
+        "desc": ""
+    },
+    "VTFZB": {
+        "title": "第1主軸直交位置Aポジション工具オフセットZ軸",
+        "desc": ""
+    },
+    "VTFZC": {
+        "title": "第2主軸基準位置Aポジション工具オフセットZ軸",
+        "desc": ""
+    },
+    "VTFZD": {
+        "title": "第2主軸直交位置Aポジション工具オフセットZ軸",
+        "desc": ""
+    },
+    "VTFZE": {
+        "title": "第1主軸基準位置Bポジション工具オフセットZ軸",
+        "desc": ""
+    },
+    "VTFZF": {
+        "title": "第1主軸直交位置Bポジション工具オフセットZ軸",
+        "desc": ""
+    },
+    "VTFZG": {
+        "title": "第2主軸基準位置Bポジション工具オフセットZ軸",
+        "desc": ""
+    },
+    "VTFZH": {
+        "title": "第2主軸直交位置Bポジション工具オフセットZ軸",
+        "desc": ""
+    },
+    "VTGNM": {
+        "title": "TOOL-ID用グループ番号",
+        "desc": ""
+    },
+    "VTGSD": {
+        "title": "ターゲット球の直径",
+        "desc": ""
+    },
+    "VTHRX": {
+        "title": "X軸ネジ位相合わせ量",
+        "desc": ""
+    },
+    "VTHRZ": {
+        "title": "Z軸ネジ位相合わせ量",
+        "desc": ""
+    },
+    "VTIDA": {
+        "title": "ATC割出位置",
+        "desc": ""
+    },
+    "VTIME": {
+        "title": "年月日時分秒",
+        "desc": ""
+    },
+    "VTIPN": {
+        "title": "工具干渉パターンNO.",
+        "desc": ""
+    },
+    "VTIXN": {
+        "title": "工具干渉ポイントXN",
+        "desc": ""
+    },
+    "VTIXP": {
+        "title": "工具干渉ポイントXP",
+        "desc": ""
+    },
+    "VTIZN": {
+        "title": "工具干渉ポイントZN",
+        "desc": ""
+    },
+    "VTIZP": {
+        "title": "工具干渉ポイントZP",
+        "desc": ""
+    },
+    "VTLA1": {
+        "title": "刃先角",
+        "desc": ""
+    },
+    "VTLA2": {
+        "title": "切刃角",
+        "desc": ""
+    },
+    "VTLBX": {
+        "title": "LBB旋回位置決めホームポジション位置X軸",
+        "desc": ""
+    },
+    "VTLBZ": {
+        "title": "LBB旋回位置決めホームポジション位置Z軸",
+        "desc": ""
+    },
+    "VTLCA": {
+        "title": "工具の寿命の実摩耗量",
+        "desc": ""
+    },
+    "VTLCN": {
+        "title": "工具の寿命個数の加工数",
+        "desc": ""
+    },
+    "VTLCT": {
+        "title": "工具の寿命の切削時間",
+        "desc": ""
+    },
+    "VTLD": {
+        "title": "ホルダ径/ドリル径",
+        "desc": ""
+    },
+    "VTLFB": {
+        "title": "ATC第2ポジション工具形状コード",
+        "desc": ""
+    },
+    "VTLFN": {
+        "title": "工具形状コード",
+        "desc": ""
+    },
+    "VTLGN": {
+        "title": "工具が属するグループ番号",
+        "desc": ""
+    },
+    "VTLIB": {
+        "title": "ATC第2ポジション工具分類コード",
+        "desc": ""
+    },
+    "VTLIN": {
+        "title": "工具分類コード",
+        "desc": ""
+    },
+    "VTLL": {
+        "title": "ホルダ長/突出し量/ドリル長",
+        "desc": ""
+    },
+    "VTLLF": {
+        "title": "工具が寿命であることを示す",
+        "desc": ""
+    },
+    "VTLMT": {
+        "title": "工具種類NO.",
+        "desc": ""
+    },
+    "VTLND": {
+        "title": "先端径",
+        "desc": ""
+    },
+    "VTLNG": {
+        "title": "計測でNGであったことを示す",
+        "desc": ""
+    },
+    "VTLNR": {
+        "title": "丸コマバイト刃先半径",
+        "desc": ""
+    },
+    "VTLOA": {
+        "title": "工具が持つ工具オフセット番号(グループ1)",
+        "desc": ""
+    },
+    "VTLOB": {
+        "title": "工具が持つ工具オフセット番号(グループ2)",
+        "desc": ""
+    },
+    "VTLOC": {
+        "title": "工具が持つ工具オフセット番号(グループ3)",
+        "desc": ""
+    },
+    "VTLPA": {
+        "title": "工具形状ポジション基準位置",
+        "desc": ""
+    },
+    "VTLPB": {
+        "title": "工具形状ポジション直交位置",
+        "desc": ""
+    },
+    "VTLSA": {
+        "title": "工具の寿命の設定摩耗量",
+        "desc": ""
+    },
+    "VTLSL": {
+        "title": "ホルダ傾斜角度",
+        "desc": ""
+    },
+    "VTLSN": {
+        "title": "工具の寿命個数の設定数",
+        "desc": ""
+    },
+    "VTLST": {
+        "title": "工具の寿命の設定時間",
+        "desc": ""
+    },
+    "VTLUS": {
+        "title": "プログラムで使用されたことを示す",
+        "desc": ""
+    },
+    "VTLW": {
+        "title": "バイト巾",
+        "desc": ""
+    },
+    "VTMDT": {
+        "title": "M軸同期タップトルク監視パラメータ",
+        "desc": ""
+    },
+    "VTMMG": {
+        "title": "「メインMG工具」指定有り(サブマガジン仕様)",
+        "desc": ""
+    },
+    "VTMNO": {
+        "title": "M軸同期タップトルク監視パラメータNo.",
+        "desc": ""
+    },
+    "VTNOK": {
+        "title": "心押台定寸-OK範囲",
+        "desc": ""
+    },
+    "VTNUM": {
+        "title": "TL指令モード時の工具補正組数",
+        "desc": ""
+    },
+    "VTOAA": {
+        "title": "ATC第1POS.の工具の工具オフセット番号A",
+        "desc": ""
+    },
+    "VTOAB": {
+        "title": "ATC第2POS.の工具の工具オフセット番号A",
+        "desc": ""
+    },
+    "VTOBA": {
+        "title": "ATC第1POS.の工具の工具オフセット番号B",
+        "desc": ""
+    },
+    "VTOBB": {
+        "title": "ATC第2POS.の工具の工具オフセット番号B",
+        "desc": ""
+    },
+    "VTOCA": {
+        "title": "ATC第1POS.の工具の工具オフセット番号C",
+        "desc": ""
+    },
+    "VTOCB": {
+        "title": "ATC第2POS.の工具の工具オフセット番号C",
+        "desc": ""
+    },
+    "VTOCP": {
+        "title": "工具補正自動演算選択",
+        "desc": ""
+    },
+    "VTOFX": {
+        "title": "X軸工具オフセット",
+        "desc": ""
+    },
+    "VTOFY": {
+        "title": "YI軸工具オフセット",
+        "desc": ""
+    },
+    "VTOFZ": {
+        "title": "Z軸工具オフセット",
+        "desc": ""
+    },
+    "VTOPC": {
+        "title": "トップカット判定",
+        "desc": ""
+    },
+    "VTPOK": {
+        "title": "心押台定寸+OK範囲",
+        "desc": ""
+    },
+    "VTRNL": {
+        "title": "刃物台旋回可能範囲Z軸マイナスリミット(B側のみ)",
+        "desc": ""
+    },
+    "VTRPL": {
+        "title": "刃物台旋回可能範囲Z軸プラスリミット(B側のみ)",
+        "desc": ""
+    },
+    "VTRSM": {
+        "title": "透明モード指定",
+        "desc": ""
+    },
+    "VTSAP": {
+        "title": "心押台アプローチ位置",
+        "desc": ""
+    },
+    "VTSCH": {
+        "title": "心押台ワーク穴深",
+        "desc": ""
+    },
+    "VTSDA": {
+        "title": "センタ径D3",
+        "desc": ""
+    },
+    "VTSDB": {
+        "title": "心押径D2",
+        "desc": ""
+    },
+    "VTSHI": {
+        "title": "心押台高推力",
+        "desc": ""
+    },
+    "VTSL": {
+        "title": "心押突出量L2",
+        "desc": ""
+    },
+    "VTSLN": {
+        "title": "TOOL-ID用シリアル番号",
+        "desc": ""
+    },
+    "VTSLO": {
+        "title": "心押台低推力",
+        "desc": ""
+    },
+    "VTSPC": {
+        "title": "タレットスペック",
+        "desc": ""
+    },
+    "VTSRT": {
+        "title": "心押台退避位置",
+        "desc": ""
+    },
+    "VTSSV": {
+        "title": "心押台現在位置",
+        "desc": ""
+    },
+    "VTSWP": {
+        "title": "心押台定寸位置",
+        "desc": ""
+    },
+    "VTTLN": {
+        "title": "装着工具番号",
+        "desc": ""
+    },
+    "VTUMD": {
+        "title": "刃物台モード情報",
+        "desc": ""
+    },
+    "VTWCL": {
+        "title": "タッチセッター計測時の工具摩耗補正クリア無し",
+        "desc": ""
+    },
+    "VTWCP": {
+        "title": "計測結果の補正先指定方法",
+        "desc": ""
+    },
+    "VTWOX": {
+        "title": "X軸工具摩耗補正量",
+        "desc": ""
+    },
+    "VTWOZ": {
+        "title": "Z軸工具摩耗補正量",
+        "desc": ""
+    },
+    "VTWXA": {
+        "title": "第1主軸基準位置Aポジション工具摩耗X軸",
+        "desc": ""
+    },
+    "VTWXB": {
+        "title": "第1主軸直交位置Aポジション工具摩耗X軸",
+        "desc": ""
+    },
+    "VTWXC": {
+        "title": "第2主軸基準位置Aポジション工具摩耗X軸",
+        "desc": ""
+    },
+    "VTWXD": {
+        "title": "第2主軸直交位置Aポジション工具摩耗X軸",
+        "desc": ""
+    },
+    "VTWXE": {
+        "title": "第1主軸基準位置Bポジション工具摩耗X軸",
+        "desc": ""
+    },
+    "VTWXF": {
+        "title": "第1主軸直交位置Bポジション工具摩耗X軸",
+        "desc": ""
+    },
+    "VTWXG": {
+        "title": "第2主軸基準位置Bポジション工具摩耗X軸",
+        "desc": ""
+    },
+    "VTWXH": {
+        "title": "第2主軸直交位置Bポジション工具摩耗X軸",
+        "desc": ""
+    },
+    "VTWZA": {
+        "title": "第1主軸基準位置Aポジション工具摩耗Z軸",
+        "desc": ""
+    },
+    "VTWZB": {
+        "title": "第1主軸直交位置Aポジション工具摩耗Z軸",
+        "desc": ""
+    },
+    "VTWZC": {
+        "title": "第2主軸基準位置Aポジション工具摩耗Z軸",
+        "desc": ""
+    },
+    "VTWZD": {
+        "title": "第2主軸直交位置Aポジション工具摩耗Z軸",
+        "desc": ""
+    },
+    "VTWZE": {
+        "title": "第1主軸基準位置Bポジション工具摩耗Z軸",
+        "desc": ""
+    },
+    "VTWZF": {
+        "title": "第1主軸直交位置Bポジション工具摩耗Z軸",
+        "desc": ""
+    },
+    "VTWZG": {
+        "title": "第2主軸基準位置Bポジション工具摩耗Z軸",
+        "desc": ""
+    },
+    "VTWZH": {
+        "title": "第2主軸直交位置Bポジション工具摩耗Z軸",
+        "desc": ""
+    },
+    "VUACM": {
+        "title": "アラームコメント",
+        "desc": ""
+    },
+    "VUHPIX": {
+        "title": "X軸ユーザホームポジション用インポジション量",
+        "desc": ""
+    },
+    "VUHPIY": {
+        "title": "Y軸ユーザホームポジション用インポジション量",
+        "desc": ""
+    },
+    "VUHPIZ": {
+        "title": "Z軸ユーザホームポジション用インポジション量",
+        "desc": ""
+    },
+    "VUHPMX": {
+        "title": "X軸ユーザホームポジション移動順",
+        "desc": ""
+    },
+    "VUHPMY": {
+        "title": "Y軸ユーザホームポジション移動順",
+        "desc": ""
+    },
+    "VUHPMZ": {
+        "title": "Z軸ユーザホームポジション移動順",
+        "desc": ""
+    },
+    "VUHPPX": {
+        "title": "X軸ユーザホームポジション位置",
+        "desc": ""
+    },
+    "VUHPPY": {
+        "title": "Y軸ユーザホームポジション位置",
+        "desc": ""
+    },
+    "VUHPPZ": {
+        "title": "Z軸ユーザホームポジション位置",
+        "desc": ""
+    },
+    "VULOR": {
+        "title": "UL軸位置決め速度オーバーライド",
+        "desc": ""
+    },
+    "VUNIT": {
+        "title": "単位系",
+        "desc": ""
+    },
+    "VWKCC": {
+        "title": "ワークカウンターカウント値",
+        "desc": ""
+    },
+    "VWKCS": {
+        "title": "ワークカウンター設定値",
+        "desc": ""
+    },
+    "VWKR": {
+        "title": "素材右端面WR",
+        "desc": ""
+    },
+    "VWKWT": {
+        "title": "ワーク重量設定パラメータ(電源投入時のO.P.W\nNo.99/No.77)",
+        "desc": ""
+    },
+    "VWMON": {
+        "title": "ワーク飛び出し検知コマンド",
+        "desc": ""
+    },
+    "VXMAD": {
+        "title": "工具オフセット補正加算量",
+        "desc": ""
+    },
+    "VXMCD": {
+        "title": "補正量(機外計測5段/7段)",
+        "desc": ""
+    },
+    "VXMCO": {
+        "title": "±OK連続カウンター",
+        "desc": ""
+    },
+    "VXMDR": {
+        "title": "データを読み込んだか否かのフラグ",
+        "desc": ""
+    },
+    "VXMDS": {
+        "title": "機外計測データセットフラグ",
+        "desc": ""
+    },
+    "VXMEC": {
+        "title": "補正異常カウンタ",
+        "desc": ""
+    },
+    "VXMER": {
+        "title": "補正異常制限値",
+        "desc": ""
+    },
+    "VXMMC": {
+        "title": "補正無視カウンター",
+        "desc": ""
+    },
+    "VXMMD": {
+        "title": "計測結果",
+        "desc": ""
+    },
+    "VXMMO": {
+        "title": "±OK無視カウンター",
+        "desc": ""
+    },
+    "VXMNC": {
+        "title": "補正スキップカウンター",
+        "desc": ""
+    },
+    "VXMOG": {
+        "title": "補正するオフセットグループ番号",
+        "desc": ""
+    },
+    "VXMON": {
+        "title": "補正するオフセット番号",
+        "desc": ""
+    },
+    "VXMOP": {
+        "title": "工具オフセット補正ポジション指定",
+        "desc": ""
+    },
+    "VXMPO": {
+        "title": "機外計測位置指定",
+        "desc": ""
+    },
+    "VXMTG": {
+        "title": "補正する工具グループ番号",
+        "desc": ""
+    },
+    "VXMXZ": {
+        "title": "補正する軸指定",
+        "desc": ""
+    },
+    "VYARP": {
+        "title": "Y軸移動位置",
+        "desc": ""
+    },
+    "VYMOD": {
+        "title": "Y軸モード中",
+        "desc": ""
+    },
+    "VYSTP": {
+        "title": "YS軸主軸中心位置(プログラム座標)",
+        "desc": ""
+    },
+    "VZARP": {
+        "title": "ZA軸指定位置",
+        "desc": ""
+    },
+    "VZBRP": {
+        "title": "ZB軸指定位置",
+        "desc": ""
+    },
+    "VZCRP": {
+        "title": "ZC軸指定位置",
+        "desc": ""
+    },
+    "VZOFB": {
+        "title": "B軸原点オフセット",
+        "desc": ""
+    },
+    "VZOFC": {
+        "title": "C軸原点オフセット",
+        "desc": ""
+    },
+    "VZOFW": {
+        "title": "W軸原点オフセット",
+        "desc": ""
+    },
+    "VZOFX": {
+        "title": "X軸原点オフセット",
+        "desc": ""
+    },
+    "VZOFY": {
+        "title": "YI軸原点オフセット",
+        "desc": ""
+    },
+    "VZOFZ": {
+        "title": "Z軸原点オフセット",
+        "desc": ""
+    },
+    "VZOZB": {
+        "title": "ZB原点オフセット(機械座標)",
+        "desc": ""
+    },
+    "VZSHB": {
+        "title": "B軸原点シフト量",
+        "desc": ""
+    },
+    "VZSHC": {
+        "title": "C軸原点シフト量",
+        "desc": ""
+    },
+    "VZSHW": {
+        "title": "W軸原点シフト量",
+        "desc": ""
+    },
+    "VZSHX": {
+        "title": "X軸原点シフト量",
+        "desc": ""
+    },
+    "VZSHY": {
+        "title": "YI軸原点シフト量",
+        "desc": ""
+    },
+    "VZSHZ": {
+        "title": "Z軸原点シフト量",
+        "desc": ""
+    },
+    "VZSZB": {
+        "title": "ZB原点シフト量(機械座標)",
+        "desc": ""
+    }
+}

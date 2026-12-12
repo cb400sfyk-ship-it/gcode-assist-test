@@ -1,0 +1,353 @@
+{
+ "addressAssignments": {
+  "entries": [
+   {
+    "address": "A",
+    "variable": "PA"
+   },
+   {
+    "address": "B",
+    "variable": "PB"
+   },
+   {
+    "address": "C",
+    "variable": "PC"
+   },
+   {
+    "address": "D",
+    "variable": "PD"
+   },
+   {
+    "address": "E",
+    "variable": "PE"
+   },
+   {
+    "address": "F",
+    "variable": "PF"
+   },
+   {
+    "address": "H",
+    "variable": "PH"
+   },
+   {
+    "address": "I",
+    "variable": "PI"
+   },
+   {
+    "address": "J",
+    "variable": "PJ"
+   },
+   {
+    "address": "K",
+    "variable": "PK"
+   },
+   {
+    "address": "L",
+    "variable": "PL"
+   },
+   {
+    "address": "P",
+    "variable": "PP"
+   },
+   {
+    "address": "Q",
+    "variable": "PQ"
+   },
+   {
+    "address": "R",
+    "variable": "PR"
+   },
+   {
+    "address": "S",
+    "variable": "PS"
+   },
+   {
+    "address": "T",
+    "variable": "PT"
+   },
+   {
+    "address": "U",
+    "variable": "PU"
+   },
+   {
+    "address": "V",
+    "variable": "PV"
+   },
+   {
+    "address": "W",
+    "variable": "PW"
+   },
+   {
+    "address": "X",
+    "variable": "PX"
+   },
+   {
+    "address": "Y",
+    "variable": "PY"
+   },
+   {
+    "address": "Z",
+    "variable": "PZ"
+   }
+  ],
+  "excludedAddresses": [
+   "G",
+   "M",
+   "N",
+   "O"
+  ],
+  "extendedAddresses": true,
+  "form": "<アドレス><式> …（受渡し変数設定）",
+  "method": "prefixAuto",
+  "note": "Gコードマクロの引数設定で指令したアドレスは、先頭に P を付けたタイプ2ローカル変数として呼ばれた側に設定される。使用できるアドレスは G・M・N・O を除いたアドレスキャラクタと拡張アドレスキャラクタ。省略したアドレスは EMPTY として扱われ、参照しても未定義エラーにはならない。拡張アドレスキャラクタの具体的な集合は列挙がないため、個別エントリは単文字アドレス分（22文字）のみとし、拡張分はこの規則で表す。",
+  "omitted": "vacant",
+  "receiverForm": "P<アドレス>",
+  "variableType": "type2"
+ },
+ "categories": [
+  {
+   "capacity": {
+    "default": "standard",
+    "note": "コモン変数の装着範囲は機械のオプション構成で決まる。辞書側は候補の宣言までを持ち、実際の選択は機械フォルダの settings.json の commonCapacity で行う。VC1〜VC200 が標準、VC1000までがオプションと位置づけられるため、default は standard とした。",
+    "options": {
+     "option": {
+      "maxNumber": 1000,
+      "note": "オプション構成（VC1〜VC1000）"
+     },
+     "standard": {
+      "maxNumber": 200,
+      "note": "標準構成（VC1〜VC200）"
+     }
+    },
+    "setting": "commonCapacity"
+   },
+   "id": "common",
+   "indexable": true,
+   "initialValue": "vacant",
+   "note": "VC1〜VC200（標準）/ VC1000まで（オプション）。バックアップ領域はパラメータ指定、非バックアップは電源投入時 EMPTY。添字は VC[式] 可。装着範囲は capacity の選択（settings.json の commonCapacity、default は standard）に従う。",
+   "patterns": [
+    "^VC([1-9][0-9]{0,2}|1000)$"
+   ],
+   "persistence": "parameterDependent",
+   "scope": "global",
+   "canonicalPrefix": "VC",
+   "indexableName": "VC"
+  },
+  {
+   "id": "local",
+   "indexable": false,
+   "limits": {
+    "maxCount": 255,
+    "maxNameLength": 4
+   },
+   "note": "英字始まり任意名、4字以内、最大255個。タイプ1（未定義参照 = アラーム）/ タイプ2（未定義→EMPTY生成、引数用）の区別がある。ローカル変数には添字不可。先頭文字はタイプ1では O・N・V・P を除く英文字（V 始まりのローカル変数は作れない）、タイプ2は P 始まり専用（引数用）。予約語179語はローカル変数名として使用不可。全179語を 本ファイルの reservedWords に収録。",
+   "patterns": [
+    "^[A-Z][A-Z0-9]{0,3}$"
+   ],
+   "persistence": "na",
+   "scope": "callLevel",
+   "excludedFirstLetters": [
+    "O",
+    "N",
+    "V"
+   ],
+   "type2Prefix": "P"
+  }
+ ],
+ "meta": {
+  "controller": "OSP",
+  "generation": "P300",
+  "line": "MU",
+  "notes": "ユーザ変数（ローカル変数・コモン変数）の定義データ専用の別辞書。本体（ヘルプ・チェック）とマクロエンジンの双方が使う定義の正はこのファイルとし、macro_rules 側では二重持ちしない。評価意味論（EMPTY の伝播・未定義使用時の挙動など）は macro_rules 側（variables.vacant 等）に残る。OSP の基準定義（MU-P300 基準）。（2026-12-07 追記: コモン変数の装着範囲（標準200/オプション1000）を common カテゴリの capacity として {setting, options, default, note} の選択可能構造に組み替えた。設定キーは commonCapacity、default は standard。同フォルダの settings.json にも既定値を追加した）（本ファイルはライン default（OSP/OSP300/MACHINING/default）と同内容を、本体のファイル単位読込（機械フォルダ優先）でも届くよう機械フォルダにも置いたもの。）",
+  "schemaVersion": 2,
+  "scope": "OSP/OSP300/MACHINING/MU-6300V-L"
+ },
+ "reservedWordValues": [
+  {
+   "note": "予約語だが値として読める (空)。IF[PB EQ EMPTY] のように空との比較で使われる。読み取り専用で、代入先には使えない。",
+   "value": "vacant",
+   "word": "EMPTY"
+  }
+ ],
+ "reservedWords": [
+  "ABS",
+  "ACOS",
+  "AG",
+  "AND",
+  "ARC",
+  "ASIN",
+  "AT",
+  "ATAN",
+  "ATAN2",
+  "BCD",
+  "BHC",
+  "BIN",
+  "BOUNS",
+  "CALL",
+  "CAMCV",
+  "CASCME",
+  "CASCTL",
+  "CHFC",
+  "CHFR",
+  "CLEAR",
+  "CLOSE",
+  "CONEI",
+  "CONEO",
+  "COPY",
+  "COPYE",
+  "COS",
+  "CT",
+  "DA",
+  "DB",
+  "DC",
+  "DEF",
+  "DELETE",
+  "DFIX",
+  "DFUP",
+  "DGRDX",
+  "DGRDY",
+  "DO",
+  "DRAW",
+  "DROUND",
+  "DS",
+  "EMPTY",
+  "END",
+  "EOR",
+  "EQ",
+  "FA",
+  "FB",
+  "FC",
+  "FI",
+  "FIX",
+  "FMILF",
+  "FMILR",
+  "FOPENA",
+  "FOPENB",
+  "FUP",
+  "FWRITC",
+  "GE",
+  "GET",
+  "GOTO",
+  "GRCI",
+  "GRCV",
+  "GRDX",
+  "GRDY",
+  "GRER",
+  "GROF",
+  "GRON",
+  "GRSK",
+  "GRST",
+  "GT",
+  "HA",
+  "HB",
+  "HC",
+  "HORN",
+  "HS",
+  "IF",
+  "KA",
+  "KB",
+  "LAA",
+  "LCONI",
+  "LCONO",
+  "LE",
+  "LMV",
+  "LMW",
+  "LPRINT",
+  "LT",
+  "LW",
+  "MD",
+  "MITCAN",
+  "MOBOR",
+  "MOD",
+  "MODIN",
+  "MODOUT",
+  "MODRL",
+  "MODSF",
+  "MOEND",
+  "MOPLD",
+  "MOREM",
+  "MOTAP",
+  "MSG",
+  "NE",
+  "NOT",
+  "NP",
+  "OR",
+  "PCIR",
+  "PMIL",
+  "PMILR",
+  "PREG",
+  "PRINT",
+  "PRINTF",
+  "PRMDI",
+  "PRMDO",
+  "PRSOL",
+  "PTANXT",
+  "PTPRET",
+  "PTRETT",
+  "PUT",
+  "QA",
+  "QB",
+  "QC",
+  "QD",
+  "RCIRI",
+  "RCIRO",
+  "READ",
+  "RGEND",
+  "RH",
+  "RI",
+  "RLDPN",
+  "RM",
+  "RMILI",
+  "RMILO",
+  "ROUND",
+  "RP",
+  "RS",
+  "RSQCO",
+  "RSQRI",
+  "RSQRO",
+  "RSTRT",
+  "RT",
+  "RTI",
+  "RTMCR",
+  "RTMDI",
+  "RTS",
+  "SAVE",
+  "SB",
+  "SC",
+  "SCALL",
+  "SCALLE",
+  "SCALLS",
+  "SCALLSE",
+  "SCRIPT",
+  "SIN",
+  "SLOAD",
+  "SPHRI",
+  "SPHRO",
+  "SPRINT",
+  "SPRINTF",
+  "SQRT",
+  "SQRX",
+  "SQRY",
+  "SS",
+  "TAN",
+  "TANXT",
+  "TAPR",
+  "TG",
+  "TH",
+  "THEN",
+  "TLCO",
+  "TLFOFF",
+  "TLFON",
+  "TLFR",
+  "TLOK",
+  "TN",
+  "TPRET",
+  "TRDL",
+  "TRDT",
+  "TRETT",
+  "TT",
+  "WHILE",
+  "WP",
+  "WRITE"
+ ]
+}

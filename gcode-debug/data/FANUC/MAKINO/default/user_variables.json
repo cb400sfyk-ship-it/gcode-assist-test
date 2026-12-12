@@ -1,0 +1,317 @@
+{
+ "addressArguments": {
+  "entries": [
+   {
+    "letter": "A",
+    "variable": 1
+   },
+   {
+    "letter": "B",
+    "variable": 2
+   },
+   {
+    "letter": "C",
+    "variable": 3
+   },
+   {
+    "letter": "D",
+    "variable": 7
+   },
+   {
+    "letter": "E",
+    "variable": 8
+   },
+   {
+    "letter": "F",
+    "variable": 9
+   },
+   {
+    "letter": "H",
+    "variable": 11
+   },
+   {
+    "letter": "I",
+    "variable": 4
+   },
+   {
+    "letter": "J",
+    "variable": 5
+   },
+   {
+    "letter": "K",
+    "variable": 6
+   },
+   {
+    "letter": "M",
+    "variable": 13
+   },
+   {
+    "letter": "Q",
+    "variable": 17
+   },
+   {
+    "letter": "R",
+    "variable": 18
+   },
+   {
+    "letter": "S",
+    "variable": 19
+   },
+   {
+    "letter": "T",
+    "variable": 20
+   },
+   {
+    "letter": "U",
+    "variable": 21
+   },
+   {
+    "letter": "V",
+    "variable": 22
+   },
+   {
+    "letter": "W",
+    "variable": 23
+   },
+   {
+    "letter": "X",
+    "variable": 24
+   },
+   {
+    "letter": "Y",
+    "variable": 25
+   },
+   {
+    "letter": "Z",
+    "variable": 26
+   }
+  ],
+  "note": "引数指定Iによる、G65/G66/G66.1 のアドレス→ローカル変数番号の対応（全21文字）。アドレスは呼出し側の別の入力として代入され、呼ばれる側ではローカル変数として現れる特殊な変数であるため、要約に畳まず文字ごとに個別表記する。アドレス G, L, N, O, P は引数として使用できない（G=呼出しコード、L=繰返し回数、N=シーケンス番号、O=プログラム番号、P=呼出すプログラム番号）。省略したアドレスに対応するローカル変数の値は空になる。対応の仕組みそのもの（引数指定IIの自動判別を含む）は macro_rules の calls.argumentSchemes が持つ",
+  "scheme": "spec1"
+ },
+ "commons": [
+  {
+   "access": "readWrite",
+   "crossPath": {
+    "note": "パラメータ No.6036 の設定により、コモン変数 #100～#149（表記は #100～#149(#199, #499)）の一部又は全部を全系統で共通化できる。さらにパラメータ NC1（No.6020#0）の設定により、系統ごとに共通にする/しないを選択できる（例: No.6036 に 20 を設定すると #100～#119 が系統間共通となり、他は各系統で独立）",
+    "parameter": "No.6036",
+    "perPathSelectionParameter": "NC1 (No.6020#0)",
+    "sharedRange": [
+     100,
+     149
+    ]
+   },
+   "id": "commonVolatile",
+   "initialValue": "vacant",
+   "note": "メインプログラム・サブプログラム・マクロを通じて共通。電源切断によりクリアされ、初期値は＜空＞。装着本数はオプションにより #100〜#149 に限られる場合がある（installedCounts 参照）",
+   "patterns": [
+    "^#1[0-9][0-9]$"
+   ],
+   "persistence": "volatile",
+   "range": [
+    100,
+    199
+   ],
+   "scope": "global",
+   "valueRangeRef": "valueRange"
+  },
+  {
+   "access": "readWrite",
+   "crossPath": {
+    "note": "パラメータ No.6037 の設定により、コモン変数 #500～#599（表記は #500～#599(#999)）の一部又は全部を全系統で共通化できる。さらにパラメータ NC2（No.6020#1）の設定により、系統ごとに共通にする/しないを選択できる",
+    "parameter": "No.6037",
+    "perPathSelectionParameter": "NC2 (No.6020#1)",
+    "sharedRange": [
+     500,
+     599
+    ]
+   },
+   "id": "commonRetained",
+   "initialValue": 0,
+   "note": "電源が切断されても保持され、初期値は 0。パラメータ No.6031〜No.6032 により指定した変数番号の範囲を READ 専用にプロテクトできる（プロテクト範囲への書込みはアラーム PS0116）。SETVN により #500〜#549 の50個に8文字以下の名前を付けることができる（名前による参照形式は macro_rules の variables.indirectReference が持つ）",
+   "patterns": [
+    "^#[5-9][0-9][0-9]$"
+   ],
+   "persistence": "retained",
+   "range": [
+    500,
+    999
+   ],
+   "scope": "global",
+   "valueRangeRef": "valueRange"
+  },
+  {
+   "availability": "option",
+   "id": "commonExtended",
+   "initialValue": 0,
+   "note": "拡張コモン変数 #98000〜#98499。Makino ではオプション扱いであることが明記されている（FANUC/default にも同帯があるが、ここでは availability を option として上書きする）",
+   "patterns": [
+    "^#98[0-4][0-9][0-9]$"
+   ],
+   "persistence": "retained",
+   "range": [
+    98000,
+    98499
+   ],
+   "scope": "global",
+   "valueRangeRef": "valueRange"
+  }
+ ],
+ "installedCounts": {
+  "default": "A",
+  "note": "装着本数は機械タイプで決まる（FANUC 基底のオプション別構成とは異なる）。辞書側は候補（キー=機械タイプ）の宣言までを持ち、実際の選択は機械フォルダの settings.json の commonType で行う。確認した資料に『標準』の位置づけは無いため、未選択時の default は小さい構成のタイプAとした（存在しない変数を在るものとして扱わないため）。",
+  "options": {
+   "100": {
+    "note": "カスタムマクロのオプションのみで使用可",
+    "retainedRange": [
+     500,
+     549
+    ],
+    "total": 100,
+    "volatileRange": [
+     100,
+     149
+    ]
+   },
+   "600": {
+    "note": "カスタムマクロおよびカスタムマクロコモン変数追加のオプションにより使用可",
+    "retainedRange": [
+     500,
+     999
+    ],
+    "total": 600,
+    "volatileRange": [
+     100,
+     199
+    ]
+   },
+   "1100": {
+    "extendedRange": [
+     98000,
+     98499
+    ],
+    "note": "カスタムマクロおよびカスタムマクロコモン変数追加1000個のオプションにより使用可",
+    "retainedRange": [
+     500,
+     999
+    ],
+    "total": 1100,
+    "volatileRange": [
+     100,
+     199
+    ]
+   },
+   "A": {
+    "machineType": "A",
+    "retainedRange": [
+     500,
+     531
+    ],
+    "total": 82,
+    "volatileRange": [
+     100,
+     149
+    ]
+   },
+   "B": {
+    "machineType": "B",
+    "retainedRange": [
+     500,
+     999
+    ],
+    "total": 600,
+    "volatileRange": [
+     100,
+     199
+    ]
+   }
+  },
+  "setting": "commonType"
+ },
+ "locals": {
+  "access": "readWrite",
+  "count": 33,
+  "id": "local",
+  "initialValue": "vacant",
+  "note": "マクロの呼び出しごとに独立した変数で、同じマクロでも別の呼び出しの同番号とは別物になる。引数の受渡しに使用する（アドレスとの対応は addressArguments）。引数を受渡されないローカル変数は初期状態で＜空＞",
+  "patterns": [
+   "^#([1-9]|[12][0-9]|3[0-3])$"
+  ],
+  "persistence": "volatile",
+  "range": [
+   1,
+   33
+  ],
+  "saveRestoreOnCall": true,
+  "scope": "callLevel",
+  "valueRangeRef": "valueRange"
+ },
+ "meta": {
+  "controller": "FANUC",
+  "notes": "牧野デフォルト（a61 基底）のユーザ変数定義の差分。FANUC/default の user_variables.json に対する差分のみを持ち、記載の無い項目は FANUC 基底の定義に従う。macro_rules の variables.categories と variables.note から定義データを移した（2026-12-07）（2026-12-07 追記: installedCounts を {setting, options, default, note} の選択可能構造に組み替えた。設定キーは commonType、default はタイプA。同フォルダの settings.json にも既定値を追加した）",
+  "schemaVersion": 2,
+  "scope": "FANUC/MAKINO/default"
+ },
+ "special": [
+  {
+   "access": "readOnly",
+   "id": "vacant",
+   "name": "#0",
+   "note": "常に＜空＞の変数。読取ることはできるが書込むことはできない。＜空＞の評価意味論（直接置換・演算・比較での扱い）は macro_rules の variables.vacant が正であり、本ファイルには持たない"
+  }
+ ],
+ "valueRange": {
+  "appliesTo": [
+   "locals",
+   "commons"
+  ],
+  "note": "ローカル変数とコモン変数の値の範囲は、パラメータ F16（No.6008#0）により切り替わる。カスタムマクロで取扱う数値データは、IEEE 標準に準拠した倍精度実数形で扱われる。演算結果がこの範囲を越えるとアラーム PS0111「演算結果が許容範囲を越えました」になる",
+  "overflowAlarm": "PS0111",
+  "parameter": "F16 (No.6008#0)",
+  "settings": [
+   {
+    "maximum": "約±10^308",
+    "minimum": "約±10^-308",
+    "parameterValue": 0
+   },
+   {
+    "maximum": "約±10^47",
+    "minimum": "約±10^-29",
+    "parameterValue": 1
+   }
+  ]
+ },
+ "note": "コモン変数の装着本数は FANUC 基底のオプション別ではなく機械タイプで異なる（installedCounts）。リセットで #100〜#199 が＜空＞にクリアされるパラメータ設定を前提とする用例がある。計測オプションの文脈ではマクロ変数 #800 以上を使うことが推奨されている",
+ "pcodeVariables": {
+  "availability": "option",
+  "id": "pcode",
+  "note": "P-CODE マクロ変数（オプション）。# 体系とは別の変数群で、範囲は P1〜P33 / P100〜P199 / P500〜P999 / P10000〜 / P20000〜 P10000〜 / P20000〜 の上限は、確認した Makino 資料のどこにも明記されていない。P-CODE 変数はマクロエグゼキュータ内で使われる変数で、画面操作は通常のマクロ変数と同様。ファイル出力時は番号の先頭に P を付ける（P10000〜 / P20000〜 の場合は省略可）（『マクロ変数画面』『マクロ変数のファイル出力機能』による）",
+  "patterns": [
+   "^P[0-9]+$"
+  ],
+  "persistence": "na",
+  "ranges": [
+   [
+    1,
+    33
+   ],
+   [
+    100,
+    199
+   ],
+   [
+    500,
+    999
+   ],
+   [
+    10000,
+    null
+   ],
+   [
+    20000,
+    null
+   ]
+  ],
+  "scope": "global"
+ }
+}

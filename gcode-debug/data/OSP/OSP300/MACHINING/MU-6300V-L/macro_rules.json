@@ -1,0 +1,1969 @@
+{
+ "calls": {
+  "argumentSchemes": [
+   {
+    "form": "CALL O___ Q___ [variable = expression ...]",
+    "id": "namedAssignment",
+    "note": "引数は「変数 = 式」の名前付き代入が正式仕様（左辺 = 呼ばれた側の変数）。例: CALL OO10 PMOD=9、CALL OO20 PHN=2 PX=10。PX は「アドレスXの値」ではなく「呼ばれた側のローカル変数 PX」である点が重要。",
+    "type": "namedAssignment"
+   },
+   {
+    "appliesTo": "gcodeMacro",
+    "id": "prefixAuto",
+    "note": "MU の Gコードマクロ: 「<アドレス><式>」形式で渡し、呼ばれた側ではアドレス頭に P を付けたローカル変数として自動設定される（X→PX）。省略アドレスは EMPTY 扱い。",
+    "omitted": "vacant",
+    "prefix": "P",
+    "type": "prefixAuto"
+   }
+  ],
+  "commands": [
+   {
+    "kind": "call",
+    "name": "CALL"
+   },
+   {
+    "cancel": "MODOUT",
+    "kind": "modal",
+    "maxNesting": 16,
+    "name": "MODIN",
+    "note": "MODOUT まで軸移動ごとに自動実行。多重16重まで。"
+   }
+  ],
+  "individualForms": [
+   {
+    "command": "CALL OO18",
+    "form": "CALL OO18 (PRS=*)",
+    "note": "計測のメーカーサブプログラム固有の括弧型形式。一般規則ではなく個別形式として扱う。"
+   },
+   {
+    "command": "CALL OO19",
+    "form": "CALL OO19 (PRS=*)",
+    "note": "計測のメーカーサブプログラム固有の括弧型形式。一般規則ではなく個別形式として扱う。"
+   }
+  ],
+  "returnCommands": [
+   {
+    "kind": "return",
+    "name": "RTS"
+   }
+  ],
+  "endCommands": [
+   {
+    "kind": "end",
+    "name": "M02"
+   },
+   {
+    "kind": "end",
+    "name": "M30"
+   }
+  ]
+ },
+ "controlFlow": {
+  "goto": {
+   "note": "P300 では GOTO N___ のみ記載。式形式の記載なし。",
+   "targetForms": [
+    "sequenceName"
+   ]
+  },
+  "if": {
+   "forms": [
+    "goto"
+   ],
+   "note": "P300 ではジャンプ形のみ記載。"
+  },
+  "label": {
+   "forms": [
+    "sequenceName"
+   ],
+   "maxLength": 5,
+   "note": "シーケンス名は N + 最大5文字（MU-P300）。ラベル直後のスペース/タブ必須は OSP 共通。",
+   "prefix": "N",
+   "spaceAfterLabel": true
+  },
+  "while": {
+   "note": "P300 に WHILE の書式記載なし。予約語一覧に WHILE/DO/END/THEN はあるが、分岐は「GOTO文とIF文の2つ」と明記されており、P300 だけでは使用可否を確定できない（未確認・要実機確認）。",
+   "status": "notDescribedInMainText"
+  }
+ },
+ "expressions": {
+  "arithmetic": {
+   "note": "べき乗 ** は記載なし。MOD は演算子ではなく関数。",
+   "trigUnit": "degree"
+  },
+  "assignment": {
+   "addressAssignment": true,
+   "inExpression": false,
+   "note": "代入は「変数 = 式」の文形式。アドレスへの代入（X = 12.3 + VC1）も可。式中代入は記載なし。",
+   "statementForm": true
+  },
+  "brackets": {
+   "comment": [
+    "(",
+    ")"
+   ],
+   "expression": [
+    "[",
+    "]"
+   ],
+   "note": "[ ] が関数引数・添字・条件式・優先順位括弧を兼ねる。ネスト上限は未確認。"
+  },
+  "functions": [
+   {
+    "arity": 1,
+    "kind": "abs",
+    "name": "ABS"
+   },
+   {
+    "arity": 1,
+    "kind": "inverseTrigDeg",
+    "name": "ACOS"
+   },
+   {
+    "arity": 1,
+    "kind": "inverseTrigDeg",
+    "name": "ASIN"
+   },
+   {
+    "arity": 1,
+    "kind": "inverseTrigDeg",
+    "name": "ATAN"
+   },
+   {
+    "arity": 2,
+    "kind": "atanTwoArg",
+    "name": "ATAN2",
+    "note": "ATAN2[b,a] 形式で偏角 -180〜180°。"
+   },
+   {
+    "arity": 1,
+    "kind": "binToBcd",
+    "name": "BCD"
+   },
+   {
+    "arity": 1,
+    "kind": "bcdToBin",
+    "name": "BIN"
+   },
+   {
+    "arity": 1,
+    "kind": "trigDeg",
+    "name": "COS"
+   },
+   {
+    "arity": 1,
+    "kind": "truncToSettingUnit",
+    "name": "DFIX",
+    "note": "定義で定まる量子化単位への切り捨て (ミリ系: 小数点の第 4 位以下を切り捨て = 0.001)。unit は関数定義側の宣言で、設定単位の一般解決 (供給値 / settings / settingUnits) より優先される。インチ系では小数点の第 5 位以下 (= 0.0001) が定義だが、エンジンに単位系の切替が無いため未モデル化",
+    "unit": 0.001
+   },
+   {
+    "arity": 1,
+    "kind": "ceilAbsToSettingUnit",
+    "name": "DFUP",
+    "note": "定義で定まる量子化単位への切り上げ (ミリ系: 小数点の第 4 位以下を切り上げ = 0.001)。切上げは定義語として絶対値が大きくなる方 (DFUP[-13.26462] = -13.265) で、負数の方向は絶対値基準で定まる。unit は関数定義側の宣言で、設定単位の一般解決 (供給値 / settings / settingUnits) より優先される。インチ系では小数点の第 5 位以下 (= 0.0001) が定義だが、エンジンに単位系の切替が無いため未モデル化",
+    "unit": 0.001
+   },
+   {
+    "arity": 1,
+    "kind": "roundToSettingUnit",
+    "name": "DROUND",
+    "note": "定義で定まる量子化単位への四捨五入 (ミリ系: 小数点の第 4 位以下を四捨五入 = 0.001)。unit は関数定義側の宣言で、設定単位の一般解決 (供給値 / settings / settingUnits) より優先される。インチ系では小数点の第 5 位以下 (= 0.0001) が定義だが、エンジンに単位系の切替が無いため未モデル化",
+    "unit": 0.001
+   },
+   {
+    "arity": 1,
+    "kind": "trunc",
+    "name": "FIX",
+    "note": "切捨ては定義語として絶対値が小さくなる方 (FIX[-1.2] = -1.0)。OSP の表でも同じ定義語『小数点以下切捨て』が使われているため、負数の方向は絶対値基準で定まる"
+   },
+   {
+    "arity": 1,
+    "kind": "ceilAbs",
+    "name": "FUP",
+    "note": "切上げは定義語として絶対値が大きくなる方 (FUP[-1.2] = -2.0)。OSP の表でも同じ定義語『小数点以下切上げ』が使われているため、負数の方向は絶対値基準で定まる"
+   },
+   {
+    "arity": 2,
+    "kind": "modFunction",
+    "name": "MOD",
+    "note": "関数形式 MOD[17,5]（2引数カンマ区切り）。中置演算子ではない。定義式: 余剰 = a − FIX[a/b]×b（FIX は 0 方向切捨て）。引数の事前整数化はしない。符号は被除数 a に従う。"
+   },
+   {
+    "arity": 1,
+    "kind": "roundHalf",
+    "name": "ROUND"
+   },
+   {
+    "arity": 1,
+    "kind": "trigDeg",
+    "name": "SIN"
+   },
+   {
+    "arity": 1,
+    "kind": "sqrt",
+    "name": "SQRT"
+   },
+   {
+    "arity": 1,
+    "kind": "trigDeg",
+    "name": "TAN"
+   }
+  ],
+  "note": "演算子の優先順位は全巻再調査（2026-12-07）でも明記が見つからなかった。記述は「[] が演算の優先順位を決める（内側の括弧内から先に計算する）」と「プログラム方法は一般の計算式と同じようにできます」のみで、演算子間の段位表は無い。段位は雛形（FANUC）の段付けへの仮合わせのまま（未確認）。",
+  "operatorSpacing": "required",
+  "operators": [
+   {
+    "kind": "multiply",
+    "notation": "symbol",
+    "precedence": 2,
+    "symbol": "*"
+   },
+   {
+    "kind": "add",
+    "notation": "symbol",
+    "precedence": 3,
+    "symbol": "+"
+   },
+   {
+    "kind": "subtract",
+    "notation": "symbol",
+    "precedence": 3,
+    "symbol": "-"
+   },
+   {
+    "kind": "divide",
+    "notation": "symbol",
+    "precedence": 2,
+    "symbol": "/"
+   },
+   {
+    "kind": "and",
+    "notation": "word",
+    "precedence": 3,
+    "symbol": "AND"
+   },
+   {
+    "kind": "xor",
+    "notation": "word",
+    "note": "FANUC の XOR に相当するのは EOR。",
+    "precedence": 3,
+    "symbol": "EOR"
+   },
+   {
+    "kind": "eq",
+    "notation": "word",
+    "precedence": 4,
+    "symbol": "EQ"
+   },
+   {
+    "kind": "ge",
+    "notation": "word",
+    "precedence": 4,
+    "symbol": "GE"
+   },
+   {
+    "kind": "gt",
+    "notation": "word",
+    "precedence": 4,
+    "symbol": "GT"
+   },
+   {
+    "kind": "le",
+    "notation": "word",
+    "precedence": 4,
+    "symbol": "LE"
+   },
+   {
+    "kind": "lt",
+    "notation": "word",
+    "precedence": 4,
+    "symbol": "LT"
+   },
+   {
+    "kind": "ne",
+    "notation": "word",
+    "precedence": 4,
+    "symbol": "NE"
+   },
+   {
+    "kind": "not",
+    "notation": "word",
+    "precedence": 2,
+    "symbol": "NOT"
+   },
+   {
+    "kind": "or",
+    "notation": "word",
+    "precedence": 3,
+    "symbol": "OR"
+   }
+  ]
+ },
+ "meta": {
+  "controller": "OSP",
+  "generation": "P300",
+  "line": "MU",
+  "machine": "MU-6300V-L",
+  "notes": "P300 機のため OSP/OSP300/MACHINING/default（MU-P300 基準）とほぼ同一。差分はシステム変数の個別定義の補足のみ。 システム変数 entries は現行 MU-6300V-L vars.json（259件、うち VC は common 側へ振り分け）からの転記を追記した（属性は desc の標記に基づく）。 【独立辞書・段階1】2026-12-11 独立辞書化に伴い、旧階層解決(祖先フォールバック/差分合成) の実効内容をこのフォルダへ展開した。祖先フォルダへの依存は無い。 settings.json はラインdefault/世代ルート由来の実効内容を展開したもの。 【独立辞書・段階2C】2026-12-11 P300機としてdefault側の段階2C修正・追加（G101・G301〜G399・G551〜G560・M396〜M399、G111/M132/M133/M339修正）を反映。gcode 371件/mcode 404件。機種固有差分（M404、M210説明、G15/G16/G433/G450詳細、mnemonics 5件）は維持。M403/M405はMJ33-022に定義が無いため未収録（M404のみ機種側に存在）。",
+  "schemaVersion": 2,
+  "scope": "OSP/OSP300/MACHINING/MU-6300V-L"
+ },
+ "programs": {
+  "identification": "programName",
+  "note": "CALL O___ 形式で識別。解決規則の詳細はエンジン側プログラム解決層の実装時に確定する。",
+  "prefix": "O"
+ },
+ "settingUnits": {
+  "default": 1e-08,
+  "note": "アドレス文脈等の丸めに使う単位の辞書側デフォルト。変数値の最大桁数を定める定義はマニュアルに確認できなかったため、エンジン既定と同じ 0.00000001 を置く (根拠なし)。DFIX / DFUP / DROUND の量子化単位は定義で定まるため、この節ではなく関数定義側の unit に宣言する",
+  "perAddress": {}
+ },
+ "variables": {
+  "categories": [
+   {
+    "id": "system",
+    "indexable": true,
+    "note": "V名前付き（VZOFX, VACOD, VTLCN 等）。軸文字付き／添字付き／単独の複合型。添字は VZOFX[式] 等。V 始まりはシステム規定の名前空間で、ユーザが新規に使うことはできない。システム変数名の2文字目は O を除く。",
+    "patterns": [
+     "^V[A-Z][A-Z0-9]*$"
+    ],
+    "persistence": "na",
+    "scope": "global"
+   },
+   {
+    "id": "common",
+    "note": "VC の上限は「1〜1000」とだけ見るのではなく、標準200 / オプション1000 の区別がある（default の limits を補足）。 入力値の EMPTY と 0 は別扱い（現行 vars.json の VC エントリより）。"
+   }
+  ],
+  "note": "ローカル変数予約語は OSP/OSP300/MACHINING/default の user_variables.json の reservedWords（全179語）を継承し、本ファイルには重複収録しない。",
+  "systemVariables": {
+   "entries": [
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VACOD",
+     "source": "coordinateSystem",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VAINF"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VALA",
+     "range": "0.001～30"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VAOF"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VATC",
+     "range": "-99999.999～"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VATDG"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VATDR"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VATF",
+     "range": "-99999.999～"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VATLA",
+     "range": "0～256"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VATLB"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VATNT"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VATOL"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VATSP"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VAXOT",
+     "range": "1～10"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VBLSD"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VCNCM",
+     "range": "-999.999～999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VDAM",
+     "range": "0～16383"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VDCOD"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VDDA",
+     "range": "0～65535"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VDIM",
+     "range": "0.001～30"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VDMP",
+     "range": "0～65535"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VDTIM"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VECWM"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VELTP",
+     "range": "0～255"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VELTQ",
+     "range": "0～100"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VELTR",
+     "range": "0～125"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VEXCC"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VF1FC",
+     "range": "0～9"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VFCOD"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VFDMT",
+     "range": "0～200000"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VFDMX",
+     "range": "0～20000"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VFIN2",
+     "range": "0～9"
+    },
+    {
+     "access": "writeOnly",
+     "indexed": true,
+     "name": "VFMT"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VFSOV",
+     "range": "0～400"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VFST",
+     "note": "bit7・bit5・bit4 は「0とする」と指定された予約ビット。ユーザが設定するのは bit6・bit3・bit2・bit1・bit0。"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VGCLR",
+     "range": "0～9"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VGCOD[式]"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VGRCO",
+     "range": "0～50"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VGRH"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VGRON"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VGRV"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VHCOD"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VHOF*"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VHPB",
+     "range": "0～1.000"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VHPNO",
+     "range": "0～32"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VIDT",
+     "range": "1～999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VIMCP"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VIMSA"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VINCH"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VINF",
+     "range": "0～255"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VINS"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VINTG",
+     "range": "0～±99999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VIPB*",
+     "range": "0～1.000"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VIPDI"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VIRD"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VLMC",
+     "range": "-1.0000～1.0000"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VMCA"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VMCD9[式]"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VMCLR",
+     "range": "1～7"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VMCOD"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VMEFR",
+     "range": "0～1000000"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VMLOK"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VMPC1"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VMPC2"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VMPC3"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VMPC4"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VMPC5"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VMPT",
+     "range": "0～9"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VMRI"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VMSF*"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VMSFR",
+     "range": "0～1000000"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VMZFR",
+     "range": "0～1000000"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VNCOM"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VNLDN",
+     "range": "0～10"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VNLDT"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VNLMT"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VNLT"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VNNTL"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VNPL",
+     "range": "0～±99999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VNROF",
+     "range": "-999.999～999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VNRX1",
+     "range": "0～9"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VNRX2",
+     "range": "0～9"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VNRY1",
+     "range": "0～9"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VNRY2",
+     "range": "0～9"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VNSE"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VNSS"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VNTOL"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VNUM",
+     "range": "0～9999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VODM",
+     "range": "0.001～30"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VOK1"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VOK2"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VOPN"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VOPRB",
+     "range": "0～255"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VORD"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VOROF"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPAN"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPBR1"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPBR2"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPBR3"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPBR4"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPBR5"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPBR6"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPBR7"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPBR8"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPBR9"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPCNT"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPF1C",
+     "range": "0～4000000"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPF1F",
+     "range": "0～4000.000"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPF1M",
+     "range": "0～4000.000"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPHUR"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPINF",
+     "range": "0～7"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPLAD"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPLDT"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPLM2",
+     "range": "-99999999～99999999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPLMA",
+     "range": "-99999999～99999999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPLMB",
+     "range": "-99999999～99999999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPLNO"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPLPO",
+     "range": "-99999999～99999999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPLT"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPLTK"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPMNT"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPPCP"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPPL",
+     "range": "0～±99999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPRBR",
+     "range": "-9999.9999～9999.9999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPRG",
+     "range": "-99999.999～99999.999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPRGN"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPRT"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPSE"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPSS"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VPTNO"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VPVD",
+     "range": "-99999.999～99999.999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VQDAT"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VRBAB",
+     "range": "-99999999～99999999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VRBDG",
+     "range": "0～127"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VRBP",
+     "range": "-99999999～99999999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VRBRD",
+     "range": "-99999999～99999999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VRCO"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VRCT"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VRHUR"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VRKEX",
+     "range": "0～1000"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VRMNT"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VROF"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VRSTT"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VRTCN"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VRTIM"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VRTNZ"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VRTSW"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSCC",
+     "range": "-99999.999～99999.999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSCOD"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSCTA",
+     "range": "0～3"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSCTX",
+     "range": "-99999999～99999999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSCTY",
+     "range": "-99999999～99999999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSCTZ",
+     "range": "-99999999～99999999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSENS",
+     "range": "0～255"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSEQN"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSHDR"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSLAB"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSLAC"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSLDB"
+    },
+    {
+     "indexed": true,
+     "name": "VSLDT",
+     "note": "属性表記「読込みのみ読書き可能」は一意に判定できないため access 未設定、インチ/ミリ変換、変化なし自動変更、a：1～5b：1～3"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSLNB",
+     "range": "1～5"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSLNO",
+     "range": "1～5"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSLRA"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSLRB"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSLRC"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSLST"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSLVD",
+     "range": "0～1"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSLVX"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSLVZ"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSPAP",
+     "range": "0.000～359.999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSPCD",
+     "range": "0～255"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSPCO"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSPRA"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSPRT",
+     "range": "0～99999999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSPSB"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSPTH"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSPTN"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSSOV",
+     "range": "30～200"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VSTM"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSTOD",
+     "note": "「システム用 工具径補正データ」。添字 1〜20 は自動計測専用で設定・参照不可（patterns 側に reserved として記録）。",
+     "range": "-999.999～999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSTOH",
+     "note": "「システム用 工具長補正データ」。添字 1〜5 は自動計測専用で設定・参照不可（patterns 側に reserved として記録）。",
+     "range": "-999.999～999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VSZO",
+     "note": "「システム用 ワーク原点」。添字 1・2・3・4・9・12 は計測・工具補正系の専用で設定・参照不可（patterns 側に reserved として記録）。 添字 7・8・13・21・48 は計測系の役割が個別にあるため個別エントリ（VSZO[7] 等）に記録。",
+     "range": "-99999.999～99999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTFGD",
+     "range": "0～±999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTFGH",
+     "range": "0～±999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTFHZ",
+     "range": "-999.9999～999.9999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTFX1",
+     "range": "-999.9999～999.9999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTFX2",
+     "range": "-999.9999～999.9999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTFY1",
+     "range": "-999.9999～999.9999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTFY2",
+     "range": "-999.9999～999.9999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VTIME"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLD1[式]",
+     "range": "0～255"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLD2",
+     "range": "0～9"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLD3",
+     "note": "bit0〜4 は「変化させないでください」とされる予約ビット（bit5〜7 が NG1〜NG3）。",
+     "range": "0～255"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLD4",
+     "range": "0～255"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLD7",
+     "range": "0～32767"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLD8",
+     "range": "-32768～32767"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLFH",
+     "range": "-999.999～999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLIN",
+     "range": "1～7(1～16)"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLKN",
+     "range": "1～8"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLMN",
+     "range": "1～7(1～16)"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLNA",
+     "range": "0.0000～180"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLND",
+     "range": "0.000～9999.999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VTLST"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLTD"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLUN",
+     "range": "1～64"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLX1",
+     "range": "-999.999～999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLX2",
+     "range": "-999.999～999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLY1",
+     "range": "-999.999～999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTLY2",
+     "range": "-999.999～999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTMCU",
+     "range": "1～5"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VTMDB[式]",
+     "range": "1～127"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VTMDT[式]"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTMNB",
+     "range": "1～5"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTMNO",
+     "range": "1～5"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTODG",
+     "range": "0～±999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTODT",
+     "range": "0～±999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTODW",
+     "range": "-99.999～99.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTOFR",
+     "range": "-999.999～999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTOHG",
+     "range": "0～±999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTOHR",
+     "range": "-999.999～999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTOHT",
+     "range": "0～±999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTOHW",
+     "range": "-99.999～99.999"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VTPNO",
+     "range": "0～255"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VTRQ"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTRSM",
+     "range": "0～1"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTWHZ",
+     "range": "-99.9999～99.9999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTWOD",
+     "range": "0～±999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTWOH",
+     "range": "0～±999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTWX1",
+     "range": "-99.9999～99.9999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTWX2",
+     "range": "-99.9999～99.9999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTWY1",
+     "range": "-99.9999～99.9999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTWY2",
+     "range": "-99.9999～99.9999"
+    },
+    {
+     "access": "readWrite",
+     "name": "VUACM",
+     "note": "リセットでクリア。",
+     "source": "alarm",
+     "type": "string",
+     "writeEffect": "alarm"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VUCLR",
+     "range": "1～7"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VUNVB",
+     "range": "0～3600"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VUNVC",
+     "range": "0～3600"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VVDA",
+     "range": "0～65535"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VWKA"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VWKB"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VWKPD"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VWKPF"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VWRKC"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VZEFR",
+     "range": "0～1000000"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VZSFR",
+     "range": "0～1000000"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VZZFR",
+     "range": "0～1000000"
+    },
+    {
+     "access": "readOnly",
+     "indexed": true,
+     "name": "VAPA"
+    },
+    {
+     "access": "readWriteCaution",
+     "indexed": true,
+     "name": "VBLC",
+     "range": "0～1.000"
+    },
+    {
+     "access": "readWriteCaution",
+     "indexed": true,
+     "name": "VHPI",
+     "range": "0～1.000"
+    },
+    {
+     "access": "readWriteCaution",
+     "indexed": true,
+     "name": "VHPP",
+     "range": "0～±99999.999"
+    },
+    {
+     "access": "readWriteCaution",
+     "indexed": true,
+     "name": "VINP",
+     "range": "0～1.000"
+    },
+    {
+     "access": "readWriteCaution",
+     "indexed": true,
+     "name": "VMOF",
+     "range": "0～±99999.999"
+    },
+    {
+     "access": "readWriteCaution",
+     "indexed": true,
+     "name": "VNSL",
+     "range": "0～±99999.999"
+    },
+    {
+     "name": "VOK",
+     "note": "現行 MU vars.json に定義あり。主要システム変数の有無と読書き属性はと概ね一致（個別属性は未確認）。"
+    },
+    {
+     "access": "readWriteCaution",
+     "indexed": true,
+     "name": "VPSL",
+     "range": "0～±99999.999"
+    },
+    {
+     "access": "readWriteCaution",
+     "indexed": true,
+     "name": "VSAP",
+     "range": "0～±99999.999"
+    },
+    {
+     "access": "readWrite",
+     "name": "VSZO[13]",
+     "note": "30°アングラアタッチメント使用時のタッチセンサ原点が設定されるシステム用ワーク座標系。「専用」の明記はなく、VSZO の基本分類（読書き可能）に従う。"
+    },
+    {
+     "access": "readWrite",
+     "name": "VSZO[21]",
+     "note": "45°アングラアタッチメント使用時のタッチセンサ原点が設定されるシステム用ワーク座標系。「専用」の明記はなく、VSZO の基本分類（読書き可能）に従う。"
+    },
+    {
+     "access": "readWrite",
+     "name": "VSZO[48]",
+     "note": "60°アングラアタッチメント使用時のタッチセンサ原点が設定されるシステム用ワーク座標系。「専用」の明記はなく、VSZO の基本分類（読書き可能）に従う。"
+    },
+    {
+     "access": "readWrite",
+     "name": "VSZO[7]",
+     "note": "MCM 横工具の長方向（Y方向）用センサ原点が登録されるシステム用ワーク座標系。「専用」の明記はなく、VSZO の基本分類（読書き可能）に従う。"
+    },
+    {
+     "access": "readWrite",
+     "name": "VSZO[8]",
+     "note": "MCM 横工具の径方向（Z方向）用センサ原点が登録されるシステム用ワーク座標系。「専用」の明記はなく、VSZO の基本分類（読書き可能）に従う。"
+    },
+    {
+     "access": "readWriteCaution",
+     "indexed": true,
+     "name": "VTLCN",
+     "note": "インチ/ミリ変換、変化なし、ATC仕様機は読込みだけ（属性の詳細は未確認）。",
+     "range": "0～99999999"
+    },
+    {
+     "access": "readWriteCaution",
+     "indexed": true,
+     "name": "VTLNN",
+     "range": "0～99999999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTOFD[式]",
+     "range": "0～±999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VTOFH",
+     "range": "0～±999.999"
+    },
+    {
+     "access": "readWrite",
+     "indexed": true,
+     "name": "VZOF",
+     "range": "0～±99999.999"
+    }
+   ],
+   "note": "統合済み: エントリのタイトルは同フォルダの vars.json 側が所有し、本ファイルは名前をキーに意味論（access / source / writeEffect / indexed / range 等）のみを持つ。vars.json に無い VOK はタイトル・note を本ファイルに保持する。  の分類で「書込みに十分注意を要する読書き可能なシステム変数」に属する10件（VPSL・VNSL・VBLC・VINP・VHPI・VMOF・VHPP・VSAP・VTLCN・VTLNN）は entries 側で readWriteCaution とした。default の patterns と二重定義になる場合（VPSL・VBLC）は entries 側を優先する。",
+   "patterns": [
+    {
+     "access": "readOnly",
+     "note": "現在値",
+     "pattern": "^VAPA[A-Z0-9]*$",
+     "source": "position",
+     "type": "number"
+    },
+    {
+     "access": "readWriteCaution",
+     "note": "バックラッシュ。戻し忘れは衝突リスク。",
+     "pattern": "^VBLC[A-Z0-9]*$",
+     "source": "backlash",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "pattern": "^VDIN(\\[[^\\]]+\\])?$",
+     "source": "inputSignal",
+     "type": "number"
+    },
+    {
+     "access": "writeOnly",
+     "note": "出力変数（ユーザータスク2の入出力変数）。演算機能の左辺でのみ指令可（右辺に指令するとアラーム）。小数点以下の指令は四捨五入され、EMPTY は 0 と見なされる。リセットでは出力状態は変化せず、電源断→入でクリアされる。値の範囲は出力先のサイズ依存（ビット: 0または1、バイト: 0〜255、ワード: 0〜65535）で、サイズは添字ごとの機械構成で決まるため辞書には範囲を持たせない。書込み時の四捨五入は変数モデルに表現手段が無いため、この note の記録に留める。",
+     "pattern": "^VDOUT(\\[[^\\]]+\\])?$",
+     "source": "outputData",
+     "type": "number",
+     "writeEffect": "outputSignal"
+    },
+    {
+     "access": "readWriteCaution",
+     "note": "ホームポジション用インポジション幅。 で「書込みに十分注意を要する読書き可能なシステム変数」に分類。書込み後は本来の値に戻さないと切削面への悪影響・機械衝突の恐れがある。",
+     "pattern": "^VHPI[A-Z0-9]*$",
+     "source": "inposition",
+     "type": "number"
+    },
+    {
+     "access": "readWriteCaution",
+     "note": "ホームポジション位置。 で「書込みに十分注意を要する読書き可能なシステム変数」に分類。書込み後は本来の値に戻さないと切削面への悪影響・機械衝突の恐れがある。",
+     "pattern": "^VHPP[A-Z0-9]*$",
+     "source": "homePosition",
+     "type": "number"
+    },
+    {
+     "access": "readWriteCaution",
+     "note": "インポジション幅。 で「書込みに十分注意を要する読書き可能なシステム変数」に分類。書込み後は本来の値に戻さないと切削面への悪影響・機械衝突の恐れがある。",
+     "pattern": "^VINP[A-Z0-9]*$",
+     "source": "inposition",
+     "type": "number"
+    },
+    {
+     "access": "readWriteCaution",
+     "note": "機械座標系原点。 で「書込みに十分注意を要する読書き可能なシステム変数」に分類。書込み後は本来の値に戻さないと切削面への悪影響・機械衝突の恐れがある。",
+     "pattern": "^VMOF[A-Z0-9]*$",
+     "source": "machineOrigin",
+     "type": "number"
+    },
+    {
+     "access": "readWriteCaution",
+     "note": "−ストロークエンドリミット値。 で「書込みに十分注意を要する読書き可能なシステム変数」に分類。書込み後は本来の値に戻さないと切削面への悪影響・機械衝突の恐れがある。",
+     "pattern": "^VNSL[A-Z0-9]*$",
+     "source": "strokeLimit",
+     "type": "number"
+    },
+    {
+     "access": "readWriteCaution",
+     "note": "ストロークリミット。戻し忘れは衝突リスク。",
+     "pattern": "^VPSL[A-Z0-9]*$",
+     "source": "strokeLimit",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "note": "計測結果が入る専用コモン変数。通常の参照方法では見えず、VC へ移して使う。計測サイクル後、リセットまたは手動運転モードにするとデータは消去される（消去の扱いは P300 世代の計測でのもので、P500 での同旨は未確認）。",
+     "pattern": "^VS(2[4-9]|30)$",
+     "source": "measurementResult",
+     "type": "number"
+    },
+    {
+     "access": "readWriteCaution",
+     "note": "センサ接触値。 で「書込みに十分注意を要する読書き可能なシステム変数」に分類。書込み後は本来の値に戻さないと切削面への悪影響・機械衝突の恐れがある。",
+     "pattern": "^VSAP[A-Z0-9]*$",
+     "source": "sensorContact",
+     "type": "number"
+    },
+    {
+     "access": "readWriteCaution",
+     "note": "現工具番号。 で「書込みに十分注意を要する読書き可能なシステム変数」に分類。書込み後は本来の値に戻さないと切削面への悪影響・機械衝突の恐れがある。",
+     "pattern": "^VTLCN$",
+     "source": "toolNumber",
+     "type": "number"
+    },
+    {
+     "access": "readWriteCaution",
+     "note": "次工具番号。 で「書込みに十分注意を要する読書き可能なシステム変数」に分類。書込み後は本来の値に戻さないと切削面への悪影響・機械衝突の恐れがある。",
+     "pattern": "^VTLNN$",
+     "source": "toolNumber",
+     "type": "number"
+    },
+    {
+     "access": "readWrite",
+     "pattern": "^VTOF[HD](\\[[^\\]]+\\])?$",
+     "source": "toolOffset",
+     "type": "number",
+     "writeEffect": "toolOffset"
+    },
+    {
+     "access": "readWrite",
+     "pattern": "^VZOF[A-Z0-9]*(\\[[^\\]]+\\])?$",
+     "source": "workOffset",
+     "type": "number",
+     "writeEffect": "workOrigin"
+    },
+    {
+     "access": "reserved",
+     "note": "システム用工具径補正 1番〜20番は自動計測機能専用。通常の方法では設定も参照もできない。",
+     "pattern": "^VSTOD\\[([1-9]|1[0-9]|20)\\]$",
+     "source": "toolOffset",
+     "type": "number"
+    },
+    {
+     "access": "reserved",
+     "note": "システム用工具長補正 1番〜5番は自動計測機能専用。通常の方法では設定も参照もできない。対照的に VSTOH[20] はユーザが MDI で設定する手順が明記されている。",
+     "pattern": "^VSTOH\\[[1-5]\\]$",
+     "source": "toolOffset",
+     "type": "number"
+    },
+    {
+     "access": "reserved",
+     "note": "システム用ワーク座標系のうち、自動工具長補正／自動工具折損検出／自動計測専用の番号（1=Z方向センサ原点、2=工具交換位置、3=基準穴原点、4=Y方向センサ原点、9=Z軸下降位置・Y軸退避位置、12=Y軸退避位置）。通常の方法では設定も参照もできない。",
+     "pattern": "^VSZO[XYZ]\\[(1|2|3|4|9|12)\\]$",
+     "source": "workOffset",
+     "type": "number"
+    }
+   ],
+   "prefix": "V"
+  },
+  "userVariables": {
+   "file": "user_variables.json",
+   "note": "ローカル変数・コモン変数の定義データ（本数・命名規則・タイプ1/2・帯域・保持性・初期状態）、アドレス→P接頭辞変数の個別対応、および予約語リストは、別辞書 user_variables.json を正とする（macro_rules 側では二重持ちしない）。評価意味論（variables.vacant 等）は本ファイルに残る。"
+  },
+  "vacant": {
+   "addressOmission": true,
+   "arithmetic": "zero",
+   "comparisonEqNeDistinct": true,
+   "note": "EMPTY。アドレス引当てでは EMPTY = そのアドレス省略。システム変数への EMPTY 設定は 0 として扱われる。",
+   "token": "EMPTY",
+   "undefinedUse": "typeDependent",
+   "undefinedUseNote": "タイプ1 = 未定義参照でアラーム、タイプ2 = 未定義で EMPTY 生成（引数用）。"
+  }
+ }
+}

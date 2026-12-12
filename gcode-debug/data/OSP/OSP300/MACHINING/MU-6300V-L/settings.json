@@ -1,0 +1,97 @@
+{
+    "controller": "OSP",
+    "validators": {
+     "finalNewlineCheck": true,
+     "syntaxRulesCheck": true
+    },
+    "theme": {
+        "backgroundColor": "#1e1e1e",
+        "textColor": "#ffffff"
+    },
+    "axisRules": {
+        "X": {
+            "requireDecimal": true
+        },
+        "Y": {
+            "requireDecimal": true
+        },
+        "Z": {
+            "requireDecimal": true
+        },
+        "A": {
+            "requireDecimal": true
+        },
+        "B": {
+            "requireDecimal": true
+        },
+        "C": {
+            "requireDecimal": true
+        },
+        "I": {
+            "requireDecimal": true
+        },
+        "J": {
+            "requireDecimal": true
+        },
+        "K": {
+            "requireDecimal": true
+        },
+        "U": {
+            "requireDecimal": true
+        },
+        "V": {
+            "requireDecimal": true
+        },
+        "W": {
+            "requireDecimal": true
+        },
+        "R": {
+            "requireDecimal": false
+        }
+    },
+    "syntaxRules": {
+        "fileNameRules": {
+            "minLen": 1,
+            "maxLen": 16,
+            "allowedChars": "^[A-Z][A-Z0-9_-]+\\.(MIN|SSB|min|ssb|lib)$",
+            "errorMessage": "ファイル名は初め英文字、その後英数字とハイフン、アンダーバーのみで１６文字まで、拡張子は .MIN または .SSB である必要があります。"
+        }
+    },
+    "syntaxHighlight": {
+        "gcode": {
+            "enabled": true,
+            "textColor": "#000000",
+            "backgroundColor": "#5dade2"
+        },
+        "mcode": {
+            "enabled": true,
+            "textColor": "#000000",
+            "backgroundColor": "#52be80"
+        },
+        "variable": {
+            "enabled": true,
+            "textColor": "#000000",
+            "backgroundColor": "#e59866"
+        },
+        "function": {
+            "enabled": true,
+            "textColor": "#000000",
+            "backgroundColor": "#c4bc54"
+        },
+        "comment": {
+            "enabled": true,
+            "textColor": "#707b7c",
+            "backgroundColor": "transparent"
+        }
+    },
+    "commonCapacity": "standard",
+    "machineNameTargetLine": 4,
+    "settingUnit": 1e-08,
+    "labels": [
+        {
+            "prefix": "N",
+            "charset": "alnum",
+            "maxLength": 5
+        }
+    ]
+}
