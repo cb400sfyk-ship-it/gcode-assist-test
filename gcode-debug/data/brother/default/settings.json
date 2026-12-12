@@ -1,0 +1,90 @@
+{
+ "controller": "brother",
+ "validators": {
+  "finalNewlineCheck": true,
+  "syntaxRulesCheck": true
+ },
+    "axisRules": {
+        "X": {
+            "requireDecimal": true
+        },
+        "Y": {
+            "requireDecimal": true
+        },
+        "Z": {
+            "requireDecimal": true
+        },
+        "A": {
+            "requireDecimal": true
+        },
+        "B": {
+            "requireDecimal": true
+        },
+        "C": {
+            "requireDecimal": true
+        },
+        "I": {
+            "requireDecimal": true
+        },
+        "J": {
+            "requireDecimal": true
+        },
+        "K": {
+            "requireDecimal": true
+        },
+        "U": {
+            "requireDecimal": true
+        },
+        "V": {
+            "requireDecimal": true
+        },
+        "W": {
+            "requireDecimal": true
+        },
+        "R": {
+            "requireDecimal": true
+        }
+    },
+    "machineNameTargetLine": 4,
+    "settingUnit": 0.00000000001,
+    "syntaxRules": {
+        "fileNameRules": {
+            "minLen": 1,
+            "maxLen": 20,
+            "allowedChars": "^[A-Z0-9]+\\.(NC)$",
+            "errorMessage": "ファイル名は英数字のみで、拡張子は .NC  である必要があります。"
+        }
+    },
+    "syntaxHighlight": {
+        "gcode": {
+            "enabled": true,
+            "textColor": " #5dade2",
+            "backgroundColor": "transparent"
+        },
+        "mcode": {
+            "enabled": true,
+            "textColor": " #52be80",
+            "backgroundColor": "transparent"
+        },
+        "variable": {
+            "enabled": true,
+            "textColor": " #e59866",
+            "backgroundColor": "transparent"
+        },
+        "comment": {
+            "enabled": true,
+            "textColor": " #707b7c",
+            "backgroundColor": "transparent"
+        }
+    },
+    "theme": {
+        "backgroundColor": " #1e1e1e",
+        "textColor": " #d4d4d4"
+    },
+ "labels": [
+  {
+   "prefix": "N",
+   "charset": "number"
+  }
+ ]
+}
