@@ -1,5 +1,6 @@
 //importParser.ts
 import * as ExcelJS from 'exceljs';
+import { isTwoLayerVars, VarsDictionary } from './varsDictionary';
 
 export async function parseExcel(base64Data: string, fileName?: string): Promise<any[]> {
     const items: any[] = [];
@@ -16,12 +17,27 @@ export async function parseExcel(base64Data: string, fileName?: string): Promise
             // ファイル名から拡張子を除いた文字列を絶対的な型（dictType）とする (例: "gcode.json" -> "gcode")
             const dictType = fileName.replace(/\.[^/.]+$/, "").toLowerCase();
 
+            // varsの二層形式は entries/patterns 自体を項目にせず、軸文字なし
+            // （axisLetters=[]）で全展開してから項目化する。保存側で雛形一致行が
+            // 個別例外化されないよう、展開文は軸文字なし生成文に揃える。
+            let sourceData = jsonData;
+            // entries/patterns の片方だけ・型違いも二層形式の書き損じとして
+            // 明示エラーにする（entries/patterns を項目として取り込まない）。
+            if (dictType === 'vars' && jsonData && typeof jsonData === 'object'
+                && (isTwoLayerVars(jsonData) || 'entries' in jsonData || 'patterns' in jsonData)) {
+                try {
+                    sourceData = new VarsDictionary(jsonData, []).expandAll();
+                } catch (e: any) {
+                    throw new Error(`vars二層形式が不正なため取込を中止しました: ${e?.message ?? e}`);
+                }
+            }
+
             let index = 0;
-            for (const key in jsonData) {
+            for (const key in sourceData) {
                 // システム固有の設定用キーは除外
-                if (key === 'blocks' || key === 'settings') { continue; } 
-                
-                const val = jsonData[key];
+                if (key === 'blocks' || key === 'settings') { continue; }
+
+                const val = sourceData[key];
                 
                 items.push({
                     id: Date.now() + index++,
@@ -66,7 +82,9 @@ export async function parseExcel(base64Data: string, fileName?: string): Promise
                 });
             }
             return items;
-        } catch (e) {
+        } catch (e: any) {
+            // 二層形式の不正は原因が分かるよう、そのまま表面化する
+            if (e instanceof Error && e.message.startsWith('vars二層形式が不正')) { throw e; }
             throw new Error('JSONファイルのパースに失敗しました。');
         }
     }

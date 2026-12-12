@@ -7,6 +7,10 @@ const fs = require("fs");
 const path = require("path");
 const memoryCache_1 = require("./memoryCache");
 const dictTypes_1 = require("./dictTypes");
+const varsDictionary_1 = require("./varsDictionary");
+// 編集画面に項目がある既知キー。labelはsettings側へ移行済み。旧labelキーは
+// 未知キーとして保持し、黙って消さない。
+const KNOWN_ENTRY_KEYS = ['title', 'desc', 'example', 'exampleStyle', 'checkSpace', 'format', 'conflicts', 'macroArgs'];
 class DictionaryManager {
     _context;
     constructor(_context) {
@@ -30,7 +34,16 @@ class DictionaryManager {
                     if (!data || typeof data !== 'object' || Array.isArray(data)) {
                         throw new Error('JSONのトップレベルがオブジェクトではありません');
                     }
-                    keys[type] = Object.keys(data).map(k => k.toUpperCase());
+                    if (type === 'vars' && ((0, varsDictionary_1.isTwoLayerVars)(data) || 'entries' in data || 'patterns' in data)) {
+                        // 二層形式では entries/patterns というキー名自体は項目ではない。
+                        // pattern帯のコードも含めた実キー集合を返す。entries/patterns の
+                        // 片方だけ・型違い等の書き損じも平らな形式とみなさず、
+                        // VarsDictionary構築例外として下のparse失敗表面化に乗せる。
+                        keys[type] = new varsDictionary_1.VarsDictionary(data).keys().map(k => k.toUpperCase());
+                    }
+                    else {
+                        keys[type] = Object.keys(data).map(k => k.toUpperCase());
+                    }
                 }
                 catch (e) {
                     // parse失敗を空辞書と区別して表面化する (No.102)
@@ -82,11 +95,16 @@ class DictionaryManager {
         }
         // 既存辞書がparse失敗する場合は保存全体を中止する (No.102)。
         // 空辞書として読み直して上書きすると既存エントリが消えるため。
+        // 二層形式varsの不正（VarsDictionary構築例外）と、生成文照合に使う
+        // settings.json のparse失敗も、他タイプを書き始める前にここで検出して
+        // 保存全体を中止する（部分書き込みを残さない）。
+        const prepared = {};
         for (const type in categorized) {
             const filePath = path.join(targetDir, `${type}.json`);
+            let existing = null;
             if (fs.existsSync(filePath)) {
                 try {
-                    const existing = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+                    existing = JSON.parse(fs.readFileSync(filePath, 'utf8'));
                     if (!existing || typeof existing !== 'object' || Array.isArray(existing)) {
                         throw new Error('JSONのトップレベルがオブジェクトではありません');
                     }
@@ -96,14 +114,48 @@ class DictionaryManager {
                     return;
                 }
             }
+            prepared[type] = { existing };
+            // entries/patterns の片方だけ・型違いも二層形式の書き損じとして
+            // VarsDictionary構築例外で保存全体を中止する（平らな形式として
+            // 上書きしない）。
+            if (type === 'vars' && existing
+                && ((0, varsDictionary_1.isTwoLayerVars)(existing) || 'entries' in existing || 'patterns' in existing)) {
+                let axisLetters;
+                try {
+                    axisLetters = this.resolveAxisLetters(dataDir, machineName);
+                }
+                catch (e) {
+                    vscode.window.showErrorMessage(`${e?.message ?? e}（ファイルを直してから保存してください）`);
+                    return;
+                }
+                try {
+                    const withAxis = new varsDictionary_1.VarsDictionary(existing, axisLetters);
+                    const noAxis = new varsDictionary_1.VarsDictionary(existing, []);
+                    // 保存対象コードの生成文が引けることも書き込み前に確かめる
+                    for (const item of categorized[type]) {
+                        const code = item.code.toUpperCase();
+                        withAxis.getGenerated(code);
+                        noAxis.getGenerated(code);
+                    }
+                    prepared[type].varsTwoLayer = { withAxis, noAxis };
+                }
+                catch (e) {
+                    vscode.window.showErrorMessage(`既存の vars.json（二層形式）が不正なため保存を中止しました: ${e?.message ?? e}（ファイルを直してから保存してください）`);
+                    return;
+                }
+            }
         }
         for (const type in categorized) {
             const filePath = path.join(targetDir, `${type}.json`);
-            let dict = {};
-            if (fs.existsSync(filePath)) {
-                dict = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-            }
             const typeItems = categorized[type];
+            if (prepared[type].varsTwoLayer) {
+                // 二層形式vars: patternsとトップレベルの未知キーは保持したまま
+                // entriesだけを更新する。
+                const dict = this.buildTwoLayerVarsForSave(prepared[type].existing, prepared[type].varsTwoLayer.withAxis, prepared[type].varsTwoLayer.noAxis, typeItems);
+                fs.writeFileSync(filePath, JSON.stringify(dict, null, 4), 'utf8');
+                continue;
+            }
+            let dict = prepared[type].existing ?? {};
             for (let i = typeItems.length - 1; i >= 0; i--) {
                 const item = typeItems[i];
                 const code = item.code.toUpperCase();
@@ -111,9 +163,8 @@ class DictionaryManager {
                 const existing = dict[code];
                 if (existing && typeof existing === 'object') {
                     // 編集画面に項目が無いキー（未知キー）は元のエントリから引き継ぎ、保存で消えないようにする
-                    const knownKeys = ['title', 'desc', 'example', 'exampleStyle', 'checkSpace', 'format', 'conflicts', 'macroArgs']; // labelはsettings側へ移行済み。旧labelキーは未知キーとして保持し、黙って消さない
                     const preserved = {};
-                    Object.keys(existing).forEach(k => { if (!knownKeys.includes(k)) {
+                    Object.keys(existing).forEach(k => { if (!KNOWN_ENTRY_KEYS.includes(k)) {
                         preserved[k] = existing[k];
                     } });
                     dict[code] = { ...preserved, ...built };
@@ -128,6 +179,158 @@ class DictionaryManager {
         vscode.window.showInformationMessage(`辞書データを [${machineName}] に保存しました。`);
         (0, memoryCache_1.clearDictionaryCache)();
         onSaveComplete();
+    }
+    // 対象フォルダの settings.json の axisRules キー並び順を軸文字列として返す。
+    // settings.json が無ければ祖先フォルダを data 直下まで遡る（読み込み側
+    // memoryCache と同じ遡り方: 最初に見つかった非空settingsをそのまま使い、
+    // キー単位のマージはしない。空オブジェクトのsettingsは「無い」扱いで遡る）。
+    // 壊れた settings.json は祖先のもので黙って代替せず、例外で表面化する。
+    resolveAxisLetters(dataDir, machineName) {
+        const segments = machineName.replace(/\\/g, '/').split('/').filter(s => s !== '' && s !== '.');
+        for (let i = segments.length; i >= 0; i--) {
+            const settingsPath = path.join(dataDir, ...segments.slice(0, i), 'settings.json');
+            if (!fs.existsSync(settingsPath)) {
+                continue;
+            }
+            const relPath = path.relative(dataDir, settingsPath);
+            let settings;
+            try {
+                settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+            }
+            catch (e) {
+                throw new Error(`${relPath} のparseに失敗しているため保存を中止しました: ${e?.message ?? e}`);
+            }
+            if (!settings || typeof settings !== 'object' || Array.isArray(settings)) {
+                throw new Error(`${relPath} のトップレベルがオブジェクトではないため保存を中止しました`);
+            }
+            if (Object.keys(settings).length === 0) {
+                continue;
+            }
+            const axisRules = settings.axisRules;
+            if (axisRules === undefined) {
+                return [];
+            }
+            if (!axisRules || typeof axisRules !== 'object' || Array.isArray(axisRules)) {
+                throw new Error(`${relPath} の axisRules がオブジェクトではないため保存を中止しました`);
+            }
+            return Object.keys(axisRules);
+        }
+        return [];
+    }
+    // 二層形式varsの保存用オブジェクトを組み立てる。patterns（range開始順の
+    // まま）とトップレベルの未知キーは保持し、entriesだけを更新する。
+    // 保存対象項目が雛形生成文（軸文字あり／なしのどちらか）と一致すれば
+    // 個別例外を書かず、既存の平らな例外は消して雛形に戻す。テンプレート
+    // エントリ（entriesに vars を持つ）が既存ならそれを保持する。違えば
+    // entries[code] に例外として書く。帯の外の新規コードも entries に入る。
+    buildTwoLayerVarsForSave(raw, withAxis, noAxis, items) {
+        const originalEntries = (raw.entries && typeof raw.entries === 'object' && !Array.isArray(raw.entries))
+            ? raw.entries : {};
+        const entries = { ...originalEntries };
+        // 従来の平らな保存と同じく逆順に処理し、同一コードが複数あれば
+        // 先頭の項目が最終結果になるようにする。既存エントリの参照は常に
+        // 保存前の originalEntries に対して行う（重複項目の途中結果に引きずられない）。
+        for (let i = items.length - 1; i >= 0; i--) {
+            const item = items[i];
+            const code = item.code.toUpperCase();
+            const built = this.buildNestedObject(item);
+            const existingKey = Object.prototype.hasOwnProperty.call(originalEntries, code)
+                ? code
+                : Object.keys(originalEntries).find(k => k.toUpperCase() === code);
+            const existing = existingKey !== undefined ? originalEntries[existingKey] : undefined;
+            const isTemplateEntry = !!(existing && typeof existing === 'object' && !Array.isArray(existing)
+                && Object.prototype.hasOwnProperty.call(existing, 'vars'));
+            const generated = withAxis.getGenerated(code);
+            const generatedNoAxis = noAxis.getGenerated(code);
+            const matchesGenerated = (generated !== undefined && this.entryMatchesGenerated(built, generated)) ||
+                (generatedNoAxis !== undefined && this.entryMatchesGenerated(built, generatedNoAxis));
+            if (matchesGenerated) {
+                if (isTemplateEntry) {
+                    // テンプレートエントリ自体を保持する（重複項目が書いた例外は消す）
+                    entries[existingKey] = existing;
+                    if (existingKey !== code) {
+                        delete entries[code];
+                    }
+                }
+                else {
+                    // 既存の平らな例外があれば消して雛形（pattern生成）に戻す
+                    if (existingKey !== undefined) {
+                        delete entries[existingKey];
+                    }
+                    delete entries[code];
+                }
+                continue;
+            }
+            // 雛形と違う／帯の外: 個別例外として書く。未知キーは従来通り
+            // 既存エントリから引き継ぐ。ただし vars キーは生成用なので
+            // 持ち越さない（テンプレートエントリを例外化する場合）。
+            const preserved = {};
+            if (existing && typeof existing === 'object' && !Array.isArray(existing)) {
+                Object.keys(existing).forEach(k => {
+                    if (!KNOWN_ENTRY_KEYS.includes(k) && k !== 'vars') {
+                        preserved[k] = existing[k];
+                    }
+                });
+            }
+            if (existingKey !== undefined && existingKey !== code) {
+                delete entries[existingKey];
+            }
+            entries[code] = { ...preserved, ...built };
+        }
+        const sortedEntries = this.sortDictionary(entries);
+        const result = {};
+        if (!Object.prototype.hasOwnProperty.call(raw, 'entries')) {
+            result.entries = sortedEntries;
+        }
+        for (const key of Object.keys(raw)) {
+            result[key] = key === 'entries' ? sortedEntries : raw[key];
+        }
+        return result;
+    }
+    // built（保存対象項目）と雛形生成文の一致判定。title/desc等の既知キーは
+    // 全項目比較し、未知キー（保持分・生成文側の編集画面に無いキー）と
+    // 生成用 vars キーは比較から除く。欠落と空値（'' / false / 空の
+    // オブジェクト・配列）は同一視する（built は空項目を書かないため）。
+    entryMatchesGenerated(built, generated) {
+        if (!generated || typeof generated !== 'object' || Array.isArray(generated)) {
+            return false;
+        }
+        return KNOWN_ENTRY_KEYS.every(k => this.deepEqualNormalized(this.normalizeEntryValue(built[k]), this.normalizeEntryValue(generated[k])));
+    }
+    normalizeEntryValue(value) {
+        if (value === undefined || value === null || value === '' || value === false) {
+            return undefined;
+        }
+        if (Array.isArray(value)) {
+            const normalized = value.map(v => this.normalizeEntryValue(v)).filter(v => v !== undefined);
+            return normalized.length > 0 ? normalized : undefined;
+        }
+        if (typeof value === 'object') {
+            const normalized = {};
+            for (const k of Object.keys(value)) {
+                const v = this.normalizeEntryValue(value[k]);
+                if (v !== undefined) {
+                    normalized[k] = v;
+                }
+            }
+            return Object.keys(normalized).length > 0 ? normalized : undefined;
+        }
+        return value;
+    }
+    deepEqualNormalized(a, b) {
+        if (a === b) {
+            return true;
+        }
+        if (Array.isArray(a) && Array.isArray(b)) {
+            return a.length === b.length && a.every((v, idx) => this.deepEqualNormalized(v, b[idx]));
+        }
+        if (a && b && typeof a === 'object' && typeof b === 'object') {
+            const keysA = Object.keys(a);
+            const keysB = Object.keys(b);
+            return keysA.length === keysB.length
+                && keysA.every(k => Object.prototype.hasOwnProperty.call(b, k) && this.deepEqualNormalized(a[k], b[k]));
+        }
+        return false;
     }
     buildNestedObject(item) {
         const result = {

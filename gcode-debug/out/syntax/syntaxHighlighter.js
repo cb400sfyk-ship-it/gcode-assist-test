@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.exampleStyleMap = void 0;
+exports.estimatePatternSourceLength = estimatePatternSourceLength;
 exports.updateDecorations = updateDecorations;
 exports.disposeDecorations = disposeDecorations;
 //syntaxHighlighter.ts
@@ -10,9 +11,20 @@ const commentSpec_1 = require("../coreModule/commentSpec");
 const operatorSpec_1 = require("../coreModule/operatorSpec");
 const labelCheck_1 = require("../coreModule/errorChecker/labelCheck");
 const dictTypes_1 = require("../services/dictTypes");
+const keyTrie_1 = require("../coreModule/keyTrie");
 let decorations = {};
 let lastSettingsStr = "";
+// スロットごとに署名->matcher を保持する。gcode.useMemoryCache ON のときは
+// 辞書切り替えで戻ってきても再構築しないよう最大4件、OFF のときは従来通り1件。
+const MAX_CACHED_MATCHERS_PER_SLOT = 4;
 const regexCache = {};
+// キー配列の同一性でも引けるようにする (結果キャッシュ命中時はキー配列も
+// 同一オブジェクトなので、40,210キーの署名文字列生成を払わずに済む)。
+// 配列をその場で書き換える使い方はしていない前提。
+const matcherByKeys = new WeakMap();
+function isMemoryCacheEnabled() {
+    return vscode.workspace.getConfiguration('gcode').get('useMemoryCache', false);
+}
 const MAX_CACHED_DOCUMENTS = 8;
 const decorationRangeCache = new Map();
 function mergePartialRanges(cached, fresh, intervals) {
@@ -84,73 +96,134 @@ function compilePatternChunk(slot, patterns) {
     }
 }
 function buildTrieMatcher(keys, mode) {
-    const root = { children: new Map(), terminal: false };
-    let maxKeyLength = 0;
-    for (const key of keys) {
-        const lower = key.toLowerCase();
-        maxKeyLength = Math.max(maxKeyLength, lower.length);
-        let node = root;
-        for (const ch of lower) {
-            let next = node.children.get(ch);
-            if (!next) {
-                next = { children: new Map(), terminal: false };
-                node.children.set(ch, next);
-            }
-            node = next;
+    return { kind: 'trie', trie: (0, keyTrie_1.buildKeyTrie)(keys), mode };
+}
+// 境界条件の文字列。pattern 生成と長さ見積もりの両方がここを参照するので、
+// 見積もりと実際の pattern 長が食い違うことはない。
+function patternBoundaries(key, mode) {
+    const first = key.charCodeAt(0);
+    const last = key.charCodeAt(key.length - 1);
+    const startsWord = (first >= 48 && first <= 57) || (first >= 65 && first <= 90)
+        || (first >= 97 && first <= 122) || first === 95;
+    const endsDigit = last >= 48 && last <= 57;
+    const endsAlpha = (last >= 65 && last <= 90) || (last >= 97 && last <= 122) || last === 95;
+    let left = '';
+    let right = '';
+    if (mode === 'word') {
+        if (startsWord) {
+            left = '(?<![A-Za-z0-9_])';
         }
-        node.terminal = true;
+        if (endsDigit || endsAlpha) {
+            right = '(?![A-Za-z0-9_])';
+        }
     }
-    return { kind: 'trie', root, maxKeyLength, mode };
+    else {
+        // Allow concatenated NC words/digits (e.g. G90G01, G01X10., VC1) while avoiding partial matches
+        if (startsWord) {
+            left = '(?<![A-Za-z_])';
+        }
+        if (endsDigit) {
+            right = mode === 'code' ? '(?!(?:\\d|\\.\\d))' : '(?![A-Za-z0-9_])';
+        }
+        else if (endsAlpha) {
+            right = '(?![A-Za-z_])';
+        }
+    }
+    return [left, right];
+}
+// escapeRegex がバックスラッシュを足す文字集合 (同関数の文字クラスと同一)。
+const ESCAPABLE_CHARS = new Set('-/\\^$*+?.()|[]{}');
+// pattern 文字列を作らずに、結合正規表現の source 長
+// (1 + Σ(pattern長+1)、重複キーは除く) と全キー ASCII かどうかを求める。
+// pattern長 = 境界条件長 + キー長 + エスケープで増える分、で厳密に一致する。
+// 上限超えの ASCII 大辞書では pattern 生成もソートもせず trie へ直行できる
+// (FANUC vars では生成して捨てる分が毎回無駄になっていた)。
+function estimatePatternSourceLength(keys, mode) {
+    let sourceLength = 1;
+    let allAscii = true;
+    for (const key of new Set(keys)) {
+        if (key.length === 0) {
+            allAscii = false;
+        }
+        let escaped = 0;
+        for (let i = 0; i < key.length; i++) {
+            const code = key.charCodeAt(i);
+            if (code < 0x20 || code > 0x7e) {
+                allAscii = false;
+            }
+            if (ESCAPABLE_CHARS.has(key[i])) {
+                escaped++;
+            }
+        }
+        const [left, right] = patternBoundaries(key, mode);
+        sourceLength += left.length + key.length + escaped + right.length + 1;
+    }
+    return { sourceLength, allAscii };
 }
 function buildCachedMatcher(slot, keys, mode) {
+    const memoryCache = isMemoryCacheEnabled();
+    if (memoryCache && keys) {
+        const byMode = matcherByKeys.get(keys);
+        if (byMode && byMode.has(slot + ':' + mode)) {
+            return byMode.get(slot + ':' + mode) ?? null;
+        }
+    }
     const validKeys = (keys || []).filter(k => typeof k === 'string' && k.trim().length > 0);
     const sig = validKeys.length === 0 ? '' : `${mode}:${validKeys.join('\0')}`;
-    const cached = regexCache[slot];
-    if (cached && cached.sig === sig) {
-        return cached.matcher;
+    const slotCache = regexCache[slot] ?? (regexCache[slot] = new Map());
+    const remember = (matcher) => {
+        if (!memoryCache) {
+            slotCache.clear();
+        }
+        slotCache.delete(sig);
+        slotCache.set(sig, matcher);
+        while (slotCache.size > MAX_CACHED_MATCHERS_PER_SLOT) {
+            slotCache.delete(slotCache.keys().next().value);
+        }
+        if (memoryCache && keys) {
+            let byMode = matcherByKeys.get(keys);
+            if (!byMode) {
+                byMode = new Map();
+                matcherByKeys.set(keys, byMode);
+            }
+            byMode.set(slot + ':' + mode, matcher);
+        }
+        return matcher;
+    };
+    if (slotCache.has(sig)) {
+        const matcher = slotCache.get(sig) ?? null;
+        // LRU: 直近使用を末尾へ (OFF時は1件しか無いので実質無操作)
+        slotCache.delete(sig);
+        slotCache.set(sig, matcher);
+        if (memoryCache && keys) {
+            let byMode = matcherByKeys.get(keys);
+            if (!byMode) {
+                byMode = new Map();
+                matcherByKeys.set(keys, byMode);
+            }
+            byMode.set(slot + ':' + mode, matcher);
+        }
+        return matcher;
     }
     if (validKeys.length === 0) {
-        regexCache[slot] = { sig, matcher: null };
-        return null;
+        return remember(null);
+    }
+    // 先に長さだけ見積もる。上限超えの ASCII 大辞書は pattern を作らず
+    // trie へ直行する (見積もりは実際の source 長と厳密に一致するので、
+    // 境界で経路が変わることはない)。
+    const estimate = estimatePatternSourceLength(validKeys, mode);
+    if (estimate.sourceLength > MAX_REGEX_SOURCE_LENGTH && estimate.allAscii) {
+        // Large ASCII dictionary: trie scan (case folding is exact for ASCII).
+        return remember(buildTrieMatcher(validKeys, mode));
     }
     const sorted = [...new Set(validKeys)].sort((a, b) => b.length - a.length);
     const patterns = sorted.map(k => {
-        const esc = escapeRegex(k);
-        const startsWord = /^[A-Za-z0-9_]/.test(k);
-        const endsDigit = /\d$/.test(k);
-        const endsAlpha = /[A-Za-z_]$/.test(k);
-        let left = '';
-        let right = '';
-        if (mode === 'word') {
-            if (startsWord) {
-                left = '(?<![A-Za-z0-9_])';
-            }
-            if (endsDigit || endsAlpha) {
-                right = '(?![A-Za-z0-9_])';
-            }
-        }
-        else {
-            // Allow concatenated NC words/digits (e.g. G90G01, G01X10., VC1) while avoiding partial matches
-            if (startsWord) {
-                left = '(?<![A-Za-z_])';
-            }
-            if (endsDigit) {
-                right = mode === 'code' ? '(?!(?:\\d|\\.\\d))' : '(?![A-Za-z0-9_])';
-            }
-            else if (endsAlpha) {
-                right = '(?![A-Za-z_])';
-            }
-        }
-        return `${left}${esc}${right}`;
+        const [left, right] = patternBoundaries(k, mode);
+        return `${left}${escapeRegex(k)}${right}`;
     });
-    const sourceLength = patterns.reduce((sum, pattern) => sum + pattern.length + 1, 1);
     let matcher;
-    if (sourceLength <= MAX_REGEX_SOURCE_LENGTH) {
+    if (estimate.sourceLength <= MAX_REGEX_SOURCE_LENGTH) {
         matcher = { kind: 'regex', regexes: compilePatternChunk(slot, patterns) };
-    }
-    else if (validKeys.every(k => /^[\x20-\x7e]+$/.test(k))) {
-        // Large ASCII dictionary: trie scan (case folding is exact for ASCII).
-        matcher = buildTrieMatcher(validKeys, mode);
     }
     else {
         // Large dictionary with non-ASCII keys: chunked regexes, merged in
@@ -173,8 +246,7 @@ function buildCachedMatcher(slot, keys, mode) {
         }
         matcher = { kind: 'regex', regexes };
     }
-    regexCache[slot] = { sig, matcher };
-    return matcher;
+    return remember(matcher);
 }
 function updateDecorations(editor, context, visibleRanges) {
     if (!editor) {
@@ -397,8 +469,14 @@ function updateDecorations(editor, context, visibleRanges) {
                 }
             };
             if (!(matcher instanceof RegExp) && matcher.kind === 'trie') {
-                const { root, maxKeyLength, mode } = matcher;
-                const rightBoundaryPasses = (end) => {
+                const { trie, mode } = matcher;
+                const boundaryPasses = (start, end) => {
+                    if (/[A-Za-z0-9_]/.test(line[start]) && start > 0) {
+                        const prevForbidden = mode === 'word' ? /[A-Za-z0-9_]/ : /[A-Za-z_]/;
+                        if (prevForbidden.test(line[start - 1])) {
+                            return false;
+                        }
+                    }
                     const last = line[end - 1];
                     const next = end < line.length ? line[end] : '';
                     if (!next) {
@@ -420,44 +498,9 @@ function updateDecorations(editor, context, visibleRanges) {
                     }
                     return true;
                 };
-                let pos = 0;
-                while (pos < line.length) {
-                    let matchedEnd = -1;
-                    for (let start = pos; start < line.length && matchedEnd < 0; start++) {
-                        let node = root.children.get(line[start].toLowerCase());
-                        if (!node) {
-                            continue;
-                        }
-                        if (/[A-Za-z0-9_]/.test(line[start]) && start > 0) {
-                            const prevForbidden = mode === 'word' ? /[A-Za-z0-9_]/ : /[A-Za-z_]/;
-                            if (prevForbidden.test(line[start - 1])) {
-                                continue;
-                            }
-                        }
-                        let best = 0;
-                        const limit = Math.min(line.length, start + maxKeyLength);
-                        for (let end = start + 1; end <= limit; end++) {
-                            if (end > start + 1) {
-                                const nextNode = node.children.get(line[end - 1].toLowerCase());
-                                if (!nextNode) {
-                                    break;
-                                }
-                                node = nextNode;
-                            }
-                            if (node.terminal && rightBoundaryPasses(end)) {
-                                best = end;
-                            }
-                        }
-                        if (best > 0) {
-                            emit(start, best, line.slice(start, best));
-                            matchedEnd = best;
-                        }
-                    }
-                    if (matchedEnd < 0) {
-                        break;
-                    }
-                    pos = matchedEnd;
-                }
+                (0, keyTrie_1.scanKeyTrie)(trie, line, boundaryPasses, match => {
+                    emit(match.start, match.end, match.text);
+                });
                 return;
             }
             const regexes = matcher instanceof RegExp ? [matcher] : matcher.regexes;

@@ -174,18 +174,18 @@ export function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(vscode.window.registerWebviewViewProvider('gcode.hintView', provider));
 
     refreshWithDictionaryLoading = async (document, work, options) => {
-        if (!options?.force) {
-            const peek = peekDictionaryTarget(document, context);
-            if (peek.cached) {
-                work();
-                return;
-            }
-            await provider.runWithDictionaryLoading(options?.dictionaryName ?? peek.name, work);
+        // force 経路 (切り替え・保存後等) でも、署名が一致してキャッシュに
+        // 当たるなら重いロードは走らないので表示を出さず同期実行する。
+        // gcode.useMemoryCache ON で辞書を往復した場合がこれに当たる。
+        const peek = peekDictionaryTarget(document, context);
+        if (peek.cached) {
+            work();
             return;
         }
-        const name = options.dictionaryName
-            ?? getManualDictionaryPath(document.uri.toString())
-            ?? document.languageId;
+        const name = options?.dictionaryName
+            ?? (options?.force
+                ? getManualDictionaryPath(document.uri.toString()) ?? document.languageId
+                : peek.name);
         await provider.runWithDictionaryLoading(name, work);
     };
 
@@ -294,6 +294,11 @@ export function activate(context: vscode.ExtensionContext) {
                         updateHint(editor, provider, context);
                     }, { force: true });
                 }
+            } else if (e.affectsConfiguration('gcode.useMemoryCache')) {
+                // OFF に切り替えたら保持分を即座に捨てる (ON への切り替えは
+                // 次回ロードから保持が始まるので何もしない)。
+                // clearDictionaryCache は OFF のときだけ実際に消す。
+                clearDictionaryCache();
             } else if (e.affectsConfiguration('gcode.highlight')) {
                 if (vscode.window.activeTextEditor) {
                     updateDecorations(vscode.window.activeTextEditor, context);

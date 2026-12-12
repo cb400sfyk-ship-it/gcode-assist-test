@@ -144,7 +144,7 @@
           "type": "boolean",
           "default": false,
           "order": 2,
-          "description": "辞書データのメモリキャッシュを有効にして高速化します。"
+          "description": "辞書データを辞書ごとにメモリに保持し、切り替えて戻ってきたときの再読み込みを省きます。辞書ファイルの変更は自動で反映されます。無効時は切り替えのたびにキャッシュを捨ててメモリを節約します。"
         },
         "gcode.highlight.memorySavingMode": {
           "type": "boolean",
