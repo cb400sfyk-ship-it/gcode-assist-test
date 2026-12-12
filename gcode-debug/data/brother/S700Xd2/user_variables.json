@@ -1,0 +1,410 @@
+{
+ "meta": {
+  "controller": "brother",
+  "scope": "brother/S700Xd2",
+  "schemaVersion": 1,
+  "notes": "ローカル変数・コモン変数の定義データのみを持つ別辞書。本体（gcode-debug）のヘルプ・チェックとマクロエンジンの双方が使う。評価意味論（＜空＞の伝播・0化、未定義変数の扱いなど）は macro_rules.json 側に残し、ここには入れない。アドレス文字のように別の入力で代入され変数として呼び出されるものは文字ごとに個別表記し、それ以外は範囲定義＋個別エントリの二層とする（解決順序: 個別 → 範囲）。システム変数は対象外（vars.json / macro_rules.json の systemVariables が持つ）。"
+ },
+ "locals": {
+  "range": [
+   1,
+   33
+  ],
+  "count": 33,
+  "patterns": [
+   "^#([1-9]|[12][0-9]|3[0-3])$"
+  ],
+  "naming": "番号のみ（変数名は無い）",
+  "scope": "callLevel",
+  "maxCallLevel": 4,
+  "saveRestoreOnCall": true,
+  "persistence": "volatile",
+  "powerOffBehaviour": "初期化されて＜空＞になる",
+  "valueRange": "-(1.0×10^99)〜-(1.0×10^-99)、0、1.0×10^-99〜1.0×10^99",
+  "note": "マクロプログラムの呼出しレベルごとの変数。呼出しが行われると呼出側のローカル変数は保存され、呼出先用に新たな組が用意され、M99 が実行されると保存されていた組が復帰する。レベルは最大4（レベル0はメインプログラム）。M98/M198 の呼出しではレベルは変わらない。"
+ },
+ "commons": [
+  {
+   "id": "commonVolatile",
+   "range": [
+    100,
+    199
+   ],
+   "count": 100,
+   "patterns": [
+    "^#1[0-9][0-9]$"
+   ],
+   "naming": "番号のみ（変数名は無い）",
+   "scope": "global",
+   "persistence": "volatile",
+   "initialValue": "vacant",
+   "powerOffBehaviour": "初期化されて＜空＞になる",
+   "valueRange": "-(1.0×10^99)〜-(1.0×10^-99)、0、1.0×10^-99〜1.0×10^99",
+   "note": "異なるマクロプログラム間で共通に使用でき、どのプログラム・どのレベルからでも共通に読み書きできる。ユーザパラメータ（スイッチ1:システム）の＜対話/NC言語切換＞を切り換えた場合も初期化される。"
+  },
+  {
+   "id": "commonRetained",
+   "range": [
+    500,
+    999
+   ],
+   "count": 500,
+   "patterns": [
+    "^#[5-9][0-9][0-9]$"
+   ],
+   "naming": "番号のみ（変数名は無い）",
+   "scope": "global",
+   "persistence": "retained",
+   "powerOffBehaviour": "電源をオフしてもデータは保持される",
+   "digitLimits": {
+    "basis": "代入できる値の範囲と有効桁数は、最小設定単位のタイプによる",
+    "type1": {
+     "metric": {
+      "range": "±999999.999",
+      "integerDigits": 6,
+      "fractionDigits": 3
+     },
+     "inch": {
+      "range": "±99999.9999",
+      "integerDigits": 5,
+      "fractionDigits": 4
+     }
+    },
+    "type2": {
+     "metric": {
+      "range": "±999999.9999",
+      "integerDigits": 6,
+      "fractionDigits": 4
+     },
+     "inch": {
+      "range": "±99999.99999",
+      "integerDigits": 5,
+      "fractionDigits": 5
+     }
+    },
+    "rounding": "小数部の有効桁数より多い桁を持つ値を代入した場合は、四捨五入されて上記の桁数に丸められる",
+    "overflow": "変数の範囲を超えた値を代入しようとした場合はマクロ変数エラー（アラーム）になる"
+   },
+   "note": "異なるマクロプログラム間で共通に使用でき、どのプログラム・どのレベルからでも共通に読み書きできる。"
+  }
+ ],
+ "vacant": {
+  "token": "#0",
+  "assignable": false,
+  "note": "常に＜空＞の変数で、値を代入することはできない。＜空＞の評価意味論（演算での0化、比較での扱い、直接代入での伝播）は macro_rules.json の variables.vacant を正とする。"
+ },
+ "argumentAssignments": {
+  "note": "マクロ呼出しでアドレスに指定した値が、呼出先のローカル変数に代入される対応（定義データ）。方式1と方式2の切換えは使用アドレスによって自動で行われ、両方の指定方法が使われているときは後から指定された値が有効になる。無指定のアドレスに対応するローカル変数の値は＜空＞になる。引数を指定できるのは G65/G66 系と登録 G/M コードによる呼出しで、M98/M198 には引数は無い。方式の機構（自動切換・後勝ち等の実行規則）は macro_rules.json の calls.argumentSchemes が持つ。",
+  "spec1": {
+   "appliesTo": "単純呼び出し（G65）・モーダル呼び出し（G66）・Gコードによるマクロ呼出し",
+   "note": "G、O を除くすべてのアドレスで引数指定ができる",
+   "entries": [
+    {
+     "letter": "A",
+     "variable": 1
+    },
+    {
+     "letter": "B",
+     "variable": 2
+    },
+    {
+     "letter": "C",
+     "variable": 3
+    },
+    {
+     "letter": "D",
+     "variable": 7
+    },
+    {
+     "letter": "E",
+     "variable": 8
+    },
+    {
+     "letter": "F",
+     "variable": 9
+    },
+    {
+     "letter": "G",
+     "variable": null,
+     "note": "引数としての割当ては無い（表では「—」）"
+    },
+    {
+     "letter": "H",
+     "variable": 11
+    },
+    {
+     "letter": "I",
+     "variable": 4
+    },
+    {
+     "letter": "J",
+     "variable": 5
+    },
+    {
+     "letter": "K",
+     "variable": 6
+    },
+    {
+     "letter": "L",
+     "variable": 12,
+     "condition": "ユーザパラメータ＜マクロ呼び出し方式（アドレスL）＞が＜1:方式2＞のときのみ引数として #12 に代入される。＜0:方式1＞のときは繰返し回数として使われ、引数にはならない（6.5.5.1 備考1）"
+    },
+    {
+     "letter": "M",
+     "variable": 13
+    },
+    {
+     "letter": "N",
+     "variable": 14,
+     "condition": "ブロックの先頭以外に指定したときのみ引数として #14 に代入される。ブロック先頭に指定したときはシーケンス番号として扱われる（6.5.5.1 備考2）"
+    },
+    {
+     "letter": "O",
+     "variable": null,
+     "note": "引数としての割当ては無い（表では「—」）"
+    },
+    {
+     "letter": "P",
+     "variable": 16,
+     "note": "Pnnnn（nnnn はプログラム番号）を指令した場合はその数値が #16 に代入される。ファイル名文字列＜****＞を指令した場合は #16 は未登録定義となる。ただし＜O0123＞のように O から始まる数値4桁のファイル名文字列では、O を除いた数値が #16 に代入される（6.5.5.1 備考3）"
+    },
+    {
+     "letter": "Q",
+     "variable": 17
+    },
+    {
+     "letter": "R",
+     "variable": 18
+    },
+    {
+     "letter": "S",
+     "variable": 19
+    },
+    {
+     "letter": "T",
+     "variable": 20
+    },
+    {
+     "letter": "U",
+     "variable": 21
+    },
+    {
+     "letter": "V",
+     "variable": 22
+    },
+    {
+     "letter": "W",
+     "variable": 23
+    },
+    {
+     "letter": "X",
+     "variable": 24
+    },
+    {
+     "letter": "Y",
+     "variable": 25
+    },
+    {
+     "letter": "Z",
+     "variable": 26
+    }
+   ]
+  },
+  "spec2": {
+   "appliesTo": "単純呼び出し（G65）・モーダル呼び出し（G66）・Gコードによるマクロ呼出し（6.5.5.1 方式2）",
+   "note": "A、B、C の指定（各1回）と、I、J、K の繰返し指定（最大10回）で #4〜#33 を埋める",
+   "entries": [
+    {
+     "letter": "A",
+     "occurrence": 1,
+     "variable": 1
+    },
+    {
+     "letter": "B",
+     "occurrence": 1,
+     "variable": 2
+    },
+    {
+     "letter": "C",
+     "occurrence": 1,
+     "variable": 3
+    },
+    {
+     "letter": "I",
+     "occurrence": 1,
+     "variable": 4
+    },
+    {
+     "letter": "I",
+     "occurrence": 2,
+     "variable": 7
+    },
+    {
+     "letter": "I",
+     "occurrence": 3,
+     "variable": 10
+    },
+    {
+     "letter": "I",
+     "occurrence": 4,
+     "variable": 13
+    },
+    {
+     "letter": "I",
+     "occurrence": 5,
+     "variable": 16
+    },
+    {
+     "letter": "I",
+     "occurrence": 6,
+     "variable": 19
+    },
+    {
+     "letter": "I",
+     "occurrence": 7,
+     "variable": 22
+    },
+    {
+     "letter": "I",
+     "occurrence": 8,
+     "variable": 25
+    },
+    {
+     "letter": "I",
+     "occurrence": 9,
+     "variable": 28
+    },
+    {
+     "letter": "I",
+     "occurrence": 10,
+     "variable": 31
+    },
+    {
+     "letter": "J",
+     "occurrence": 1,
+     "variable": 5
+    },
+    {
+     "letter": "J",
+     "occurrence": 2,
+     "variable": 8
+    },
+    {
+     "letter": "J",
+     "occurrence": 3,
+     "variable": 11
+    },
+    {
+     "letter": "J",
+     "occurrence": 4,
+     "variable": 14
+    },
+    {
+     "letter": "J",
+     "occurrence": 5,
+     "variable": 17
+    },
+    {
+     "letter": "J",
+     "occurrence": 6,
+     "variable": 20
+    },
+    {
+     "letter": "J",
+     "occurrence": 7,
+     "variable": 23
+    },
+    {
+     "letter": "J",
+     "occurrence": 8,
+     "variable": 26
+    },
+    {
+     "letter": "J",
+     "occurrence": 9,
+     "variable": 29
+    },
+    {
+     "letter": "J",
+     "occurrence": 10,
+     "variable": 32
+    },
+    {
+     "letter": "K",
+     "occurrence": 1,
+     "variable": 6
+    },
+    {
+     "letter": "K",
+     "occurrence": 2,
+     "variable": 9
+    },
+    {
+     "letter": "K",
+     "occurrence": 3,
+     "variable": 12
+    },
+    {
+     "letter": "K",
+     "occurrence": 4,
+     "variable": 15
+    },
+    {
+     "letter": "K",
+     "occurrence": 5,
+     "variable": 18
+    },
+    {
+     "letter": "K",
+     "occurrence": 6,
+     "variable": 21
+    },
+    {
+     "letter": "K",
+     "occurrence": 7,
+     "variable": 24
+    },
+    {
+     "letter": "K",
+     "occurrence": 8,
+     "variable": 27
+    },
+    {
+     "letter": "K",
+     "occurrence": 9,
+     "variable": 30
+    },
+    {
+     "letter": "K",
+     "occurrence": 10,
+     "variable": 33
+    }
+   ]
+  },
+  "mCodeMacro": {
+   "appliesTo": "Mコードによるマクロ呼出し",
+   "note": "方式1は spec1 と同じ対応だが、G と M のみ下記のとおり異なる（L、N の条件も spec1 と同じ。6.5.5.3 備考2・備考4）。方式2は spec2 と同様。引数の値を整数で記述した場合、実際に格納される値はユーザパラメータ＜プログラム単位＞の設定の影響を受ける（6.5.5.3 備考5）",
+   "entries": [
+    {
+     "letter": "G",
+     "variables": [
+      28,
+      29,
+      30,
+      31,
+      32
+     ],
+     "assignment": "指定した順に格納",
+     "maxCount": 5,
+     "note": "引数は5個まで使用可能で、それを超えた場合はアラームとなる。同じ G コードグループの G コードを複数指定した場合は後に指定した G コードの値で上書きされ、引数の数は1個とみなす（6.5.5.3 備考1）"
+    },
+    {
+     "letter": "M",
+     "callingCodeVariable": 27,
+     "otherCodeVariable": 13,
+     "note": "呼出しに使用した M コード自体は #27 に、呼出しに使用した M コード以外の最後の M コードは #13 に格納される。ユーザパラメータ＜1ブロック複数Mコード指令＞が＜0:しない＞のときは呼出し以外の M コードを1つ、＜1:する＞のときは3つまで指定できる。アドレス M の指定回数を超えた場合、アラーム＜＜Mコードマクロ呼び出しアドレスエラー＞＞が発生する（6.5.5.3 備考3）"
+    }
+   ]
+  }
+ }
+}
