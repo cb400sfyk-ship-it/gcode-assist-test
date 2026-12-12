@@ -1,0 +1,164 @@
+{
+  "name": "gcode-fingerprint-engine",
+  "displayName": "gcode-fingerprint-engine",
+  "publisher": "ykid",
+  "description": "NCプログラムの自己学習・解析エンジン",
+  "version": "0.0.2",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionDependencies": [
+    "ykid.gcode-debug"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gcode-fingerprint-engine.exportFingerprints",
+        "title": "Export Fingerprint Data",
+        "category": "G-Code Fingerprint"
+      },
+      {
+        "command": "gcode-fingerprint-engine.importFingerprints",
+        "title": "Import Fingerprint Data",
+        "category": "G-Code Fingerprint"
+      },
+      {
+        "command": "gcode-fingerprint-engine.applyLanguage",
+        "title": "Apply Language",
+        "category": "G-Code Fingerprint"
+      },
+      {
+        "command": "gcode-fingerprint-engine.resetLanguageData",
+        "title": "Reset Language Data",
+        "category": "G-Code Fingerprint",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "gcode-fingerprint-engine.resetAllData",
+        "title": "Reset All Learning Data",
+        "category": "G-Code Fingerprint",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "gcode-fingerprint-engine.resetLanguageData",
+          "when": "view == gcodeDataManagement && viewItem == knownLanguage",
+          "group": "inline"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gcode-fingerprint-explorer",
+          "title": "Fingerprint",
+          "icon": "$(search-fuzzy)"
+        },
+        {
+          "id": "gcode-data-management",
+          "title": "Learning Data",
+          "icon": "$(database)"
+        }
+      ]
+    },
+    "views": {
+      "gcode-fingerprint-explorer": [
+        {
+          "id": "gcodeFingerprintResults",
+          "name": "推論結果 (適合率順)",
+          "icon": "$(search-fuzzy)",
+          "when": "config.gcode-fingerprint-engine.showSidebar"
+        }
+      ],
+      "gcode-data-management": [
+        {
+          "id": "gcodeDataManagement",
+          "name": "学習データ管理",
+          "icon": "$(database)",
+          "when": "config.gcode-fingerprint-engine.showDataManagementSidebar"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "G-Code Fingerprint Engine",
+      "properties": {
+        "gcode-fingerprint-engine.continuousLearning": {
+          "type": "boolean",
+          "default": false,
+          "description": "オンにすると、ドキュメントの編集時や保存時に常に新しい指紋がないかを監視し、学習し続けます。"
+        },
+        "gcode-fingerprint-engine.overrideCoreDetection": {
+          "type": "boolean",
+          "default": false,
+          "description": "チェックを入れると、拡張子による本体の自動判定よりも、AI推論エンジンによる指紋ベースの言語判定を優先（上書き）します。"
+        },
+        "gcode-fingerprint-engine.showSidebar": {
+          "type": "boolean",
+          "default": true,
+          "description": "チェックを入れると、アクティビティバーに「推論結果リスト」を表示します。"
+        },
+        "gcode-fingerprint-engine.showDataManagementSidebar": {
+          "type": "boolean",
+          "default": true,
+          "description": "チェックを入れると、アクティビティバーに「学習データ管理」を表示します。"
+        },
+        "gcode-fingerprint-engine.maxFingerprints": {
+          "type": "number",
+          "default": 0,
+          "description": "抽出する指紋の最大数。0を指定すると上限なし（ファイル全体をスキャン）になります。巨大なファイルで動作が重い場合は 100 などの数値を設定してください。"
+        },
+        "gcode-fingerprint-engine.suggestionTopN": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "description": "階層判別でフォルダを確定できなかったときに提案リストへ出す候補の最大数（default は常に別枠で含まれます）。"
+        },
+        "gcode-fingerprint-engine.scoreThresholds": {
+          "type": "object",
+          "default": {},
+          "description": "階層の深さごとの判定閾値とマージン。例: { \"2\": { \"threshold\": 0.25, \"margin\": 0.08 } }。未設定の深さは threshold 0.3 / margin 0.1 を使います（深さ1 = 制御盤）。"
+        },
+        "gcode-fingerprint-engine.exportData": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "現在の学習データをファイルに出力（バックアップ・共有）します。\n\n👉 [エクスポートを実行する](command:gcode-fingerprint-engine.exportFingerprints)"
+        },
+        "gcode-fingerprint-engine.importData": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "外部の学習データを取り込んで統合します。※重複する指紋データは上書きされます。\n\n👉 [インポートを実行する](command:gcode-fingerprint-engine.importFingerprints)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.107.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.19.19",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}

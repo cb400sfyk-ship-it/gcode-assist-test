@@ -1,0 +1,48 @@
+{
+ "categories": [
+  {
+   "id": "argument",
+   "note": "サブへの引数。lexical scoping が仕様で定義され、サブのローカルは呼出側から見えない。",
+   "patterns": [
+    "^#([1-9]|[12][0-9]|30)$"
+   ],
+   "persistence": "volatile",
+   "scope": "subprogram"
+  },
+  {
+   "id": "namedGlobal",
+   "note": "名前付きグローバル。先頭の _ が標識。未初期化のものを式で使うとエラーになる。",
+   "patterns": [
+    "^#<_[a-z][a-z0-9_]*>$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "id": "namedLocal",
+   "note": "名前付きローカル。未初期化のものを式で使うとエラーになる。",
+   "patterns": [
+    "^#<[a-z][a-z0-9_]*>$"
+   ],
+   "persistence": "volatile",
+   "scope": "subprogram"
+  },
+  {
+   "id": "userGlobal",
+   "note": "ユーザーグローバル（揮発）。帯域は #31〜#5000。パターンはその近似であり、#5000 自体を含む境界の厳密な表現は未確認。",
+   "patterns": [
+    "^#([3-9][0-9]|[1-9][0-9]{3})$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  }
+ ],
+ "meta": {
+  "controller": "LinuxCNC (RS274NGC)",
+  "notes": "ユーザ変数（番号付き変数・名前付き変数）の定義データのみを持つ別辞書。本体（gcode-debug）のヘルプ・チェックとマクロエンジンの双方が使う前提で、macro_rules の variables.categories と variables.note から定義データを移した（2026-12-07）。評価意味論は本ファイルには持たず、macro_rules 側が正。根拠は Web のメーカー公式文書のみで未検証（provenance: web-unverified）。バージョン差が実在する項目があるため、辞書として使う際は対象バージョンを固定して再検証が必要",
+  "provenance": "web-unverified",
+  "schemaVersion": 2,
+  "scope": "LinuxCNC/default"
+ },
+ "note": "変数は全て float。番号付き変数は未初期化でも式中で 0 として評価されるが、名前付き変数は未初期化を式で使うとエラーになる。"
+}

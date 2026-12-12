@@ -1,0 +1,473 @@
+{
+ "calls": {
+  "argumentSchemes": [
+   {
+    "id": "procParams",
+    "maxParameters": 127,
+    "note": "PROC 宣言で型付き名前付き仮引数を宣言する。既定は値渡し。仮引数に VAR を前置すると参照渡し（配列は参照渡し、可変長配列可）。引数の省略はカンマで位置を保持し、値は 0 または宣言デフォルトになる。VAR 引数と AXIS 引数は省略不可。引数が渡されたかは $P_SUBPAR[n] で判定できる。VAR 引数は EXTERNAL 経由では渡せない。",
+    "passing": "byValue",
+    "referenceMarker": "VAR",
+    "type": "typedDeclaration"
+   }
+  ],
+  "commands": [
+   {
+    "argumentScheme": "procParams",
+    "kind": "subprogram",
+    "localNesting": true,
+    "name": "EXTCALL",
+    "note": "外部メモリからの呼び出し。媒体は世代で異なる。",
+    "target": "external"
+   },
+   {
+    "argumentScheme": "procParams",
+    "kind": "modal",
+    "localNesting": true,
+    "name": "MCALL",
+    "note": "モーダル呼び出し。",
+    "target": "program"
+   },
+   {
+    "argumentScheme": "procParams",
+    "kind": "subprogram",
+    "localNesting": true,
+    "name": "PROC",
+    "note": "プログラム1行目で PROC 名前(引数) [SAVE][SBLOF][DISPLOF] と定義する。呼び出し側で事前に EXTERNAL 宣言が必要な場合がある（版により綴りが揺れる）。",
+    "target": "program"
+   }
+  ],
+  "returnCommands": [
+   {
+    "kind": "return",
+    "name": "M17"
+   },
+   {
+    "kind": "return",
+    "name": "RET"
+   }
+  ],
+  "endCommands": [
+   {
+    "kind": "end",
+    "name": "M02"
+   },
+   {
+    "kind": "end",
+    "name": "M30"
+   }
+  ]
+ },
+ "controlFlow": {
+  "case": {
+   "form": "CASE ... OF ... DEFAULT ...",
+   "note": "CASE…OF…DEFAULT 形式。"
+  },
+  "goto": {
+   "commands": [
+    "GOTOF",
+    "GOTOB",
+    "GOTO",
+    "GOTOC",
+    "GOTOS"
+   ],
+   "note": "STRING 変数による間接ジャンプが可能。",
+   "targetForms": [
+    "label",
+    "blockNumber",
+    "stringVariable"
+   ]
+  },
+  "if": {
+   "forms": [
+    "ifElseEndif"
+   ],
+   "note": "構造化 IF/ELSE/ENDIF。"
+  },
+  "label": {
+   "forms": [
+    "namedColon",
+    "blockNumber"
+   ],
+   "namedLabel": {
+    "form": "名前:",
+    "maxLength": 32,
+    "minLength": 2
+   },
+   "prefix": "N"
+  },
+  "loops": [
+   {
+    "form": "FOR ... ENDFOR",
+    "name": "FOR",
+    "note": "増分は +1 固定。"
+   },
+   {
+    "form": "LOOP ... ENDLOOP",
+    "name": "LOOP"
+   },
+   {
+    "form": "REPEAT ... UNTIL",
+    "name": "REPEAT"
+   },
+   {
+    "form": "WHILE ... ENDWHILE",
+    "name": "WHILE"
+   }
+  ],
+  "maxNestingPerLevel": 16,
+  "structured": [
+   "caseOf"
+  ]
+ },
+ "expressions": {
+  "arithmetic": {
+   "trigUnit": "degree"
+  },
+  "assignment": {
+   "inExpression": false,
+   "note": "代入は = のみ。# 変数は存在しない。",
+   "operator": "=",
+   "statementForm": true
+  },
+  "brackets": {
+   "comment": [
+    ";",
+    ""
+   ],
+   "expression": [
+    "(",
+    ")"
+   ]
+  },
+  "functions": [
+   {
+    "arity": 1,
+    "kind": "abs",
+    "name": "ABS"
+   },
+   {
+    "arity": 1,
+    "kind": "inverseTrigDeg",
+    "name": "ACOS"
+   },
+   {
+    "arity": 1,
+    "kind": "inverseTrigDeg",
+    "name": "ASIN"
+   },
+   {
+    "arity": 2,
+    "kind": "atan2",
+    "name": "ATAN2",
+    "note": "値域 -180°<θ<+180°。"
+   },
+   {
+    "arity": 3,
+    "kind": "bound",
+    "name": "BOUND"
+   },
+   {
+    "arity": 1,
+    "kind": "trigDeg",
+    "name": "COS"
+   },
+   {
+    "arity": 1,
+    "kind": "exp",
+    "name": "EXP"
+   },
+   {
+    "arity": 1,
+    "kind": "ln",
+    "name": "LN"
+   },
+   {
+    "arity": 2,
+    "kind": "max",
+    "name": "MAXVAL"
+   },
+   {
+    "arity": 2,
+    "kind": "min",
+    "name": "MINVAL"
+   },
+   {
+    "arity": 1,
+    "kind": "square",
+    "name": "POT",
+    "note": "2乗専用（一般の累乗ではない）。"
+   },
+   {
+    "arity": 1,
+    "kind": "roundHalf",
+    "name": "ROUND"
+   },
+   {
+    "arity": 1,
+    "kind": "ceil",
+    "name": "ROUNDUP",
+    "note": "使用例の確認のみ。"
+   },
+   {
+    "arity": 1,
+    "kind": "trigDeg",
+    "name": "SIN"
+   },
+   {
+    "arity": 1,
+    "kind": "sqrt",
+    "name": "SQRT"
+   },
+   {
+    "arity": 1,
+    "kind": "trigDeg",
+    "name": "TAN"
+   },
+   {
+    "arity": 1,
+    "kind": "truncZero",
+    "name": "TRUNC"
+   }
+  ],
+  "operatorSpacing": "free",
+  "operators": [
+   {
+    "kind": "multiply",
+    "notation": "symbol",
+    "symbol": "*",
+    "precedence": 5
+   },
+   {
+    "kind": "add",
+    "notation": "symbol",
+    "symbol": "+",
+    "precedence": 4
+   },
+   {
+    "kind": "subtract",
+    "notation": "symbol",
+    "symbol": "-",
+    "precedence": 4
+   },
+   {
+    "kind": "divide",
+    "notation": "symbol",
+    "symbol": "/",
+    "precedence": 5
+   },
+   {
+    "kind": "frameCompose",
+    "notation": "symbol",
+    "note": "FRAME 型の合成演算子。",
+    "symbol": ":",
+    "precedence": 4
+   },
+   {
+    "kind": "lt",
+    "notation": "symbol",
+    "resultType": "bool",
+    "symbol": "<",
+    "precedence": 3
+   },
+   {
+    "kind": "stringConcat",
+    "notation": "symbol",
+    "symbol": "<<",
+    "precedence": 4
+   },
+   {
+    "kind": "le",
+    "notation": "symbol",
+    "resultType": "bool",
+    "symbol": "<=",
+    "precedence": 3
+   },
+   {
+    "kind": "ne",
+    "notation": "symbol",
+    "resultType": "bool",
+    "symbol": "<>",
+    "precedence": 3
+   },
+   {
+    "kind": "eq",
+    "notation": "symbol",
+    "resultType": "bool",
+    "symbol": "==",
+    "precedence": 3
+   },
+   {
+    "kind": "gt",
+    "notation": "symbol",
+    "resultType": "bool",
+    "symbol": ">",
+    "precedence": 3
+   },
+   {
+    "kind": "ge",
+    "notation": "symbol",
+    "resultType": "bool",
+    "symbol": ">=",
+    "precedence": 3
+   },
+   {
+    "kind": "logicAnd",
+    "notation": "word",
+    "resultType": "bool",
+    "symbol": "AND",
+    "precedence": 2
+   },
+   {
+    "kind": "bitAnd",
+    "notation": "word",
+    "symbol": "B_AND",
+    "precedence": 2
+   },
+   {
+    "kind": "bitNot",
+    "notation": "word",
+    "symbol": "B_NOT",
+    "precedence": 4
+   },
+   {
+    "kind": "bitOr",
+    "notation": "word",
+    "symbol": "B_OR",
+    "precedence": 1
+   },
+   {
+    "kind": "bitXor",
+    "notation": "word",
+    "symbol": "B_XOR",
+    "precedence": 1
+   },
+   {
+    "kind": "div",
+    "notation": "word",
+    "note": "REAL に対しても使用可。",
+    "symbol": "DIV",
+    "precedence": 5
+   },
+   {
+    "kind": "mod",
+    "notation": "word",
+    "note": "REAL に対しても使用可。",
+    "symbol": "MOD",
+    "precedence": 5
+   },
+   {
+    "kind": "logicNot",
+    "notation": "word",
+    "resultType": "bool",
+    "symbol": "NOT",
+    "precedence": 4
+   },
+   {
+    "kind": "logicOr",
+    "notation": "word",
+    "resultType": "bool",
+    "symbol": "OR",
+    "precedence": 1
+   },
+   {
+    "kind": "logicXor",
+    "notation": "word",
+    "resultType": "bool",
+    "symbol": "XOR",
+    "precedence": 1
+   }
+  ],
+  "precedence": {
+   "levels": 10,
+   "note": "優先順位は10段で規定される。段位の個別対応は未整備（未確認）。"
+  },
+  "stringFunctions": [
+   {
+    "kind": "stringIndex",
+    "name": "INDEX"
+   },
+   {
+    "kind": "stringFormat",
+    "name": "SPRINT"
+   },
+   {
+    "kind": "stringLength",
+    "name": "STRLEN"
+   },
+   {
+    "kind": "stringSubstring",
+    "name": "SUBSTR"
+   }
+  ]
+ },
+ "meta": {
+  "controller": "Siemens SINUMERIK",
+  "notes": "言語仕様はテクノロジ非依存（旋盤/マシニングで文法差は見つからなかった）。SINUMERIK ONE の Flexible NC プログラミングが 840D sl と同一かは未確認。旧世代（840D powerline）との差分は未調査。一部は本文未取得で、存在と章構成のみの確認に留まる。 【独立辞書・段階1】2026-12-11 独立辞書化に伴い、旧階層解決(祖先フォールバック/差分合成) の実効内容をこのフォルダへ展開した。祖先フォルダへの依存は無い。 【前端】前端差し替え対象。型付き言語型の文法（DEF による型宣言、名前付き変数、== 等の記号比較、PROC/VAR 参照渡し）であり、FANUC 系の # 変数＋ワード演算子前提の前端では吸収できない。本ファイルは FANUC 系スキーマに無理に寄せず、分かる範囲で節を埋めたもの。Siemens モードと ISO ダイヤレクト（FANUC 風）モードは別系統であり、本ファイルは Siemens モードのみを対象とする（混同しないこと）。",
+  "provenance": "web-unverified",
+  "schemaVersion": 2,
+  "scope": "Siemens/default"
+ },
+ "programs": {
+  "identification": "name",
+  "note": "手続きは名前で識別する。解決規則の詳細は前端実装時に確定する。"
+ },
+ "variables": {
+  "categories": {
+   "note": "ユーザ変数のカテゴリ定義データは user_variables.json へ移行した（2026-12-07）。本ファイルでは二重持ちをやめ、user_variables.json を正とする",
+   "reference": "user_variables.json"
+  },
+  "systemVariables": {
+   "entries": [
+    {
+     "access": "readOnly",
+     "indexForm": "axis",
+     "name": "$AA_IM",
+     "note": "$AA_IM[軸名] 形式。現在値系。",
+     "source": "position",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "indexForm": "axis",
+     "name": "$AA_IW",
+     "note": "$AA_IW[軸名] 形式。",
+     "source": "position",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "$P_ACTFRAME",
+     "source": "workOffset",
+     "type": "frame"
+    },
+    {
+     "access": "readOnly",
+     "name": "$P_TOOLNO",
+     "source": "tool",
+     "type": "number"
+    },
+    {
+     "access": "readWrite",
+     "indexForm": "single",
+     "name": "$P_UIFR",
+     "note": "$P_UIFR[n] 形式。FRAME 型。",
+     "source": "workOffset",
+     "type": "frame"
+    }
+   ],
+   "patterns": [
+    {
+     "note": "$ 接頭辞体系自体が仕様。第1文字=種別（$M 機械データ / $S 設定データ / $T 工具 / $P プログラム値 / $A メインラン現在値 / $V サーボ）、$ の個数=同期方式（単 $=前処理同期、$$=メインラン同期）、第2文字=範囲（N=NCK / C=チャンネル / A=軸。$TC_ の C は工具ホルダの例外）。個別変数の R/W 属性と保護レベルは世代別 List Manual の定義であり、本ファイルでは未整備。",
+     "pattern": "^\\$[MSTAV][NCA].*$"
+    },
+    {
+     "note": "$$ 形式はメインラン同期変数。",
+     "pattern": "^\\$\\$[MSTAV][NCA].*$"
+    }
+   ]
+  },
+  "vacant": {
+   "note": "型付き言語のため vacant（空）の概念はない。未確認として残す: ゼロ値と未初期化の区別の扱いは調査範囲では確認していない。"
+  }
+ }
+}

@@ -1,0 +1,118 @@
+{
+    "%": {
+        "title": "剰余",
+        "desc": "FORMULA 形式の剰余演算子（出典: Web情報・未検証）"
+    },
+    "ABS": {
+        "title": "絶対値",
+        "desc": "FORMULA 形式の絶対値（出典: Web情報・未検証）"
+    },
+    "ACOS": {
+        "title": "逆余弦",
+        "desc": "FORMULA 形式の逆余弦関数（出典: Web情報・未検証）"
+    },
+    "ASIN": {
+        "title": "逆正弦",
+        "desc": "FORMULA 形式の逆正弦関数（出典: Web情報・未検証）"
+    },
+    "ATAN": {
+        "title": "逆正接",
+        "desc": "FORMULA 形式の逆正接関数（出典: Web情報・未検証）"
+    },
+    "EXP": {
+        "title": "指数関数",
+        "desc": "FORMULA 形式の指数関数（出典: Web情報・未検証）"
+    },
+    "FN0": {
+        "title": "代入",
+        "desc": "値の代入"
+    },
+    "FN1": {
+        "title": "加算",
+        "desc": "足し算"
+    },
+    "FN2": {
+        "title": "減算",
+        "desc": "引き算"
+    },
+    "FN3": {
+        "title": "乗算",
+        "desc": "掛け算"
+    },
+    "FN4": {
+        "title": "除算",
+        "desc": "割り算"
+    },
+    "FN5": {
+        "title": "平方根（FN 5）",
+        "desc": "FN番号=演算子の前置指定形式。FN 5: 平方根（出典: Web情報・未検証）"
+    },
+    "FN6": {
+        "title": "正弦（FN 6）",
+        "desc": "FN形式の正弦関数（度単位）（出典: Web情報・未検証）"
+    },
+    "FN7": {
+        "title": "余弦（FN 7）",
+        "desc": "FN形式の余弦関数（度単位）（出典: Web情報・未検証）"
+    },
+    "FN8": {
+        "title": "長さ（FN 8）",
+        "desc": "FN形式。√(a²+b²) を求める（2項）（出典: Web情報・未検証）"
+    },
+    "FN13": {
+        "title": "角度（FN 13）",
+        "desc": "FN形式。arctan により角度を求める。値域 0〜360°（出典: Web情報・未検証）"
+    },
+    "FN23": {
+        "title": "3点円（FN 23）",
+        "desc": "FN形式。3点から円を計算し、結果は連続した Q 番号に入る（出典: Web情報・未検証）"
+    },
+    "FN24": {
+        "title": "4点円（FN 24）",
+        "desc": "FN形式。4点から円を計算し、結果は連続した Q 番号に入る（出典: Web情報・未検証）"
+    },
+    "FRAC": {
+        "title": "小数部",
+        "desc": "FORMULA 形式の小数部（出典: Web情報・未検証）"
+    },
+    "INT": {
+        "title": "整数部",
+        "desc": "FORMULA 形式。切り捨てであり丸めではない（出典: Web情報・未検証）"
+    },
+    "LN": {
+        "title": "自然対数",
+        "desc": "FORMULA 形式の自然対数（出典: Web情報・未検証）"
+    },
+    "LOG": {
+        "title": "常用対数",
+        "desc": "FORMULA 形式の常用対数（出典: Web情報・未検証）"
+    },
+    "NEG": {
+        "title": "符号反転",
+        "desc": "FORMULA 形式の符号反転（出典: Web情報・未検証）"
+    },
+    "PI": {
+        "title": "円周率",
+        "desc": "FORMULA 形式の定数 π（出典: Web情報・未検証）"
+    },
+    "SGN": {
+        "title": "符号",
+        "desc": "FORMULA 形式の符号関数（出典: Web情報・未検証）"
+    },
+    "SQ": {
+        "title": "2乗",
+        "desc": "FORMULA 形式の2乗（出典: Web情報・未検証）"
+    },
+    "SQRT": {
+        "title": "平方根",
+        "desc": "FORMULA 形式の平方根（出典: Web情報・未検証）"
+    },
+    "TAN": {
+        "title": "正接",
+        "desc": "FORMULA 形式のみに存在する（FN 形式には単独の TAN は無い）（出典: Web情報・未検証）"
+    },
+    "^": {
+        "title": "累乗",
+        "desc": "FORMULA 形式の累乗演算子。右結合（出典: Web情報・未検証）"
+    }
+}

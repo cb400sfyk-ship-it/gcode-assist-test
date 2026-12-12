@@ -1,0 +1,475 @@
+{
+ "calls": {
+  "argumentSchemes": [
+   {
+    "id": "none",
+    "note": "引数リストによる引数渡しの機構は存在しない。受け渡しは Q パラメータ共有（Q は PGM CALL に対してグローバルであり、被呼側の変更が呼出側に影響する）。隔離には QL を使う。Q0〜Q99 はサイクル内ではローカル扱いという二重性がある。新世代のみ FN 37 EXPORT でローカル Q/QS を呼出側へ返却できる（旧世代には無い）。",
+    "type": "none"
+   }
+  ],
+  "commands": [
+   {
+    "argumentScheme": "none",
+    "kind": "subprogram",
+    "localNesting": true,
+    "maxRepeat": 65534,
+    "name": "CALL LBL",
+    "note": "CALL LBL n REPn で区間繰返し（実行回数は指定値+1）。",
+    "repeat": true,
+    "target": "section"
+   },
+   {
+    "argumentScheme": "none",
+    "kind": "subprogram",
+    "localNesting": true,
+    "name": "CALL PGM",
+    "note": "別プログラムを名前で呼ぶ。被呼側プログラムに M2/M30 を含んではならない。",
+    "target": "program"
+   },
+   {
+    "argumentScheme": "none",
+    "kind": "subprogram",
+    "localNesting": true,
+    "name": "CALL SELECTED PGM",
+    "note": "SEL PGM で選択したプログラムを呼ぶ。",
+    "target": "program"
+   }
+  ],
+  "returnCommands": [
+   {
+    "kind": "return",
+    "name": "LBL 0",
+    "note": "LBL 0 がサブプログラムの終端。"
+   }
+  ],
+  "endCommands": [
+   {
+    "kind": "end",
+    "name": "M02"
+   },
+   {
+    "kind": "end",
+    "name": "M30"
+   }
+  ]
+ },
+ "controlFlow": {
+  "goto": {
+   "commands": [
+    "FN 9",
+    "FN 10",
+    "FN 11",
+    "FN 12"
+   ],
+   "note": "条件ジャンプは FN 9〜12 のみ。FN 9=等しい場合、FN 10=等しくない場合、FN 11=大きい場合、FN 12=小さい場合に GOTO LBL する。GE/LE に相当する形式は表に無い。新世代では FN 9 に IS UNDEFINED / IS DEFINED の形式が追加された。",
+   "targetForms": [
+    "label"
+   ]
+  },
+  "if": {
+   "forms": [
+    "fnJump"
+   ],
+   "note": "構造化 IF 文はなく、条件付きジャンプ（FN 9〜12）で構成する。"
+  },
+  "label": {
+   "forms": [
+    "lblSection"
+   ],
+   "note": "LBL 区間でプログラムを区切る。LBL 0 はサブプログラム終端。"
+  },
+  "while": {
+   "note": "構造化ループ構文は両世代の Klartext に存在しない。ループはカウンタ用 Q パラメータ＋後方への条件ジャンプで構成する。"
+  }
+ },
+ "expressions": {
+  "assignment": {
+   "form": "FN 0",
+   "note": "代入は FN 0（FN 0: Q5 = +60）。各項には明示的な符号を付ける。",
+   "statementForm": true
+  },
+  "brackets": {
+   "expression": [
+    "(",
+    ")"
+   ],
+   "note": "# 記法は存在しない。式括弧は () のみ。"
+  },
+  "fnOperations": [
+   {
+    "fn": 0,
+    "kind": "assign",
+    "symbol": "FN 0"
+   },
+   {
+    "fn": 1,
+    "kind": "add",
+    "symbol": "FN 1"
+   },
+   {
+    "fn": 2,
+    "kind": "subtract",
+    "symbol": "FN 2"
+   },
+   {
+    "fn": 3,
+    "kind": "multiply",
+    "symbol": "FN 3"
+   },
+   {
+    "fn": 4,
+    "kind": "divide",
+    "symbol": "FN 4",
+    "word": "DIV"
+   },
+   {
+    "fn": 5,
+    "kind": "sqrt",
+    "symbol": "FN 5"
+   }
+  ],
+  "formula": {
+   "evaluationOrder": "officiallySpecified",
+   "form": "direct",
+   "note": "FORMULA 直接入力（例: Q12 = Q1 * (Q2 + Q3)）が FN 形式と併存する。評価順序は規定され、^ は右結合。",
+   "powerAssociativity": "right"
+  },
+  "functions": [
+   {
+    "arity": 2,
+    "form": "formula",
+    "kind": "mod",
+    "name": "%"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "abs",
+    "name": "ABS"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "inverseTrigDeg",
+    "name": "ACOS"
+   },
+   {
+    "arity": 2,
+    "form": "fn",
+    "kind": "angleDeg",
+    "name": "ANG",
+    "note": "arctan。値域 0〜360°。",
+    "number": 13
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "inverseTrigDeg",
+    "name": "ASIN"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "inverseTrigDeg",
+    "name": "ATAN"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "trigDeg",
+    "name": "COS"
+   },
+   {
+    "arity": 1,
+    "form": "fn",
+    "kind": "trigDeg",
+    "name": "COS",
+    "number": 7
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "exp",
+    "name": "EXP"
+   },
+   {
+    "arity": 2,
+    "form": "fn",
+    "kind": "circle3Point",
+    "name": "FN 23",
+    "note": "3点円計算。結果は連続した Q 番号に入る。"
+   },
+   {
+    "arity": 2,
+    "form": "fn",
+    "kind": "circle4Point",
+    "name": "FN 24",
+    "note": "4点円計算。結果は連続した Q 番号に入る。"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "fraction",
+    "name": "FRAC"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "truncZero",
+    "name": "INT",
+    "note": "切り捨てであり丸めではない。"
+   },
+   {
+    "arity": 2,
+    "form": "fn",
+    "kind": "length",
+    "name": "LEN",
+    "note": "√(a²+b²)。",
+    "number": 8
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "ln",
+    "name": "LN"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "log10",
+    "name": "LOG"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "negate",
+    "name": "NEG"
+   },
+   {
+    "arity": 0,
+    "form": "formula",
+    "kind": "constantPi",
+    "name": "PI"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "sign",
+    "name": "SGN"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "trigDeg",
+    "name": "SIN"
+   },
+   {
+    "arity": 1,
+    "form": "fn",
+    "kind": "trigDeg",
+    "name": "SIN",
+    "number": 6
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "square",
+    "name": "SQ"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "sqrt",
+    "name": "SQRT"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "trigDeg",
+    "name": "TAN",
+    "note": "FN 形式には単独の TAN は無い（FORMULA のみに存在）。"
+   },
+   {
+    "arity": 2,
+    "form": "formula",
+    "kind": "power",
+    "name": "^",
+    "note": "右結合。"
+   }
+  ],
+  "note": "四捨五入に相当する専用関数は関数一覧に無い。",
+  "operators": [
+   {
+    "kind": "add",
+    "notation": "symbol",
+    "precedence": 4,
+    "symbol": "+"
+   },
+   {
+    "kind": "subtract",
+    "notation": "symbol",
+    "precedence": 4,
+    "symbol": "-"
+   },
+   {
+    "kind": "multiply",
+    "notation": "symbol",
+    "precedence": 5,
+    "symbol": "*"
+   },
+   {
+    "kind": "divide",
+    "notation": "symbol",
+    "precedence": 5,
+    "symbol": "/"
+   },
+   {
+    "kind": "power",
+    "notation": "symbol",
+    "precedence": 6,
+    "symbol": "^"
+   },
+   {
+    "kind": "mod",
+    "notation": "symbol",
+    "precedence": 5,
+    "symbol": "%"
+   }
+  ],
+  "surfaceForms": [
+   "fnPrefix",
+   "formula"
+  ],
+  "termsPerOperation": {
+   "max": 2,
+   "note": "FN 形式では1ブロック=1演算、右辺は最大2項で各項に明示符号が付く。"
+  }
+ },
+ "io": {
+  "commands": [
+   {
+    "kind": "print",
+    "name": "FN 16",
+    "note": "F-PRINT。"
+   },
+   {
+    "kind": "plcPass",
+    "name": "FN 19",
+    "note": "PLC へ最大2値を渡す。"
+   },
+   {
+    "kind": "tableOpen",
+    "name": "FN 26",
+    "note": "TABOPEN。"
+   },
+   {
+    "kind": "tableWrite",
+    "name": "FN 27",
+    "note": "TABWRITE。"
+   },
+   {
+    "kind": "tableRead",
+    "name": "FN 28",
+    "note": "TABREAD。"
+   },
+   {
+    "kind": "plcPass",
+    "name": "FN 29",
+    "note": "PLC へ最大8値を渡す。新世代の追加。"
+   },
+   {
+    "kind": "send",
+    "name": "FN 38",
+    "note": "SEND。新世代で追加。旧世代には無い。"
+   }
+  ],
+  "note": "FN 15 PRINT と FN 25 PRESET は旧世代のみに存在する。"
+ },
+ "meta": {
+  "controller": "Heidenhain Klartext",
+  "notes": "帯域の所有者区分には世代差がある: QR の細分（QR0〜99 ユーザー / 100〜199 Heidenhain / 200〜499 メーカー）は新世代のみ。Q1400番台は旧世代では OEM サイクル領域で自由使用は Q1600 から、新世代では Q1400 から自由。世代を固定せず両論を併記する。FN 17 SYSWRITE は両世代の一覧に存在しないため記載しない。QS の最大長表記は世代/文書により 254/255/256 と揺れる（未確認）。名前付きパラメータは最新世代の章題として存在するが詳細未確認。 【独立辞書・段階1】2026-12-11 独立辞書化に伴い、旧階層解決(祖先フォールバック/差分合成) の実効内容をこのフォルダへ展開した。祖先フォルダへの依存は無い。 【前端】前端差し替え対象。「FN番号＝演算子」の前置指定体系（1ブロック=1演算）であり、FANUC 系の中置式前提の前端では吸収できない。本ファイルは分かる範囲で節を埋めたもの。調査対象世代: iTNC 530 世代（A）と TNC 640 世代（B）。TNC7 は目次レベルのみ、TNC 620 の詳細は未確認。",
+  "provenance": "web-unverified",
+  "schemaVersion": 2,
+  "scope": "HEIDENHAIN/default"
+ },
+ "programs": {
+  "identification": "name",
+  "note": "CALL PGM はプログラム名で識別する。"
+ },
+ "variables": {
+  "categories": {
+   "note": "ユーザ変数のカテゴリ定義データは user_variables.json へ移行した（2026-12-07）。本ファイルでは二重持ちをやめ、user_variables.json を正とする",
+   "reference": "user_variables.json"
+  },
+  "systemVariables": {
+   "entries": [
+    {
+     "access": "readOnly",
+     "name": "Q108",
+     "note": "現在の工具半径。",
+     "source": "tool",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "Q109",
+     "note": "工具軸。",
+     "source": "tool",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "Q110",
+     "note": "主軸状態。",
+     "source": "spindle",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "Q113",
+     "note": "メインプログラムの単位。",
+     "source": "program",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "Q115",
+     "note": "プローブ結果群 Q115〜Q119 の代表。",
+     "source": "probe",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "Q116",
+     "source": "probe",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "Q117",
+     "source": "probe",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "Q118",
+     "source": "probe",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "Q119",
+     "source": "probe",
+     "type": "number"
+    }
+   ],
+   "note": "システム値へのアクセスは (a) 予約済み Q100〜Q199 への割当と、(b) FN 18 SYSREAD の ID/NR/IDX 体系の2経路がある。FN 18 の値は単位設定によらず常にメートル系。ID 表は世代ごとに拡張されるため世代間の流用は不可（本ファイルでは ID 表自体は未整備）。FN 20 WAIT FOR SYNC は先読み同期の接頭命令。",
+   "patterns": []
+  },
+  "vacant": {
+   "note": "Undefined 状態が存在する（FN 0: Q5 SET UNDEFINED で設定）。新世代では FN 9 に IS UNDEFINED / IS DEFINED の判定形式が追加された。",
+   "state": "undefined",
+   "token": "UNDEFINED"
+  }
+ }
+}

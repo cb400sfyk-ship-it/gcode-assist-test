@@ -1,0 +1,508 @@
+{
+ "calls": {
+  "argumentSchemes": [
+   {
+    "id": "table1",
+    "table": {
+     "A": 1,
+     "B": 2,
+     "C": 3,
+     "D": 7,
+     "E": 8,
+     "F": 9,
+     "H": 11,
+     "I": 4,
+     "J": 5,
+     "K": 6,
+     "M": 13,
+     "Q": 17,
+     "R": 18,
+     "S": 19,
+     "T": 20,
+     "U": 21,
+     "V": 22,
+     "W": 23,
+     "X": 24,
+     "Y": 25,
+     "Z": 26
+    },
+    "type": "fixedTable"
+   },
+   {
+    "id": "table2",
+    "letters": [
+     "I",
+     "J",
+     "K"
+    ],
+    "note": "TABLE 2 は全33変数をカバーする。TABLE 1 で直接対応が無いのは #10/#12/#14〜16/#27〜33。",
+    "type": "ijkRepeat",
+    "variableRange": [
+     4,
+     33
+    ]
+   }
+  ],
+  "commands": [
+   {
+    "kind": "simple",
+    "maxNesting": 9,
+    "name": "G65"
+   },
+   {
+    "condition": "discreteInput",
+    "kind": "branch",
+    "name": "M96",
+    "note": "ディスクリート入力による条件分岐。",
+    "target": "sameProgram"
+   },
+   {
+    "kind": "subprogram",
+    "localNesting": false,
+    "name": "M97",
+    "note": "P は同一プログラム内の N 番号。Haas 独自。",
+    "target": "sameProgram"
+   },
+   {
+    "kind": "subprogram",
+    "localNesting": false,
+    "name": "M98",
+    "note": "外部サブプログラム。"
+   }
+  ],
+  "concatNotation": "forbidden",
+  "endCommands": [
+   {
+    "kind": "end",
+    "name": "M02"
+   },
+   {
+    "kind": "end",
+    "name": "M30"
+   }
+  ],
+  "modalCall": {
+   "note": "G66/G67 モーダル呼び出しは Classic 世代には存在せず、NGC で実装された（正確な導入バージョンは未確認）。",
+   "presentIn": "NGC"
+  },
+  "note": "ローカル変数は M97/M98 を跨いでネストしない。使用不可のアドレス文字は G/L/N/O/P。小数点なしの値は最小設定単位で解釈される（A1 → .0001）。G コード別名（9010〜9019）は変数を渡せるが、M コード別名（9000〜9009）は変数を渡せない（#4101〜#4126 を使う）。",
+  "programAddress": "P",
+  "repeatAddress": "L",
+  "returnCommands": [
+   {
+    "kind": "return",
+    "name": "M99",
+    "note": "M99 Pnnn は復帰せず分岐する。条件付き M99 も Haas 独自。",
+    "target": "sameProgram"
+   }
+  ]
+ },
+ "controlFlow": {
+  "goto": {
+   "forms": [
+    "GOTO nnn",
+    "M99 Pnnn"
+   ],
+   "note": "計算分岐 GOTO#n / GOTO[式] が可能（結果は丸められる）。",
+   "roundTarget": true,
+   "targetForms": [
+    "number",
+    "variable",
+    "expression"
+   ]
+  },
+  "if": {
+   "forms": [
+    "ifGoto",
+    "ifThen"
+   ],
+   "note": "IF[条件]GOTO n と IF[条件]THEN 文。THEN と GOTO の併用は不可。条件内の比較演算子は省略可。",
+   "thenGotoCombined": false
+  },
+  "label": {
+   "forms": [
+    "numericSequence"
+   ],
+   "prefix": "N",
+   "searchOrder": "現在位置→プログラム末尾→先頭"
+  },
+  "while": {
+   "form": "WHILE[cond] DO n ... END n",
+   "idRange": [
+    1,
+    3
+   ],
+   "maxNesting": 3
+  }
+ },
+ "expressions": {
+  "arithmetic": {
+   "note": "二進浮動小数の末尾誤差により EQ が誤判定し得るため、 ROUND の挿入が推奨されている。",
+   "trigUnit": "degree"
+  },
+  "assignment": {
+   "addressSubstitution": true,
+   "form": "<expression> = <expression>",
+   "inExpression": false,
+   "note": "アドレス置換が可能（X[#105+COS[#101]]、G#7）。",
+   "statementForm": true
+  },
+  "brackets": {
+   "comment": [
+    "(",
+    ")"
+   ],
+   "expression": [
+    "[",
+    "]"
+   ]
+  },
+  "functions": [
+   {
+    "arity": 1,
+    "generation": "Classic",
+    "kind": "abs",
+    "name": "ABS"
+   },
+   {
+    "arity": 1,
+    "generation": "Classic",
+    "kind": "inverseTrigDeg",
+    "name": "ACOS"
+   },
+   {
+    "arity": 1,
+    "generation": "Classic",
+    "kind": "inverseTrigDeg",
+    "name": "ASIN"
+   },
+   {
+    "arity": "twoForm",
+    "generation": "Classic",
+    "kind": "atanTwoForm",
+    "name": "ATAN",
+    "note": "FANUC と同じ ATAN[#j]/[#k] の2辺形式。"
+   },
+   {
+    "arity": 1,
+    "generation": "Classic",
+    "kind": "trigDeg",
+    "name": "COS"
+   },
+   {
+    "arity": 1,
+    "generation": "Classic",
+    "kind": "truncZero",
+    "name": "FIX",
+    "note": "切り捨て。"
+   },
+   {
+    "arity": 1,
+    "generation": "Classic",
+    "kind": "roundContext",
+    "name": "ROUND",
+    "note": "文脈依存: 式中では整数化、アドレス式中ではそのアドレスの有効精度へ丸める。"
+   },
+   {
+    "arity": 1,
+    "generation": "Classic",
+    "kind": "trigDeg",
+    "name": "SIN"
+   },
+   {
+    "arity": 1,
+    "generation": "Classic",
+    "kind": "sqrt",
+    "name": "SQRT"
+   },
+   {
+    "arity": 1,
+    "generation": "Classic",
+    "kind": "trigDeg",
+    "name": "TAN"
+   }
+  ],
+  "note": "FUP / LN / EXP / BIN / BCD / ADP / BPRNT は存在しない（の NOT INCLUDED 節による）。NGC の完全な関数表は未取得（未確認）。",
+  "operatorSpacing": "free",
+  "operatorSpacingNote": "辞書内に明記なし。FANUC系と同じワード演算子形式のため free を選択（未確認・要実機確認）",
+  "operators": [
+   {
+    "kind": "multiply",
+    "notation": "symbol",
+    "precedence": 5,
+    "symbol": "*"
+   },
+   {
+    "kind": "add",
+    "notation": "symbol",
+    "precedence": 4,
+    "symbol": "+"
+   },
+   {
+    "kind": "subtract",
+    "notation": "symbol",
+    "precedence": 4,
+    "symbol": "-"
+   },
+   {
+    "kind": "divide",
+    "notation": "symbol",
+    "precedence": 5,
+    "symbol": "/"
+   },
+   {
+    "kind": "bitAnd",
+    "notation": "word",
+    "note": "浮動小数の整数部に作用する。",
+    "precedence": 2,
+    "symbol": "AND"
+   },
+   {
+    "kind": "eq",
+    "notation": "word",
+    "precedence": 3,
+    "resultValue": [
+     1.0,
+     0.0
+    ],
+    "symbol": "EQ"
+   },
+   {
+    "kind": "ge",
+    "notation": "word",
+    "precedence": 3,
+    "resultValue": [
+     1.0,
+     0.0
+    ],
+    "symbol": "GE"
+   },
+   {
+    "kind": "gt",
+    "notation": "word",
+    "precedence": 3,
+    "resultValue": [
+     1.0,
+     0.0
+    ],
+    "symbol": "GT"
+   },
+   {
+    "kind": "le",
+    "notation": "word",
+    "precedence": 3,
+    "resultValue": [
+     1.0,
+     0.0
+    ],
+    "symbol": "LE"
+   },
+   {
+    "kind": "lt",
+    "notation": "word",
+    "precedence": 3,
+    "resultValue": [
+     1.0,
+     0.0
+    ],
+    "symbol": "LT"
+   },
+   {
+    "kind": "mod",
+    "notation": "word",
+    "precedence": 5,
+    "symbol": "MOD"
+   },
+   {
+    "kind": "ne",
+    "notation": "word",
+    "precedence": 3,
+    "resultValue": [
+     1.0,
+     0.0
+    ],
+    "symbol": "NE"
+   },
+   {
+    "kind": "bitOr",
+    "notation": "word",
+    "note": "浮動小数の整数部に作用する。",
+    "precedence": 1,
+    "symbol": "OR"
+   },
+   {
+    "kind": "bitXor",
+    "notation": "word",
+    "note": "浮動小数の整数部に作用する。",
+    "precedence": 1,
+    "symbol": "XOR"
+   }
+  ],
+  "readAhead": {
+   "maxBlocks": 15,
+   "note": "先読みは最大15ブロック先まで進むため、 G103 Pn の使用が推奨されている。"
+  }
+ },
+ "meta": {
+  "controller": "Haas",
+  "notes": "マクロ機能は有料オプション。Classic 世代の関数表・式体系は Classic 世代分を確認した範囲であり、NGC の式体系が同一かは未確認（使用例は同じ形式）。NGC 旋盤の工具補正表はミル形式に寄っており、表の画像は未取得のため要確認。ミル側のマクロ説明は冒頭のみの確認に留まる。 【独立辞書・段階1】2026-12-11 独立辞書化に伴い、旧階層解決(祖先フォールバック/差分合成) の実効内容をこのフォルダへ展開した。祖先フォルダへの依存は無い。 user_variables の引数対応表が FANUC とほぼ同一で出典未確認 (provenance: web-unverified)。段階2で出典確認予定。",
+  "option": "paid",
+  "provenance": "web-unverified",
+  "schemaVersion": 2,
+  "scope": "Haas/default"
+ },
+ "programs": {
+  "identification": "numberAndLocalLabel",
+  "note": "M98 はプログラム番号、M97 は同一プログラム内の N 番号で識別する。",
+  "prefix": "O"
+ },
+ "settingUnits": {
+  "applyToIntegerCallArguments": true,
+  "default": 0.0001,
+  "note": "小数点なしの値は最小設定単位で解釈される (A1 → .0001)。calls.note の記述を宣言化。 applyToIntegerCallArguments は呼出し引数の小数点なし整数値へこの単位を適用する宣言 (現Haas前端の意味論)。"
+ },
+ "variables": {
+  "categories": {
+   "note": "ユーザ変数のカテゴリ定義データは user_variables.json へ移行した（2026-12-07）。本ファイルでは二重持ちをやめ、user_variables.json を正とする",
+   "reference": "user_variables.json"
+  },
+  "indirectReference": {
+   "form": "#[expression]"
+  },
+  "systemVariables": {
+   "classification": {
+    "id": "system",
+    "note": "旧 variables.categories の system カテゴリ。システム変数側の分類境界であり、ユーザ変数の定義ではないため本ファイルに残した",
+    "patterns": [
+     "^#[1-9][0-9]{3,}$"
+    ],
+    "persistence": "na",
+    "scope": "global"
+   },
+   "entries": [
+    {
+     "access": "writeOnly",
+     "name": "#3000",
+     "note": "1〜999 の割当でアラーム 1000〜1999 が発生し、コメントがアラーム文になる。",
+     "source": "alarm",
+     "type": "number",
+     "writeEffect": "alarm"
+    },
+    {
+     "access": "readWrite",
+     "name": "#3001",
+     "note": "ミリ秒タイマ。",
+     "source": "clock",
+     "type": "number"
+    },
+    {
+     "access": "readWrite",
+     "name": "#3002",
+     "note": "時間タイマ。",
+     "source": "clock",
+     "type": "number"
+    },
+    {
+     "access": "readWrite",
+     "name": "#3003",
+     "note": "単一ブロック抑制。",
+     "source": "operationControl",
+     "type": "number",
+     "writeEffect": "operationControl"
+    },
+    {
+     "access": "readWrite",
+     "name": "#3004",
+     "note": "オーバライド制御（ビット構成）。",
+     "source": "operationControl",
+     "type": "number",
+     "writeEffect": "operationControl"
+    },
+    {
+     "access": "writeOnly",
+     "name": "#3006",
+     "note": "プログラム可能停止。",
+     "source": "message",
+     "type": "number",
+     "writeEffect": "messageStop"
+    },
+    {
+     "access": "readOnly",
+     "name": "#3030",
+     "note": "世代差あり: Classic では事前に G103 P1 が必要。",
+     "source": "operationControl",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#6198",
+     "note": "NGC 識別子（値 1000000）。使用例では世代分岐に使う。NGC のみ。",
+     "source": "identification",
+     "type": "number"
+    }
+   ],
+   "note": "NGC では帯域が5桁に拡張される（設定値 #20000〜#20999、パラメータ直接アクセス #30000〜#39999、出力 #12000〜#12255 等。入力帯の正確な範囲は原文未確認）。Classic のパラメータアクセスは #6996〜#6999 経由の間接のみ。工具補正変数はラインで大きく異なる: Classic 旋盤は X/Z ジオメトリ・ノーズR・ノーズ方向の独自体系（#2001〜#2950、50工具）、Classic ミルは H/D 体系（#2001〜#2799）。patterns は代表に留める。",
+   "patterns": [
+    {
+     "access": "readOnly",
+     "name": "#5021",
+     "note": "機械座標（代表。軸ごとの番号体系は patterns 側未整備）。",
+     "pattern": "^#5021$",
+     "source": "position",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#5041",
+     "note": "ワーク座標（代表）。",
+     "pattern": "^#5041$",
+     "source": "position",
+     "type": "number"
+    },
+    {
+     "access": "readWrite",
+     "name": "#5081",
+     "note": "工具長補正（代表）。",
+     "pattern": "^#5081$",
+     "source": "toolOffset",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "note": "モーダル G コード情報 #4001〜#4021。",
+     "pattern": "^#40[0-2][0-9]$",
+     "source": "modal",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "note": "モーダルアドレスデータ #4101〜#4126。",
+     "pattern": "^#41[0-2][0-9]$",
+     "source": "modal",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "note": "前ブロック目標位置 #5001〜#5006。軸順はラインで異なる（NGC 旋盤は X,Z,Y,A,B,C）。",
+     "pattern": "^#500[1-6]$",
+     "source": "position",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "note": "スキップ信号位置 #5061〜#5069。",
+     "pattern": "^#506[1-9]$",
+     "source": "position",
+     "type": "number"
+    }
+   ]
+  },
+  "vacant": {
+   "arithmetic": "zero",
+   "comparisonEqNeDistinct": true,
+   "note": "#0 は未定義値。FANUC の ＜空＞ と同じ扱いかどうかの細部は未確認。 演算時0扱い・EQ/NE区別は明記が無く FANUC系に合わせた仮置き（未確認）。 undefinedUse は現Haas前端の意味論 (未初期化読みは vacant) の宣言化。",
+   "token": "#0",
+   "undefinedUse": "vacant"
+  }
+ }
+}

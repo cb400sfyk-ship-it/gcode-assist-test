@@ -1,0 +1,16 @@
+{
+    "blocks": [
+        {
+            "start": ";",
+            "end": "\n",
+            "checkNesting": false,
+            "errorMessage": ""
+        },
+        {
+            "start": "(",
+            "end": ")",
+            "checkNesting": true,
+            "errorMessage": "括弧 () が閉じられていません。"
+        }
+    ]
+}

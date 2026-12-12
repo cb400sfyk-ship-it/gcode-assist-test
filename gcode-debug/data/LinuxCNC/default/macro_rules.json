@@ -1,0 +1,487 @@
+{
+ "calls": {
+  "argumentSchemes": [
+   {
+    "id": "positionalBracketed",
+    "maxArguments": 30,
+    "note": "o call の各引数は [ ] で囲むことが必須（囲まない数字は連結されたものとして読まれるため、と理由が述べられている）。#1〜#30 へ値渡しのみで参照渡しはない。復帰時に #1〜#30 は呼び出し前の値へ復元される。未渡しのスロットは呼出側文脈の値を継承する。結果の返却は #31 以上または #<_global> の変更経由で行う。新版では #<_value> が戻り値とされるが v2.4 では戻り値なしと明言されており、バージョン差として未確認。",
+    "passing": "byValue",
+    "restoreOnReturn": true,
+    "targetRange": [
+     1,
+     30
+    ],
+    "type": "positionalBracketed"
+   }
+  ],
+  "commands": [
+   {
+    "argumentScheme": "positionalBracketed",
+    "kind": "subprogram",
+    "localNesting": true,
+    "name": "O-word call",
+    "note": "o<番号|名前> call [引数]… の形式。別ファイル呼び出しではファイル名=サブ名。間接 O 番号 O[#101+2] call も可能。",
+    "target": "program"
+   }
+  ],
+  "returnCommands": [
+   {
+    "kind": "return",
+    "name": "o return"
+   }
+  ],
+  "endCommands": [
+   {
+    "kind": "end",
+    "name": "M02"
+   },
+   {
+    "kind": "end",
+    "name": "M30"
+   }
+  ]
+ },
+ "controlFlow": {
+  "goto": {
+   "note": "GOTO 相当の構文は O コード一覧には現れない（不在の明言ではなく観察）。"
+  },
+  "if": {
+   "forms": [
+    "o if ... o else ... o endif"
+   ],
+   "note": "elseif は 2.4/2.7 では確認できず、より新しい情報でのみ存在が示唆される（バージョン未確定）。"
+  },
+  "label": {
+   "forms": [
+    "oWord"
+   ],
+   "note": "ブロックの開閉は同じ O 番号/名前で対応付ける（o100 sub … o100 endsub 等）。"
+  },
+  "loops": [
+   {
+    "form": "o do ... o while",
+    "kind": "postTest",
+    "name": "doWhile"
+   },
+   {
+    "form": "o repeat ... o endrepeat",
+    "name": "repeat"
+   },
+   {
+    "form": "o while ... o endwhile",
+    "kind": "preTest",
+    "name": "while"
+   }
+  ],
+  "maxNesting": 10,
+  "note": "O-word ブロックで全ての制御を行う。文字は O（小文字推奨）。再帰呼び出しが可能で、メイン本体のネストは不可。break / continue がある。",
+  "structured": [
+   "ifElseEndif",
+   "whileEndwhile",
+   "doWhile",
+   "repeatEndrepeat"
+  ]
+ },
+ "expressions": {
+  "arithmetic": {
+   "trigUnit": "degree"
+  },
+  "assignment": {
+   "form": "#3 = 15",
+   "note": "代入は同一行の全パラメータが確定した後に効く。",
+   "statementForm": true
+  },
+  "brackets": {
+   "expression": [
+    "[",
+    "]"
+   ],
+   "note": "式は原則として [ ] で囲み、行の実行前に評価される。"
+  },
+  "functions": [
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "abs",
+    "name": "ABS"
+   },
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "inverseTrigDeg",
+    "name": "ACOS"
+   },
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "inverseTrigDeg",
+    "name": "ASIN"
+   },
+   {
+    "arity": "twoForm",
+    "form": "nameBracket",
+    "kind": "atanTwoForm",
+    "name": "ATAN",
+    "note": "2引数形式 ATAN[y]/[x] の形のみ存在する。"
+   },
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "trigDeg",
+    "name": "COS"
+   },
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "exists",
+    "name": "EXISTS",
+    "note": "引数は単一の名前付きパラメータでなければならない（数値・式はエラー）。"
+   },
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "exp",
+    "name": "EXP"
+   },
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "truncFloor",
+    "name": "FIX",
+    "note": "床関数（負の無限大方向）。FIX[-2.8] = -3 であり、FANUC の絶対値基準とは異なる。"
+   },
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "ceil",
+    "name": "FUP",
+    "note": "天井。"
+   },
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "ln",
+    "name": "LN"
+   },
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "roundHalf",
+    "name": "ROUND"
+   },
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "trigDeg",
+    "name": "SIN"
+   },
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "sqrt",
+    "name": "SQRT"
+   },
+   {
+    "arity": 1,
+    "form": "nameBracket",
+    "kind": "trigDeg",
+    "name": "TAN"
+   }
+  ],
+  "nameNormalization": "lowercaseStripWhitespace",
+  "note": "関数は全て 名前[引数] 形式。",
+  "operators": [
+   {
+    "kind": "multiply",
+    "notation": "symbol",
+    "symbol": "*",
+    "precedence": 5
+   },
+   {
+    "kind": "power",
+    "notation": "symbol",
+    "symbol": "**",
+    "precedence": 6
+   },
+   {
+    "kind": "add",
+    "notation": "symbol",
+    "symbol": "+",
+    "precedence": 4
+   },
+   {
+    "kind": "subtract",
+    "notation": "symbol",
+    "symbol": "-",
+    "precedence": 4
+   },
+   {
+    "kind": "divide",
+    "notation": "symbol",
+    "symbol": "/",
+    "precedence": 5
+   },
+   {
+    "kind": "bitAnd",
+    "notation": "word",
+    "symbol": "AND",
+    "precedence": 2
+   },
+   {
+    "kind": "eq",
+    "notation": "word",
+    "note": "絶対差 1e-6 未満を等しいとみなす（NE も同様）。",
+    "symbol": "EQ",
+    "precedence": 3
+   },
+   {
+    "kind": "ge",
+    "notation": "word",
+    "symbol": "GE",
+    "precedence": 3
+   },
+   {
+    "kind": "gt",
+    "notation": "word",
+    "symbol": "GT",
+    "precedence": 3
+   },
+   {
+    "kind": "le",
+    "notation": "word",
+    "symbol": "LE",
+    "precedence": 3
+   },
+   {
+    "kind": "lt",
+    "notation": "word",
+    "symbol": "LT",
+    "precedence": 3
+   },
+   {
+    "kind": "mod",
+    "notation": "word",
+    "note": "関数ではなく二項演算子。",
+    "symbol": "MOD",
+    "precedence": 5
+   },
+   {
+    "kind": "ne",
+    "notation": "word",
+    "symbol": "NE",
+    "precedence": 3
+   },
+   {
+    "kind": "bitOr",
+    "notation": "word",
+    "symbol": "OR",
+    "precedence": 1
+   },
+   {
+    "kind": "bitXor",
+    "notation": "word",
+    "symbol": "XOR",
+    "precedence": 1
+   }
+  ],
+  "precedence": {
+   "note": "優先順位は規定される。段位の個別対応は未整備（未確認）。"
+  }
+ },
+ "meta": {
+  "controller": "LinuxCNC (RS274NGC)",
+  "notes": "機種ラインの区別は基本的にない（汎用制御。旋盤要素は G7/G8 や #<_lathe_diameter_mode> 等の追加として存在）。バージョン差が実在する項目（番号上限、#5600 番台、戻り値の有無、elseif、HAL/INI アクセス）があるため、辞書として使う際は対象バージョンを固定して再検証が必要。#<_ini[...]>（INI 読取り）と #<_hal[...]>（HAL ピン読取り）はバージョン不詳の現行情報でのみ確認した項目であり、本ファイルの patterns には含めていない。 【独立辞書・段階1】2026-12-11 独立辞書化に伴い、旧階層解決(祖先フォールバック/差分合成) の実効内容をこのフォルダへ展開した。祖先フォルダへの依存は無い。",
+  "provenance": "web-unverified",
+  "schemaVersion": 2,
+  "scope": "LinuxCNC/default"
+ },
+ "programs": {
+  "identification": "nameOrNumber",
+  "note": "サブは O 番号または名前で識別し、別ファイル呼び出しではファイル名=サブ名。",
+  "prefix": "O"
+ },
+ "variables": {
+  "categories": {
+   "note": "ユーザ変数のカテゴリ定義データは user_variables.json へ移行した（2026-12-07）。本ファイルでは二重持ちをやめ、user_variables.json を正とする",
+   "reference": "user_variables.json"
+  },
+  "indirectReference": {
+   "forms": [
+    "##n",
+    "#[expression]"
+   ]
+  },
+  "systemVariables": {
+   "classification": {
+    "id": "system",
+    "note": "プローブ・工具・現在位置等のシステム帯。番号の現在の上限は 5602。座標系オフセット帯 #5161〜#5390 は電源断でも保持される。（旧 variables.categories の system カテゴリ。システム変数側の分類であり、ユーザ変数の定義ではないため本ファイルに残した）",
+    "patterns": [
+     "^#5[0-6][0-9]{2}$"
+    ],
+    "persistence": "na",
+    "scope": "global"
+   },
+   "entries": [
+    {
+     "access": "readOnly",
+     "name": "#<_abs_x>",
+     "note": "絶対位置系 #<_abs_x>〜 の代表。",
+     "source": "position",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#<_coord_system>",
+     "source": "modal",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#<_current_tool>",
+     "source": "tool",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#<_feed>",
+     "source": "modal",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#<_line>",
+     "source": "program",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#<_motion_mode>",
+     "source": "modal",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#<_plane>",
+     "source": "modal",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#<_rpm>",
+     "source": "modal",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#<_value>",
+     "note": "新版では戻り値とされるが v2.4 では戻り値なしと明言されており、バージョン差として未確認。",
+     "source": "returnValue",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#<_x>",
+     "note": "相対位置系 #<_x>〜 の代表。",
+     "source": "position",
+     "type": "number"
+    }
+   ],
+   "note": "#5181〜#5189 は G30 ホーム位置であり現在位置ではない（誤認しやすい点として明記）。現在位置は #5420〜#5428。定義済み名前付きグローバルは全て読専。",
+   "patterns": [
+    {
+     "access": "readOnly",
+     "name": "#5070",
+     "note": "プローブ成否。",
+     "pattern": "^#5070$",
+     "source": "probe",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#5220",
+     "note": "現在の座標系番号。",
+     "pattern": "^#5220$",
+     "source": "workOffset",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#5399",
+     "note": "M66 の結果。",
+     "pattern": "^#5399$",
+     "source": "misc",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#5400",
+     "note": "現在の工具番号。",
+     "pattern": "^#5400$",
+     "source": "tool",
+     "type": "number"
+    },
+    {
+     "access": "readWrite",
+     "name": "#5599",
+     "note": "DEBUG フラグ。",
+     "pattern": "^#5599$",
+     "source": "misc",
+     "type": "number"
+    },
+    {
+     "access": "readWrite",
+     "note": "座標系1〜9のオフセット #5221〜#5390。",
+     "pattern": "^#5(2[2-9][1-9]|[23][0-9]{2})$",
+     "source": "workOffset",
+     "type": "number"
+    },
+    {
+     "access": "readWrite",
+     "note": "工具オフセット #5401〜#5413。",
+     "pattern": "^#54(0[1-9]|1[0-3])$",
+     "source": "toolOffset",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "note": "プローブ結果座標 #5061〜#5069。",
+     "pattern": "^#506[1-9]$",
+     "source": "probe",
+     "type": "number"
+    },
+    {
+     "access": "readWrite",
+     "note": "G28 ホーム位置 #5161〜#5169。",
+     "pattern": "^#516[1-9]$",
+     "source": "homePosition",
+     "type": "number"
+    },
+    {
+     "access": "readWrite",
+     "note": "G30 ホーム位置 #5181〜#5189（現在位置ではない）。",
+     "pattern": "^#518[1-9]$",
+     "source": "homePosition",
+     "type": "number"
+    },
+    {
+     "access": "readWrite",
+     "note": "G52/G92 オフセット #5210〜#5219。",
+     "pattern": "^#521[0-9]$",
+     "source": "workOffset",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "note": "現在位置 #5420〜#5428。",
+     "pattern": "^#542[0-8]$",
+     "source": "position",
+     "type": "number"
+    }
+   ]
+  },
+  "vacant": {
+   "note": "vacant の概念はなく、未初期化の扱いは変数の形式で異なる（番号付き=式中で 0、名前付き=エラー）。"
+  },
+  "valueType": "float"
+ }
+}

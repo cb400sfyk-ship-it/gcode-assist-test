@@ -1,0 +1,134 @@
+{
+ "addressArguments": {
+  "entries": [
+   {
+    "letter": "A",
+    "variable": 1
+   },
+   {
+    "letter": "B",
+    "variable": 2
+   },
+   {
+    "letter": "C",
+    "variable": 3
+   },
+   {
+    "letter": "D",
+    "variable": 7
+   },
+   {
+    "letter": "E",
+    "variable": 8
+   },
+   {
+    "letter": "F",
+    "variable": 9
+   },
+   {
+    "letter": "H",
+    "variable": 11
+   },
+   {
+    "letter": "I",
+    "variable": 4
+   },
+   {
+    "letter": "J",
+    "variable": 5
+   },
+   {
+    "letter": "K",
+    "variable": 6
+   },
+   {
+    "letter": "M",
+    "variable": 13
+   },
+   {
+    "letter": "Q",
+    "variable": 17
+   },
+   {
+    "letter": "R",
+    "variable": 18
+   },
+   {
+    "letter": "S",
+    "variable": 19
+   },
+   {
+    "letter": "T",
+    "variable": 20
+   },
+   {
+    "letter": "U",
+    "variable": 21
+   },
+   {
+    "letter": "V",
+    "variable": 22
+   },
+   {
+    "letter": "W",
+    "variable": 23
+   },
+   {
+    "letter": "X",
+    "variable": 24
+   },
+   {
+    "letter": "Y",
+    "variable": 25
+   },
+   {
+    "letter": "Z",
+    "variable": 26
+   }
+  ],
+  "note": "引数指定（TABLE 1）による、G65 のアドレス→ローカル変数番号の対応（全21文字）。アドレスは呼出し側の別の入力として代入され、呼ばれる側ではローカル変数として現れる特殊な変数であるため、要約に畳まず文字ごとに個別表記する。アドレス G, L, N, O, P は引数として使用できない。TABLE 2（I/J/K の繰返し）は全33変数をカバーし、TABLE 1 で直接対応が無いのは #10/#12/#14〜16/#27〜33。対応の仕組みそのものは macro_rules の calls.argumentSchemes が持つ",
+  "scheme": "table1"
+ },
+ "categories": [
+  {
+   "id": "globalRetained",
+   "initialValue": "vacant",
+   "note": "FANUC との最大の差異: #100〜#199 を含めグローバル変数は全て電源断でも保持される。NGC では実体は #10000〜#10999 で、3桁番号はその別名（#100 = #10100）。",
+   "patterns": [
+    "^#1[0-9][0-9]$",
+    "^#([5-9][0-9][0-9])$"
+   ],
+   "persistence": "retained",
+   "scope": "global"
+  },
+  {
+   "id": "local",
+   "initialValue": "vacant",
+   "note": "G65 呼び出しの前後で退避・復元され、呼び出しごとに新しい組が作られる。",
+   "patterns": [
+    "^#([1-9]|[12][0-9]|3[0-3])$"
+   ],
+   "persistence": "volatile",
+   "saveRestoreOnCall": true,
+   "scope": "callLevel"
+  },
+  {
+   "id": "probeShared",
+   "initialValue": "vacant",
+   "note": "プローブ校正と共有される帯域。NGC では #10550〜#10699 が対応。",
+   "patterns": [
+    "^#5[5-9][0-9]$",
+    "^#6[0-9][0-9]$"
+   ],
+   "persistence": "retained",
+   "scope": "global"
+  }
+ ],
+ "meta": {
+  "controller": "Haas",
+  "notes": "ユーザ変数（ローカル変数・コモン変数）の定義データのみを持つ別辞書。本体（gcode-debug）のヘルプ・チェックとマクロエンジンの双方が使う前提で、macro_rules の variables.categories から定義データを移した（2026-12-07）。評価意味論は本ファイルには持たず、macro_rules 側が正。根拠は Web のメーカー公式文書のみで未検証（provenance: web-unverified）。解決順序は個別エントリ→範囲定義とし、後から個別エントリを追記できる形にしてある",
+  "provenance": "web-unverified",
+  "schemaVersion": 2,
+  "scope": "Haas/default"
+ }
+}

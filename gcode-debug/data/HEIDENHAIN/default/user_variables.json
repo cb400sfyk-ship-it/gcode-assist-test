@@ -1,0 +1,70 @@
+{
+ "categories": [
+  {
+   "id": "globalNumeric",
+   "note": "グローバル数値パラメータ。範囲 Q0〜Q1999 は両世代共通。ただし Q100〜Q199 は制御盤割当（下記 reservedSystem）、Q1400番台の自由使用開始位置は世代で異なる。",
+   "patterns": [
+    "^Q[0-9]+$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "id": "localNumeric",
+   "note": "プログラム内ローカル。QL0〜QL499。",
+   "patterns": [
+    "^QL[0-9]+$"
+   ],
+   "persistence": "volatile",
+   "scope": "program"
+  },
+  {
+   "id": "reservedSystem",
+   "note": "制御盤割当の読専パラメータ。計算への使用は禁止されている。",
+   "patterns": [
+    "^Q1[0-9][0-9]$"
+   ],
+   "persistence": "na",
+   "scope": "system"
+  },
+  {
+   "id": "retainedNumeric",
+   "note": "不揮発パラメータ。細分（0〜99 ユーザー / 100〜199 Heidenhain / 200〜499 メーカー）は新世代のみ。",
+   "patterns": [
+    "^QR[0-9]+$"
+   ],
+   "persistence": "retained",
+   "scope": "global"
+  },
+  {
+   "id": "string",
+   "note": "文字列パラメータ。最大長の表記は世代/文書により 254/255/256 と揺れる（未確認）。",
+   "patterns": [
+    "^QS[0-9]+$"
+   ],
+   "persistence": "na",
+   "scope": "global"
+  }
+ ],
+ "limits": {
+  "assignmentRange": [
+   -999999999,
+   999999999
+  ],
+  "globalNumericRange": [
+   0,
+   1999
+  ],
+  "localNumericRange": [
+   0,
+   499
+  ]
+ },
+ "meta": {
+  "controller": "Heidenhain Klartext",
+  "notes": "ユーザ変数（Q / QL / QR / QS パラメータ）の定義データのみを持つ別辞書。本体（gcode-debug）のヘルプ・チェックとマクロエンジンの双方が使う前提で、macro_rules の variables.categories と variables.limits から定義データを移した（2026-12-07）。帯域の所有者区分には世代差がある: QR の細分（QR0〜99 ユーザー / 100〜199 Heidenhain / 200〜499 メーカー）は新世代のみ。Q1400番台は旧世代では OEM サイクル領域で自由使用は Q1600 から、新世代では Q1400 から自由。世代を固定せず両論を併記する。評価意味論は本ファイルには持たず、macro_rules 側が正。根拠は Web のメーカー公式文書のみで未検証（provenance: web-unverified）",
+  "provenance": "web-unverified",
+  "schemaVersion": 2,
+  "scope": "HEIDENHAIN/default"
+ }
+}

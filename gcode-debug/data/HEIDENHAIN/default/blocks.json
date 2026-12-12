@@ -1,0 +1,10 @@
+{
+    "blocks": [
+        {
+            "start": ";",
+            "end": "\n",
+            "checkNesting": false,
+            "errorMessage": ""
+        }
+    ]
+}
