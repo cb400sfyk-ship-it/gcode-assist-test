@@ -26,7 +26,8 @@
     "onView:gcode.hintView",
     "onLanguage:OSP",
     "onLanguage:FANUC",
-    "onLanguage:brother"
+    "onLanguage:brother",
+    "onLanguage:HEIDENHAIN"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -71,6 +72,16 @@
         ],
         "extensions": [
           ".NC"
+        ]
+      },
+      {
+        "id": "HEIDENHAIN",
+        "aliases": [
+          "HEIDENHAIN"
+        ],
+        "extensions": [
+          ".H",
+          ".I"
         ]
       }
     ],

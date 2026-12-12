@@ -8,7 +8,17 @@
   "backgroundColor": "#333333",
   "textColor": "#ffffff"
  },
- "axisRules": {},
+ "axisRules": {
+  "X": {},
+  "Y": {},
+  "Z": {},
+  "A": {},
+  "B": {},
+  "C": {},
+  "U": {},
+  "V": {},
+  "W": {}
+ },
  "syntaxRules": {},
  "syntaxHighlight": {
   "gcode": {

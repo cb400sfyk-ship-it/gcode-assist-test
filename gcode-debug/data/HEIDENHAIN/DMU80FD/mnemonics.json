@@ -1,0 +1,1734 @@
+{
+    "BEGIN PGM": {
+        "title": "プログラム開始",
+        "desc": "プログラムの最初のブロック。プログラム名と有効な単位（MM/INCH）を併記。"
+    },
+    "END PGM": {
+        "title": "プログラム終了",
+        "desc": "プログラムの最後のブロック。プログラム名と有効な単位を併記。"
+    },
+    "BLK FORM": {
+        "title": "未加工ワークピース定義",
+        "desc": "グラフィックシミュレーション用の未加工材定義。0.1でスピンドル軸と最小点、0.2で最大点を指定。"
+    },
+    "BLK FORM CYLINDER": {
+        "title": "円筒未加工材定義",
+        "desc": "円筒形の未加工ワークピース定義。スピンドル軸、半径R、長さL、距離DIST、内側半径RIを指定。"
+    },
+    "BLK FORM ROTATION": {
+        "title": "回転体未加工材定義",
+        "desc": "回転体の未加工ワークピース定義。スピンドル軸、解釈方法、輪郭サブプログラム番号（LBL）を指定。"
+    },
+    "MM": {
+        "title": "単位 mm",
+        "desc": "プログラムの測定単位がmmであることを示す。BEGIN PGM/END PGMに併記。"
+    },
+    "INCH": {
+        "title": "単位 inch",
+        "desc": "プログラムの測定単位がinchであることを示す。BEGIN PGM/END PGMに併記。"
+    },
+    "FMAX": {
+        "title": "早送り",
+        "desc": "早送りで移動。ブロック単位で有効な送り速度指定。"
+    },
+    "FAUTO": {
+        "title": "自動送り速度",
+        "desc": "TOOL CALLブロックから自動的に計算された送り速度で移動。ソフトキー表記はF AUTO。"
+    },
+    "FU": {
+        "title": "回転送り速度",
+        "desc": "回転送り速度を定義する（単位mm/回転またはinch/回転）。インチプログラムではM136と組み合わせ不可。"
+    },
+    "FZ": {
+        "title": "切歯送り速度",
+        "desc": "切歯送り速度を定義する（単位mm/歯またはinch/歯）。歯数は工具表のCUT列で定義が必要。"
+    },
+    "TOOL CALL": {
+        "title": "工具呼出し",
+        "desc": "加工プログラムでの工具の呼出し。工具番号/名前、スピンドル軸、回転数S、送り速度F、デルタ値DL/DR/DR2を指定。"
+    },
+    "TOOL DEF": {
+        "title": "工具事前選択",
+        "desc": "次に使用する工具の事前選択（工具の定義）。機械によって異なる機能。"
+    },
+    "RL": {
+        "title": "半径補正 左側",
+        "desc": "工具半径補正、工具は輪郭の左側を移動。"
+    },
+    "RR": {
+        "title": "半径補正 右側",
+        "desc": "工具半径補正、工具は輪郭の右側を移動。"
+    },
+    "R0": {
+        "title": "半径補正なし",
+        "desc": "工具半径補正なしの経路動作、または半径補正の解除。"
+    },
+    "L": {
+        "title": "直線",
+        "desc": "経路機能「直線」（Line）。現在位置から直線終点まで直線上を移動。"
+    },
+    "CHF": {
+        "title": "面取り",
+        "desc": "2本の直線間に面取り部分を挿入（CHamFer）。面取り長さを指定。送り速度はCHFブロックでのみ有効。"
+    },
+    "RND": {
+        "title": "角取り",
+        "desc": "輪郭コーナーの角取り（RouNDing of Corner）。丸み付け半径Rを指定。送り速度はRNDブロックでのみ有効。"
+    },
+    "CC": {
+        "title": "円中心点／極",
+        "desc": "円中心点（Circle Center）および極座標の極を設定。工具はその位置へ移動しない。座標なしでは最後にプログラミングした位置を取り込む。"
+    },
+    "C": {
+        "title": "円弧（中心点指定）",
+        "desc": "円中心点CCを中心とした円経路（Circle）。円終点座標と回転方向DRを指定。"
+    },
+    "CR": {
+        "title": "円弧（半径指定）",
+        "desc": "半径Rが指定されている円経路（Circle by Radius）。半径の符号で円弧の大きさ、回転方向DRの符号で凹凸が決まる。"
+    },
+    "CT": {
+        "title": "円弧（接線接続）",
+        "desc": "前後の輪郭要素への接線接続を伴う円経路（Circle Tangential）。円終点座標を指定。"
+    },
+    "LP": {
+        "title": "極座標 直線",
+        "desc": "極座標による直線。極半径PRと極角度PAで直線終点を指定。極はCCで定義。"
+    },
+    "CP": {
+        "title": "極座標 円弧",
+        "desc": "極CCを中心とした円経路。円終点の極角度PAと回転方向DRを指定。工具軸座標を重ねるとねじ溝ライン（らせん）になる。"
+    },
+    "CTP": {
+        "title": "極座標 円弧（接線接続）",
+        "desc": "前の輪郭要素に接線接続する極座標の円経路。極半径PRと極角度PAを指定。極は輪郭円の中心点ではない。"
+    },
+    "APPR LT": {
+        "title": "接線直線での接近",
+        "desc": "接線接続を伴う直線上での輪郭への接近。最初の輪郭点PA座標と補助点からの間隔LENを指定。"
+    },
+    "APPR LN": {
+        "title": "法線直線での接近",
+        "desc": "最初の輪郭点に対して垂直な直線上での接近。PA座標と間隔LEN（正の値）を指定。R0ではエラー（iTNC530と異なる）。"
+    },
+    "APPR CT": {
+        "title": "接線円経路での接近",
+        "desc": "接線接続を伴う円経路上での接近。PA座標、円経路半径R、中心点角度CCAを指定。"
+    },
+    "APPR LCT": {
+        "title": "円経路＋直線接線での接近",
+        "desc": "輪郭と直線部分への接線接続を伴う円経路上での接近。PA座標と半径R（正の値）を指定。"
+    },
+    "APPR PLT": {
+        "title": "接線直線での接近（極座標）",
+        "desc": "APPR LTの極座標版。輪郭点を極座標でプログラミングする。"
+    },
+    "APPR PLN": {
+        "title": "法線直線での接近（極座標）",
+        "desc": "APPR LNの極座標版。"
+    },
+    "APPR PCT": {
+        "title": "接線円経路での接近（極座標）",
+        "desc": "APPR CTの極座標版。"
+    },
+    "APPR PLCT": {
+        "title": "円経路＋直線接線での接近（極座標）",
+        "desc": "APPR LCTの極座標版。"
+    },
+    "DEP LT": {
+        "title": "接線直線での退去",
+        "desc": "接線接続を伴う直線上での輪郭からの退去。最後の輪郭点PEからの間隔LENを指定。半径補正は自動解除。"
+    },
+    "DEP LN": {
+        "title": "法線直線での退去",
+        "desc": "最後の輪郭点に対して垂直な直線上での退去。間隔LEN（正の値）を指定。"
+    },
+    "DEP CT": {
+        "title": "接線円経路での退去",
+        "desc": "接線接続を伴う円経路上での退去。中心点角度CCAと半径Rを指定。"
+    },
+    "DEP LCT": {
+        "title": "円経路＋直線接線での退去",
+        "desc": "輪郭と直線部分への接線接続を伴う円経路上での退去。終点PN座標と半径R（正の値）を指定。"
+    },
+    "DEP PLCT": {
+        "title": "円経路＋直線接線での退去（極座標）",
+        "desc": "DEP LCTの極座標版。dialog 6.3で極座標版が明記されるDEP機能はこれのみ。"
+    },
+    "FL": {
+        "title": "FK直線（接線接続なし）",
+        "desc": "自由輪郭プログラミングFK、接線接続を伴わない直線。既知データを全て入力する。"
+    },
+    "FLT": {
+        "title": "FK直線（接線接続あり）",
+        "desc": "自由輪郭プログラミングFK、別の輪郭要素に接線接続する直線。"
+    },
+    "FC": {
+        "title": "FK円弧（接線接続なし）",
+        "desc": "自由輪郭プログラミングFK、接線接続を伴わない円経路。"
+    },
+    "FCT": {
+        "title": "FK円弧（接線接続あり）",
+        "desc": "自由輪郭プログラミングFK、別の輪郭要素に接線接続する円経路。"
+    },
+    "FPOL": {
+        "title": "FK極定義",
+        "desc": "自由輪郭プログラミングのための極を定義。新たな極を定義するまでアクティブ。"
+    },
+    "FSELECT": {
+        "title": "FK解法選択",
+        "desc": "FKプログラミングで複数の解決策がある場合に解法を選択する。"
+    },
+    "CLSD": {
+        "title": "FK閉じた輪郭のマーク",
+        "desc": "閉ざされた輪郭の先頭（CLSD+）と末尾（CLSD-）をマークする。FKセクションの最初と最後のブロック内に入力。"
+    },
+    "DR": {
+        "title": "回転方向",
+        "desc": "円動作の回転方向。DR-は時計回り、DR+は反時計回り。"
+    },
+    "CCA": {
+        "title": "円弧中心点角度",
+        "desc": "円経路の中心点角度。APPR CT/DEP CTでは正の値、最大360°。"
+    },
+    "LEN": {
+        "title": "長さ／間隔",
+        "desc": "接近・退去での補助点との間隔、FKでの直線の長さ・円弧の弦の長さ。"
+    },
+    "LBL": {
+        "title": "ラベル",
+        "desc": "サブプログラム／プログラムセクション反復の開始ラベル（LABELの略）。LBL 0はサブプログラム終了。"
+    },
+    "CALL LBL": {
+        "title": "ラベル呼出し",
+        "desc": "サブプログラムの呼出し、またはREP併記でプログラムセクションの反復。"
+    },
+    "REP": {
+        "title": "反復回数",
+        "desc": "プログラムセクション反復の回数。CALL LBL n REPnの形式。"
+    },
+    "CALL PGM": {
+        "title": "プログラム呼出し",
+        "desc": "任意のプログラムをサブプログラムとして呼び出す。被呼側にM2/M30を含めてはならない。"
+    },
+    "PGM CALL": {
+        "title": "プログラム呼出し機能",
+        "desc": "任意のプログラムをサブプログラムとして実行する機能（サイクル12 PGM CALLでも可）。"
+    },
+    "SEL PGM": {
+        "title": "プログラム選択",
+        "desc": "サブプログラムとして呼び出すプログラムを選択。ストリングパラメータも使用可能。"
+    },
+    "CALL SELECTED PGM": {
+        "title": "選択プログラム呼出し",
+        "desc": "SEL PGMで最後に選択したプログラムを呼び出す。"
+    },
+    "SEL TABLE": {
+        "title": "ゼロ点表選択",
+        "desc": "ゼロ点表を選択する。"
+    },
+    "SEL PATTERN": {
+        "title": "ポイント表選択",
+        "desc": "ポイント表を選択する。"
+    },
+    "SEL CONTOUR": {
+        "title": "輪郭プログラム選択",
+        "desc": "輪郭プログラムを選択する。"
+    },
+    "FUNCTION DCM ON": {
+        "title": "衝突監視オン",
+        "desc": "動的衝突監視DCMを有効化（オプション#40）。既存のFUNCTION DCM OFFを解除。"
+    },
+    "FUNCTION DCM OFF": {
+        "title": "衝突監視オフ",
+        "desc": "動的衝突監視DCMを一時的に無効化。プログラム終了または次のFUNCTION DCM ONまで有効。"
+    },
+    "FUNCTION AFC CTRL": {
+        "title": "適応送り制御の設定",
+        "desc": "適応型送り速度制御AFC（オプション#45）の制御設定をこのブロックで有効化する。"
+    },
+    "FUNCTION AFC CUT BEGIN": {
+        "title": "AFC切削シーケンス開始",
+        "desc": "アクティブなAFCでカットシーケンスを開始（ティーチインカット）。"
+    },
+    "FUNCTION AFC CUT END": {
+        "title": "AFC切削シーケンス終了",
+        "desc": "AFCカットシーケンスを終了する。"
+    },
+    "FUNCTION PARAXCOMP DISPLAY": {
+        "title": "平行軸表示補正",
+        "desc": "平行軸U/V/Wの動作表示機能をオンにする。"
+    },
+    "FUNCTION PARAXCOMP MOVE": {
+        "title": "平行軸位置決め",
+        "desc": "直線ブロックとの組合せで平行軸を位置決めする。"
+    },
+    "FUNCTION PARAXCOMP OFF": {
+        "title": "平行軸補正オフ",
+        "desc": "平行軸機能PARAXCOMP（DISPLAY/MOVE）をオフにする。"
+    },
+    "FUNCTION PARAXMODE": {
+        "title": "加工軸の定義",
+        "desc": "加工に使用する3軸を定義する（例: FUNCTION PARAXMODE X Y W）。"
+    },
+    "FUNCTION PARAXMODE OFF": {
+        "title": "平行軸モードオフ",
+        "desc": "PARAXMODEを無効化し標準軸設定を復元する。"
+    },
+    "FUNCTION FILE COPY": {
+        "title": "ファイルコピー",
+        "desc": "NCプログラムからファイルをコピーする。コピー元とターゲットのパス名を指定。"
+    },
+    "FUNCTION FILE MOVE": {
+        "title": "ファイル移動",
+        "desc": "NCプログラムからファイルを移動する。移動元とターゲットのパス名を指定。"
+    },
+    "FUNCTION FILE DELETE": {
+        "title": "ファイル削除",
+        "desc": "NCプログラムからファイルを削除する。削除するファイルのパス名を指定。"
+    },
+    "TRANS DATUMAXIS": {
+        "title": "ゼロ点シフト（軸値指定）",
+        "desc": "各軸の値を入力してゼロ点シフトを定義。1ブロックで最大9座標、インクリメンタル入力可能。見出し表記はTRANS DATUM AXIS、NCブロック表記はTRANS DATUMAXIS。"
+    },
+    "TRANS DATUMTABLE": {
+        "title": "ゼロ点シフト（ゼロ点表）",
+        "desc": "ゼロ点表の行番号を選択してゼロ点シフトを定義。見出し表記はTRANS DATUM TABLE、NCブロック表記はTRANS DATUMTABLE。"
+    },
+    "TRANS DATUM RESET": {
+        "title": "ゼロ点シフトリセット",
+        "desc": "ゼロ点シフトをリセットする。定義方法によらず有効。"
+    },
+    "TABOPEN": {
+        "title": "自由定義表を開く",
+        "desc": "FN 26: TABOPEN。自由に定義可能な表を開く。開ける表は常に1つだけ。"
+    },
+    "TABWRITE": {
+        "title": "自由定義表への書込み",
+        "desc": "FN 27: TABWRITE。TABOPENで開いた表に書き込む。数字フィールドのみ書込み可能。"
+    },
+    "TABREAD": {
+        "title": "自由定義表の読取り",
+        "desc": "FN 28: TABREAD。TABOPENで開いた表から読み取る。数字フィールドのみ読取り可能。"
+    },
+    "FUNCTION S-PULSE": {
+        "title": "片振り回転数",
+        "desc": "回転数を正弦波状に変化させる。周期P-TIMEと変化率SCALEを指定。機械によって異なる機能。"
+    },
+    "FUNCTION S-PULSE RESET": {
+        "title": "片振り回転数リセット",
+        "desc": "片振りする回転数をリセットする。"
+    },
+    "FUNCTION FEED DWELL": {
+        "title": "反復滞留時間",
+        "desc": "反復する滞留時間を秒でプログラミングしチップ破砕を強制する。滞留間隔D-TIMEと切削間隔F-TIMEを指定。ねじ製作には使用不可。"
+    },
+    "FUNCTION FEED DWELL RESET": {
+        "title": "反復滞留時間リセット",
+        "desc": "FUNCTION FEED DWELLで定義された滞留時間をリセットする。"
+    },
+    "FUNCTION DWELL": {
+        "title": "滞留時間",
+        "desc": "滞留時間を秒（TIME）または回転数（REV）でプログラミングする。"
+    },
+    "FUNCTION MODE MILL": {
+        "title": "フライス加工モード",
+        "desc": "フライス加工モードをアクティブにする（旋削オプション#50）。キネマティクス名の指定も可能。"
+    },
+    "FUNCTION MODE TURN": {
+        "title": "旋削加工モード",
+        "desc": "旋削加工モードをアクティブにする（旋削オプション#50）。キネマティクス名の指定も可能。"
+    },
+    "FUNCTION TURNDATA SPIN": {
+        "title": "旋削回転数設定",
+        "desc": "一定切削速度（VCONST:ON）／一定回転数（VCONST:OFF）の設定、最大回転数SMAXの制限。SMAX0でリセット。"
+    },
+    "FUNCTION TURNDATA CORR-TCS": {
+        "title": "旋削工具補正（工具座標系）",
+        "desc": "有効な旋削工具に追加補正値を設定。補正は工具座標系で作用。"
+    },
+    "FUNCTION TURNDATA CORR-WPL": {
+        "title": "旋削工具補正（ワーク座標系）",
+        "desc": "有効な旋削工具に追加補正値を設定。補正はワーク座標系で作用。"
+    },
+    "FUNCTION TURNDATA BLANK": {
+        "title": "原材料トラッキング",
+        "desc": "輪郭記述を呼び出して原材料として追跡し、残留物のみを加工する。"
+    },
+    "FUNCTION TURNDATA BLANK OFF": {
+        "title": "原材料トラッキング終了",
+        "desc": "原材料トラッキングを終了する。ソフトキー表記はBLANK OFF。"
+    },
+    "CYCL DEF": {
+        "title": "サイクル定義",
+        "desc": "加工サイクルを定義する。CYCL DEF 番号 サイクル名 の後にパラメータ行（Q200=2 形式等）が続く。出典: サイクル冊子2.1、平文冊子8章。"
+    },
+    "CYCL CALL": {
+        "title": "サイクル呼出し",
+        "desc": "最後に定義した加工サイクルを現在位置で呼び出す。出典: サイクル冊子2.1、平文冊子8章。"
+    },
+    "CYCL CALL PAT": {
+        "title": "サイクル呼出し（パターン）",
+        "desc": "定義済み加工パターン（PATTERN DEF／ポイント表）の全位置でサイクルを呼び出す。例: CYCL CALL PAT FMAX M13。出典: サイクル冊子2.1・2.3。"
+    },
+    "CYCL CALL POS": {
+        "title": "サイクル呼出し（位置指定）",
+        "desc": "指定した位置でサイクルを呼び出す。例: CYCL CALL POS X+10 Y+20。出典: サイクル冊子2.1。"
+    },
+    "TCH PROBE": {
+        "title": "タッチプローブサイクル定義",
+        "desc": "タッチプローブサイクルを定義する。TCH PROBE 番号 サイクル名 の形式。出典: サイクル冊子13章、測定冊子3章。"
+    },
+    "GLOBAL DEF": {
+        "title": "サイクルプログラム規定値",
+        "desc": "全サイクル共通のパラメータ（セットアップ許容値等）をプログラム先頭で一括定義する。例: GLOBAL DEF 100 GENERAL。出典: サイクル冊子2.2、平文冊子11章。"
+    },
+    "PATTERN DEF": {
+        "title": "パターン定義",
+        "desc": "規則的な加工パターン（点・列・パターン・フレーム・円・円弧）を定義し、CYCL CALL PATで呼び出す。出典: サイクル冊子2.3、平文冊子11章。"
+    },
+    "PREDEF": {
+        "title": "プログラム規定値の参照",
+        "desc": "サイクルパラメータにGLOBAL DEFで定義した規定値を使う指定（Q200=PREDEF形式）。出典: サイクル冊子2.2。"
+    },
+    "GENERAL": {
+        "title": "GLOBAL DEF 全般",
+        "desc": "GLOBAL DEF 100 GENERAL。全般に有効なサイクルパラメータの定義。出典: サイクル冊子2.2、測定冊子3章。"
+    },
+    "PROBING": {
+        "title": "GLOBAL DEF プロービング",
+        "desc": "GLOBAL DEF 120 PROBING。タッチプローブサイクル用のパラメータ定義。出典: サイクル冊子2.2、測定冊子3章。"
+    },
+    "POS1": {
+        "title": "加工位置1",
+        "desc": "PATTERN DEFの個別加工位置1。POS1 (X.. Y.. Z..)形式。POS1は絶対座標、POS2〜POS9は絶対／インクリメンタル可。出典: サイクル冊子2.3。"
+    },
+    "POS2": {
+        "title": "加工位置2",
+        "desc": "PATTERN DEFの個別加工位置2。POS2 (X.. Y.. Z..)形式。POS1は絶対座標、POS2〜POS9は絶対／インクリメンタル可。出典: サイクル冊子2.3。"
+    },
+    "POS3": {
+        "title": "加工位置3",
+        "desc": "PATTERN DEFの個別加工位置3。POS3 (X.. Y.. Z..)形式。POS1は絶対座標、POS2〜POS9は絶対／インクリメンタル可。出典: サイクル冊子2.3。"
+    },
+    "POS4": {
+        "title": "加工位置4",
+        "desc": "PATTERN DEFの個別加工位置4。POS4 (X.. Y.. Z..)形式。POS1は絶対座標、POS2〜POS9は絶対／インクリメンタル可。出典: サイクル冊子2.3。"
+    },
+    "POS5": {
+        "title": "加工位置5",
+        "desc": "PATTERN DEFの個別加工位置5。POS5 (X.. Y.. Z..)形式。POS1は絶対座標、POS2〜POS9は絶対／インクリメンタル可。出典: サイクル冊子2.3。"
+    },
+    "POS6": {
+        "title": "加工位置6",
+        "desc": "PATTERN DEFの個別加工位置6。POS6 (X.. Y.. Z..)形式。POS1は絶対座標、POS2〜POS9は絶対／インクリメンタル可。出典: サイクル冊子2.3。"
+    },
+    "POS7": {
+        "title": "加工位置7",
+        "desc": "PATTERN DEFの個別加工位置7。POS7 (X.. Y.. Z..)形式。POS1は絶対座標、POS2〜POS9は絶対／インクリメンタル可。出典: サイクル冊子2.3。"
+    },
+    "POS8": {
+        "title": "加工位置8",
+        "desc": "PATTERN DEFの個別加工位置8。POS8 (X.. Y.. Z..)形式。POS1は絶対座標、POS2〜POS9は絶対／インクリメンタル可。出典: サイクル冊子2.3。"
+    },
+    "POS9": {
+        "title": "加工位置9",
+        "desc": "PATTERN DEFの個別加工位置9。POS9 (X.. Y.. Z..)形式。POS1は絶対座標、POS2〜POS9は絶対／インクリメンタル可。出典: サイクル冊子2.3。"
+    },
+    "ROW1": {
+        "title": "列パターン",
+        "desc": "PATTERN DEFの個別の列の定義。ROW1 (X.. Y.. D.. NUM.. ROT.. Z..)形式。出典: サイクル冊子2.3。"
+    },
+    "PAT1": {
+        "title": "個別パターン",
+        "desc": "PATTERN DEFの個別パターン定義。PAT1 (X.. Y.. DX.. DY.. NUMX.. NUMY.. ROT.. ROTX.. ROTY.. Z..)形式。出典: サイクル冊子2.3。"
+    },
+    "FRAME1": {
+        "title": "フレームパターン",
+        "desc": "PATTERN DEFの個別フレーム定義。FRAME1 (X.. Y.. DX.. DY.. NUMX.. NUMY.. ROT.. ROTX.. ROTY.. Z..)形式。出典: サイクル冊子2.3。"
+    },
+    "CIRC1": {
+        "title": "完全円パターン",
+        "desc": "PATTERN DEFの完全円定義。CIRC1 (X.. Y.. D.. START.. NUM.. Z..)形式。出典: サイクル冊子2.3。"
+    },
+    "PITCHCIRC1": {
+        "title": "円弧（ピッチ円）パターン",
+        "desc": "PATTERN DEFの円弧定義。PITCHCIRC1 (X.. Y.. D.. START.. STEP.. NUM.. Z..)形式。出典: サイクル冊子2.3。"
+    },
+    "DECLARE CONTOUR": {
+        "title": "輪郭プログラムの宣言",
+        "desc": "複雑な輪郭式（SLサイクル）で使う輪郭プログラムを宣言する。例: DECLARE CONTOUR QC1 = \"TASCHE_A.H\"。出典: サイクル冊子9.1、平文冊子11章。"
+    },
+    "CONTOUR DEF": {
+        "title": "輪郭式の定義",
+        "desc": "簡単な輪郭式を定義する。例: CONTOUR DEF P1= \"POCK1.H\"。出典: サイクル冊子9.2、平文冊子11章。"
+    },
+    "DATUM SHIFT": {
+        "title": "ゼロ点シフト",
+        "desc": "サイクル7.0。CYCL DEF 7.0 DATUM SHIFT 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子10.2。"
+    },
+    "MIRROR IMAGE": {
+        "title": "鏡化",
+        "desc": "サイクル8.0。CYCL DEF 8.0 MIRROR IMAGE 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子10.5。"
+    },
+    "鏡映": {
+        "title": "鏡化（サンプル表記）",
+        "desc": "サイクル8.0。マニュアル例文の表記「CYCL DEF 8.0 鏡映」。出典: サイクル冊子10.5。"
+    },
+    "DWELL TIME": {
+        "title": "滞留時間",
+        "desc": "サイクル9.0。CYCL DEF 9.0 DWELL TIME 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子11.2。"
+    },
+    "ROTATION": {
+        "title": "回転",
+        "desc": "サイクル10.0。CYCL DEF 10.0 ROTATION 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子10.6。"
+    },
+    "SCALING": {
+        "title": "スケーリング係数",
+        "desc": "サイクル11.0。CYCL DEF 11.0 SCALING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子10.7。"
+    },
+    "ORIENTATION": {
+        "title": "スピンドル位置制御",
+        "desc": "サイクル13.0。CYCL DEF 13.0 ORIENTATION 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子11.4。"
+    },
+    "CONTOUR GEOMETRY": {
+        "title": "輪郭定義",
+        "desc": "サイクル14.0。CYCL DEF 14.0 CONTOUR GEOMETRY 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。輪郭サブプログラムを指定する（14.1 CONTOUR LABEL）。出典: サイクル冊子7.2。"
+    },
+    "WORKING PLANE": {
+        "title": "加工面",
+        "desc": "サイクル19.0。CYCL DEF 19.0 WORKING PLANE 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。加工面の傾斜。出典: サイクル冊子10.9。"
+    },
+    "CONTOUR DATA": {
+        "title": "輪郭データ",
+        "desc": "サイクル20。CYCL DEF 20 CONTOUR DATA 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子7.4。"
+    },
+    "PILOT DRILLING": {
+        "title": "仮穴ドリル加工",
+        "desc": "サイクル21。CYCL DEF 21 PILOT DRILLING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子7.5。"
+    },
+    "ROUGH-OUT": {
+        "title": "ブローチ加工",
+        "desc": "サイクル22。CYCL DEF 22 ROUGH-OUT 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。輪郭の粗加工。出典: サイクル冊子7.6。"
+    },
+    "FLOOR FINISHING": {
+        "title": "床面仕上加工",
+        "desc": "サイクル23。CYCL DEF 23 FLOOR FINISHING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子7.7。"
+    },
+    "SIDE FINISHING": {
+        "title": "側面仕上加工",
+        "desc": "サイクル24。CYCL DEF 24 SIDE FINISHING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子7.8。"
+    },
+    "CONTOUR TRAIN": {
+        "title": "輪郭列",
+        "desc": "サイクル25。CYCL DEF 25 CONTOUR TRAIN 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子7.9。"
+    },
+    "AXIS-SPEC. SCALING": {
+        "title": "軸固有のスケーリング係数",
+        "desc": "サイクル26.0。CYCL DEF 26.0 AXIS-SPEC. SCALING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子10.8。"
+    },
+    "CYLINDER SURFACE": {
+        "title": "円筒表面",
+        "desc": "サイクル27/28。CYCL DEF 27/28 CYLINDER SURFACE 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。27は円筒表面、28は円筒表面スロット加工。出典: サイクル冊子8.2・8.3。"
+    },
+    "CYL SURFACE RIDGE": {
+        "title": "円筒表面ブリッジ加工",
+        "desc": "サイクル29。CYCL DEF 29 CYL SURFACE RIDGE 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子8.4。"
+    },
+    "TOLERANCE": {
+        "title": "公差",
+        "desc": "サイクル32.0。CYCL DEF 32.0 TOLERANCE 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子11.5。"
+    },
+    "TOLERANZ": {
+        "title": "公差（サンプル表記）",
+        "desc": "サイクル32.0。マニュアル例文の表記「CYCL DEF 32.0 TOLERANZ」。出典: サイクル冊子11.5。"
+    },
+    "CYL. SURFACE CONTOUR": {
+        "title": "円筒表面",
+        "desc": "サイクル39。CYCL DEF 39 CYL. SURFACE CONTOUR 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子8.5。"
+    },
+    "DRILLING": {
+        "title": "ドリル加工",
+        "desc": "サイクル200。CYCL DEF 200 DRILLING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子3.3。"
+    },
+    "REAMING": {
+        "title": "リーマ加工",
+        "desc": "サイクル201。CYCL DEF 201 REAMING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子3.4。"
+    },
+    "BORING": {
+        "title": "ボーリング加工",
+        "desc": "サイクル202。CYCL DEF 202 BORING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子3.5。"
+    },
+    "UNIVERSAL DRILLING": {
+        "title": "汎用ドリル加工",
+        "desc": "サイクル203。CYCL DEF 203 UNIVERSAL DRILLING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子3.6。"
+    },
+    "BACK BORING": {
+        "title": "バックボーリング加工",
+        "desc": "サイクル204。CYCL DEF 204 BACK BORING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子3.7。"
+    },
+    "UNIVERSAL PECKING": {
+        "title": "汎用ペッキング加工",
+        "desc": "サイクル205。CYCL DEF 205 UNIVERSAL PECKING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子3.8。"
+    },
+    "TAPPING": {
+        "title": "タッピング加工",
+        "desc": "サイクル206。CYCL DEF 206 TAPPING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子4.2。"
+    },
+    "RIGID TAPPING": {
+        "title": "タッピング加工 GS（調節用タップホルダーなし）",
+        "desc": "サイクル207。CYCL DEF 207 RIGID TAPPING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子4.3。"
+    },
+    "BORE MILLING": {
+        "title": "ボアフライス加工",
+        "desc": "サイクル208。CYCL DEF 208 BORE MILLING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子3.9。"
+    },
+    "TAPPING W/ CHIP BRKG": {
+        "title": "タッピング加工、チップ破断",
+        "desc": "サイクル209。CYCL DEF 209 TAPPING W/ CHIP BRKG 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子4.4。"
+    },
+    "POLAR PATTERN": {
+        "title": "円のポイントパターン",
+        "desc": "サイクル220。CYCL DEF 220 POLAR PATTERN 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子6.2。"
+    },
+    "CARTESIAN PATTERN": {
+        "title": "線のポイントパターン",
+        "desc": "サイクル221。CYCL DEF 221 CARTESIAN PATTERN 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子6.3。"
+    },
+    "ENGRAVING": {
+        "title": "彫刻",
+        "desc": "サイクル225。CYCL DEF 225 ENGRAVING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子11.8。"
+    },
+    "FACE MILLING": {
+        "title": "面フライス加工",
+        "desc": "サイクル232/233。CYCL DEF 232/233 FACE MILLING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子11.9・5.9。"
+    },
+    "ASCERTAIN THE LOAD": {
+        "title": "荷重の算出",
+        "desc": "サイクル239。CYCL DEF 239 ASCERTAIN THE LOAD 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子11.10。"
+    },
+    "CENTERING": {
+        "title": "センタリング",
+        "desc": "サイクル240。CYCL DEF 240 CENTERING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子3.2。"
+    },
+    "SINGLE-LIP D.H.DRLNG": {
+        "title": "シングルリップペッキング加工",
+        "desc": "サイクル241。CYCL DEF 241 SINGLE-LIP D.H.DRLNG 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子3.10。"
+    },
+    "DATUM SETTING": {
+        "title": "基準点設定",
+        "desc": "サイクル247。CYCL DEF 247 DATUM SETTING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子10.4。"
+    },
+    "RECTANGULAR POCKET": {
+        "title": "長方形ポケット",
+        "desc": "サイクル251。CYCL DEF 251 RECTANGULAR POCKET 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子5.2。"
+    },
+    "CIRCULAR POCKET": {
+        "title": "円形ポケット",
+        "desc": "サイクル252。CYCL DEF 252 CIRCULAR POCKET 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子5.3。"
+    },
+    "SLOT MILLING": {
+        "title": "溝フライス加工",
+        "desc": "サイクル253。CYCL DEF 253 SLOT MILLING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子5.4。"
+    },
+    "CIRCULAR SLOT": {
+        "title": "円形スロット",
+        "desc": "サイクル254。CYCL DEF 254 CIRCULAR SLOT 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子5.5。"
+    },
+    "RECTANGULAR STUD": {
+        "title": "長方形スタッド",
+        "desc": "サイクル256。CYCL DEF 256 RECTANGULAR STUD 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子5.6。"
+    },
+    "CIRCULAR STUD": {
+        "title": "円形スタッド",
+        "desc": "サイクル257。CYCL DEF 257 CIRCULAR STUD 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子5.7。"
+    },
+    "TAKAKKEISUTADDO": {
+        "title": "多角形スタッド",
+        "desc": "サイクル258。CYCL DEF 258 TAKAKKEISUTADDO 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子5.8。"
+    },
+    "THREAD MILLING": {
+        "title": "ねじフライス加工",
+        "desc": "サイクル262。CYCL DEF 262 THREAD MILLING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子4.6。"
+    },
+    "THREAD MLLNG/CNTSNKG": {
+        "title": "座ぐりねじ切り加工",
+        "desc": "サイクル263。CYCL DEF 263 THREAD MLLNG/CNTSNKG 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子4.7。"
+    },
+    "THREAD DRILLNG/MLLNG": {
+        "title": "ドリルねじ切り加工",
+        "desc": "サイクル264。CYCL DEF 264 THREAD DRILLNG/MLLNG 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子4.8。"
+    },
+    "HEL. THREAD DRLG/MLG": {
+        "title": "らせんドリルねじ切り加工",
+        "desc": "サイクル265。CYCL DEF 265 HEL. THREAD DRLG/MLG 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子4.9。"
+    },
+    "OUTSIDE THREAD MLLNG": {
+        "title": "外ねじ切り加工",
+        "desc": "サイクル267。CYCL DEF 267 OUTSIDE THREAD MLLNG 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子4.10。"
+    },
+    "CONTOUR TRAIN DATA": {
+        "title": "輪郭線データ",
+        "desc": "サイクル270。CYCL DEF 270 CONTOUR TRAIN DATA 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子7.10。"
+    },
+    "TROCHOIDAL SLOT": {
+        "title": "トロコイド輪郭溝",
+        "desc": "サイクル275。CYCL DEF 275 TROCHOIDAL SLOT 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子7.11。"
+    },
+    "COUPLG.TURNG.INTERP.": {
+        "title": "補間旋削加工 連結",
+        "desc": "サイクル291。CYCL DEF 291 COUPLG.TURNG.INTERP. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子11.7。"
+    },
+    "CONTOUR.TURNG.INTRP.": {
+        "title": "輪郭の仕上げの補間旋削加工",
+        "desc": "サイクル292。CYCL DEF 292 CONTOUR.TURNG.INTRP. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子11.6。"
+    },
+    "ADJUST XZ SYSTEM": {
+        "title": "旋削システムの調整",
+        "desc": "サイクル800。CYCL DEF 800 ADJUST XZ SYSTEM 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.2。"
+    },
+    "RESET ROTARY COORDINATE SYSTEM": {
+        "title": "旋削システムのリセット",
+        "desc": "サイクル801。CYCL DEF 801 RESET ROTARY COORDINATE SYSTEM 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.3。"
+    },
+    "TURN CONTOUR LONG.": {
+        "title": "輪郭長手旋削",
+        "desc": "サイクル810。CYCL DEF 810 TURN CONTOUR LONG. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.9。"
+    },
+    "SHOULDER, LONGITDNL.": {
+        "title": "肩の長手旋削",
+        "desc": "サイクル811。CYCL DEF 811 SHOULDER, LONGITDNL. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.5。"
+    },
+    "SHOULDER, LONG. EXT.": {
+        "title": "縦方向ショルダー旋削拡張",
+        "desc": "サイクル812。CYCL DEF 812 SHOULDER, LONG. EXT. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.6。"
+    },
+    "TURN PLUNGE CONTOUR LONGITUDINAL": {
+        "title": "長手方向プランジ旋削",
+        "desc": "サイクル813。CYCL DEF 813 TURN PLUNGE CONTOUR LONGITUDINAL 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.7。"
+    },
+    "TURN PLUNGE LONGITUDINAL EXT.": {
+        "title": "長手方向プランジ旋削の詳細",
+        "desc": "サイクル814。CYCL DEF 814 TURN PLUNGE LONGITUDINAL EXT. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.8。"
+    },
+    "CONTOUR-PAR. TURNING": {
+        "title": "輪郭平行旋削",
+        "desc": "サイクル815。CYCL DEF 815 CONTOUR-PAR. TURNING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.10。"
+    },
+    "TURN CONTOUR TRANSV.": {
+        "title": "輪郭横断旋削",
+        "desc": "サイクル820。CYCL DEF 820 TURN CONTOUR TRANSV. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.15。"
+    },
+    "SHOULDER, FACE": {
+        "title": "肩の横断旋削",
+        "desc": "サイクル821。CYCL DEF 821 SHOULDER, FACE 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.11。"
+    },
+    "SHOULDER, FACE. EXT.": {
+        "title": "肩の横断旋削詳細",
+        "desc": "サイクル822。CYCL DEF 822 SHOULDER, FACE. EXT. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.12。"
+    },
+    "TURN TRANSVERSE PLUNGE": {
+        "title": "横断プランジ旋削",
+        "desc": "サイクル823。CYCL DEF 823 TURN TRANSVERSE PLUNGE 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.13。"
+    },
+    "TURN PLUNGE TRANSVERSE EXT.": {
+        "title": "横断プランジ旋削の詳細",
+        "desc": "サイクル824。CYCL DEF 824 TURN PLUNGE TRANSVERSE EXT. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.14。"
+    },
+    "THREAD CONTOUR-PARALLEL": {
+        "title": "輪郭平行ねじ切り",
+        "desc": "サイクル830。CYCL DEF 830 THREAD CONTOUR-PARALLEL 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.30。"
+    },
+    "THREAD LONGITUDINAL": {
+        "title": "長手方向のねじ切り",
+        "desc": "サイクル831。CYCL DEF 831 THREAD LONGITUDINAL 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.28。"
+    },
+    "THREAD EXTENDED": {
+        "title": "ねじ切りの詳細",
+        "desc": "サイクル832。CYCL DEF 832 THREAD EXTENDED 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.29。"
+    },
+    "RECESS TURNG, RADIAL": {
+        "title": "輪郭径方向の突切り",
+        "desc": "サイクル840。CYCL DEF 840 RECESS TURNG, RADIAL 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.18。"
+    },
+    "SIMPLE REC. TURNG., RADIAL DIR.": {
+        "title": "径方向の単純突切り",
+        "desc": "サイクル841。CYCL DEF 841 SIMPLE REC. TURNG., RADIAL DIR. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.16。"
+    },
+    "EXPND. RECESS, RADL.": {
+        "title": "径方向の突切り／溝切りの詳細",
+        "desc": "サイクル842/862。CYCL DEF 842/862 EXPND. RECESS, RADL. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.17・12.23。"
+    },
+    "RECESS TURNG, AXIAL": {
+        "title": "輪郭軸方向の突切り",
+        "desc": "サイクル850。CYCL DEF 850 RECESS TURNG, AXIAL 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.21。"
+    },
+    "SIMPLE REC TURNG, AX": {
+        "title": "軸方向の単純突切り",
+        "desc": "サイクル851。CYCL DEF 851 SIMPLE REC TURNG, AX 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.19。"
+    },
+    "ENH.REC.TURNING, AX.": {
+        "title": "軸方向の突切りの詳細",
+        "desc": "サイクル852。CYCL DEF 852 ENH.REC.TURNING, AX. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.20。"
+    },
+    "CONT. RECESS, RADIAL": {
+        "title": "輪郭径方向の溝切り",
+        "desc": "サイクル860。CYCL DEF 860 CONT. RECESS, RADIAL 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.24。"
+    },
+    "SIMPLE RECESS, RADL.": {
+        "title": "径方向の溝切り",
+        "desc": "サイクル861。CYCL DEF 861 SIMPLE RECESS, RADL. 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.22。"
+    },
+    "CONT. RECESS, AXIAL": {
+        "title": "輪郭軸方向の溝切り",
+        "desc": "サイクル870。CYCL DEF 870 CONT. RECESS, AXIAL 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.27。"
+    },
+    "SIMPLE RECESS, AXIAL": {
+        "title": "軸方向の溝切り",
+        "desc": "サイクル871。CYCL DEF 871 SIMPLE RECESS, AXIAL 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.25。"
+    },
+    "EXPND. RECESS, AXIAL": {
+        "title": "軸方向の溝切りの詳細",
+        "desc": "サイクル872。CYCL DEF 872 EXPND. RECESS, AXIAL 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.26。"
+    },
+    "GEAR HOBBING": {
+        "title": "ホブ盤歯切り加工",
+        "desc": "サイクル880。CYCL DEF 880 GEAR HOBBING 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.31。"
+    },
+    "CHECK IMBALANCE": {
+        "title": "アンバランスの点検",
+        "desc": "サイクル892。CYCL DEF 892 CHECK IMBALANCE 形式で定義し、パラメータは続くQ代入行（旧形式サイクルはサブブロック）で与える。出典: サイクル冊子12.32。"
+    },
+    "REF. PLANE": {
+        "title": "基準平面",
+        "desc": "タッチプローブサイクル0.0。TCH PROBE 0.0 REF. PLANE 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子16.2。"
+    },
+    "POLAR DATUM": {
+        "title": "極座標の基準平面",
+        "desc": "タッチプローブサイクル1.0。TCH PROBE 1.0 POLAR DATUM 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子16.3。"
+    },
+    "MEASURING": {
+        "title": "測定",
+        "desc": "タッチプローブサイクル3.0。TCH PROBE 3.0 MEASURING 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子17.2。"
+    },
+    "MEASURING IN 3-D": {
+        "title": "3D測定",
+        "desc": "タッチプローブサイクル4.0。TCH PROBE 4.0 MEASURING IN 3-D 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子17.3。"
+    },
+    "CALIBRATE TT": {
+        "title": "TT校正",
+        "desc": "タッチプローブサイクル30.0/480。TCH PROBE 30.0/480 CALIBRATE TT 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子20.2。"
+    },
+    "CAL. TOOL LENGTH": {
+        "title": "工具長さの測定",
+        "desc": "タッチプローブサイクル31.0/481。TCH PROBE 31.0/481 CAL. TOOL LENGTH 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子20.4。"
+    },
+    "CAL. TOOL RADIUS": {
+        "title": "工具半径の測定",
+        "desc": "タッチプローブサイクル32.0/482。TCH PROBE 32.0/482 CAL. TOOL RADIUS 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子20.5。"
+    },
+    "MEASURE TOOL": {
+        "title": "工具全体の測定",
+        "desc": "タッチプローブサイクル33.0/483。TCH PROBE 33.0/483 MEASURE TOOL 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子20.6。"
+    },
+    "BASIC ROTATION": {
+        "title": "基本設定",
+        "desc": "タッチプローブサイクル400。TCH PROBE 400 BASIC ROTATION 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子14.2。"
+    },
+    "ROT OF 2 HOLES": {
+        "title": "2つのドリル穴による基本回転",
+        "desc": "タッチプローブサイクル401。TCH PROBE 401 ROT OF 2 HOLES 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子14.3。"
+    },
+    "ROT OF 2 STUDS": {
+        "title": "2つのスタッドによる基本回転",
+        "desc": "タッチプローブサイクル402。TCH PROBE 402 ROT OF 2 STUDS 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子14.4。"
+    },
+    "ROT IN ROTARY AXIS": {
+        "title": "回転軸による基本回転の補正",
+        "desc": "タッチプローブサイクル403。TCH PROBE 403 ROT IN ROTARY AXIS 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子14.5。"
+    },
+    "SET BASIC ROTATION": {
+        "title": "基本回転の設定",
+        "desc": "タッチプローブサイクル404。TCH PROBE 404 SET BASIC ROTATION 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子14.6。"
+    },
+    "ROT IN C-AXIS": {
+        "title": "ワークピースの斜め具合をC軸によって調整",
+        "desc": "タッチプローブサイクル405。TCH PROBE 405 ROT IN C-AXIS 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子14.7。"
+    },
+    "SLOT CENTER REF PT": {
+        "title": "スロット中心の基準点",
+        "desc": "タッチプローブサイクル408。TCH PROBE 408 SLOT CENTER REF PT 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子15.2。"
+    },
+    "RIDGE CENTER REF PT": {
+        "title": "ブリッジ中心の基準点",
+        "desc": "タッチプローブサイクル409。TCH PROBE 409 RIDGE CENTER REF PT 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子15.3。"
+    },
+    "DATUM INSIDE RECTAN.": {
+        "title": "長方形内部での基準点",
+        "desc": "タッチプローブサイクル410。TCH PROBE 410 DATUM INSIDE RECTAN. 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子15.4。"
+    },
+    "DATUM OUTS. RECTAN.": {
+        "title": "長方形外部での基準点",
+        "desc": "タッチプローブサイクル411。TCH PROBE 411 DATUM OUTS. RECTAN. 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子15.5。"
+    },
+    "DATUM INSIDE CIRCLE": {
+        "title": "円内部での基準点",
+        "desc": "タッチプローブサイクル412。TCH PROBE 412 DATUM INSIDE CIRCLE 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子15.6。"
+    },
+    "DATUM OUTSIDE CIRCLE": {
+        "title": "円外部での基準点",
+        "desc": "タッチプローブサイクル413。TCH PROBE 413 DATUM OUTSIDE CIRCLE 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子15.7。"
+    },
+    "DATUM OUTSIDE CORNER": {
+        "title": "コーナー外部での基準点",
+        "desc": "タッチプローブサイクル414。TCH PROBE 414 DATUM OUTSIDE CORNER 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子15.8。"
+    },
+    "DATUM INSIDE CORNER": {
+        "title": "コーナー内部での基準点",
+        "desc": "タッチプローブサイクル415。TCH PROBE 415 DATUM INSIDE CORNER 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子15.9。"
+    },
+    "DATUM CIRCLE CENTER": {
+        "title": "穴円中心の基準点",
+        "desc": "タッチプローブサイクル416。TCH PROBE 416 DATUM CIRCLE CENTER 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子15.10。"
+    },
+    "DATUM IN TS AXIS": {
+        "title": "タッチプローブ軸の基準点",
+        "desc": "タッチプローブサイクル417。TCH PROBE 417 DATUM IN TS AXIS 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子15.11。"
+    },
+    "DATUM FROM 4 HOLES": {
+        "title": "4つのドリル穴の中心の基準点",
+        "desc": "タッチプローブサイクル418。TCH PROBE 418 DATUM FROM 4 HOLES 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子15.12。"
+    },
+    "DATUM IN ONE AXIS": {
+        "title": "個別の軸の基準点",
+        "desc": "タッチプローブサイクル419。TCH PROBE 419 DATUM IN ONE AXIS 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子15.13。"
+    },
+    "MEASURE ANGLE": {
+        "title": "角度測定",
+        "desc": "タッチプローブサイクル420。TCH PROBE 420 MEASURE ANGLE 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子16.4。"
+    },
+    "MEASURE HOLE": {
+        "title": "ドリル穴測定",
+        "desc": "タッチプローブサイクル421。TCH PROBE 421 MEASURE HOLE 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子16.5。"
+    },
+    "MEAS. CIRCLE OUTSIDE": {
+        "title": "円外部の測定",
+        "desc": "タッチプローブサイクル422。TCH PROBE 422 MEAS. CIRCLE OUTSIDE 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子16.6。"
+    },
+    "MEAS. RECTAN. INSIDE": {
+        "title": "長方形内部の測定",
+        "desc": "タッチプローブサイクル423。TCH PROBE 423 MEAS. RECTAN. INSIDE 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子16.7。"
+    },
+    "MEAS. RECTAN. OUTS.": {
+        "title": "長方形外部の測定",
+        "desc": "タッチプローブサイクル424。TCH PROBE 424 MEAS. RECTAN. OUTS. 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子16.8。"
+    },
+    "MEASURE INSIDE WIDTH": {
+        "title": "内側の幅の測定",
+        "desc": "タッチプローブサイクル425。TCH PROBE 425 MEASURE INSIDE WIDTH 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子16.9。"
+    },
+    "MEASURE RIDGE WIDTH": {
+        "title": "ブリッジ外部の測定",
+        "desc": "タッチプローブサイクル426。TCH PROBE 426 MEASURE RIDGE WIDTH 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子16.10。"
+    },
+    "MEASURE COORDINATE": {
+        "title": "座標の測定",
+        "desc": "タッチプローブサイクル427。TCH PROBE 427 MEASURE COORDINATE 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子16.11。"
+    },
+    "MEAS. BOLT HOLE CIRC": {
+        "title": "穴円測定",
+        "desc": "タッチプローブサイクル430。TCH PROBE 430 MEAS. BOLT HOLE CIRC 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子16.12。"
+    },
+    "MEASURE PLANE": {
+        "title": "平面の測定",
+        "desc": "タッチプローブサイクル431。TCH PROBE 431 MEASURE PLANE 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子16.13。"
+    },
+    "FAST PROBING": {
+        "title": "高速プロービング",
+        "desc": "タッチプローブサイクル441。TCH PROBE 441 FAST PROBING 形式で定義し、パラメータは続くQ代入行で与える。出典: 測定冊子7.5。"
+    },
+    "PROBING IN 3-D": {
+        "title": "3Dプロービング",
+        "desc": "タッチプローブサイクル444。TCH PROBE 444 PROBING IN 3-D 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子17.4。"
+    },
+    "SAVE KINEMATICS": {
+        "title": "キネマティクスの保存",
+        "desc": "タッチプローブサイクル450。TCH PROBE 450 SAVE KINEMATICS 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子19.3。"
+    },
+    "MEASURE KINEMATICS": {
+        "title": "キネマティクスの測定",
+        "desc": "タッチプローブサイクル451。TCH PROBE 451 MEASURE KINEMATICS 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子19.4。"
+    },
+    "PRESET COMPENSATION": {
+        "title": "プリセット補正",
+        "desc": "タッチプローブサイクル452。TCH PROBE 452 PRESET COMPENSATION 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子19.5。"
+    },
+    "KINEMATICS GRID": {
+        "title": "グリッドキネマティクス",
+        "desc": "タッチプローブサイクル453。TCH PROBE 453 KINEMATICS GRID 形式で定義し、パラメータは続くQ代入行で与える。出典: 測定冊子8.6。"
+    },
+    "CALIBRATION OF TS ON A SPHERE": {
+        "title": "タッチプローブの較正",
+        "desc": "タッチプローブサイクル460。TCH PROBE 460 CALIBRATION OF TS ON A SPHERE 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子17.7。"
+    },
+    "TS CALIBRATION OF TOOL LENGTH": {
+        "title": "タッチプローブ長さの校正",
+        "desc": "タッチプローブサイクル461。TCH PROBE 461 TS CALIBRATION OF TOOL LENGTH 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子17.8。"
+    },
+    "CALIBRATION OF A TS IN A RING": {
+        "title": "タッチプローブ内部半径の校正",
+        "desc": "タッチプローブサイクル462。TCH PROBE 462 CALIBRATION OF A TS IN A RING 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子17.9。"
+    },
+    "TS CALIBRATION ON STUD": {
+        "title": "タッチプローブ外部半径の校正",
+        "desc": "タッチプローブサイクル463。TCH PROBE 463 TS CALIBRATION ON STUD 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子17.10。"
+    },
+    "CALIBRATE IR TT": {
+        "title": "ワイヤレスTT 449較正",
+        "desc": "タッチプローブサイクル484。TCH PROBE 484 CALIBRATE IR TT 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子20.3。"
+    },
+    "MEASURE LATHE TOOL": {
+        "title": "旋削工具の測定",
+        "desc": "タッチプローブサイクル485。TCH PROBE 485 MEASURE LATHE TOOL 形式で定義し、パラメータは続くQ代入行で与える。出典: 測定冊子9.7。"
+    },
+    "GLOBAL WORKING SPACE": {
+        "title": "作業空間、グローバル",
+        "desc": "タッチプローブサイクル600。TCH PROBE 600 GLOBAL WORKING SPACE 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子18.2。"
+    },
+    "LOCAL WORKING SPACE": {
+        "title": "作業空間、ローカル",
+        "desc": "タッチプローブサイクル601。TCH PROBE 601 LOCAL WORKING SPACE 形式で定義し、パラメータは続くQ代入行で与える。出典: サイクル冊子18.3。"
+    },
+    "PROBING ON EDGE": {
+        "title": "エッジのプロービング",
+        "desc": "タッチプローブサイクル1410。TCH PROBE 1410 PROBING ON EDGE 形式で定義し、パラメータは続くQ代入行で与える。出典: 測定冊子4.4。"
+    },
+    "PROBING TWO CIRCLES": {
+        "title": "2つの円のプロービング",
+        "desc": "タッチプローブサイクル1411。TCH PROBE 1411 PROBING TWO CIRCLES 形式で定義し、パラメータは続くQ代入行で与える。出典: 測定冊子4.5。"
+    },
+    "PROBING IN PLANE": {
+        "title": "平面のプロービング",
+        "desc": "タッチプローブサイクル1420。TCH PROBE 1420 PROBING IN PLANE 形式で定義し、パラメータは続くQ代入行で与える。出典: 測定冊子4.3。"
+    },
+    "KINEMATIK GITTER": {
+        "title": "グリッドキネマティクス（サンプル表記）",
+        "desc": "タッチプローブサイクル453。マニュアル例文の表記「TCH PROBE 453 KINEMATIK GITTER」。出典: 測定冊子8.6。"
+    },
+    "CONTOUR LABEL": {
+        "title": "輪郭ラベル",
+        "desc": "サイクル14.1で輪郭サブプログラムのラベルを指定する。例: CYCL DEF 14.1 CONTOUR LABEL 1。出典: サイクル冊子7.2。"
+    },
+    "DWELL": {
+        "title": "滞留",
+        "desc": "サイクル9の滞留時間サブブロック、またはFUNCTION DWELL／FEED DWELLの滞留。出典: サイクル冊子11.2、平文冊子11.12・11.13。"
+    },
+    "IROT": {
+        "title": "インクリメンタル回転角",
+        "desc": "サイクル10.1のインクリメンタル回転。例: CYCL DEF 10.1 IROT+45。出典: サイクル冊子10.6。"
+    },
+    "SCL": {
+        "title": "スケーリング係数",
+        "desc": "サイクル11.1のスケーリング係数。例: CYCL DEF 11.1 SCL 0.75。出典: サイクル冊子10.7。"
+    },
+    "ABST": {
+        "title": "間隔",
+        "desc": "サイクル19.1の位置決め間隔（例: ABST50）、タッチプローブサイクル3／4の測定行程（例: ABST+45）。出典: サイクル冊子10.9・17.2・17.3。"
+    },
+    "HSC-MODE": {
+        "title": "HSCモード",
+        "desc": "サイクル32.2のHSCモード設定。例: CYCL DEF 32.2 HSC-MODE:1 TA3。出典: サイクル冊子11.5、平文冊子12章。"
+    },
+    "TA": {
+        "title": "HSCモードの角度許容値",
+        "desc": "サイクル32.2でHSC-MODEと併記する角度許容値。例: HSC-MODE:1 TA3。出典: サイクル冊子11.5。"
+    },
+    "DL": {
+        "title": "工具長さデルタ値",
+        "desc": "TOOL CALLの工具長さLのオーバーサイズ。例: DL+0.2。出典: 平文冊子5.2。"
+    },
+    "DR2": {
+        "title": "工具半径2デルタ値",
+        "desc": "TOOL CALLの工具半径R2のオーバーサイズ。例: DR2+0.05。出典: 平文冊子5.2。"
+    },
+    "VC": {
+        "title": "切削速度",
+        "desc": "回転数Sの代わりに切削速度（m/min）で指定する。旋削ではVC:100形式。出典: 平文冊子5.2・14.2。"
+    },
+    "BT": {
+        "title": "ブロック許容値",
+        "desc": "M101（工具寿命による自動工具交換）の遅延を許すNCブロック数（1〜100）。出典: 平文冊子5.2。"
+    },
+    "MAX": {
+        "title": "最大値",
+        "desc": "MB MAX（移動範囲限界まで後退）／F MAX（早送り）の最大指定。出典: 平文冊子10.4・6.2。"
+    },
+    "PR": {
+        "title": "極座標半径",
+        "desc": "極CCから直線／円終点までの距離。例: LP PR+30 PA+0。出典: 平文冊子6.5。"
+    },
+    "PA": {
+        "title": "極座標角度",
+        "desc": "極座標の角度。例: LP PR+30 PA+0。出典: 平文冊子6.5。"
+    },
+    "IPA": {
+        "title": "インクリメンタル極座標角度",
+        "desc": "極座標角度のインクリメンタル入力。例: CP IPA+3240。出典: 平文冊子6.5。"
+    },
+    "AN": {
+        "title": "導入接線の傾斜角度",
+        "desc": "FK直線／円弧の傾斜角度。例: FLT AN-70。出典: 平文冊子6.6。"
+    },
+    "IAN": {
+        "title": "インクリメンタル傾斜角度",
+        "desc": "FKの傾斜角度をインクリメンタルに定義する。例: FL IAN+220。出典: 平文冊子6.6。"
+    },
+    "IPR": {
+        "title": "インクリメンタル極座標半径",
+        "desc": "FKで極座標半径をインクリメンタル入力する。例: FL IPR+35 PA+0。出典: 平文冊子6.6。"
+    },
+    "CCX": {
+        "title": "円中心点X座標",
+        "desc": "FK円経路の中心点X座標。例: FC CCX+20 CCY+15。出典: 平文冊子6.6。"
+    },
+    "CCY": {
+        "title": "円中心点Y座標",
+        "desc": "FK円経路の中心点Y座標。例: FC CCX+20 CCY+15。出典: 平文冊子6.6。"
+    },
+    "CCPR": {
+        "title": "円中心点極座標半径",
+        "desc": "FK円中心点を極座標で指定する半径。例: FC CCPR+35 CCPA+40。出典: 平文冊子6.6。"
+    },
+    "CCPA": {
+        "title": "円中心点極座標角度",
+        "desc": "FK円中心点を極座標で指定する角度。例: FC CCPR+35 CCPA+40。出典: 平文冊子6.6。"
+    },
+    "P1X": {
+        "title": "補助点P1のX座標",
+        "desc": "FK輪郭上補助点P1のX座標。例: P1X+42.929 P1Y+60.071。出典: 平文冊子6.6。"
+    },
+    "P1Y": {
+        "title": "補助点P1のY座標",
+        "desc": "FK輪郭上補助点P1のY座標。例: P1X+42.929 P1Y+60.071。出典: 平文冊子6.6。"
+    },
+    "P2X": {
+        "title": "補助点P2のX座標",
+        "desc": "FK輪郭上補助点P2のX座標。例: P1X+42.929 P1Y+60.071。出典: 平文冊子6.6。"
+    },
+    "P2Y": {
+        "title": "補助点P2のY座標",
+        "desc": "FK輪郭上補助点P2のY座標。例: P1X+42.929 P1Y+60.071。出典: 平文冊子6.6。"
+    },
+    "P3X": {
+        "title": "補助点P3のX座標",
+        "desc": "FK輪郭上補助点P3のX座標。例: P1X+42.929 P1Y+60.071。出典: 平文冊子6.6。"
+    },
+    "P3Y": {
+        "title": "補助点P3のY座標",
+        "desc": "FK輪郭上補助点P3のY座標。例: P1X+42.929 P1Y+60.071。出典: 平文冊子6.6。"
+    },
+    "PDX": {
+        "title": "輪郭横補助点X座標",
+        "desc": "FKで輪郭の横にある補助点のX座標。例: FLT PDX+50 PDY+53 D10。出典: 平文冊子6.6。"
+    },
+    "PDY": {
+        "title": "輪郭横補助点Y座標",
+        "desc": "FKで輪郭の横にある補助点のY座標。例: FLT PDX+50 PDY+53 D10。出典: 平文冊子6.6。"
+    },
+    "PAR": {
+        "title": "平行基準ブロック番号",
+        "desc": "FK相対的基準。他の輪郭要素に平行な直線の基準ブロック番号。例: FL PAR 17 DP 12.5。出典: 平文冊子6.6。"
+    },
+    "DP": {
+        "title": "補助点と直線の間隔",
+        "desc": "FKで補助点（平行要素）と直線との間隔。例: FL PAR 17 DP 12.5。出典: 平文冊子6.6。"
+    },
+    "RX": {
+        "title": "相対的基準 終点X座標",
+        "desc": "FK相対的基準。ブロックNを基準とした終点の直交座標X。例: FCT RX 13。出典: 平文冊子6.6。"
+    },
+    "RY": {
+        "title": "相対的基準 終点Y座標",
+        "desc": "FK相対的基準。ブロックNを基準とした終点の直交座標Y。出典: 平文冊子6.6。"
+    },
+    "RPR": {
+        "title": "相対的基準 極座標半径",
+        "desc": "FK相対的基準。ブロックNを基準とした終点の極座標半径。例: FL RPR 13。出典: 平文冊子6.6。"
+    },
+    "RPA": {
+        "title": "相対的基準 極座標角度",
+        "desc": "FK相対的基準。ブロックNを基準とした終点の極座標角度。出典: 平文冊子6.6。"
+    },
+    "RAN": {
+        "title": "相対的基準 角度",
+        "desc": "FK相対的基準。他の輪郭要素との角度の基準ブロック番号。例: FL IAN+220 RAN 18。出典: 平文冊子6.6。"
+    },
+    "ICCX": {
+        "title": "インクリメンタル円中心点X座標",
+        "desc": "FK円中心点X座標のインクリメンタル入力。例: ICCX+20 ICCY-15。出典: 平文冊子6.6。"
+    },
+    "ICCY": {
+        "title": "インクリメンタル円中心点Y座標",
+        "desc": "FK円中心点Y座標のインクリメンタル入力。例: ICCX+20 ICCY-15。出典: 平文冊子6.6。"
+    },
+    "RCCX": {
+        "title": "相対的基準 円中心点X座標",
+        "desc": "FK相対的基準。ブロックNを基準とした円中心点の直交座標X。例: RCCX12 RCCY14。出典: 平文冊子6.6。"
+    },
+    "RCCY": {
+        "title": "相対的基準 円中心点Y座標",
+        "desc": "FK相対的基準。ブロックNを基準とした円中心点の直交座標Y。例: RCCX12 RCCY14。出典: 平文冊子6.6。"
+    },
+    "RCCPR": {
+        "title": "相対的基準 円中心点極座標半径",
+        "desc": "FK相対的基準。ブロックNを基準とした円中心点の極座標半径。出典: 平文冊子6.6。"
+    },
+    "RCCPA": {
+        "title": "相対的基準 円中心点極座標角度",
+        "desc": "FK相対的基準。ブロックNを基準とした円中心点の極座標角度。出典: 平文冊子6.6。"
+    },
+    "IF": {
+        "title": "条件（If/then決定）",
+        "desc": "FN 9〜12の条件ジャンプの条件部。例: FN 9: IF +Q1 EQU +Q3 GOTO LBL 1。出典: 平文冊子9.6。"
+    },
+    "GOTO": {
+        "title": "ジャンプ先指定",
+        "desc": "FN 9〜12でジャンプ先ラベルを指定する。例: GOTO LBL 1。出典: 平文冊子9.6。"
+    },
+    "IS": {
+        "title": "未定義／定義済み判定",
+        "desc": "FN 9のIS UNDEFINED／IS DEFINED形式。例: FN 9: IF Q4 IS UNDEFINED GOTO LBL 2。出典: 平文冊子9.6。"
+    },
+    "SET": {
+        "title": "未定義状態へのリセット",
+        "desc": "FN 0: Q5 SET UNDEFINEDでQパラメータを未定義状態にする。出典: 平文冊子9.3。"
+    },
+    "DECLARE STRING": {
+        "title": "ストリングパラメータの割当て",
+        "desc": "ストリングパラメータを使用前に割り当てる。例: DECLARE STRING QS10 = \"ワークピース\"。出典: 平文冊子9.11。"
+    },
+    "FOR": {
+        "title": "SQL FOR UPDATE",
+        "desc": "SQL SELECT ... FOR UPDATEで選択した行をロックする。出典: 平文冊子9.9。"
+    },
+    "ID": {
+        "title": "システムデータID番号",
+        "desc": "FN 18 SYSREADで読み取るシステムデータのID番号。例: FN 18: SYSREAD Q25 = ID210 NR4 IDX3。出典: 平文冊子9.8。"
+    },
+    "NR": {
+        "title": "システムデータNR番号",
+        "desc": "FN 18 SYSREADのNR番号。例: ID210 NR4 IDX3。出典: 平文冊子9.8。"
+    },
+    "IDX": {
+        "title": "インデックス",
+        "desc": "FN 18 SYSREAD／CFGREADのインデックス。例: IDX3。出典: 平文冊子9.8・9.11。"
+    },
+    "SCREEN": {
+        "title": "画面出力先",
+        "desc": "FN 16 F-PRINTのプロトコルファイル名としてSCREEN:と入力すると画面にポップアップ出力する。出典: 平文冊子9.8。"
+    },
+    "SCLR": {
+        "title": "画面出力先（SCLR）",
+        "desc": "FN 16 F-PRINTのプロトコルファイル名としてSCLR:と入力する画面出力指定。出典: 平文冊子9.8。"
+    },
+    "EXECUTE": {
+        "title": "SQL EXECUTE",
+        "desc": "SQL文をプログラミングするSQL EXECUTE機能。出典: 平文冊子9.9。"
+    },
+    "HANDLE": {
+        "title": "SQLハンドル",
+        "desc": "SQL結果セットを識別するハンドルを持つQパラメータ。例: SQL FETCH Q1 HANDLE Q5 INDEX+Q2。出典: 平文冊子9.9。"
+    },
+    "INDEX": {
+        "title": "SQL行インデックス",
+        "desc": "SQL FETCH／UPDATE／INSERTで結果セット内の行番号を指定する。例: INDEX+Q2、INDEX5。出典: 平文冊子9.9。"
+    },
+    "FROM": {
+        "title": "SQL FROM句",
+        "desc": "SQL SELECTで表名を指定するFROM句（コマンドテキスト内）。出典: 平文冊子9.9。"
+    },
+    "WHERE": {
+        "title": "SQL WHERE句",
+        "desc": "SQL SELECTで選択基準を指定するWHERE句（コマンドテキスト内）。出典: 平文冊子9.9。"
+    },
+    "ORDER": {
+        "title": "SQL ORDER BY句",
+        "desc": "SQL SELECTでソート基準を指定するORDER BY句（コマンドテキスト内）。出典: 平文冊子9.9。"
+    },
+    "BY": {
+        "title": "SQL ORDER BY句／基準ベクトルY成分",
+        "desc": "SQL ORDER BYの後半語（平文冊子9.9）。またPLANE VECTORの基準ベクトルY成分BY-0.4（平文冊子12.2）。同綴りのため1キーに併記。"
+    },
+    "ASC": {
+        "title": "昇順ソート",
+        "desc": "SQL ORDER BYの昇順指定（コマンドテキスト内）。出典: 平文冊子9.9。"
+    },
+    "DESC": {
+        "title": "降順ソート",
+        "desc": "SQL ORDER BYの降順指定（コマンドテキスト内）。出典: 平文冊子9.9。"
+    },
+    "AND": {
+        "title": "論理演算子 AND",
+        "desc": "SQL WHEREの選択基準を結合する論理演算子（コマンドテキスト内）。出典: 平文冊子9.9。"
+    },
+    "OR": {
+        "title": "論理演算子 OR",
+        "desc": "SQL WHEREの選択基準を結合する論理演算子（コマンドテキスト内）。出典: 平文冊子9.9。"
+    },
+    "DAT": {
+        "title": "TOCHARの数値指定",
+        "desc": "数値をストリングに変換するTOCHARの入力値。例: QS11 = TOCHAR ( DAT+Q50 DECIMALS3 )。出典: 平文冊子9.11。"
+    },
+    "DECIMALS": {
+        "title": "TOCHARの小数点以下桁数",
+        "desc": "TOCHARで変換する数値の小数点以下桁数。例: DECIMALS3。出典: 平文冊子9.11。"
+    },
+    "SRC": {
+        "title": "ストリング関数の元QS指定",
+        "desc": "SUBSTR／TONUMB／INSTR／STRLEN／STRCOMPの元ストリングパラメータ指定。例: SRC_QS10。出典: 平文冊子9.11。"
+    },
+    "BEG": {
+        "title": "部分ストリング開始位置",
+        "desc": "SUBSTR／INSTRの開始位置。例: BEG2。出典: 平文冊子9.11。"
+    },
+    "SEA": {
+        "title": "検索ストリング指定",
+        "desc": "INSTR／STRCOMPの検索・比較対象ストリングパラメータ指定。例: SEA_QS13。出典: 平文冊子9.11。"
+    },
+    "KEY": {
+        "title": "機械パラメータのグループ名指定",
+        "desc": "CFGREADのキー（機械パラメータのグループ名）QS指定。例: KEY_QS11。出典: 平文冊子9.11。"
+    },
+    "TAG": {
+        "title": "機械パラメータのオブジェクト名指定",
+        "desc": "CFGREADのタグ（オブジェクト名）QS指定。例: TAG_QS12。出典: 平文冊子9.11。"
+    },
+    "ATR": {
+        "title": "機械パラメータの属性名指定",
+        "desc": "CFGREADの属性名QS指定。例: ATR_QS13。出典: 平文冊子9.11。"
+    },
+    "ROT": {
+        "title": "回転角",
+        "desc": "サイクル10.1の回転角（例: ROT+35）、PLANE PROJECTEDの回転角、PATTERN DEFの回転位置、UDC TYPE_Kの縦軸に対する角度。出典: 平文冊子サイクル冊子10.6・2.3、平文冊子12.2・14.5。"
+    },
+    "STOP": {
+        "title": "プログラム停止",
+        "desc": "STOPブロックでプログラムランを停止する。M機能を併記できる。例: STOP M6。出典: 平文冊子10.1。"
+    },
+    "LA": {
+        "title": "先読みブロック数",
+        "desc": "M120で事前計算（Look Ahead）するブロック数。例: M120 LA0。出典: 平文冊子10.4。"
+    },
+    "MB": {
+        "title": "工具軸方向の後退距離",
+        "desc": "M140で輪郭から工具軸方向に退避する距離（move back）。例: M140 MB 50、M140 MB MAX。出典: 平文冊子10.4。"
+    },
+    "TIME": {
+        "title": "時間",
+        "desc": "FUNCTION AFC CUT BEGINのティーチインカット最大時間（秒、例: TIME1）、FUNCTION DWELLの滞留時間（秒、例: TIME10）。出典: 平文冊子11.4・11.13。"
+    },
+    "DIST": {
+        "title": "距離",
+        "desc": "FUNCTION AFC CUT BEGINのティーチインカット最長距離（例: DIST2）、PLANEの位置決め距離（例: MOVE DIST50）、BLK FORM CYLINDERの距離。出典: 平文冊子11.4、12.2、3.2。"
+    },
+    "LOAD": {
+        "title": "基準負荷",
+        "desc": "FUNCTION AFC CUT BEGINで基準負荷を直接指定する。例: LOAD3。出典: 平文冊子11.4。"
+    },
+    "TABLINE": {
+        "title": "ゼロ点表の行番号",
+        "desc": "TRANS DATUMTABLEで有効にするゼロ点表の行番号。例: TRANS DATUMTABLE TABLINE25。出典: 平文冊子11.8。"
+    },
+    "P-TIME": {
+        "title": "片振り回転数の周期",
+        "desc": "FUNCTION S-PULSEの振動周期の長さ。例: P-TIME10。出典: 平文冊子11.11。"
+    },
+    "SCALE": {
+        "title": "片振り回転数の変化率",
+        "desc": "FUNCTION S-PULSEの回転数変化率（パーセント）。例: SCALE5。出典: 平文冊子11.11。"
+    },
+    "D-TIME": {
+        "title": "反復滞留の間隔時間",
+        "desc": "FUNCTION FEED DWELLの滞留間隔時間。例: D-TIME0.5。出典: 平文冊子11.12。"
+    },
+    "F-TIME": {
+        "title": "反復滞留の切削間隔時間",
+        "desc": "FUNCTION FEED DWELLの切削間隔時間。例: F-TIME5。出典: 平文冊子11.12。"
+    },
+    "REV": {
+        "title": "滞留スピンドル回転数",
+        "desc": "FUNCTION DWELLで滞留をスピンドル回転数で定義する。例: FUNCTION DWELL REV5.8。出典: 平文冊子11.13。"
+    },
+    "PLANE": {
+        "title": "加工面の傾斜",
+        "desc": "PLANE機能で加工面を傾斜させる。定義方法（SPATIAL等）と位置決め動作（MOVE／TURN／STAY）を併記。出典: 平文冊子12.2。"
+    },
+    "PLANE SPATIAL": {
+        "title": "空間角による加工面定義",
+        "desc": "空間角SPA／SPB／SPCで加工面を定義する。例: PLANE SPATIAL SPA+27 SPB+0 SPC+0 MOVE。出典: 平文冊子12.2。"
+    },
+    "PLANE PROJECTED": {
+        "title": "投影角による加工面定義",
+        "desc": "投影角PROPR／PROMINと回転角ROTで加工面を定義する。例: PLANE PROJECTED PROPR+24 PROMIN+24 ROT+30。出典: 平文冊子12.2。"
+    },
+    "PLANE EULER": {
+        "title": "オイラー角による加工面定義",
+        "desc": "オイラー角EULPR／EULNU／EULROTで加工面を定義する。例: PLANE EULER EULPR45 EULNU20 EULROT22。出典: 平文冊子12.2。"
+    },
+    "PLANE VECTOR": {
+        "title": "ベクトルによる加工面定義",
+        "desc": "基準ベクトルBX／BY／BZと法線ベクトルNX／NY／NZで加工面を定義する。出典: 平文冊子12.2。"
+    },
+    "PLANE POINTS": {
+        "title": "3点による加工面定義",
+        "desc": "3点P1／P2／P3の座標で加工面を定義する。例: PLANE POINTS P1X+0 P1Y+0 P1Z+20。出典: 平文冊子12.2。"
+    },
+    "PLANE RELATIV": {
+        "title": "インクリメンタル空間角による加工面定義",
+        "desc": "個別のインクリメンタルな空間角で加工面を定義する。例: PLANE RELATIV SPB-45。出典: 平文冊子12.2。"
+    },
+    "PLANE AXIAL": {
+        "title": "軸角度による加工面定義",
+        "desc": "回転軸の軸角度で加工面を定義する。例: PLANE AXIAL B-45。出典: 平文冊子12.2。"
+    },
+    "PLANE RESET": {
+        "title": "加工面傾斜のリセット",
+        "desc": "アクティブなPLANE機能をリセットする。例: PLANE RESET MOVE DIST50。出典: 平文冊子12.2。"
+    },
+    "SPA": {
+        "title": "空間角A",
+        "desc": "PLANE SPATIAL／RELATIVの空間角A。例: SPA+27。出典: 平文冊子12.2。"
+    },
+    "SPB": {
+        "title": "空間角B",
+        "desc": "PLANE SPATIAL／RELATIVの空間角B。例: SPB+0。出典: 平文冊子12.2。"
+    },
+    "SPC": {
+        "title": "空間角C",
+        "desc": "PLANE SPATIAL／RELATIVの空間角C。例: SPC+0。出典: 平文冊子12.2。"
+    },
+    "PROPR": {
+        "title": "投影角（主軸）",
+        "desc": "PLANE PROJECTEDの主軸まわりの投影角。例: PROPR+24。出典: 平文冊子12.2。"
+    },
+    "PROMIN": {
+        "title": "投影角（副軸）",
+        "desc": "PLANE PROJECTEDの副軸まわりの投影角。例: PROMIN+24。出典: 平文冊子12.2。"
+    },
+    "EULPR": {
+        "title": "オイラー角（歳差）",
+        "desc": "PLANE EULERの歳差角。例: EULPR45。出典: 平文冊子12.2。"
+    },
+    "EULNU": {
+        "title": "オイラー角（章動）",
+        "desc": "PLANE EULERの章動角。例: EULNU20。出典: 平文冊子12.2。"
+    },
+    "EULROT": {
+        "title": "オイラー角（回転）",
+        "desc": "PLANE EULERの回転角。例: EULROT22。出典: 平文冊子12.2。"
+    },
+    "BX": {
+        "title": "基準ベクトルX成分",
+        "desc": "PLANE VECTORの基準ベクトルX成分。例: BX0.8 BY-0.4 BZ-0.42。出典: 平文冊子12.2。"
+    },
+    "BZ": {
+        "title": "基準ベクトルZ成分",
+        "desc": "PLANE VECTORの基準ベクトルZ成分。例: BX0.8 BY-0.4 BZ-0.42。出典: 平文冊子12.2。"
+    },
+    "NX": {
+        "title": "法線ベクトルX成分",
+        "desc": "PLANE VECTORの法線ベクトルX成分。例: NX0.2 NY0.2 NZ0.2。出典: 平文冊子12.2。"
+    },
+    "NY": {
+        "title": "法線ベクトルY成分",
+        "desc": "PLANE VECTORの法線ベクトルY成分。例: NX0.2 NY0.2 NZ0.2。出典: 平文冊子12.2。"
+    },
+    "NZ": {
+        "title": "法線ベクトルZ成分",
+        "desc": "PLANE VECTORの法線ベクトルZ成分。例: NX0.2 NY0.2 NZ0.2。出典: 平文冊子12.2。"
+    },
+    "MOVE": {
+        "title": "位置決め動作（移動）",
+        "desc": "PLANE機能の位置決め動作。回転軸を自動的に傾斜位置へ移動する。FUNCTION PARAXCOMP MOVE／FUNCTION FILE MOVEの後半語でもある。出典: 平文冊子12.2・11.6・11.7。"
+    },
+    "TURN": {
+        "title": "位置決め動作（回転のみ）",
+        "desc": "PLANE機能の位置決め動作。回転軸のみを回転させる。FUNCTION MODE TURNの後半語でもある。出典: 平文冊子12.2・14.2。"
+    },
+    "STAY": {
+        "title": "位置決め動作（移動なし）",
+        "desc": "PLANE機能の位置決め動作。回転軸を移動させず加工面だけを定義する。出典: 平文冊子12.2。"
+    },
+    "SEQ": {
+        "title": "代替傾斜方法の選択",
+        "desc": "PLANE機能の代替解答（傾斜方法）の選択。SEQ+／SEQ-。出典: 平文冊子12.2。"
+    },
+    "COORD ROT": {
+        "title": "座標系回転による変換",
+        "desc": "PLANE機能の変換方法。座標系を回転させる。出典: 平文冊子12.2。"
+    },
+    "TABLE ROT": {
+        "title": "テーブル回転による変換",
+        "desc": "PLANE機能の変換方法。回転テーブルを回転させる。出典: 平文冊子12.2。"
+    },
+    "FUNCTION TCPM": {
+        "title": "工具先端点管理",
+        "desc": "回転軸位置決め時の工具先端点（TCP）管理。例: FUNCTION TCPM F TCP AXIS SPAT PATHCTRL AXIS。出典: 平文冊子12.5。"
+    },
+    "FUNCTION RESET TCPM": {
+        "title": "工具先端点管理のリセット",
+        "desc": "FUNCTION TCPMをリセットする。マニュアル例文表記はFUNCTION RESETTCPM。出典: 平文冊子12.5。"
+    },
+    "TCP": {
+        "title": "工具先端基準",
+        "desc": "FUNCTION TCPMで送り速度を工具先端基準とする指定。例: FUNCTION TCPM F TCP。出典: 平文冊子12.5。"
+    },
+    "CONT": {
+        "title": "経路送り速度基準",
+        "desc": "FUNCTION TCPMで送り速度を経路送り速度として解釈する指定。例: FUNCTION TCPM F CONT。出典: 平文冊子12.5。"
+    },
+    "AXIS POS": {
+        "title": "軸座標の解釈（位置）",
+        "desc": "FUNCTION TCPMでプログラムした回転軸座標を軸位置として解釈する。例: AXIS POS。出典: 平文冊子12.5。"
+    },
+    "AXIS SPAT": {
+        "title": "軸座標の解釈（空間角）",
+        "desc": "FUNCTION TCPMでプログラムした回転軸座標を空間角として解釈する。例: AXIS SPAT。出典: 平文冊子12.5。"
+    },
+    "PATHCTRL AXIS": {
+        "title": "補間方法（軸補間）",
+        "desc": "FUNCTION TCPMの補間方法。工具先端が各NCブロック間で直線上を移動する軸補間。出典: 平文冊子12.5。"
+    },
+    "PATHCTRL VECTOR": {
+        "title": "補間方法（ベクトル補間）",
+        "desc": "FUNCTION TCPMの補間方法。工具先端と工具方向ベクトルが平面上を移動する。出典: 平文冊子12.5。"
+    },
+    "LN": {
+        "title": "法線ベクトル付き直線",
+        "desc": "3D工具補正用の法線ベクトルTX／TY／TZを伴う直線ブロック。funcsのLN（自然対数）とは別語。出典: 平文冊子12.6。"
+    },
+    "TX": {
+        "title": "法線ベクトルX成分",
+        "desc": "LNブロックの工具方向法線ベクトルX成分。出典: 平文冊子12.6。"
+    },
+    "TY": {
+        "title": "法線ベクトルY成分",
+        "desc": "LNブロックの工具方向法線ベクトルY成分。出典: 平文冊子12.6。"
+    },
+    "TZ": {
+        "title": "法線ベクトルZ成分",
+        "desc": "LNブロックの工具方向法線ベクトルZ成分。出典: 平文冊子12.6。"
+    },
+    "VCONST": {
+        "title": "一定切削速度のオン／オフ",
+        "desc": "FUNCTION TURNDATA SPINで一定切削速度（VCONST:ON）／一定回転数（VCONST:OFF）を切り替える。出典: 平文冊子14.2。"
+    },
+    "GEARRANGE": {
+        "title": "ギアステージ",
+        "desc": "FUNCTION TURNDATA SPINのギアステージ指定。例: GEARRANGE:2。出典: 平文冊子14.2。"
+    },
+    "SMAX": {
+        "title": "最大回転数制限",
+        "desc": "FUNCTION TURNDATA SPINの最大回転数制限。例: SMAX0でリセット。出典: 平文冊子14.2。"
+    },
+    "DXL": {
+        "title": "旋削工具長さ2デルタ値",
+        "desc": "FUNCTION TURNDATA CORRのX方向工具長さデルタ値。例: DXL:0.05。出典: 平文冊子14.4。"
+    },
+    "DZL": {
+        "title": "旋削工具長さ1デルタ値",
+        "desc": "FUNCTION TURNDATA CORRのZ方向工具長さデルタ値。例: DZL:0.1。出典: 平文冊子14.4。"
+    },
+    "DCW": {
+        "title": "溝切り工具幅オーバーサイズ",
+        "desc": "FUNCTION TURNDATA CORR-TCSで溝切り工具幅を補正する値。出典: 平文冊子14.4。"
+    },
+    "GRV RADIAL": {
+        "title": "溝切り（周囲）",
+        "desc": "旋削輪郭要素。旋削加工部品の周囲の溝切り。例: GRV RADIAL CENTER-15 DEPTH-5 BREADTH10。出典: 平文冊子14.5。"
+    },
+    "GRV AXIAL": {
+        "title": "溝切り（端部）",
+        "desc": "旋削輪郭要素。旋削加工部品の端部の溝切り。出典: 平文冊子14.5。"
+    },
+    "UDC TYPE_E": {
+        "title": "アンダーカット DIN 509 E",
+        "desc": "継続的に加工する円筒形表面のアンダーカット。例: UDC TYPE_E R1 DEPTH2 BREADTH15。出典: 平文冊子14.5。"
+    },
+    "UDC TYPE_F": {
+        "title": "アンダーカット DIN 509 F",
+        "desc": "さらに加工すべき平面および円筒形表面のアンダーカット。例: UDC TYPE_F R1 DEPTH2 BREADTH15 FACEDEPTH1。出典: 平文冊子14.5。"
+    },
+    "UDC TYPE_H": {
+        "title": "アンダーカット DIN 509 H",
+        "desc": "激しく湾曲した移行部のアンダーカット。例: UDC TYPE_H R1 BREADTH10 ANGLE10。出典: 平文冊子14.5。"
+    },
+    "UDC TYPE_K": {
+        "title": "アンダーカット K",
+        "desc": "平面および円筒形表面のアンダーカット。例: UDC TYPE_K R1 DEPTH3 ANG_WIDTH30。出典: 平文冊子14.5。"
+    },
+    "UDC TYPE_U": {
+        "title": "アンダーカット U",
+        "desc": "円筒形表面のアンダーカット。例: UDC TYPE_U R1 DEPTH3 BREADTH8 RND1。出典: 平文冊子14.5。"
+    },
+    "UDC THREAD": {
+        "title": "ねじアンダーカット DIN 76",
+        "desc": "DIN 76に基づくねじアンダーカット。例: UDC THREAD PITCH2。出典: 平文冊子14.5。"
+    },
+    "CENTER": {
+        "title": "溝切りの中心点",
+        "desc": "GRVの溝切り中心点。例: CENTER-15。出典: 平文冊子14.5。"
+    },
+    "DEPTH": {
+        "title": "深さ",
+        "desc": "GRVの溝切り深さ／UDCのアンダーカット深さ。例: DEPTH-5、DEPTH2。出典: 平文冊子14.5。"
+    },
+    "DIAM": {
+        "title": "溝切り底辺の直径",
+        "desc": "GRVで深さの代わりに溝切り底辺の直径を指定する。出典: 平文冊子14.5。"
+    },
+    "BREADTH": {
+        "title": "幅",
+        "desc": "GRVの溝切り幅／UDCのアンダーカット幅。例: BREADTH10。出典: 平文冊子14.5。"
+    },
+    "ANGLE": {
+        "title": "角度",
+        "desc": "GRVのフランク角／UDCのアンダーカット角度。例: ANGLE10。出典: 平文冊子14.5。"
+    },
+    "ANG_WIDTH": {
+        "title": "開口角",
+        "desc": "GRV／UDC TYPE_Kの開口角。例: ANG_WIDTH30。出典: 平文冊子14.5。"
+    },
+    "FAR_RND": {
+        "title": "遠側角取り",
+        "desc": "GRVで開始点から遠い輪郭角の角取り。例: FAR_RND1。出典: 平文冊子14.5。"
+    },
+    "FAR_CHF": {
+        "title": "遠側面取り",
+        "desc": "GRVで開始点から遠い輪郭角の面取り。例: FAR_CHF1。出典: 平文冊子14.5。"
+    },
+    "FACEDEPTH": {
+        "title": "平面の深さ",
+        "desc": "UDC TYPE_Fの平面の深さ。例: FACEDEPTH1。出典: 平文冊子14.5。"
+    },
+    "FACEANGLE": {
+        "title": "平面の輪郭角度",
+        "desc": "UDC TYPE_Fの平面の輪郭角度。出典: 平文冊子14.5。"
+    },
+    "PITCH": {
+        "title": "ねじピッチ",
+        "desc": "UDC THREADのねじピッチ。例: PITCH2。出典: 平文冊子14.5。"
+    },
+    "FUNCTION RESETTCPM": {
+        "title": "工具先端点管理のリセット（例文表記）",
+        "desc": "FUNCTION TCPMをリセットする。マニュアル例文表記。出典: 平文冊子12.5。"
+    },
+    "ADDITIVE COLLISION PROTECTION": {
+        "title": "サイクル378 追加衝突防止（ACP）",
+        "desc": "DMサイクル378。機械装備に従って実装。機械エレメントとワーク間の追加の衝突防止（ACP=Additive Collision Protection。冊子原文は\"Additive Collison Protection\"）をプログラムできる。3D quickSET測定の際、原点は作業テーブル表面にある。再起動の場合も衝突物体は維持される。CYCL DEF 378で定義しQパラメータで与える:Q1550 モード（0=オフ、1=シリンダー、2=立方体、>9=M3Dデータ。クランプ装置の衝突ファイルはユーザー会社基準値に従いDECKEL MAHOが準備し、Q1550にM3Dファイル番号を入力して読み込む）、Q1551 X軸オフセットmm、Q1552 Y軸オフセットmm、Q1553 Z軸オフセットmm、Q1554 A軸オフセットmm、Q1555 B軸オフセットmm、Q1556 C軸オフセットmm、Q1557 Q1550=1のシリンダー半径mm／Q1550=2の立方体長さX mm、Q1558 Q1550=1のシリンダー方向（1=X方向、2=Y方向、3=Z方向）／Q1550=2の立方体幅Y mm、Q1559 Q1550=1のシリンダー高さmm／Q1550=2の立方体高さZ mm。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.5。"
+    },
+    "CYCL DEF 384": {
+        "title": "サイクル384 刃物台のキネマティクス",
+        "desc": "DMサイクル384。作動中の工具の刃物台のキネマティクス（例えばアングルヘッド）の運動学的変換を読み取る／書き込む。Q1500=0 読み込み（変換がモニタのポップアップに表示され、Q1501〜Q1509は重要でない）、Q1500=1 書き込み（Q1501〜Q1509の変換を作動中工具の刃物台キネマティクスに入力）。Q1501〜Q1506 長さ1〜6（機械主軸の主軸端からキネマティクスに設定された順序の直線状変換に合わせ、機械設定に応じてmmまたはインチ入力）、Q1507〜Q1509 角度1〜3（同順序の回転状変換、度入力）。変更した数値はファイル\"TNC:\\PLCDATA\\KINEMATIK\\<tool.t DM_KINEMATICSの値>.txt\"に記録される。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.5。"
+    },
+    "CYCL DEF 387": {
+        "title": "サイクル387 切削力／トルク監視",
+        "desc": "DMサイクル387（ソフトキー「387 FN19/20」）。切削力／トルク監視はFN19:PLC 20機能とパラメータにより制御され、有効な監視はPLCウィンドウに表示される。パラメータ（モード）:0=切削力／トルク監視オフ（解除）、1=オン（主駆動の電力消費が標準に対してxxx%高すぎる場合、有効な範囲に達するまで送り出力を遮断）、2=オン（電力消費が標準よりxxx%高すぎる場合、シングル運転モードに切り替わり画面にメッセージ）、3=オン（電力消費が標準よりxxx%高すぎる場合、送り遮断・NC停止作動・スピンドル遅延オフ・メッセージ表示）、99=学習（学習モード開始、最大電力消費を確定しPLCに保存。学習プロセスが行われない場合はFN19:PLC20/99をNC-PGMで利用できない）。例:CYCL DEF 387 Q406=1（モード）Q407=+53（スピンドル出力%）Q408=+10（許容誤差%）。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.5。"
+    },
+    "CYCL DEF 388": {
+        "title": "サイクル388 AFC（適応送り制御）学習",
+        "desc": "DMサイクル388 AFC。適応性のある送り制御ではプログラム自動処理の際にTNCが現在の主軸出力に応じてパス送りを制御し、各加工段階の主軸出力は学習ステップで計算され加工プログラムに属するファイルに保存される。このステップをサイクル388で実行できる。AFC詳細は制御装置メーカーユーザーマニュアル参照。Q1400=0 学習AFCオフ、Q1400=1 学習AFCオン（数値0のプログラミングで機能作動解除と記載）、Q1400=2 学習AFCオン・定義された時間指定、Q1400=3 学習AFCオン・定義されたパス指定。Q1401=xx 設定された秒単位の時間指定／mm単位のパス指定が学習モードで自動終了（ソフトキー「学習終了」のように相応の時間が経つと抑制。数値0で作動解除と記載）。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.5。"
+    },
+    "3D QUICKSET": {
+        "title": "サイクル389 3D quickSet",
+        "desc": "DMサイクル389 3D quickSet。可用性は装置の装備状態による。オフセットベクトルを温度変化等の影響要素をベースに自動確認でき、制御を容易にしプロセス品質を向上させる。衝突後の損傷修復手段ではない。較正ボール（注文番号78.210100の測定ツールセット）と構成済みタッチプローブが必要。Q320 球直径mm（例25.000）、Q321 ヘッド測定方法（0=ミーリングヘッドを測定しない、1=測定できる。ヘッドベクトルは常に垂直主軸位置から水平主軸位置へ確定）、Q322 テーブル測定方法（0=測定しない、1=テーブル回転センター測定、2=テーブル旋回軸測定（旋回ベクトル、旋回回転テーブル装備時のみ））、Q323 ワークプログラム／NCチャックテーブル測定方法（既存部分的ユニット・NCアタッチメントテーブル使用時のみオプション。0=割出しヘッドを測定しない、1=割出しヘッド測定、2=ワークプログラムの平面で測定、>2=2での測定と同様にブロックゲージ長さ測定）、Q324 角度ステップ（選択軸の角度位置）、Q325 Z軸測定方法（0=テーブル高さ算出未作動、1=作動、>1=1での測定と同様にブロックゲージ長さ測定）、Q326 キネマティクス記入（0=測定のみ、1=測定およびキネマティクス表への記入、2=キネマティクス表への記入のみ（元のキネマティクス上書き）、102=キネマティックファイルのバックアップ）。表ファイルはTNC:\\PLCDATA\\KINEMATIK（389_Kopf.tab=フライスヘッド、389_Kopf_VSP.tab=アタッチメントスピンドル付きフライスヘッド、389_ワークプログラム表、389_テーブル表）。測定順序（汎用フライスヘッドB軸仕様）:Q326=1で測定、Q321=1（Q320ボール半径実値、Q324=+180°）、Q322=1（Q324=+/-15°から+/-180°、-/+180°推奨）、Q325=1または>1。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.5。"
+    },
+    "SELECT KINEMATIC": {
+        "title": "サイクル390 キネマティクスの選択",
+        "desc": "DMサイクル390 SELECT KINEMATIC。KINELIST.TABに整理されたキネマティクスを作動／解除できる（アングルフライスヘッド投入時等に必要）。サイクル内でM53/M54解除→M55作動、加工面旋回解除（サイクル19）、TCPM解除（M128）が実施される。ライン1〜20の選択が可能で、入力0の場合は機械パラメータに保存された標準キネマティクスに戻る。サイクル393/394による回転センターオフセットは選択された表では行われない。希望キネマティクスのライン番号はQパラメータで入力する（冊子例はQ23=0。現地サービススタッフがKINELIST.TABのラインを知らせる）。サイクル390作動中はM53・M54・M55をプログラムできない。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.5。"
+    },
+    "CYCL DEF 391": {
+        "title": "サイクル391 PRESET表",
+        "desc": "DMサイクル391。PRESET表への入力を可能にする（制御装置メーカーのPRESET表による基準点管理参照）。Q381〜Q383は測定システムに応じてmmまたはインチで計算されるがPRESET表への記入はmmで行い、Q384・Q385は常に度で計算される。Q305 PRESET表に入れる番号（入力範囲1〜2999）、Q381 PRESET用X値、Q382 Y値、Q383 Z値（各入力範囲-99999.9999〜+99999.9999、デフォルト値+99999.9999の場合はPRESET表の数値は変わらない。X/Y/Zはワーク基準点からテーブル回転センターまでのベクトル、回転センターがない3軸機械ではスピンドルノーズから機械原点までのベクトル）、Q384 A軸PRESET値（A軸はテーブル回転センター周りを回転、常に度）、Q385 C軸PRESET値（同C軸）、Q386 機械原点の現在のプリセットを算出しプリセット表に書き込む（0=不可、1=可。Q386=1の場合Q381〜Q385の数値は無視）、Q387 PRESET（Q305のプリセット番号）のみ作動（0=不可、1=可）、Q389 フォーマット（+1=XYZ入力フォーマットはTNC6xxのPRESET表数値に対応、-1=iTNC530のPRESET表数値に対応。TNC640新規作成時は+1でプログラムし、iTNC530作成プログラム読取り時は-1で適合。入力必須で、未入力ではエラーメッセージによりNCプログラム中断）。PRESET作動時は物理的に存在する軸のみ考慮され、機械パラメータで遮断された軸は考慮されない。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.5。"
+    },
+    "CYCL DEF 392": {
+        "title": "サイクル392 ATC（粗削り用）",
+        "desc": "DMサイクル392 ATC（アプリケーション チューニング サイクル）粗削り用。機械装備によって存在。特殊なパラメータ調整により高性能フライス加工時に軸の最適減衰が可能になり、プログラム進行中の切り換えにより走行挙動が変わる（内部制御・機械パラメータが切り替えられる）。Q240=0 標準設定（出荷時設定）、Q240=4 オプション粗削りパッケージ用加工モード。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.5。"
+    },
+    "CYCL DEF 393": {
+        "title": "サイクル393 TPC テーブル回転センター測定",
+        "desc": "DMサイクル393 TPC。バージョン280276.19および340422.xx以降有効。温度の影響や機械的偏心によるテーブルの回転中心を算出できる。修正はB軸位置・旋回ヘッド位置に依存せず、測定は常に垂直ヘッド位置で行われる。水平／垂直自動旋回ヘッド装備時はM54実行、制御B軸装備時はB0（基準システム）移動およびM55実行、テーブル／ヘッドA軸装備時はA0移動およびM55実行（iTNCバージョン340422.xxのみ可能と記載）。算出数値はテキストファイル「Zykl393.TXT」に書き込まれ保存され（既存数値は上書きされず追加、測定日時・旧数値・新しい数値（入力値と算出値の差異）を含む、ディレクトリTNC:\\...）、Q344によりサイクル394背景で自動的に新しい数値を実施するか設定できる。Q390 Xの穿孔中心、Q391 Yの穿孔中心、Q392 Zの球中心座標、Q393 C軸位置、Q355 穿孔直径、Q357 タッチプローブ後退の安全距離、Q344（+1=回転センターが背景でサイクル394により新算出数値で動かされ新数値がZykl393.TXTに書かれる、+0=算出数値は書かれるがサイクル394に転送されず回転センターは動かされない）。プロセス:工具軸空送り、フライスヘッド垂直旋回、タッチプローブを穿孔内に位置決め、アナログサイクル412（基準点 円内部）で穿孔測定、テーブル180度回転、再測定、実際の回転センター計算。Q344=+1の場合、新数値はサイクル394のQ397・Q398に書き込まれ回転センターが動く。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.5。"
+    },
+    "CYCL DEF 394": {
+        "title": "サイクル394 テーブルセンターオフセット",
+        "desc": "DMサイクル394。バージョン280276.19および340422.xx以降有効（プリセット表オン／オフ）。温度の影響や機械的偏心によりずれたテーブルの回転センターを修正できる。修正はB軸位置・旋回ヘッド位置に依存しない。Q397・Q398・Q399 各軸の測定したオフセット値用パラメータ（旧バージョンQ71・Q72・Q73、-0.199mmから0.199mmまでの移動入力可能）、Q305 NP表の番号（0=原点はプリセット、>0=原点表からの原点番号）、Q98 数値の保存／復元（-1=現在のプリセット／原点をファイル394.TABに保存、0=保存しない、+1=394.TABから本来のプリセット／原点を復元）。Q98・Q305はプリセット表オンの場合は使用できず、データは元の表に書き込まれる。サイクル394使用プログラムではQ1・Q2をプログラムしてはいけない（サイクル394背景で使用されるため）。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.5。"
+    },
+    "CYCL DEF 398": {
+        "title": "サイクル398 工具破損監視要求（WB2）",
+        "desc": "DMサイクル398。機械装備によるヘルプサイクル。NCプログラムにおいて最後に測定した工具の破損状態がパラメータQ370に割り当てられる（0=工具破損なし、1=工具破損）。適用:工具折損監視（WB2）、プローブTT130、BLUM工具レーザー測定。工具折損監視は工具表で工具を有効とした後（PLC欄Bit0=1）にだけ実施される。検出した工具破損への機械反応は機械パラメータMP4310.2 Bit7設定による（0=未作動:TNCがNC停止を指令し加工中断、「工具が折損しました」エラー表示、測定工具遮断（L:Locked）、原因除去後プログラムスタートキーで続行可能。1=作動:エラー表示・測定工具遮断、予備工具使用で中断無しに加工続行。プログラマはNCプログラム内で破損検出後の続行方法をIf/then決定で決める必要がある）。パレットマガジン付き機械では工具破損してプログラム最後にジャンプした後に次のNCプログラム（複数着脱）が開始し、他にNCプログラムがない場合はパレットが交換して出され状態「故障部品」（赤）が入力される。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.5。"
+    },
+    "DM_FN19_20": {
+        "title": "工具表欄 DM_FN19_20（切削力監視値）",
+        "desc": "工具表の欄。切削力／トルク監視の値（0=解除、1=作動、2=解除、3=作動、99=学習モード。FN19:PLC=+20と同じ値体系。学習で確かめた数値はこの欄に保存される）。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "DM_MPC": {
+        "title": "工具表欄 DM_MPC（MPC制限値%）",
+        "desc": "工具表の欄。Machine Protection Control MPCの工具毎制限値をパーセントで指定する（例18.5は20g最高スイッチオフ値の18.5%）。数値未設定時は最高スイッチオフ値20gがクラッシュ範囲に適用される。入力制限値は工具交換して入れる時、または工具作動中にソフトキー「STORE」を押すことで適用され、代用工具の数値も考慮される。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "DM_TC_SPEED": {
+        "title": "工具表欄 DM_TC_SPEED（グリッパ回転速度）",
+        "desc": "工具表の欄。プリセットされたツールグリッパ回転速度を手動変更できる。許容速度変更は工具重量<6kgの場合・敏感な特殊工具（例タッチプローブ）の場合。数字:0=プリセット（PTYP欄による）、2=低速（例タッチプローブ）、3=低速（タイプ7（H機種のみ）ではPTYP欄によりプリセット）、4=標準（タイプ1-6ではPTYP欄によりプリセット）、5=高速（工具<6kgの場合許可）。自動工具交換は適切な速度で行われ、回転数が違う場合ダブルグリッパー内の工具は低い回転数で行われる。中断後はグリッパー回転中に続いて自動的に回転数50min-1で回転する。PTYP欄入力が工具タイプに合致しない場合、工具交換時衝突や、重量6kg以上の工具が高速（指数5）で回転するとダブルグリッパードライブ損傷の危険がある。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "DM_BREAKVAL": {
+        "title": "工具表欄 DM_BREAKVAL（工具折損参照値）",
+        "desc": "工具表の欄。PLCで工具に工具折損を有効にした場合、工具の最初測定時にこの欄に入力が現れ、次の測定時に参照値になる。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "DM_FN19_8": {
+        "title": "工具表欄 DM_FN19_8（クーラントノズル角度）",
+        "desc": "工具表の欄（仕様により装備）。プログラム可能なクーラントノズルを希望位置に移動させる。値10はクーラントノズルの各工具用旋回角度、例えば10°。FN19:PLC=+8参照。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "DM_TLOAD": {
+        "title": "工具表欄 DM_TLOAD（取付け／取外し信号）",
+        "desc": "工具表の欄（仕様により装備）。工具取付位置との組み合わせでのみ取付け／取外し信号をセットできる。値:0=機能が有効でない、1=取り付け信号、2=取り外し信号。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "DM_KINEMATICS": {
+        "title": "工具表欄 DM_KINEMATICS（アングルヘッド運動学）",
+        "desc": "工具表の欄。機械に関係する機能で、有効な機械キネマティクスに加算して計算されるアングルフライスヘッドの運動学的説明。工具表のDM_KINEMATICS欄に定義されている限り自動的にToolcallにより作動し、ファイル定義は機械メーカーが行う。傾斜ミーリングヘッド工具用の工具データはユーザーが入力する（工具名を付け、欄にアングルヘッドのキネマティクス用名前を入力）。アングルフライスヘッド使用およびキネマティクス計算はユーザー企業の責任。サイクル384の変更数値は\"TNC:\\PLCDATA\\KINEMATIK\\<DM_KINEMATICSの値>.txt\"に記録される。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "DM_SIS": {
+        "title": "工具表欄 DM_SIS（作業スピンドル）",
+        "desc": "工具表の欄。操作の章の作業スピンドルDM_SISでの説明を参照（本冊子7.4では欄名と参照のみで定義記載なし）。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "DM_CL": {
+        "title": "工具表欄 DM_CL（衝突長さ）",
+        "desc": "工具表の欄。自動PTYP計算のための衝突長さを入力できる。ミーリングヘッド、U軸などの場合には工具延長の長さを入力できる。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "DM_CR": {
+        "title": "工具表欄 DM_CR（衝突半径）",
+        "desc": "工具表の欄。自動PTYP計算のための衝突半径を入力できる。ミーリングヘッド、U軸などの場合には工具延長の半径を入力できる。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "DM_MES_TYP": {
+        "title": "工具表欄 DM_MES_TYP（測定タイプ）",
+        "desc": "工具表の欄（仕様により装備、ドロップダウン）。工具交換時の測定タイプ:空欄=工具が測定されていない、L=工具の長さが測定されている、L+R=工具の長さおよび半径が測定されている。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "DM_MES_OK": {
+        "title": "工具表欄 DM_MES_OK（測定済み）",
+        "desc": "工具表の欄（仕様により装備、ドロップダウン）。工具は測定済みか:無=機械主軸に工具を交換して入れると工具がDM_MES_TYPのタイプに応じて自動的にレーザで測定され「はい」に設定される、有=交換して入れる時に工具はもう自動的に測定されない。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "TIME1": {
+        "title": "工具表欄 TIME1（工具寿命）",
+        "desc": "工具表の耐用期間データ。分単位の工具最大寿命TIME1がPLCソフトウェアにより評価される（機械設定に応じて利用可能）。工具寿命が過ぎた場合の反応は機械パラメータで設定できる。状態0:CUR.TIME>TIME1で「工具寿命が過ぎました」メッセージ表示・作動中スピンドル工具遮断（機能置換のためDMG MORI顧客サービスへ連絡）。状態1:CUR.TIME>TIME1でメッセージ表示のみ・反応なし（供給状態）。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "TIME2": {
+        "title": "工具表欄 TIME2（工具寿命・代用工具）",
+        "desc": "工具表の耐用期間データ。TOOL CALL時の工具最大寿命（分）で、現在の寿命がこの数値に達した、または超えた場合、TNCは次のTOOL CALLの際に代用工具を投入する。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "PTYP": {
+        "title": "工具表欄 PTYP（工具タイプ）",
+        "desc": "工具表の欄。DM_TC_SPEEDのプリセット（0/3/4）はPTYP欄による。PTYP欄入力は工具タイプと合致しなければならず、合致しない場合は工具交換時衝突・ダブルグリッパードライブ損傷の危険がある。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4・5.17.2。"
+    },
+    "PLC BIT": {
+        "title": "工具表PLCデータ ビット0〜7",
+        "desc": "工具表PLCデータ（フォーム／リストスクリーンで入力。工具交換後に工具が作業スピンドルに取り付けられた後にのみPLC状態が有効）。Bit0:1=工具折損監視用に工具を作動、0=監視しない。Bit1:1=工具用内部クーラント供給をイネーブル（M07より内部クーラント供給作動、工具は内部クーラント供給に適する必要がある）、0=スピンドルスルークーラント差し止め。Bit2:1=工具に対してスピンドル回転数をロック（M19および速度切換えギアは除く）、0=ロックしない。Bit3:1=最初の動作時に交換した工具を管理するため工具交換後にシングルブロック動作に切換え（最初の工具交換に対してのみ有効、その後Bit3は自動的に1から0に設定）、0=自動切換えしない。Bit4:1=Heidenhain全方向放射赤外線タッチプローブでは工具交換（M27）後にタッチプローブが自動作動。他メーカーのタッチプローブでは正しく機能するために常にBit4=1をセットする必要がある（タッチプローブシステム表TYPE OEMに使用プローブが表示される）。0=全方向放射スピンドルタッチプローブ（赤外線式）の自動起動なし。Bit5:1=U軸工具（別冊マニュアル操作の章参照）。Bit6:1=スピンドルスルークーラントの流量監視装置を差し止め。Bit7:1=工具交換の際に工具タイプに関係なく常に移動がゆっくりと実行される（例グリッパーを回しマガジンへ動かす）。出典:DMU80FD duoBLOCK操作説明書（品番3698939）7.4.1.1。"
+    }
+}

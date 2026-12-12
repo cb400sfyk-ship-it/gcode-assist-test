@@ -1,0 +1,702 @@
+{
+    "G00": {
+        "title": "早送り直線",
+        "desc": "DIN/ISO: 早送りでの直交直線。"
+    },
+    "G01": {
+        "title": "送り直線",
+        "desc": "DIN/ISO: 送り速度による直交直線。"
+    },
+    "G02": {
+        "title": "円弧（右回り）",
+        "desc": "DIN/ISO: 直交円、右回り（時計回り）。円中心点I/Jまたは半径Rで指定。"
+    },
+    "G03": {
+        "title": "円弧（左回り）",
+        "desc": "DIN/ISO: 直交円、左回り（反時計回り）。円中心点I/Jまたは半径Rで指定。"
+    },
+    "G04": {
+        "title": "滞留時間",
+        "desc": "サイクル9 DWELL TIME。DIN/ISO: G04。ブロック単位で有効。滞留時間はFで指定。"
+    },
+    "G05": {
+        "title": "円弧（回転方向指定なし）",
+        "desc": "DIN/ISO: 直交円。回転方向を指定せず、最後にプログラミングした回転方向で移動。"
+    },
+    "G06": {
+        "title": "円弧（接線接続）",
+        "desc": "DIN/ISO: 直交円、接線接続（会話形式CT相当）。"
+    },
+    "G07": {
+        "title": "軸平行直線",
+        "desc": "DIN/ISO: 直交直線、軸平行。ブロック単位で有効（19.6の*印）。半径補正の延長/短縮はG43/G44。"
+    },
+    "G10": {
+        "title": "極座標 早送り直線",
+        "desc": "DIN/ISO: 早送りでの直線、極座標（会話形式LP相当）。"
+    },
+    "G11": {
+        "title": "極座標 送り直線",
+        "desc": "DIN/ISO: 送りによる直線、極座標。"
+    },
+    "G12": {
+        "title": "極座標 円弧（右回り）",
+        "desc": "DIN/ISO: 円、極座標、右回り。"
+    },
+    "G13": {
+        "title": "極座標 円弧（左回り）",
+        "desc": "DIN/ISO: 円、極座標、左回り。"
+    },
+    "G15": {
+        "title": "極座標 円弧（回転方向指定なし）",
+        "desc": "DIN/ISO: 円、極座標。回転方向指定なし。"
+    },
+    "G16": {
+        "title": "極座標 円弧（接線接続）",
+        "desc": "DIN/ISO: 円、極座標、接線接続（会話形式CTP相当）。"
+    },
+    "G17": {
+        "title": "加工面 XY（スピンドル軸Z）",
+        "desc": "DIN/ISO: スピンドル軸Z、平面XY。"
+    },
+    "G18": {
+        "title": "加工面 ZX（スピンドル軸Y）",
+        "desc": "DIN/ISO: スピンドル軸Y、平面ZX。"
+    },
+    "G19": {
+        "title": "加工面 YZ（スピンドル軸X）",
+        "desc": "DIN/ISO: スピンドル軸X、平面YZ。"
+    },
+    "G24": {
+        "title": "面取り",
+        "desc": "DIN/ISO: 長さRを備えた面（面取り長さR）。ブロック単位で有効。会話形式CHF相当。"
+    },
+    "G25": {
+        "title": "角取り",
+        "desc": "DIN/ISO: 面取り（半径R）。ブロック単位で有効。会話形式RND相当。"
+    },
+    "G26": {
+        "title": "接線接近",
+        "desc": "DIN/ISO: 接線接近（半径Rの輪郭へ）。ブロック単位で有効。"
+    },
+    "G27": {
+        "title": "接線離脱",
+        "desc": "DIN/ISO: 接線離脱（半径Rの輪郭から）。ブロック単位で有効。"
+    },
+    "G28": {
+        "title": "鏡化",
+        "desc": "サイクル8 MIRROR IMAGE。DIN/ISO: G28。座標変換。19.6一覧の題名は1行ずれて「ROTATION」と印刷されているが、サイクル冊子10.5見出しが正。"
+    },
+    "G29": {
+        "title": "現在位置の取り込み",
+        "desc": "DIN/ISO: 現在地点の取り込み（例えば円中心点を極として）。"
+    },
+    "G30": {
+        "title": "未加工材定義 MIN点",
+        "desc": "DIN/ISO: 未加工材定義、MIN点（G17/G18/G19）。"
+    },
+    "G31": {
+        "title": "未加工材定義 MAX点",
+        "desc": "DIN/ISO: 未加工材定義、MAX点（G90/G91）。"
+    },
+    "G36": {
+        "title": "スピンドル位置制御",
+        "desc": "サイクル13 ORIENTATION。DIN/ISO: G36。M19/M20（機械依存）で定義角度へ位置決め。"
+    },
+    "G37": {
+        "title": "輪郭定義",
+        "desc": "サイクル14 CONTOUR GEOMETRY。DIN/ISO: G37。SLサイクル用輪郭サブプログラムのリスト。"
+    },
+    "G38": {
+        "title": "プログラム停止",
+        "desc": "DIN/ISO: プログラムラン停止。追加機能Mを併記できる（例: G38 M6）。"
+    },
+    "G39": {
+        "title": "プログラム呼出し",
+        "desc": "サイクル12 PGM CALL。DIN/ISO: G39。ブロック単位で有効。"
+    },
+    "G40": {
+        "title": "工具半径補正なし",
+        "desc": "DIN/ISO: 工具中心のパス（工具半径補正なし）。会話形式R0相当。"
+    },
+    "G41": {
+        "title": "工具半径補正 左側",
+        "desc": "DIN/ISO: 半径補正、パスの左側。会話形式RL相当。"
+    },
+    "G42": {
+        "title": "工具半径補正 右側",
+        "desc": "DIN/ISO: 半径補正、パスの右側。会話形式RR相当。"
+    },
+    "G43": {
+        "title": "半径補正 パス延長",
+        "desc": "DIN/ISO: 半径補正、パスの延長（G07用）。"
+    },
+    "G44": {
+        "title": "半径補正 パス短縮",
+        "desc": "DIN/ISO: 半径補正、パスの短縮（G07用）。"
+    },
+    "G51": {
+        "title": "工具事前選択",
+        "desc": "DIN/ISO: 工具交換機の準備（メイン工具メモリにおいて）。ブロック単位で有効。次工具Tを指定。機械によって異なる機能。"
+    },
+    "G53": {
+        "title": "ゼロ点シフト（ゼロ点表）",
+        "desc": "サイクル7 DATUM SHIFT。DIN/ISO: G53。ゼロ点表のゼロ点番号（#）によるシフト。"
+    },
+    "G54": {
+        "title": "ゼロ点シフト（プログラム内）",
+        "desc": "サイクル7 DATUM SHIFT。DIN/ISO: G54。プログラム内でシフト値を直接指定。"
+    },
+    "G55": {
+        "title": "基準平面",
+        "desc": "サイクル0 REF. PLANE。DIN/ISO: G55。タッチプローブ測定。"
+    },
+    "G62": {
+        "title": "公差",
+        "desc": "サイクル32 TOLERANCE。DIN/ISO: G62。"
+    },
+    "G70": {
+        "title": "単位 inch",
+        "desc": "DIN/ISO: 単位inch（プログラムの先頭）。"
+    },
+    "G71": {
+        "title": "単位 mm",
+        "desc": "DIN/ISO: 単位mm（プログラムの先頭）。"
+    },
+    "G72": {
+        "title": "スケーリング係数",
+        "desc": "サイクル11 SCALING。DIN/ISO: G72。係数はFで指定、G72 F1で取消。19.6一覧の題名はずれて「WORKING PLANE」と印刷、サイクル冊子10.7見出しが正。"
+    },
+    "G73": {
+        "title": "回転",
+        "desc": "サイクル10 ROTATION。DIN/ISO: G73。回転角はHで指定、G73 H+0で取消。19.6一覧の題名はずれて「SCALING」と印刷、サイクル冊子10.6見出しが正。"
+    },
+    "G79": {
+        "title": "サイクル呼出し",
+        "desc": "DIN/ISO: サイクル呼出し。ブロック単位で有効。会話形式CYCL CALL相当。"
+    },
+    "G80": {
+        "title": "加工面の傾斜",
+        "desc": "サイクル19 WORKING PLANE。DIN/ISO: G80。ソフトウェアオプション1。19.6一覧の題名はずれて「DATUM SETTING」と印刷、サイクル冊子10.9見出しが正。"
+    },
+    "G90": {
+        "title": "絶対寸法",
+        "desc": "DIN/ISO: 絶対寸法指定（19.6は「絶対面積」と誤訳印刷）。"
+    },
+    "G91": {
+        "title": "インクリメンタル寸法",
+        "desc": "DIN/ISO: インクリメンタル寸法指定（19.6は「インクリメント面積」と誤訳印刷）。"
+    },
+    "G98": {
+        "title": "ラベル設定",
+        "desc": "DIN/ISO: ラベルの設定（G98 L番号）。ブロック単位で有効。G98 L0はサブプログラム終了。"
+    },
+    "G99": {
+        "title": "工具定義",
+        "desc": "DIN/ISO: 工具定義（工具番号T、長さL、半径R）。ブロック単位で有効。"
+    },
+    "G120": {
+        "title": "輪郭データ",
+        "desc": "サイクル20 CONTOUR DATA。DIN/ISO: G120。G121〜G124用。"
+    },
+    "G121": {
+        "title": "仮穴ドリル加工",
+        "desc": "サイクル21 PILOT DRILLING。DIN/ISO: G121。SLサイクル。"
+    },
+    "G122": {
+        "title": "ブローチ加工（粗加工）",
+        "desc": "サイクル22 ROUGH-OUT。DIN/ISO: G122。SLサイクル。"
+    },
+    "G123": {
+        "title": "床面仕上加工",
+        "desc": "サイクル23 FLOOR FINISHING。DIN/ISO: G123。SLサイクル。"
+    },
+    "G124": {
+        "title": "側面仕上加工",
+        "desc": "サイクル24 SIDE FINISHING。DIN/ISO: G124。SLサイクル。"
+    },
+    "G125": {
+        "title": "輪郭列",
+        "desc": "サイクル25 CONTOUR TRAIN。DIN/ISO: G125。開いた輪郭用。"
+    },
+    "G127": {
+        "title": "円筒表面",
+        "desc": "サイクル27 CYLINDER SURFACE。DIN/ISO: G127。ソフトウェアオプション1。"
+    },
+    "G128": {
+        "title": "円筒表面スロット加工",
+        "desc": "サイクル28。DIN/ISO: G128。ソフトウェアオプション1。19.6一覧の題名はずれて「CYL SURFACE RIDGE」と印刷、サイクル冊子8.3見出しが正。"
+    },
+    "G129": {
+        "title": "円筒表面ブリッジ加工",
+        "desc": "サイクル29 CYL SURFACE RIDGE。DIN/ISO: G129。ソフトウェアオプション1。"
+    },
+    "G139": {
+        "title": "円筒表面の外側輪郭",
+        "desc": "サイクル39 CYL. SURFACE CONTOUR。DIN/ISO: G139。ソフトウェアオプション1。19.6一覧の題名はずれて「TROCHOIDAL SLOT」と印刷、サイクル冊子8.5見出しが正。"
+    },
+    "G200": {
+        "title": "ドリル加工",
+        "desc": "サイクル200 DRILLING。DIN/ISO: G200。"
+    },
+    "G201": {
+        "title": "リーマ加工",
+        "desc": "サイクル201 REAMING。DIN/ISO: G201。"
+    },
+    "G202": {
+        "title": "ボーリング加工",
+        "desc": "サイクル202 BORING。DIN/ISO: G202。"
+    },
+    "G203": {
+        "title": "汎用ドリル加工",
+        "desc": "サイクル203 UNIVERSAL DRILLING。DIN/ISO: G203。"
+    },
+    "G204": {
+        "title": "バックボーリング加工",
+        "desc": "サイクル204 BACK BORING。DIN/ISO: G204。"
+    },
+    "G205": {
+        "title": "汎用ペッキング加工",
+        "desc": "サイクル205 UNIVERSAL PECKING。DIN/ISO: G205。"
+    },
+    "G206": {
+        "title": "タッピング加工（調節用タップホルダー付き）",
+        "desc": "サイクル206 TAPPING。DIN/ISO: G206。"
+    },
+    "G207": {
+        "title": "タッピング加工（調節用タップホルダーなし）",
+        "desc": "サイクル207 RIGID TAPPING。DIN/ISO: G207。"
+    },
+    "G208": {
+        "title": "ボアフライス加工",
+        "desc": "サイクル208 BORE MILLING。DIN/ISO: G208。"
+    },
+    "G209": {
+        "title": "チップ破断付きタッピング加工",
+        "desc": "サイクル209 TAPPING W/ CHIP BRKG。DIN/ISO: G209。"
+    },
+    "G220": {
+        "title": "円のポイントパターン",
+        "desc": "サイクル220 POLAR PATTERN。DIN/ISO: G220。"
+    },
+    "G221": {
+        "title": "線のポイントパターン",
+        "desc": "サイクル221 CARTESIAN PATTERN。DIN/ISO: G221。"
+    },
+    "G225": {
+        "title": "彫刻",
+        "desc": "サイクル225 ENGRAVING。DIN/ISO: G225。19.6一覧に無く、サイクル冊子11.8見出しによる。"
+    },
+    "G230": {
+        "title": "多経路ミリング加工",
+        "desc": "サイクル230 MULTIPASS MILLING。DIN/ISO: G230。"
+    },
+    "G231": {
+        "title": "罫書き面加工",
+        "desc": "サイクル231 RULED SURFACE。DIN/ISO: G231。"
+    },
+    "G232": {
+        "title": "面フライス加工",
+        "desc": "サイクル232 FACE MILLING。DIN/ISO: G232。19.6一覧に無く、サイクル冊子11.9見出しによる。G233とは別サイクル。"
+    },
+    "G233": {
+        "title": "面フライス加工（方向選択可）",
+        "desc": "サイクル233 FACE MILLING。DIN/ISO: G233。フライス加工方向が選択可能、側壁を考慮。"
+    },
+    "G239": {
+        "title": "荷重の算出",
+        "desc": "サイクル239 ASCERTAIN THE LOAD。DIN/ISO: G239。ソフトウェアオプション143。19.6一覧に無く、サイクル冊子11.10見出しによる。"
+    },
+    "G240": {
+        "title": "センタリング",
+        "desc": "サイクル240 CENTERING。DIN/ISO: G240。"
+    },
+    "G241": {
+        "title": "シングルリップペッキング加工",
+        "desc": "サイクル241 SINGLE-LIP D.H.DRLNG。DIN/ISO: G241。"
+    },
+    "G247": {
+        "title": "基準点設定",
+        "desc": "サイクル247 DATUM SETTING。DIN/ISO: G247。19.6一覧では題名がずれて無題、サイクル冊子10.4見出しが正。"
+    },
+    "G251": {
+        "title": "長方形ポケット",
+        "desc": "サイクル251 RECTANGULAR POCKET。DIN/ISO: G251。"
+    },
+    "G252": {
+        "title": "円形ポケット",
+        "desc": "サイクル252 CIRCULAR POCKET。DIN/ISO: G252。"
+    },
+    "G253": {
+        "title": "溝フライス加工",
+        "desc": "サイクル253 SLOT MILLING。DIN/ISO: G253。"
+    },
+    "G254": {
+        "title": "円形スロット",
+        "desc": "サイクル254 CIRCULAR SLOT。DIN/ISO: G254。"
+    },
+    "G256": {
+        "title": "長方形スタッド",
+        "desc": "サイクル256 RECTANGULAR STUD。DIN/ISO: G256。"
+    },
+    "G257": {
+        "title": "円形スタッド",
+        "desc": "サイクル257 CIRCULAR STUD。DIN/ISO: G257。"
+    },
+    "G258": {
+        "title": "多角形スタッド",
+        "desc": "サイクル258 TAKAKKEISUTADDO（多角スタッド）。DIN/ISO: G258。"
+    },
+    "G262": {
+        "title": "ねじフライス加工",
+        "desc": "サイクル262 THREAD MILLING。DIN/ISO: G262。"
+    },
+    "G263": {
+        "title": "座ぐりねじ切り加工",
+        "desc": "サイクル263 THREAD MLLNG/CNTSNKG。DIN/ISO: G263。"
+    },
+    "G264": {
+        "title": "ドリルねじ切り加工",
+        "desc": "サイクル264 THREAD DRILLNG/MLLNG。DIN/ISO: G264。"
+    },
+    "G265": {
+        "title": "らせんドリルねじ切り加工",
+        "desc": "サイクル265 HEL. THREAD DRLG/MLG。DIN/ISO: G265。"
+    },
+    "G267": {
+        "title": "外ねじ切り加工",
+        "desc": "サイクル267 OUTSIDE THREAD MLLNG。DIN/ISO: G267。"
+    },
+    "G270": {
+        "title": "輪郭列データ",
+        "desc": "サイクル270 CONTOUR TRAIN DATA。DIN/ISO: G270。"
+    },
+    "G275": {
+        "title": "トロコイド輪郭溝",
+        "desc": "サイクル275 TROCHOIDAL SLOT。DIN/ISO: G275。19.6一覧では題名がずれて無題、サイクル冊子7.11見出しが正。"
+    },
+    "G291": {
+        "title": "補間旋削加工 連結",
+        "desc": "サイクル291 COUPLG.TURNG.INTERP.。DIN/ISO: G291。ソフトウェアオプション96。19.6一覧に無く、サイクル冊子11.7見出しによる。"
+    },
+    "G292": {
+        "title": "輪郭仕上げの補間旋削加工",
+        "desc": "サイクル292 CONTOUR.TURNG.INTRP.。DIN/ISO: G292。ソフトウェアオプション96。19.6一覧に無く、サイクル冊子11.6見出しによる。"
+    },
+    "G400": {
+        "title": "基本回転（基本設定）",
+        "desc": "サイクル400 BASIC ROTATION。DIN/ISO: G400。タッチプローブ。"
+    },
+    "G401": {
+        "title": "2つのドリル穴による基本回転",
+        "desc": "サイクル401 ROT OF 2 HOLES。DIN/ISO: G401。"
+    },
+    "G402": {
+        "title": "2つのスタッドによる基本回転",
+        "desc": "サイクル402 ROT OF 2 STUDS。DIN/ISO: G402。"
+    },
+    "G403": {
+        "title": "回転軸による基本回転の補正",
+        "desc": "サイクル403 ROT IN ROTARY AXIS。DIN/ISO: G403。"
+    },
+    "G404": {
+        "title": "基本回転の設定",
+        "desc": "サイクル404 SET BASIC ROTATION。DIN/ISO: G404。"
+    },
+    "G405": {
+        "title": "C軸による斜め具合の調整",
+        "desc": "サイクル405 ROT IN C-AXIS。DIN/ISO: G405。"
+    },
+    "G408": {
+        "title": "スロット中心の基準点",
+        "desc": "サイクル408 SLOT CENTER REF PT。DIN/ISO: G408。"
+    },
+    "G409": {
+        "title": "ブリッジ中心の基準点",
+        "desc": "サイクル409 RIDGE CENTER REF PT。DIN/ISO: G409。"
+    },
+    "G410": {
+        "title": "長方形内部での基準点",
+        "desc": "サイクル410 DATUM INSIDE RECTAN.。DIN/ISO: G410。"
+    },
+    "G411": {
+        "title": "長方形外部での基準点",
+        "desc": "サイクル411 DATUM OUTS. RECTAN.。DIN/ISO: G411。"
+    },
+    "G412": {
+        "title": "円内部での基準点",
+        "desc": "サイクル412 DATUM INSIDE CIRCLE。DIN/ISO: G412。"
+    },
+    "G413": {
+        "title": "円外部での基準点",
+        "desc": "サイクル413 DATUM OUTSIDE CIRCLE。DIN/ISO: G413。"
+    },
+    "G414": {
+        "title": "コーナー外部での基準点",
+        "desc": "サイクル414 DATUM OUTSIDE CORNER。DIN/ISO: G414。"
+    },
+    "G415": {
+        "title": "コーナー内部での基準点",
+        "desc": "サイクル415 DATUM INSIDE CORNER。DIN/ISO: G415。"
+    },
+    "G416": {
+        "title": "穴円中心の基準点",
+        "desc": "サイクル416 DATUM CIRCLE CENTER。DIN/ISO: G416。"
+    },
+    "G417": {
+        "title": "タッチプローブ軸の基準点",
+        "desc": "サイクル417 DATUM IN TS AXIS。DIN/ISO: G417。"
+    },
+    "G418": {
+        "title": "4つのドリル穴の中心の基準点",
+        "desc": "サイクル418 DATUM FROM 4 HOLES。DIN/ISO: G418。19.6一覧の題名はずれて「DATUM IN ONE AXIS」と印刷、サイクル冊子15.12見出しが正。"
+    },
+    "G419": {
+        "title": "個別軸の基準点",
+        "desc": "サイクル419 DATUM IN ONE AXIS。DIN/ISO: G419。19.6一覧では題名がずれて無題、サイクル冊子15.13見出しが正。"
+    },
+    "G420": {
+        "title": "角度測定",
+        "desc": "サイクル420 MEASURE ANGLE。DIN/ISO: G420。"
+    },
+    "G421": {
+        "title": "ドリル穴測定",
+        "desc": "サイクル421 MEASURE HOLE。DIN/ISO: G421。"
+    },
+    "G422": {
+        "title": "円外部の測定",
+        "desc": "サイクル422 MEAS. CIRCLE OUTSIDE。DIN/ISO: G422。"
+    },
+    "G423": {
+        "title": "長方形内部の測定",
+        "desc": "サイクル423 MEAS. RECTAN. INSIDE。DIN/ISO: G423。"
+    },
+    "G424": {
+        "title": "長方形外部の測定",
+        "desc": "サイクル424 MEAS. RECTAN. OUTS.。DIN/ISO: G424。"
+    },
+    "G425": {
+        "title": "内側の幅の測定",
+        "desc": "サイクル425 MEASURE INSIDE WIDTH。DIN/ISO: G425。"
+    },
+    "G426": {
+        "title": "ブリッジ外部の測定",
+        "desc": "サイクル426 MEASURE RIDGE WIDTH。DIN/ISO: G426。"
+    },
+    "G427": {
+        "title": "座標の測定",
+        "desc": "サイクル427 MEASURE COORDINATE。DIN/ISO: G427。"
+    },
+    "G430": {
+        "title": "穴円測定",
+        "desc": "サイクル430 MEAS. BOLT HOLE CIRC。DIN/ISO: G430。"
+    },
+    "G431": {
+        "title": "平面の測定",
+        "desc": "サイクル431 MEASURE PLANE。DIN/ISO: G431。"
+    },
+    "G441": {
+        "title": "高速プロービング",
+        "desc": "サイクル441 FAST PROBING。DIN/ISO: G441。測定冊子2021年版（SW11）7.5見出しによる。2016年版サイクル冊子・19.6一覧に無い。"
+    },
+    "G444": {
+        "title": "3Dプロービング",
+        "desc": "サイクル444 PROBING IN 3-D。DIN/ISO: G444。測定冊子2021年版（SW11）7.4見出しによる。2016年版ではDIN/ISO番号の併記なし。"
+    },
+    "G450": {
+        "title": "キネマティクスの保存",
+        "desc": "サイクル450 SAVE KINEMATICS。DIN/ISO: G450。オプション（2021年版ではオプションNo.48）。"
+    },
+    "G451": {
+        "title": "キネマティクスの測定",
+        "desc": "サイクル451 MEASURE KINEMATICS。DIN/ISO: G451。オプション（2021年版ではオプションNo.48）。"
+    },
+    "G452": {
+        "title": "プリセット補正",
+        "desc": "サイクル452 PRESET COMPENSATION。DIN/ISO: G452。オプション（2021年版ではオプションNo.48）。"
+    },
+    "G453": {
+        "title": "グリッドキネマティクス",
+        "desc": "サイクル453 KINEMATICS GRID。DIN/ISO: G453。オプションNo.48。測定冊子2021年版（SW11）8.6見出しによる。"
+    },
+    "G460": {
+        "title": "タッチプローブの較正",
+        "desc": "サイクル460 CALIBRATION OF TS ON A SPHERE。DIN/ISO: G460。"
+    },
+    "G461": {
+        "title": "タッチプローブ長さの校正",
+        "desc": "サイクル461。DIN/ISO: G461。"
+    },
+    "G462": {
+        "title": "タッチプローブ内部半径の校正",
+        "desc": "サイクル462。DIN/ISO: G462。"
+    },
+    "G463": {
+        "title": "タッチプローブ外部半径の校正",
+        "desc": "サイクル463。DIN/ISO: G463。"
+    },
+    "G480": {
+        "title": "TT校正",
+        "desc": "サイクル30または480 CALIBRATE TT。DIN/ISO: G480。工具測定用タッチプローブの校正。"
+    },
+    "G481": {
+        "title": "工具長さの測定",
+        "desc": "サイクル31または481 CAL. TOOL LENGTH。DIN/ISO: G481。"
+    },
+    "G482": {
+        "title": "工具半径の測定",
+        "desc": "サイクル32または482 CAL. TOOL RADIUS。DIN/ISO: G482。19.6一覧の題名はずれて「MEASURE TOOL」と印刷、サイクル冊子20.5見出しが正。"
+    },
+    "G483": {
+        "title": "工具全体の測定",
+        "desc": "サイクル33または483 MEASURE TOOL。DIN/ISO: G483。工具長さと半径の測定。19.6一覧の題名はずれて「CALIBRATE IR TT」と印刷、サイクル冊子20.6見出しが正。"
+    },
+    "G484": {
+        "title": "ワイヤレスTT較正",
+        "desc": "サイクル484 CALIBRATE IR TT。DIN/ISO: G484。19.6一覧では「G434」と誤植され無題。サイクル冊子20.3・測定冊子2021年版9.6見出しが正。"
+    },
+    "G485": {
+        "title": "旋削工具の測定",
+        "desc": "サイクル485 MEASURE LATHE TOOL。DIN/ISO: G485。オプションNo.50。測定冊子2021年版（SW11）9.7見出しによる。"
+    },
+    "G600": {
+        "title": "作業空間 グローバル",
+        "desc": "サイクル600 GLOBAL WORKING SPACE。DIN/ISO: G600。オプションNo.136（VSC）。測定冊子2021年版10.2見出しによる。"
+    },
+    "G601": {
+        "title": "作業空間 ローカル",
+        "desc": "サイクル601 LOCAL WORKING SPACE。DIN/ISO: G601。オプションNo.136（VSC）。測定冊子2021年版10.3見出しによる。"
+    },
+    "G800": {
+        "title": "旋削システムの調整",
+        "desc": "サイクル800 ADJUST XZ SYSTEM。DIN/ISO: G800。旋削オプション50。"
+    },
+    "G801": {
+        "title": "旋削システムのリセット",
+        "desc": "サイクル801 RESET ROTARY COORDINATE SYSTEM。DIN/ISO: G801。旋削オプション50。"
+    },
+    "G810": {
+        "title": "輪郭長手旋削",
+        "desc": "サイクル810 TURN CONTOUR LONG.。DIN/ISO: G810。旋削オプション50。"
+    },
+    "G811": {
+        "title": "肩の長手旋削",
+        "desc": "サイクル811 SHOULDER, LONGITDNL.。DIN/ISO: G811。旋削オプション50。"
+    },
+    "G812": {
+        "title": "長手方向ショルダー旋削拡張",
+        "desc": "サイクル812 SHOULDER, LONG. EXT.。DIN/ISO: G812。旋削オプション50。"
+    },
+    "G813": {
+        "title": "長手方向プランジ旋削",
+        "desc": "サイクル813 TURN PLUNGE CONTOUR LONGITUDINAL。DIN/ISO: G813。旋削オプション50。"
+    },
+    "G814": {
+        "title": "長手方向プランジ旋削の詳細",
+        "desc": "サイクル814 TURN PLUNGE LONGITUDINAL EXT.。DIN/ISO: G814。旋削オプション50。"
+    },
+    "G815": {
+        "title": "輪郭平行旋削",
+        "desc": "サイクル815 CONTOUR-PAR. TURNING。DIN/ISO: G815。旋削オプション50。"
+    },
+    "G820": {
+        "title": "輪郭横断旋削",
+        "desc": "サイクル820 TURN CONTOUR TRANSV.。DIN/ISO: G820。旋削オプション50。"
+    },
+    "G821": {
+        "title": "肩の横断旋削",
+        "desc": "サイクル821 SHOULDER, FACE。DIN/ISO: G821。旋削オプション50。"
+    },
+    "G822": {
+        "title": "肩の横断旋削詳細",
+        "desc": "サイクル822 SHOULDER, FACE. EXT.。DIN/ISO: G822。旋削オプション50。"
+    },
+    "G823": {
+        "title": "横断プランジ旋削",
+        "desc": "サイクル823 TURN TRANSVERSE PLUNGE。DIN/ISO: G823。旋削オプション50。"
+    },
+    "G824": {
+        "title": "横断プランジ旋削の詳細",
+        "desc": "サイクル824 TURN PLUNGE TRANSVERSE EXT.。DIN/ISO: G824。旋削オプション50。"
+    },
+    "G830": {
+        "title": "輪郭平行ねじ切り",
+        "desc": "サイクル830 THREAD CONTOUR-PARALLEL。DIN/ISO: G830。旋削オプション50。"
+    },
+    "G831": {
+        "title": "長手方向のねじ切り",
+        "desc": "サイクル831 THREAD LONGITUDINAL。DIN/ISO: G831。旋削オプション50。"
+    },
+    "G832": {
+        "title": "ねじ切りの詳細",
+        "desc": "サイクル832 THREAD EXTENDED。DIN/ISO: G832。旋削オプション50。"
+    },
+    "G840": {
+        "title": "輪郭径方向の突切り",
+        "desc": "サイクル840 RECESS TURNG, RADIAL。DIN/ISO: G840。旋削オプション50。サイクル冊子21章一覧表に欠落、12.18見出しによる。"
+    },
+    "G841": {
+        "title": "径方向の単純突切り",
+        "desc": "サイクル841 SIMPLE REC. TURNG., RADIAL DIR.。DIN/ISO: G841。旋削オプション50。"
+    },
+    "G842": {
+        "title": "径方向の突切りの詳細",
+        "desc": "サイクル842 ENH.REC.TURNNG, RAD.。DIN/ISO: G842。旋削オプション50。"
+    },
+    "G850": {
+        "title": "輪郭軸方向の突切り",
+        "desc": "サイクル850 RECESS TURNG, AXIAL。DIN/ISO: G850。旋削オプション50。サイクル冊子21章一覧表に欠落、12.21見出しによる。"
+    },
+    "G851": {
+        "title": "軸方向の単純突切り",
+        "desc": "サイクル851 SIMPLE REC TURNG, AX。DIN/ISO: G851。旋削オプション50。"
+    },
+    "G852": {
+        "title": "軸方向の突切りの詳細",
+        "desc": "サイクル852 ENH.REC.TURNING, AX.。DIN/ISO: G852。旋削オプション50。"
+    },
+    "G860": {
+        "title": "輪郭径方向の溝切り",
+        "desc": "サイクル860 CONT. RECESS, RADIAL。DIN/ISO: G860。旋削オプション50。"
+    },
+    "G861": {
+        "title": "径方向の溝切り",
+        "desc": "サイクル861 SIMPLE RECESS, RADL.。DIN/ISO: G861。旋削オプション50。"
+    },
+    "G862": {
+        "title": "径方向の溝切りの詳細",
+        "desc": "サイクル862 EXPND. RECESS, RADL.。DIN/ISO: G862。旋削オプション50。"
+    },
+    "G870": {
+        "title": "輪郭軸方向の溝切り",
+        "desc": "サイクル870 CONT. RECESS, AXIAL。DIN/ISO: G870。旋削オプション50。"
+    },
+    "G871": {
+        "title": "軸方向の溝切り",
+        "desc": "サイクル871 SIMPLE RECESS, AXIAL。DIN/ISO: G871。旋削オプション50。"
+    },
+    "G872": {
+        "title": "軸方向の溝切りの詳細",
+        "desc": "サイクル872 EXPND. RECESS, AXIAL。DIN/ISO: G872。旋削オプション50。"
+    },
+    "G880": {
+        "title": "ホブ盤歯切り加工",
+        "desc": "サイクル880 GEAR HOBBING。DIN/ISO: G880。旋削オプション50。サイクル冊子21章一覧表に欠落、12.31見出しによる。"
+    },
+    "G892": {
+        "title": "アンバランスの点検",
+        "desc": "サイクル892 CHECK IMBALANCE。DIN/ISO: G892。旋削オプション50。サイクル冊子21章一覧表に欠落、12.32見出しによる。"
+    },
+    "G1410": {
+        "title": "エッジのプロービング",
+        "desc": "サイクル1410 PROBING ON EDGE。DIN/ISO: G1410。測定冊子2021年版（SW11）4.4見出しによる。"
+    },
+    "G1411": {
+        "title": "2つの円のプロービング",
+        "desc": "サイクル1411 PROBING TWO CIRCLES。DIN/ISO: G1411。測定冊子2021年版（SW11）4.5見出しによる。"
+    },
+    "G1420": {
+        "title": "平面のプロービング",
+        "desc": "サイクル1420 PROBING IN PLANE。DIN/ISO: G1420。測定冊子2021年版（SW11）4.3見出しによる。"
+    }
+}
