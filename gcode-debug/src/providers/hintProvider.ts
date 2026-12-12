@@ -3,7 +3,7 @@ import * as vscode from 'vscode';
 import { updateDiagnostics } from '../coreModule/errorChecker/errorCheckerManager';
 import { getExtensionConfig, diagnosticCollection, editViewProvider } from '../extension';
 import { updateDecorations } from '../syntax/syntaxHighlighter';
-import { loadDictionary } from '../services/memoryCache';
+import { loadDictionary, isDictionaryLoadPending, getManualDictionaryPath } from '../services/memoryCache';
 import { buildUserVariableListEntries, findUserVariableHintInLine } from '../services/userVariables';
 import { exampleStyleMap } from '../syntax/syntaxHighlighter';
 import { parseCommentSpec, findCommentRanges } from '../coreModule/commentSpec';
@@ -230,6 +230,8 @@ export function updateHint(editor: vscode.TextEditor | undefined, provider: GCod
 export class GCodeHintProvider implements vscode.WebviewViewProvider {
     private _view?: vscode.WebviewView;
     private _messageQueue: any[] = [];
+    // ロード中表示の世代。連続切り替え時は最新分だけが実行・復帰を担う。
+    private _loadingGeneration = 0;
     // Webviewへ送信済みの一覧 (同一オブジェクトなら再送しない)
     private _lastSentLists: any[] | null = null;
 
@@ -247,8 +249,16 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                     const forceFull = (message.command === 'triggerCheckFull');
                     const ranges = forceFull ? undefined : editor.visibleRanges;
 
-                    updateDiagnostics(editor.document, this._context, ranges, forceFull);
-                    updateDecorations(editor, this._context);
+                    const work = () => {
+                        updateDiagnostics(editor.document, this._context, ranges, forceFull);
+                        updateDecorations(editor, this._context);
+                    };
+                    if (isDictionaryLoadPending()) {
+                        const name = getManualDictionaryPath(editor.document.uri.toString()) ?? editor.document.languageId;
+                        void this.runWithDictionaryLoading(name, work);
+                    } else {
+                        work();
+                    }
                 }
             } else if (message.command === 'openEncodingSettings') {
                 vscode.commands.executeCommand('workbench.action.editor.changeEncoding');
@@ -269,6 +279,10 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                     html, body { height: 100%; margin: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; font-family: sans-serif; color: var(--vscode-foreground); background: var(--vscode-sideBar-background); }
                     
                     .btn-container { padding: 8px; border-bottom: 1px solid var(--vscode-panel-border); display: flex; gap: 8px; }
+                    #loading-screen { display: none; position: fixed; inset: 0; z-index: 10; background: var(--vscode-sideBar-background); flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 16px; box-sizing: border-box; }
+                    .loading-spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--vscode-panel-border); border-top-color: var(--vscode-progressBar-background, #007acc); animation: loading-spin 0.8s linear infinite; }
+                    @keyframes loading-spin { to { transform: rotate(360deg); } }
+                    #loading-text { font-size: 1em; opacity: 0.85; word-break: break-all; }
                     .recheck-btn { flex: 1; padding: 6px; font-size: 0.85em; background-color: var(--vscode-button-background); color: var(--vscode-button-foreground); border: none; cursor: pointer; border-radius: 2px; transition: background-color 150ms ease, transform 150ms ease; }
                     .recheck-btn:hover { background-color: var(--vscode-button-hoverBackground); }
                     .recheck-btn:active, .recheck-btn.pressed { background-color: var(--vscode-button-secondaryBackground, #006c9c); transform: translateY(1px); }                    
@@ -344,6 +358,10 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                 </style>
             </head>
             <body>
+                <div id="loading-screen">
+                    <div class="loading-spinner"></div>
+                    <div id="loading-text">辞書ロード中…</div>
+                </div>
                 <div id="warning-screen" style="display: none; padding: 16px; text-align: center; height: 100%; box-sizing: border-box; flex-direction: column; justify-content: flex-start; overflow-y: auto;">
                    <div onclick="openSettings()" style="position: relative; display: flex; align-items: center; justify-content: center; align-self: center; width: 100px; height: 90px; margin-top: 20px; margin-bottom: 25px; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1.0)'" title="クリックして文字コード設定を開く">
                         <svg width="100%" height="100%" viewBox="0 0 100 90" style="position: absolute; top: 0; left: 0;">
@@ -463,6 +481,16 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
 
                     window.addEventListener('message', event => {
                         const msg = event.data;
+
+                        if (msg.command === 'showDictionaryLoading') {
+                            document.getElementById('loading-text').textContent =
+                                '辞書ロード中…' + (msg.dictionaryName ? ' ' + msg.dictionaryName : '');
+                            document.getElementById('loading-screen').style.display = 'flex';
+                            return;
+                        }
+                        // ロード中表示は、通常表示・警告など他のメッセージで必ず消える。
+                        document.getElementById('loading-screen').style.display = 'none';
+                        if (msg.command === 'hideDictionaryLoading') { return; }
 
                         if (msg.command === 'showEncodingWarning') {
                             if (msg.encodingName) {
@@ -764,6 +792,36 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
             this._view.webview.postMessage(msg);
         } else {
             this._messageQueue.push(msg);
+        }
+    }
+
+    // 辞書ロード中表示。ビュー未解決時は出す先が無いのでキューにも積まない
+    // (積むと解決時に一瞬表示されてしまう)。
+    public showDictionaryLoading(dictionaryName?: string) {
+        if (this._view) {
+            this._view.webview.postMessage({ command: 'showDictionaryLoading', dictionaryName });
+        }
+    }
+
+    public hideDictionaryLoading() {
+        if (this._view) {
+            this._view.webview.postMessage({ command: 'hideDictionaryLoading' });
+        }
+    }
+
+    // 「辞書ロード中…」を出して一度処理を譲り、Webviewに描画させてから
+    // 同期ロードを含む work を実行し、完了・エラーどちらでも通常表示へ戻す。
+    // ロードは同期処理で拡張ホストを止めるため、譲りなしでは表示が描画されない。
+    // 連続呼び出し時は最新分だけが work と復帰を担い、古い分は実行しない。
+    public async runWithDictionaryLoading(dictionaryName: string | undefined, work: () => void): Promise<void> {
+        const generation = ++this._loadingGeneration;
+        this.showDictionaryLoading(dictionaryName);
+        await new Promise<void>(resolve => setTimeout(resolve, 0));
+        if (generation !== this._loadingGeneration) { return; }
+        try {
+            work();
+        } finally {
+            this.hideDictionaryLoading();
         }
     }
 

@@ -51,6 +51,12 @@ function buildDisplayPath(langId, baseDir, machineDir) {
 // 🚀 拡張機能の起動（activate）
 // =========================================================================
 function activate(context) {
+    // 辞書ロードを伴う再描画の入口。実体はヒントプロバイダ生成後に差し替える
+    // (生成前の起動時スキャンは表示先が無いため従来通り同期実行)。
+    // force: キャッシュを消した直後など、ロードが確実に走る経路。
+    // それ以外は解決先を覗いて、キャッシュに当たる場合は表示を出さず同期実行する
+    // (小さい辞書・キャッシュ済みでちらつかせない)。
+    let refreshWithDictionaryLoading = async (_document, work) => { work(); };
     // 💡 起動時: 定義されている言語IDリストと設定を動的に取得する
     let targetLanguages = [];
     let quickPickItems = [];
@@ -99,6 +105,14 @@ function activate(context) {
             enforcedUris.add(doc.uri.toString()); // ユーザー手動選択を保護
             await vscode.languages.setTextDocumentLanguage(doc, selected.description);
             updateStatusBarItem(doc);
+            const editor = vscode.window.activeTextEditor;
+            if (editor && editor.document === doc) {
+                await refreshWithDictionaryLoading(doc, () => {
+                    (0, errorCheckerManager_1.updateDiagnostics)(doc, context, undefined, true);
+                    (0, syntaxHighlighter_1.updateDecorations)(editor, context);
+                    (0, hintProvider_1.updateHint)(editor, provider, context);
+                }, { dictionaryName: selected.description });
+            }
         }
     }));
     context.subscriptions.push(vscode.workspace.onDidOpenTextDocument((doc) => {
@@ -142,6 +156,21 @@ function activate(context) {
     exports.diagnosticCollection = vscode.languages.createDiagnosticCollection('gcode');
     const provider = new hintProvider_1.GCodeHintProvider(context);
     context.subscriptions.push(vscode.window.registerWebviewViewProvider('gcode.hintView', provider));
+    refreshWithDictionaryLoading = async (document, work, options) => {
+        if (!options?.force) {
+            const peek = (0, memoryCache_1.peekDictionaryTarget)(document, context);
+            if (peek.cached) {
+                work();
+                return;
+            }
+            await provider.runWithDictionaryLoading(options?.dictionaryName ?? peek.name, work);
+            return;
+        }
+        const name = options.dictionaryName
+            ?? (0, memoryCache_1.getManualDictionaryPath)(document.uri.toString())
+            ?? document.languageId;
+        await provider.runWithDictionaryLoading(name, work);
+    };
     // ==========================================
     // 💡 新規: 辞書・言語連動設定用サイドバーUIの登録
     // ==========================================
@@ -183,9 +212,12 @@ function activate(context) {
             }
             (0, errorCheckerManager_1.clearAllInitialScanStates)();
             (0, hintProvider_2.clearEncodingCheckCache)();
-            (0, errorCheckerManager_1.updateDiagnostics)(doc, context, undefined, true);
-            (0, syntaxHighlighter_1.updateDecorations)(vscode.window.activeTextEditor, context);
-            (0, hintProvider_1.updateHint)(vscode.window.activeTextEditor, provider, context);
+            const editor = vscode.window.activeTextEditor;
+            await refreshWithDictionaryLoading(doc, () => {
+                (0, errorCheckerManager_1.updateDiagnostics)(doc, context, undefined, true);
+                (0, syntaxHighlighter_1.updateDecorations)(editor, context);
+                (0, hintProvider_1.updateHint)(editor, provider, context);
+            }, { force: true, dictionaryName: dictPath || undefined });
             updateStatusBarItem(doc);
         }
         else {
@@ -202,11 +234,12 @@ function activate(context) {
         // アクティブなエディタがあれば、即座に画面を再描画する
         if (vscode.window.activeTextEditor) {
             const editor = vscode.window.activeTextEditor;
-            // 2. エディタのハイライト（色塗り）を最新化
-            (0, syntaxHighlighter_1.updateDecorations)(editor, context);
-            // 3. 閲覧サイドバー（HintView）の表示を強制的に最新化
-            // ※ `hintProvider` の部分は、extension.ts内で定義されているGCodeHintProviderの変数名に合わせてください
-            (0, hintProvider_1.updateHint)(editor, provider, context);
+            void refreshWithDictionaryLoading(editor.document, () => {
+                // エディタのハイライト（色塗り）を最新化
+                (0, syntaxHighlighter_1.updateDecorations)(editor, context);
+                // 閲覧サイドバー（HintView）の表示を強制的に最新化
+                (0, hintProvider_1.updateHint)(editor, provider, context);
+            }, { force: true });
         }
     });
     context.subscriptions.push(vscode.window.registerWebviewViewProvider("gcode.editView", exports.editViewProvider, {
@@ -225,12 +258,12 @@ function activate(context) {
             // 4. 現在アクティブなエディタがあれば、即座にフルスキャンと画面再描画を実行
             if (vscode.window.activeTextEditor) {
                 const editor = vscode.window.activeTextEditor;
-                // forceFullScan = true で強制的に全行再検査
-                (0, errorCheckerManager_1.updateDiagnostics)(editor.document, context, undefined, true);
-                (0, syntaxHighlighter_1.updateDecorations)(editor, context);
-                // hintProvider（GCodeHintProvider）がプロバイダ変数として登録されている前提
-                // （※実際の変数名が provider の場合は以下の通り）
-                (0, hintProvider_1.updateHint)(editor, provider, context);
+                void refreshWithDictionaryLoading(editor.document, () => {
+                    // forceFullScan = true で強制的に全行再検査
+                    (0, errorCheckerManager_1.updateDiagnostics)(editor.document, context, undefined, true);
+                    (0, syntaxHighlighter_1.updateDecorations)(editor, context);
+                    (0, hintProvider_1.updateHint)(editor, provider, context);
+                }, { force: true });
             }
         }
         else if (e.affectsConfiguration('gcode.highlight')) {
@@ -247,20 +280,58 @@ function activate(context) {
         }
         const editor = vscode.window.activeTextEditor;
         const visibleRanges = editor && editor.document === e.document ? editor.visibleRanges : undefined;
-        (0, errorCheckerManager_1.updateDiagnostics)(e.document, context, visibleRanges);
-        if (vscode.window.activeTextEditor && vscode.window.activeTextEditor.document === e.document) {
-            (0, syntaxHighlighter_1.updateDecorations)(vscode.window.activeTextEditor, context);
+        const work = () => {
+            (0, errorCheckerManager_1.updateDiagnostics)(e.document, context, visibleRanges);
+            if (vscode.window.activeTextEditor && vscode.window.activeTextEditor.document === e.document) {
+                (0, syntaxHighlighter_1.updateDecorations)(vscode.window.activeTextEditor, context);
+            }
+        };
+        // 通常はキャッシュ済みで同期実行。未ロード時のみロード中表示を出す
+        // (キー入力のたびに解決先を覗くコストは払わない)。
+        if ((0, memoryCache_1.isDictionaryLoadPending)()) {
+            void refreshWithDictionaryLoading(e.document, work, { force: true });
         }
-    }), vscode.workspace.onDidOpenTextDocument(d => { (0, errorCheckerManager_1.updateDiagnostics)(d, context); }), vscode.workspace.onDidSaveTextDocument(d => { (0, errorCheckerManager_1.updateDiagnostics)(d, context); }), vscode.window.onDidChangeActiveTextEditor(editor => {
+        else {
+            work();
+        }
+    }), vscode.workspace.onDidOpenTextDocument(d => {
+        void refreshWithDictionaryLoading(d, () => { (0, errorCheckerManager_1.updateDiagnostics)(d, context); });
+    }), vscode.workspace.onDidSaveTextDocument(d => {
+        if ((0, memoryCache_1.isDictionaryLoadPending)()) {
+            void refreshWithDictionaryLoading(d, () => { (0, errorCheckerManager_1.updateDiagnostics)(d, context); }, { force: true });
+        }
+        else {
+            (0, errorCheckerManager_1.updateDiagnostics)(d, context);
+        }
+    }), vscode.window.onDidChangeActiveTextEditor(editor => {
         if (editor) {
-            (0, errorCheckerManager_1.updateDiagnostics)(editor.document, context, editor.visibleRanges);
-            (0, syntaxHighlighter_1.updateDecorations)(editor, context);
-            (0, hintProvider_1.updateHint)(editor, provider, context);
+            void refreshWithDictionaryLoading(editor.document, () => {
+                (0, errorCheckerManager_1.updateDiagnostics)(editor.document, context, editor.visibleRanges);
+                (0, syntaxHighlighter_1.updateDecorations)(editor, context);
+                (0, hintProvider_1.updateHint)(editor, provider, context);
+            });
         }
     }), vscode.window.onDidChangeTextEditorVisibleRanges(e => {
-        (0, errorCheckerManager_1.updateDiagnostics)(e.textEditor.document, context, e.visibleRanges);
-        (0, syntaxHighlighter_1.updateDecorations)(e.textEditor, context, e.visibleRanges);
-    }), vscode.window.onDidChangeTextEditorSelection(e => { (0, hintProvider_1.updateHint)(e.textEditor, provider, context); }));
+        const work = () => {
+            (0, errorCheckerManager_1.updateDiagnostics)(e.textEditor.document, context, e.visibleRanges);
+            (0, syntaxHighlighter_1.updateDecorations)(e.textEditor, context, e.visibleRanges);
+        };
+        if ((0, memoryCache_1.isDictionaryLoadPending)()) {
+            void refreshWithDictionaryLoading(e.textEditor.document, work, { force: true });
+        }
+        else {
+            work();
+        }
+    }), vscode.window.onDidChangeTextEditorSelection(e => {
+        if ((0, memoryCache_1.isDictionaryLoadPending)()) {
+            void refreshWithDictionaryLoading(e.textEditor.document, () => {
+                (0, hintProvider_1.updateHint)(e.textEditor, provider, context);
+            }, { force: true });
+        }
+        else {
+            (0, hintProvider_1.updateHint)(e.textEditor, provider, context);
+        }
+    }));
     // 💡 雛形出力コマンドの登録
     context.subscriptions.push(vscode.commands.registerCommand('gcode.exportTemplate', async () => {
         await (0, templateExporter_1.exportExcelTemplate)();
@@ -304,8 +375,10 @@ function activate(context) {
         (0, memoryCache_1.clearDictionaryCache)();
         if (vscode.window.activeTextEditor) {
             const editor = vscode.window.activeTextEditor;
-            (0, syntaxHighlighter_1.updateDecorations)(editor, context);
-            (0, hintProvider_1.updateHint)(editor, provider, context);
+            void refreshWithDictionaryLoading(editor.document, () => {
+                (0, syntaxHighlighter_1.updateDecorations)(editor, context);
+                (0, hintProvider_1.updateHint)(editor, provider, context);
+            }, { force: true });
         }
     });
     context.subscriptions.push(vscode.window.registerWebviewViewProvider("gcode.importView", importProvider, {
@@ -355,9 +428,11 @@ function activate(context) {
                 // 3. 画面の強制再描画（ハイライト・エラー判定・ヒントUIの最新化）
                 if (vscode.window.activeTextEditor && vscode.window.activeTextEditor.document.uri.toString() === uri.toString()) {
                     const editor = vscode.window.activeTextEditor;
-                    (0, errorCheckerManager_1.updateDiagnostics)(editor.document, context, undefined, true); // forceFullScan = true
-                    (0, syntaxHighlighter_1.updateDecorations)(editor, context);
-                    (0, hintProvider_1.updateHint)(editor, provider, context);
+                    await refreshWithDictionaryLoading(editor.document, () => {
+                        (0, errorCheckerManager_1.updateDiagnostics)(editor.document, context, undefined, true); // forceFullScan = true
+                        (0, syntaxHighlighter_1.updateDecorations)(editor, context);
+                        (0, hintProvider_1.updateHint)(editor, provider, context);
+                    }, { force: true, dictionaryName: validatedDictPath ?? newLanguageId });
                 }
                 return true;
             }
@@ -395,9 +470,11 @@ function activate(context) {
             (0, memoryCache_1.clearDictionaryCache)();
             if (vscode.window.activeTextEditor) {
                 const editor = vscode.window.activeTextEditor;
-                (0, errorCheckerManager_1.updateDiagnostics)(editor.document, context, undefined, true);
-                (0, syntaxHighlighter_1.updateDecorations)(editor, context);
-                (0, hintProvider_1.updateHint)(editor, provider, context);
+                void refreshWithDictionaryLoading(editor.document, () => {
+                    (0, errorCheckerManager_1.updateDiagnostics)(editor.document, context, undefined, true);
+                    (0, syntaxHighlighter_1.updateDecorations)(editor, context);
+                    (0, hintProvider_1.updateHint)(editor, provider, context);
+                }, { force: true });
             }
         }
     };

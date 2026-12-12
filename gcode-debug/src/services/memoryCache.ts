@@ -24,6 +24,19 @@ let cmdRegexCache: { signature: string, regex: RegExp } | null = null;
 const folderSearchCache = new Map<string, string | null>();
 
 let manualSelectedDictPaths: { [uri: string]: string } = {};
+
+// 次の loadDictionary がキャッシュミスで重いロードになるか。
+// 初回と clearDictionaryCache の直後が true。ヒント画面の
+// 「辞書ロード中…」表示を出すかどうかの判定に使う。
+let dictionaryLoadPending = true;
+export function isDictionaryLoadPending(): boolean {
+    return dictionaryLoadPending;
+}
+
+export function getManualDictionaryPath(uri: string): string | undefined {
+    return manualSelectedDictPaths[uri];
+}
+
 export function setManualDictionaryPath(uri: string, dictPath: string | null) {
     if (dictPath) {
         manualSelectedDictPaths[uri] = dictPath;
@@ -244,12 +257,9 @@ function resolveTarget(document: vscode.TextDocument, context: vscode.ExtensionC
 // 例外は settings.json のみ: 無ければ親フォルダを遡り、最初に見つかったものを
 // そのまま使う (キー単位のマージはしない)。
 
-export function loadDictionary(document: vscode.TextDocument, context: vscode.ExtensionContext): any {
-    const target = resolveTarget(document, context);
-    const { segments, dbPath, jsonEncodings, dataDir } = target;
+// 結果キャッシュの署名: 候補ファイル群の mtime+size。
+function dictionarySignature(segments: string[], dataDir: string): string {
     const dictDir = path.join(dataDir, ...segments);
-
-    // 結果キャッシュの署名: 候補ファイル群の mtime+size。
     const fileNames = ['gcode', 'mcode', 'vars', 'funcs', 'mnemonics', 'blocks', 'macro_rules', 'user_variables', 'settings'];
     const signatureParts: string[] = [];
     for (const fileName of fileNames) {
@@ -271,10 +281,35 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
             signatureParts.push(`${filePath}:-`);
         }
     }
-    const signature = signatureParts.join('\n');
+    return signatureParts.join('\n');
+}
+
+// ロードせずに、解決先の辞書名と「結果キャッシュに当たるか」だけを見る。
+// キャッシュミスなら次の loadDictionary が重くなるので、呼び出し側は
+// 先に「辞書ロード中…」を表示して処理を譲ってからロードできる。
+export function peekDictionaryTarget(
+    document: vscode.TextDocument,
+    context: vscode.ExtensionContext
+): { name: string, cached: boolean } {
+    const target = resolveTarget(document, context);
+    const signature = dictionarySignature(target.segments, target.dataDir);
+    const cachedResult = dictionaryResultCache.get(target.segments.join('/'));
+    return {
+        name: target.segments.join('/'),
+        cached: !!cachedResult && cachedResult.signature === signature
+    };
+}
+
+export function loadDictionary(document: vscode.TextDocument, context: vscode.ExtensionContext): any {
+    const target = resolveTarget(document, context);
+    const { segments, dbPath, jsonEncodings, dataDir } = target;
+    const dictDir = path.join(dataDir, ...segments);
+
+    const signature = dictionarySignature(segments, dataDir);
     const resultCacheKey = segments.join('/');
     const cachedResult = dictionaryResultCache.get(resultCacheKey);
     if (cachedResult && cachedResult.signature === signature) {
+        dictionaryLoadPending = false;
         const hasActiveDict = cachedResult.result.gcodeKeys.length > 0 || cachedResult.result.mcodeKeys.length > 0;
         vscode.commands.executeCommand('setContext', 'gcode.hasActiveDictionary', hasActiveDict);
         return cachedResult.result;
@@ -403,6 +438,7 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
     }
     const result = { dict: mergedDict, dbPath, settings, cmdRegex, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, userVariablesKeys, macroRules, userVariables, missingFiles, parseErrorFiles };
     dictionaryResultCache.set(resultCacheKey, { signature, result });
+    dictionaryLoadPending = false;
     return result;
 }
 
@@ -412,6 +448,7 @@ export function clearDictionaryCache() {
     dictionaryResultCache.clear();
     cmdRegexCache = null;
     folderSearchCache.clear();
+    dictionaryLoadPending = true;
 }
 
 // ==========================================================================

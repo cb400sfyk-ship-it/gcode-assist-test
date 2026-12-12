@@ -1,7 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.isDictionaryLoadPending = isDictionaryLoadPending;
+exports.getManualDictionaryPath = getManualDictionaryPath;
 exports.setManualDictionaryPath = setManualDictionaryPath;
 exports.getExtensionConfig = getExtensionConfig;
+exports.peekDictionaryTarget = peekDictionaryTarget;
 exports.loadDictionary = loadDictionary;
 exports.clearDictionaryCache = clearDictionaryCache;
 exports.getDictionaryLocation = getDictionaryLocation;
@@ -29,6 +32,16 @@ let cmdRegexCache = null;
 // 機種フォルダ検索のキャッシュ (制御盤+機種名 -> フォルダ)。
 const folderSearchCache = new Map();
 let manualSelectedDictPaths = {};
+// 次の loadDictionary がキャッシュミスで重いロードになるか。
+// 初回と clearDictionaryCache の直後が true。ヒント画面の
+// 「辞書ロード中…」表示を出すかどうかの判定に使う。
+let dictionaryLoadPending = true;
+function isDictionaryLoadPending() {
+    return dictionaryLoadPending;
+}
+function getManualDictionaryPath(uri) {
+    return manualSelectedDictPaths[uri];
+}
 function setManualDictionaryPath(uri, dictPath) {
     if (dictPath) {
         manualSelectedDictPaths[uri] = dictPath;
@@ -251,11 +264,9 @@ function resolveTarget(document, context) {
 // 辞書ファイルは祖先フォールバックも差分マージもしない。読むのは解決先フォルダ1件だけ。
 // 例外は settings.json のみ: 無ければ親フォルダを遡り、最初に見つかったものを
 // そのまま使う (キー単位のマージはしない)。
-function loadDictionary(document, context) {
-    const target = resolveTarget(document, context);
-    const { segments, dbPath, jsonEncodings, dataDir } = target;
+// 結果キャッシュの署名: 候補ファイル群の mtime+size。
+function dictionarySignature(segments, dataDir) {
     const dictDir = path.join(dataDir, ...segments);
-    // 結果キャッシュの署名: 候補ファイル群の mtime+size。
     const fileNames = ['gcode', 'mcode', 'vars', 'funcs', 'mnemonics', 'blocks', 'macro_rules', 'user_variables', 'settings'];
     const signatureParts = [];
     for (const fileName of fileNames) {
@@ -279,10 +290,29 @@ function loadDictionary(document, context) {
             signatureParts.push(`${filePath}:-`);
         }
     }
-    const signature = signatureParts.join('\n');
+    return signatureParts.join('\n');
+}
+// ロードせずに、解決先の辞書名と「結果キャッシュに当たるか」だけを見る。
+// キャッシュミスなら次の loadDictionary が重くなるので、呼び出し側は
+// 先に「辞書ロード中…」を表示して処理を譲ってからロードできる。
+function peekDictionaryTarget(document, context) {
+    const target = resolveTarget(document, context);
+    const signature = dictionarySignature(target.segments, target.dataDir);
+    const cachedResult = dictionaryResultCache.get(target.segments.join('/'));
+    return {
+        name: target.segments.join('/'),
+        cached: !!cachedResult && cachedResult.signature === signature
+    };
+}
+function loadDictionary(document, context) {
+    const target = resolveTarget(document, context);
+    const { segments, dbPath, jsonEncodings, dataDir } = target;
+    const dictDir = path.join(dataDir, ...segments);
+    const signature = dictionarySignature(segments, dataDir);
     const resultCacheKey = segments.join('/');
     const cachedResult = dictionaryResultCache.get(resultCacheKey);
     if (cachedResult && cachedResult.signature === signature) {
+        dictionaryLoadPending = false;
         const hasActiveDict = cachedResult.result.gcodeKeys.length > 0 || cachedResult.result.mcodeKeys.length > 0;
         vscode.commands.executeCommand('setContext', 'gcode.hasActiveDictionary', hasActiveDict);
         return cachedResult.result;
@@ -418,6 +448,7 @@ function loadDictionary(document, context) {
     }
     const result = { dict: mergedDict, dbPath, settings, cmdRegex, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, userVariablesKeys, macroRules, userVariables, missingFiles, parseErrorFiles };
     dictionaryResultCache.set(resultCacheKey, { signature, result });
+    dictionaryLoadPending = false;
     return result;
 }
 function clearDictionaryCache() {
@@ -426,6 +457,7 @@ function clearDictionaryCache() {
     dictionaryResultCache.clear();
     cmdRegexCache = null;
     folderSearchCache.clear();
+    dictionaryLoadPending = true;
 }
 // ==========================================================================
 // getDictionaryHierarchy（マクロエンジン連携用に追加した公開APIの実体）
