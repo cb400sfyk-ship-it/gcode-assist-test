@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Gコード辞書 仕様書 (gcode.json)</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 30px auto; padding: 20px; background: #fff; }
+        h1 { color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; margin-bottom: 20px; font-size: 24px; }
+        h2 { color: #2c5282; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-top: 30px; font-size: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+        th, td { border: 1px solid #cbd5e0; padding: 10px; text-align: left; }
+        th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+        pre { background-color: #1a202c; color: #fff; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13px; line-height: 1.4; }
+        @media print { body { margin: 0; padding: 0; } }
+    </style>
+</head>
+<body>
+    <h1>📁 Gコード辞書 仕様書 (<code>gcode.json</code>)</h1>
+    
+    <h2>1. 概要</h2>
+    <p>Gコードの「ポップアップヒント（タイトル・説明）」および「構文チェック（必須引数、選択必須、競合チェック）」を制御する辞書ファイルです。言語フォルダの <code>default/</code> または機種フォルダ配下に配置します。</p>
+
+    <h2>2. プロパティ詳細</h2>
+    <p>各Gコード（例: <code>"G01"</code>）をキーとして、以下のオブジェクトを定義します。</p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 20%;">プロパティ名</th>
+                <th style="width: 15%;">型</th>
+                <th style="width: 10%;">必須</th>
+                <th style="width: 55%;">説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>title</code></td>
+                <td>string</td>
+                <td>◯</td>
+                <td>サイドバーやホバーに表示されるコマンドの簡易名（日本語）。</td>
+            </tr>
+            <tr>
+                <td><code>desc</code></td>
+                <td>string</td>
+                <td>◯</td>
+                <td>コマンドの機能や、プログラミング時の注意点などの詳細説明。</td>
+            </tr>
+            <tr>
+                <td><code>format</code></td>
+                <td>object</td>
+                <td>-</td>
+                <td>引数（アドレス）の入力制約ルールを格納する階層。</td>
+            </tr>
+            <tr>
+                <td><code>format.required</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td><strong>必ず指定しなければならない引数</strong>。カンマ区切りで指定（例: <code>"F"</code>）。指定がない場合、エラー波線が出ます。</td>
+            </tr>
+            <tr>
+                <td><code>format.preRequired</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>コマンドの前（左側）に必ず指定しなければならない引数。カンマ区切りで指定。</td>
+            </tr>
+            <tr>
+                <td><code>format.preOptional</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>コマンドの前（左側）に指定してもよい任意の引数。カンマ区切りで指定。</td>
+            </tr>
+            <tr>
+                <td><code>format.postRequired</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>コマンドの後方（右側）の決まった位置に必ず指定しなければならない引数。カンマ区切りで指定。</td>
+            </tr>
+            <tr>
+                <td><code>format.optional</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>コマンドの後（右側）に指定してもよい任意の引数。カンマ区切りで指定。</td>
+            </tr>
+            <tr>
+                <td><code>format.requireOneOf</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td><strong>指定したアドレスのうち、最低1つが必須</strong>な項目。カンマ区切りで指定（例: <code>"X,Y,Z"</code>）。</td>
+            </tr>
+            <tr>
+                <td><code>format.suffix</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>このGコード固有の行末記号（通常は省略）。</td>
+            </tr>
+            <tr>
+                <td><code>conflicts</code></td>
+                <td>object</td>
+                <td>-</td>
+                <td>他のコードとの同時記述（競合）を制限するルール。</td>
+            </tr>
+            <tr>
+                <td><code>conflicts.alone</code></td>
+                <td>boolean</td>
+                <td>-</td>
+                <td><code>true</code> にすると、<strong>その行に他の指令を混ぜて記述できなくなります</strong>（単独行制限）。</td>
+            </tr>
+            <tr>
+                <td><code>conflicts.anywhere</code></td>
+                <td>array</td>
+                <td>-</td>
+                <td><strong>同一行内に記述することを禁止するコードのリスト</strong>（例: <code>["M02", "M30", "M99"]</code>）。</td>
+            </tr>
+            <tr>
+                <td><code>example</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>ヒント表示に出る記入例。<code>|</code> 区切りで分割し、<code>exampleStyle</code> と対応させて色付け表示します。</td>
+            </tr>
+            <tr>
+                <td><code>exampleStyle</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>記入例の各区切りに対応する色指定スタイルIDを並べた文字列。</td>
+            </tr>
+            <tr>
+                <td><code>checkSpace</code></td>
+                <td>boolean</td>
+                <td>-</td>
+                <td><code>true</code> にすると、<code>format</code> の記述をテンプレートとして、スペースの有無・個数まで記述通りか照合します（不足・過剰ともエラー）。リスト内のスペースがそのまま正解のスペースです。</td>
+            </tr>
+            <tr>
+                <td><code>macroArgs</code></td>
+                <td>object</td>
+                <td>-</td>
+                <td>マクロ引数（G65 等の引数）の制約を格納する階層。</td>
+            </tr>
+            <tr>
+                <td><code>macroArgs.required</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>必須の引数（カンマ区切り）。</td>
+            </tr>
+            <tr>
+                <td><code>macroArgs.optional</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>任意の引数（カンマ区切り）。</td>
+            </tr>
+            <tr>
+                <td><code>macroArgs.allowedValues</code></td>
+                <td>object</td>
+                <td>-</td>
+                <td>引数ごとの値制限。列挙（例: <code>{"A": ["1", "2"]}</code>）または範囲（<code>"0~100"</code>、範囲外はエラー）で指定します。</td>
+            </tr>
+            <tr>
+                <td><code>label</code></td>
+                <td>object</td>
+                <td>-</td>
+                <td>ラベル（シーケンス名）の形式設定。ラベルを表すエントリ（例: <code>"N"</code>）に設定すると、その辞書でラベル形式チェックと GOTO 飛び先チェックが有効になります。</td>
+            </tr>
+            <tr>
+                <td><code>label.prefix</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>ラベルの接頭辞（例: <code>"N"</code>）。</td>
+            </tr>
+            <tr>
+                <td><code>label.charset</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>ラベル本体の文字種。<code>"alnum"</code>（英数字）または <code>"number"</code>（数字のみ）。</td>
+            </tr>
+            <tr>
+                <td><code>label.maxLength</code></td>
+                <td>number</td>
+                <td>-</td>
+                <td>ラベル本体の最大桁数（接頭辞を除く）。</td>
+            </tr>
+            <tr>
+                <td><code>label.gotoPrefix</code></td>
+                <td>boolean</td>
+                <td>-</td>
+                <td><code>true</code> の場合、GOTO の飛び先にも接頭辞が必要（OSP形式）。数字だけで指定する場合は <code>false</code>（省略可）。変数（#）や式（[）で始まる飛び先はチェックをスキップします。</td>
+            </tr>
+            <tr>
+                <td><code>label.spaceRequired</code></td>
+                <td>boolean</td>
+                <td>-</td>
+                <td><code>true</code> の場合、GOTO と飛び先ラベルの間にスペースが無いとエラーになります（OSP形式）。</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

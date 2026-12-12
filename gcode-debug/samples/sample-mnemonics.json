@@ -1,0 +1,29 @@
+{
+  "IF": {
+    "title": "条件分岐",
+    "desc": "条件式が真の場合に指定ブロックへ分岐します。"
+  },
+  "GOTO": {
+    "title": "無条件分岐",
+    "desc": "指定したシーケンス名（ラベル）へジャンプします。飛び先の形式は N エントリの label 設定に従ってチェックされます。"
+  },
+  "CALL": {
+    "title": "サブプログラム呼び出し",
+    "desc": "指定したファイル名のサブプログラムを呼び出します。checkSpace の例：CALL と O の間のスペース1つまで照合します。",
+    "format": {
+      "required": " O"
+    },
+    "checkSpace": true
+  },
+  "N": {
+    "title": "シーケンス名（ラベル）",
+    "desc": "ラベルの定義です。label 設定により、ラベルの形式（接頭辞・文字種・最大桁数）と GOTO 飛び先の書式をチェックします。",
+    "label": {
+      "prefix": "N",
+      "charset": "alnum",
+      "maxLength": 5,
+      "gotoPrefix": true,
+      "spaceRequired": true
+    }
+  }
+}

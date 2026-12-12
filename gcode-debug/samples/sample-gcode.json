@@ -1,0 +1,38 @@
+{
+  "G00": {
+    "title": "位置決め",
+    "desc": "指定された座標へ早送りで移動します。",
+    "format": {
+      "requireOneOf": "X,Y,Z,A,B,C",
+      "suffix": ""
+    }
+  },
+  "G01": {
+    "title": "直線補間",
+    "desc": "指定位置まで直線切削を行います。F（送り速度）が必須です。",
+    "format": {
+      "requireOneOf": "X,Y,Z",
+      "required": "F"
+    }
+  },
+  "G04": {
+    "title": "ドウェル（一時停止）",
+    "desc": "指定した時間、プログラムの実行を一時停止します。",
+    "format": {
+      "requireOneOf": "F,K"
+    },
+    "conflicts": {
+      "alone": true
+    }
+  },
+  "G65": {
+    "title": "マクロ呼び出し",
+    "desc": "カスタムマクロを呼び出します。",
+    "format": {
+      "required": "P"
+    },
+    "conflicts": {
+      "anywhere": ["M02", "M30", "M99"]
+    }
+  }
+}

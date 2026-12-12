@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>制御構文辞書 仕様書 (mnemonics.json)</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 30px auto; padding: 20px; background: #fff; }
+        h1 { color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; margin-bottom: 20px; font-size: 24px; }
+        h2 { color: #2c5282; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-top: 30px; font-size: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+        th, td { border: 1px solid #cbd5e0; padding: 10px; text-align: left; }
+        th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
+        code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <h1>📁 制御構文・別名辞書 仕様書 (<code>mnemonics.json</code>)</h1>
+    
+    <h2>1. 概要</h2>
+    <p><code>IF</code>, <code>GOTO</code>, <code>CALL</code>, <code>WHILE</code> などの分岐・ループ制御ステートメント、または特殊な文字列命令（ニモニック）の解説を定義します。</p>
+
+    <h2>2. プロパティ詳細</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">プロパティ名</th>
+                <th style="width: 20%;">型</th>
+                <th style="width: 55%;">説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>キー名 (例: <code>"IF"</code>)</td>
+                <td>string (Key)</td>
+                <td>大文字の制御文字列。</td>
+            </tr>
+            <tr>
+                <td><code>title</code></td>
+                <td>string</td>
+                <td>構文の名称（例: <code>"条件分岐"</code>、<code>"サブプログラム呼び出し"</code>）。</td>
+            </tr>
+            <tr>
+                <td><code>desc</code></td>
+                <td>string</td>
+                <td>記述テンプレート（例: <code>IF [条件式] GOTO N~</code>）や、分岐条件の評価仕様などの解説。</td>
+            </tr>
+            <tr>
+                <td><code>example</code></td>
+                <td>string</td>
+                                <td>ヒント表示に出る記入例。<code>|</code> 区切りで分割し、<code>exampleStyle</code> と対応させて色付け表示します。</td>
+            </tr>
+            <tr>
+                <td><code>macroArgs</code></td>
+                <td>object</td>
+                                <td>マクロ引数（G65 等の引数）の制約を格納する階層。</td>
+            </tr>
+            <tr>
+                <td><code>macroArgs.required</code></td>
+                <td>string</td>
+                                <td>必須の引数（カンマ区切り）。</td>
+            </tr>
+            <tr>
+                <td><code>macroArgs.optional</code></td>
+                <td>string</td>
+                                <td>任意の引数（カンマ区切り）。</td>
+            </tr>
+            <tr>
+                <td><code>macroArgs.allowedValues</code></td>
+                <td>object</td>
+                                <td>引数ごとの値制限。列挙（例: <code>{"A": ["1", "2"]}</code>）または範囲（<code>"0~100"</code>、範囲外はエラー）で指定します。</td>
+            </tr>
+            <tr>
+                <td><code>label</code></td>
+                <td>object</td>
+                                <td>ラベル（シーケンス名）の形式設定。ラベルを表すエントリ（例: <code>"N"</code>）に設定すると、その辞書でラベル形式チェックと GOTO 飛び先チェックが有効になります。</td>
+            </tr>
+            <tr>
+                <td><code>label.prefix</code></td>
+                <td>string</td>
+                                <td>ラベルの接頭辞（例: <code>"N"</code>）。</td>
+            </tr>
+            <tr>
+                <td><code>label.charset</code></td>
+                <td>string</td>
+                                <td>ラベル本体の文字種。<code>"alnum"</code>（英数字）または <code>"number"</code>（数字のみ）。</td>
+            </tr>
+            <tr>
+                <td><code>label.maxLength</code></td>
+                <td>number</td>
+                                <td>ラベル本体の最大桁数（接頭辞を除く）。</td>
+            </tr>
+            <tr>
+                <td><code>label.gotoPrefix</code></td>
+                <td>boolean</td>
+                                <td><code>true</code> の場合、GOTO の飛び先にも接頭辞が必要（OSP形式）。数字だけで指定する場合は <code>false</code>（省略可）。変数（#）や式（[）で始まる飛び先はチェックをスキップします。</td>
+            </tr>
+            <tr>
+                <td><code>label.spaceRequired</code></td>
+                <td>boolean</td>
+                                <td><code>true</code> の場合、GOTO と飛び先ラベルの間にスペースが無いとエラーになります（OSP形式）。</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

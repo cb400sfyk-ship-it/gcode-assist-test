@@ -1,0 +1,61 @@
+{
+  "axisRules": {
+    "X": { "requireDecimal": true },
+    "Y": { "requireDecimal": true },
+    "Z": { "requireDecimal": true },
+    "I": { "requireDecimal": true },
+    "J": { "requireDecimal": true },
+    "K": { "requireDecimal": true },
+    "F": { "requireDecimal": true }
+  },
+  "syntaxRules": {
+    "lineFormatCheck": {
+      "lineNumber": 1,
+      "format": "^O\\d{4}$",
+      "errorMessage": "1行目は O番号 (例: O1234) のみで記述してください。"
+    },
+    "requireEob": ";"
+  },
+  "syntaxHighlight": {
+    "enabled": true,
+    "gcode": {
+      "enabled": true,
+      "textColor": "#569CD6",
+      "backgroundColor": "transparent"
+    },
+    "mcode": {
+      "enabled": true,
+      "textColor": "#C586C0",
+      "backgroundColor": "transparent"
+    },
+    "variable": {
+      "enabled": true,
+      "textColor": "#9CDCFE",
+      "backgroundColor": "transparent"
+    },
+    "comment": {
+      "enabled": true,
+      "textColor": "#6A9955",
+      "backgroundColor": "transparent"
+    },
+    "operator": {
+      "enabled": true,
+      "textColor": "#D4D4D4",
+      "backgroundColor": "transparent"
+    },
+    "function": {
+      "enabled": true,
+      "textColor": "#DCDCAA",
+      "backgroundColor": "transparent"
+    },
+    "sequence": {
+      "enabled": true,
+      "textColor": "#B5CEA8",
+      "backgroundColor": "transparent"
+    }
+  },
+  "theme": {
+    "backgroundColor": "#1E1E1E",
+    "textColor": "#D4D4D4"
+  }
+}

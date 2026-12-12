@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>括弧・入れ子ルール仕様書 (blocks.json)</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 30px auto; padding: 20px; background: #fff; }
+        h1 { color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; margin-bottom: 20px; font-size: 24px; }
+        h2 { color: #2c5282; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-top: 30px; font-size: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+        th, td { border: 1px solid #cbd5e0; padding: 10px; text-align: left; }
+        th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
+        code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <h1>📁 括弧・入れ子ルール仕様書 (<code>blocks.json</code>)</h1>
+    
+    <h2>1. 概要</h2>
+    <p><code>blockNestingValidator.ts</code> と連動し、プログラム内のコメント括弧 <code>()</code> やマクロ演算括弧 <code>[]</code> の<strong>閉じ忘れ、閉じすぎ、および不正なネスト（入れ子）</strong>をファイル全体で走査してリアルタイムに検出します。</p>
+
+    <h2>2. プロパティ詳細</h2>
+    <p><code>"blocks"</code> 配列の中に、チェックしたい括弧のペアをオブジェクト形式で並べます。</p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">プロパティ名</th>
+                <th style="width: 15%;">型</th>
+                <th style="width: 10%;">必須</th>
+                <th style="width: 50%;">説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>start</code></td>
+                <td>string</td>
+                <td>◯</td>
+                <td>開き文字（例: <code>"("</code> や <code>"["</code>）。</td>
+            </tr>
+            <tr>
+                <td><code>end</code></td>
+                <td>string</td>
+                <td>◯</td>
+                <td>閉じ文字（例: <code>")"</code> や <code>"]"</code>）。</td>
+            </tr>
+            <tr>
+                <td><code>checkNesting</code></td>
+                <td>boolean</td>
+                <td>◯</td>
+                <td>入れ子構造と閉じ順の整合性を細かくスタック走査してチェックするかどうか。</td>
+            </tr>
+            <tr>
+                <td><code>errorMessage</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>閉じ文字が見つからずにファイルが終了、または不正に閉じられた際に、エディタ上に表示するエラーメッセージ文。</td>
+            </tr>
+            <tr>
+                <td><code>allowNesting</code></td>
+                <td>boolean</td>
+                <td>-</td>
+                <td>同じ括弧同士の入れ子を許可するかどうか。<code>false</code> の場合、入れ子が検出されると <code>nestingErrorMessage</code> を表示します。省略時は許可。</td>
+            </tr>
+            <tr>
+                <td><code>highlightWholeLine</code></td>
+                <td>boolean</td>
+                <td>-</td>
+                <td><code>true</code> の場合、対応する括弧が見つからないエラーをその行全体に表示します。省略時は文字単位。</td>
+            </tr>
+            <tr>
+                <td><code>nestingErrorMessage</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>入れ子が禁止されている括弧で入れ子が検出された際のエラーメッセージ文。未指定の場合は <code>errorMessage</code> を使用します。</td>
+            </tr>
+            <tr>
+                <td><code>unmatchedEndMessage</code></td>
+                <td>string</td>
+                <td>-</td>
+                <td>開始文字が無いのに閉じ文字が現れた際のエラーメッセージ文。未指定の場合は <code>errorMessage</code> を使用します。</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

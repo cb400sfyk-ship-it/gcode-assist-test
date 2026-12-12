@@ -1,0 +1,42 @@
+{
+ "controller": "FANUC",
+ "validators": {
+  "finalNewlineCheck": true,
+  "syntaxRulesCheck": true
+ },
+ "theme": {
+  "backgroundColor": "#1e1e1e",
+  "textColor": "#d4d4d4"
+ },
+ "axisRules": {
+  "X": {
+   "requireDecimal": true
+  },
+  "Y": {
+   "requireDecimal": true
+  },
+  "Z": {
+   "requireDecimal": true
+  }
+ },
+ "syntaxRules": {},
+ "syntaxHighlight": {
+  "gcode": {
+   "enabled": true,
+   "textColor": "#5dade2"
+  },
+  "mcode": {
+   "enabled": true,
+   "textColor": "#52be80"
+  }
+ },
+ "commonInstalledTier": "100",
+ "machineNameTargetLine": 4,
+ "settingUnit": 1e-08,
+ "labels": [
+  {
+   "prefix": "N",
+   "charset": "number"
+  }
+ ]
+}

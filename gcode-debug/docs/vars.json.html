@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>変数辞書 仕様書 (vars.json)</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 30px auto; padding: 20px; background: #fff; }
+        h1 { color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; margin-bottom: 20px; font-size: 24px; }
+        h2 { color: #2c5282; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-top: 30px; font-size: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+        th, td { border: 1px solid #cbd5e0; padding: 10px; text-align: left; }
+        th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
+        code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <h1>📁 変数辞書 仕様書 (<code>vars.json</code>)</h1>
+    
+    <h2>1. 概要</h2>
+    <p>OSPのコモン変数（例: <code>V1</code>）やシステム変数、およびマクロ共通変数（例: <code>#100</code>）のタイトルと説明文を管理します。</p>
+
+    <h2>2. プロパティ詳細</h2>
+    <p>変数には複雑な構文ルール（format）は適用されないため、シンプルな表示用プロパティのみで構成されます。</p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">キー名（サンプル）</th>
+                <th style="width: 20%;">型</th>
+                <th style="width: 55%;">説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>"V1"</code> ～ <code>"V20"</code></td>
+                <td>string (Key)</td>
+                <td>アルファベットの <code>V</code> から始まる、工作機械固有の共通変数・ローカル変数。</td>
+            </tr>
+            <tr>
+                <td><code>"#100"</code> ～ <code>"#500"</code></td>
+                <td>string (Key)</td>
+                <td>シャープ <code>#</code> から始まる、マクロ共通変数（完全対応済み）。</td>
+            </tr>
+            <tr>
+                <td><code>title</code></td>
+                <td>string</td>
+                <td>変数の用途や一般的な定義名（例: <code>"共通変数 V1"</code>）。</td>
+            </tr>
+            <tr>
+                <td><code>desc</code></td>
+                <td>string</td>
+                <td>その変数が保持するデータの意味や、システムによる書き換え条件などの解説。</td>
+            </tr>
+            <tr>
+                <td><code>example</code></td>
+                <td>string</td>
+                                <td>ヒント表示に出る記入例。<code>|</code> 区切りで分割し、<code>exampleStyle</code> と対応させて色付け表示します。</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

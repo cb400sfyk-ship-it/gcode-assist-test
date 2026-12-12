@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>表示・環境設定仕様書 (settings.json)</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 30px auto; padding: 20px; background: #fff; }
+        h1 { color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; margin-bottom: 20px; font-size: 24px; }
+        h2 { color: #2c5282; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-top: 30px; font-size: 18px; }
+        h3 { color: #4a5568; margin-top: 20px; font-size: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+        th, td { border: 1px solid #cbd5e0; padding: 10px; text-align: left; }
+        th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <h1>📁 環境・表示設定ファイル 仕様書 (<code>settings.json</code>)</h1>
+    
+    <h2>1. 概要</h2>
+    <p>拡張機能のメイン動作設定、小数点チェックの有無、先頭行フォーマット（O番号制限）、およびエディタ上の文字色・背景色（シンタックスハイライト）を一括管理する最も重要な構成ファイルです。</p>
+
+    <h2>2. 各セクションの詳細</h2>
+
+    <h3>① axisRules (軸・数値ルール)</h3>
+    <p>各アドレス（X, Y, Z, Fなど）に対して、小数点検知を行うかを決定します。</p>
+    <ul>
+        <li><code>requireDecimal</code> (boolean): <code>true</code> に設定すると、数値の中に <code>.</code> が含まれていない場合（例: <code>X100</code>）に「小数点が必要です」というエラー波線を表示します（<code>X100.</code> は正常と判定）。</li>
+    </ul>
+
+    <h3>② syntaxRules (構文ルール)</h3>
+    <ul>
+        <li><code>lineFormatCheck</code> (object): 特定行の文字列パターンを強制します。
+            <ul>
+                <li><code>lineNumber</code>: 対象となる行（1始まり。1を指定するとファイル先頭行）。</li>
+                <li><code>format</code>: 正規表現。<code>"^O\\d{4}$"</code> で「半角英字Oのあとに数字が4つぴったり並ぶこと」を強制します。</li>
+                <li><code>errorMessage</code>: 正規表現にマッチしなかった際のエラーメッセージ文。</li>
+            </ul>
+        </li>
+        <li><code>requireEob</code> (string): 行末に必要な終端文字（エンド・オブ・ブロック）を指定します（例: <code>";"</code>）。コメント行やO番号行を除く全ての行末にこの文字がない場合、エラーになります。空白にするとEOBチェックは無効化されます。</li>
+    </ul>
+
+    <h3>③ syntaxHighlight (カラー定義)</h3>
+    <p>リアルタイムでエディタ内のNCコードを色塗りする設定です。各要素（<code>gcode</code>, <code>mcode</code>, <code>variable</code>, <code>comment</code>, <code>operator</code>, <code>function</code>, <code>sequence</code>）ごとに以下を設定します。</p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">サブキー</th>
+                <th style="width: 20%;">型</th>
+                <th style="width: 55%;">説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>enabled</code></td>
+                <td>boolean</td>
+                <td>そのグループの色塗りを個別に有効にするかどうかのフラグ。</td>
+            </tr>
+            <tr>
+                <td><code>textColor</code></td>
+                <td>string</td>
+                <td>文字の色。16進数（例: <code>"#569CD6"</code>）や <code>"transparent"</code> が指定可能。</td>
+            </tr>
+            <tr>
+                <td><code>backgroundColor</code></td>
+                <td>string</td>
+                <td>背景の色。特定のコードを目立たせたい場合に背景色を指定します。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>④ theme (UIテーマカラー)</h3>
+    <p>サイドバー（Webview）の背景色（<code>backgroundColor</code>）と基本文字色（<code>textColor</code>）を指定し、VS Code全体のカラーテーマと調和させます。</p>
+</body>
+</html>

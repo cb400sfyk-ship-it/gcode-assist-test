@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>VS Code NC辞書拡張機能 ソースコード詳細設計仕様書 (v2.3)</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm;
+            background-color: #ffffff;
+            @bottom-right {
+                content: counter(page);
+                font-size: 9pt;
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+                color: #718096;
+            }
+            @bottom-left {
+                content: "VS Code NC Dictionary Extension - Technical Specification v2.3";
+                font-size: 9pt;
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+                color: #718096;
+            }
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            font-size: 10pt;
+            line-height: 1.6;
+            color: #2d3748;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            font-size: 20pt;
+            color: #1a365d;
+            border-bottom: 2px solid #2b6cb0;
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            font-size: 14pt;
+            color: #2b6cb0;
+            background-color: #ebf8ff;
+            padding: 6px 12px;
+            border-left: 5px solid #3182ce;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 11pt;
+            color: #2c5282;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e0;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f7fafc;
+            color: #4a5568;
+            font-weight: bold;
+            width: 25%;
+        }
+
+        td {
+            color: #2d3748;
+        }
+
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 10px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        pre {
+            background-color: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 12px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 9pt;
+            line-height: 1.4;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .module-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #fff;
+            page-break-inside: avoid;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 6px;
+            font-size: 8pt;
+            font-weight: bold;
+            border-radius: 4px;
+            background-color: #edf2f7;
+            color: #4a5568;
+            margin-right: 5px;
+        }
+
+        .tag-core { background-color: #e2e8f0; color: #1a202c; }
+        .tag-validator { background-color: #feebc8; color: #c05621; }
+        .tag-provider { background-color: #ebf8ff; color: #2b6cb0; }
+        .tag-cache { background-color: #e6fffa; color: #234e52; }
+
+        .doc-info {
+            margin-bottom: 30px;
+            font-size: 9pt;
+            color: #718096;
+            text-align: right;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>VS Code NC辞書拡張機能：ソースコード詳細設計仕様書 (v2.3)</h1>
+    <div class="doc-info">
+        更新日: 2026年12月4日 (v2.3) / 対象システム: NCコード (G/Mコード) 開発支援VS Code拡張機能
+    </div>
+
+    <p>本ドキュメントは、提供された全ソースコードおよび最新のインタラクティブ辞書モジュールを詳細に解析し、それぞれのコンポーネントが担う役割（受け持ち処理）、内部関数、処理フロー、相互依存関係、およびソースコードの配置を示すディレクトリ図を包括的にまとめた仕様書(v2.3)です。</p>
+
+    <h2>1. ディレクトリ構造（ソースコード配置）</h2>
+    <p>本拡張機能の開発ワークスペースにおける、各ソースコードおよび定義データの配置図です。役割ごとにディレクトリが綺麗にモジュール化されています。</p>
+    
+    <pre>
+gcode-debug/
+├── package.json                               # 拡張機能のマニフェスト（言語定義、コマンド登録等）
+├── src/
+│   ├── extension.ts                           # 全体のエントリーポイント・イベント司令塔
+│   ├── coreModule/
+│   │   ├── environmentResolver.ts             # 言語ID（osp/fanuc等）の厳密判定・環境制御
+│   │   └── errorChecker/
+│   │       ├── errorCheckerManager.ts         # 構文検証の実行監督（エコモード・描画制御）
+│   │       ├── types.ts                       # 辞書スキーマとバリデータの共通型・インターフェース定義
+│   │       ├── spacingTemplate.ts             # スペースチェック用テンプレート解析（純粋関数）
+│   │       ├── labelCheck.ts                  # ラベル（シーケンス名）形式チェック（純粋関数）
+│   │       └── validators/
+│   │           ├── validatorRegistry.ts       # 検証アルゴリズムの実体登録カタログ
+│   │           ├── line/
+│   │           │   ├── axisRuleValidator.ts   # 軸アドレス（X, Y, Z等）書式バリデータ
+│   │           │   └── commandFormatValidator.ts # 引数・競合・マクロ引数・スペース・ラベル制約バリデータ
+│   │           └── global/
+│   │               ├── blockNestingValidator.ts # 括弧・ブロックのスタック式ネスト構造バリデータ
+│   │               └── finalNewlineValidator.ts # 最終行の改行（空行）有無バリデータ
+│   ├── services/
+│   │   ├── memoryCache.ts                     # 透過的ファイルアクセス・文字コード変換・メモリキャッシュ
+│   │   ├── dictionaryResolver.ts              # ワークスペース構造に応じた辞書パス・DBキー解決
+│   │   ├── dictionaryManager.ts               # 辞書の保存（フラット項目→階層オブジェクト変換、未知キー保持）
+│   │   ├── importParser.ts                    # Excel / JSON インポートの解析
+│   │   └── templateExporter.ts                # Excel入力雛形（25列）の生成
+│   ├── providers/
+│   │   ├── hintProvider.ts                    # サイドバーWebview UI、リファレンス、文字化け警告
+│   │   ├── editViewProvider.ts                # 辞書編集用プロバイダ
+│   │   ├── importViewProvider.ts              # インポート用プロバイダ
+│   │   └── configViewProvider.ts              # 設定用プロバイダ
+│   ├── views/
+│   │   ├── editViewHtml.ts                    # 辞書編集画面（Webview HTML）
+│   │   └── importViewHtml.ts                  # インポート画面（Webview HTML）
+│   └── syntax/
+│       └── syntaxHighlighter.ts               # エディタ上へのカラー装飾ハイライター
+└── data/                                      # 制御盤ごとの定義データ（フォルダ追加で機種・制御盤世代を拡張）
+    ├── OSP/                                   # 制御盤フォルダ（他に FANUC, brother, Siemens, FAGOR, Haas, HEIDENHAIN, LinuxCNC）
+    │   ├── OSP300/                            # 世代フォルダ（自動解決の既定世代。settings.json を含む）
+    │   │   ├── MACHINING/                     # カテゴリフォルダ（例: マシニング系）
+    │   │   │   ├── default/                   # ライン既定辞書・設定
+    │   │   │   └── MU-6300V-L/                # 機種フォルダ
+    │   │   │       ├── gcode.json             # Gコード辞書
+    │   │   │       ├── mcode.json             # Mコード辞書
+    │   │   │       ├── vars.json              # システム変数辞書
+    │   │   │       ├── funcs.json             # マクロ関数辞書
+    │   │   │       ├── mnemonics.json         # ニーモニック・制御構文辞書
+    │   │   │       ├── blocks.json            # ネスト構造チェック対象（括弧など）の定義
+    │   │   │       └── theme.json             # サイドバーのテーマカラー
+    │   │   └── MULTI LATHE/                   # カテゴリフォルダ（例: 複合旋盤系、ライン default のみ）
+    │   └── OSP500/                            # 世代フォルダ（手動割当専用。構成は OSP300 と同様、旋盤系機種フォルダを含む）
+    └── FANUC/
+        └── MAKINO/
+            └── a61nx/                         # 機種フォルダ（構成は上記と同様）
+
+</pre>
+
+    <h2>2. 各コンポーネントの受け持ち処理詳細</h2>
+
+    <div class="module-card">
+        <h3>2.1 エントリーポイント <span class="tag tag-core">extension.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>拡張機能の起動（アクティベーション）および終了のライフサイクル管理。エディタのイベント（テキスト変更、選択変更、アクティブエディタ切り替え）を監視し、エラーチェックやヒント表示の更新要求を各専門モジュールへディランチする司令塔。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li><code>activate()</code>: 拡張機能起動時に、診断コレクション(DiagnosticCollection)の初期化、コマンド、Webviewプロバイダ、および各種イベントリスナーを登録。</li>
+                    <li><code>extractCommands()</code>: 与えられたテキストから正規表現を用いて <code>G/M/V</code> コマンドを位置情報とともに抽出する。</li>
+                    <li><code>triggerValidation()</code>: 設定された <code>checkMode</code> に応じて、適切なタイミングで非同期にエラーチェックを呼び出す。</li>
+                </ul>
+            </td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.2 環境・言語識別リゾルバー <span class="tag tag-core">environmentResolver.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>ファイルの拡張子やフルパス情報から、対応するNC機械の「言語ID」を厳密に自動判定する。また、開かれたドキュメントの言語設定が不適切だった場合に、正しい言語IDへ強制的に再設定（上書き）する処理を担う。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li><code>resolveLanguageId()</code>: <code>package.json</code> の定義を解析し、拡張子の大文字小文字を厳密に区別して比較（第1段階）。一致しなければ小文字化してフォールバック一致を試みる（第2段階）。未検出時は <code>osp</code> を返す。</li>
+                    <li><code>enforceCorrectLanguageId()</code>: 未保存ではないドキュメントに対し、正しい言語IDを <code>vscode.languages.setTextDocumentLanguage</code> を用いて強制適用する。</li>
+                </ul>
+            </td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.3 辞書パス解決リゾルバー <span class="tag tag-core">dictionaryResolver.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>言語IDや開かれているワークスペースのディレクトリ構造（基本ディレクトリ、マシン固有ディレクトリ）から、ロードすべき辞書データの内部管理用一意パス(DB Key)を組み立てる役割。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li><code>buildDbPath()</code>: ワークスペースのベースパスから最上位フォルダ名を安全に取得し、マシン固有ディレクトリへの相対パスをセグメント分割。これらを改行コード（<code>\n</code>）で結合した一意のキー文字列を生成。</li>
+                </ul>
+            </td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.4 透過的ファイルアクセス・キャッシュ機構 <span class="tag tag-cache">memoryCache.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>各NC言語・機種ごとに分かれた複数の構成定義ファイルの統合ロード。文字コード（Shift_JIS 等）の自動デコード変換、およびメモリ展開（再読込の高速化）を統合管理する。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li><code>loadDictionary()</code>: 対象ドキュメントの1行目のコメント（例：<code>(MACHINE=osp/mu-6300v-l)</code>）から正規表現で対象機種を自動抽出し、不要な全スキャンを省略してピンポイントで辞書をロードするよう最適化。</li>
+                    <li>データの結合: 該当ディレクトリからJSONデータを読み込み <code>mergedDict</code> オブジェクトへと集約。同時に長さを降順でソートされた高精度なコマンド抽出用正規表現（<code>cmdRegex</code>）を自動構築する。</li>
+                </ul>
+            </td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.5 構文検証マネージャ <span class="tag tag-validator">errorCheckerManager.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>リアルタイム構文検証のエグゼキューター。VS Codeの1ファイル上限（1000エラー）を考慮し、スクロール動作に連動した可視領域限定のエコモード計算と、計算完了を知らせる緑破線アンダーラインの描画・消去制御を行う。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li><code>updateDiagnostics()</code>: デバウンス処理によりスクロール時の計算負荷を軽減。
+                        <ol>
+                            <li><strong>グローバル・ライン分離:</strong> 全行スキャンのグローバルバリデータと、可視領域のみのラインバリデータを分離。</li>
+                            <li><strong>上限超過対策と結合順序:</strong> <code>[...画面内エラー, ...グローバルエラー, ...画面外古いエラー]</code> の順でVS Codeにエラーを渡すことで、上限超過による表示消失バグを完全に排除。</li>
+                            <li><strong>非同期フィードバック:</strong> 処理対象行に対し、計算中は <code>calculatingDecorationType</code>（緑破線）を表示し、計算と反映が完了した直後にフワッと消去する。</li>
+                        </ol>
+                    </td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.6 バリデータ共通インターフェース定義 <span class="tag tag-validator">types.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>型安全なバリデータシステムを構築するための基礎抽象型定義。「初期化」「単一行検査」「ファイル全体検査」の振る舞いを契約として定義する純粋な型定義ファイル。</td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.7 軸アドレス書式バリデータ <span class="tag tag-validator">axisRuleValidator.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>NCプログラム特有の軸指令（<code>X, Y, Z, A, B, C, U, V, W, I, J, K</code>）に随伴する数値の書式チェックを専門に担う。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li><code>validateLine()</code>: 行内のコメント文を置換して無効化。正規表現で軸と数値のペアを抽出し、対象軸のルールで <code>requireDecimal === true</code> が指定されている場合に警告を生成。</li>
+                    <li><strong>マクロ引数の特別スルー機能:</strong> <code>dict[cmd].macroArgs</code> に定義されている必須・任意引数アルファベットを自動判定し、小数点チェック対象から問答無用で除外する。</li>
+                </ul>
+            </td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.8 コマンド制約・競合バリデータ <span class="tag tag-validator">commandFormatValidator.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>同一行内（1ブロック内）に記述されたコマンド群の「引数制約」「相互競合（共存NG）」「単独記述指定」を詳細に検証する、最も高機能な行バリデータ。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li><code>validateLine()</code>: コメントを除外したクリーンな行から全コマンドを抽出。
+                        <ol>
+                            <li><strong>引数の検証 (args):</strong> コマンドごとに必須または任意とされるアドレス文字が不足していればエラーを通知。</li>
+                            <li><strong>共存競合の検証 (conflicts.anywhere):</strong> 同時記述禁止コマンドが同時に存在する場合にエラーを発生。</li>
+                            <li><strong>単独行記述の検証 (conflicts.alone):</strong> 他のコマンドが同じ行に1つでも含まれていればエラーを発生。</li>
+                            <li><strong>マクロ引数の検証 (macroArgs):</strong> 必須・任意引数の有無と、<code>allowedValues</code> の列挙・範囲（<code>~</code>）への適合を検証。</li>
+                            <li><strong>スペースチェック (checkSpace):</strong> <code>checkSpace</code> が有効なコードでは、<code>format</code> の記述をテンプレートとしてスペースの有無・個数まで照合（不足・過剰ともエラー）。テンプレート解析は <code>spacingTemplate.ts</code> が担う。</li>
+                            <li><strong>ラベルチェック (label):</strong> 辞書に <code>label</code> 設定がある場合、ラベル形式トークンと GOTO 飛び先を接頭辞・文字種・桁数・スペース必須で判定。判定ロジックは <code>labelCheck.ts</code> が担う。</li>
+                        </ol>
+                    </td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.9 ブロック・括弧ネスト構造バリデータ <span class="tag tag-validator">blockNestingValidator.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>ファイル全体にわたり、制御ブロックやコメント、マクロ等の「開始文字」と「閉じ文字」が正しくペアを組んでいるかを検証するスタックベースの全体バリデータ。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li><code>validateDocument()</code>: 開始文字を見つけると行番号と列位置をスタックに積む。閉じ文字を見つけるとスタックから直近の開始位置をポップ。スタックが空なのに閉じ文字がある場合や、走査終了後にスタックに残っている場合に不整合エラーを生成。</li>
+                </ul>
+            </td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.10 最終行改行バリデータ <span class="tag tag-validator">finalNewlineValidator.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>ファイル全体の最終行をスキャンし、正しく改行（空行）で終わっているかを検証する全体バリデータ。古いNC制御盤への転送時やCAMソフト連携時における「最終ブロックの読み飛ばしトラブル」を未然に防ぐ役割を担う。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li><code>validateDocument()</code>: ファイル全体の行の配列（<code>lines: string[]</code>）を受け取り、配列の最後の要素（最終行のテキスト）を取得。前後の空白を除去しても文字が残っている（＝ファイル末尾が改行で終わっていない）場合に、最終文字の位置を特定して警告（Warning）を出力する。</li>
+                </ul>
+            </td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.11 インタラクティブ辞書・UIプロバイダ <span class="tag tag-provider">hintProvider.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>VS Codeのサイドバー領域にカスタムWebviewを展開し、「①カーソル連動型リファレンス表示」「②インライン・リアルタイムエラー表示」「③セーフティ文字化け警告」の3つのコアUI/UXを包括提供する。また、タブ切り替えによって使用中の辞書5種（Gコード・Mコード・変数・関数・ニーモニック）を一覧ブラウズ・クリック選択でき、一覧の表示項目（タイトル・説明・記入例・形式・スペース印）を選択して保存できる対話型リファレンスインターフェースのフロントエンド・バックエンド制御をすべて担う。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li><code>updateHint()</code> (エディタ変更・カーソル移動連動):
+                        <ol>
+                            <li><strong>文字化けセーフティガード:</strong> 開かれたファイルの全行を走査し、<code>\uFFFD</code> (置換文字) を検出した場合、即座に <code>showEncodingWarning()</code> を起動。</li>
+                            <li><strong>リアルタイムエラー・上限超過警告:</strong> VS Code側のエラー数が「950個」を超えた場合、超過警告メッセージをWebviewの最上部へ表示する安全マージン機能を実装。</li>
+                            <li><strong>近接コマンド探索:</strong> カーソル位置周辺から最寄りのコマンドを動的に特定し、辞書ヒントを送信。</li>
+                        </ol>
+                    </li>
+                    <li><code>GCodeHintProvider</code> クラス (WebviewViewProvider実装):
+                        <ul>
+                            <li><code>resolveWebviewView()</code>: Webviewのライフサイクルを確立し、HTML/CSS/JSコードを流し込む。Webview側からの双方向通信メッセージ（手動検証をキックする <code>triggerCheck</code>、VS Code標準コマンドを叩く <code>openEncodingSettings</code>）をインターセプトして処理をディスパッチする。</li>
+                            <li><strong>メッセージバッファリングキュー:</strong> Webviewの初期描画完了前に送出されたヒント要求を <code>_messageQueue</code> 配列へ一時退避し、resolve完了後に順次 <code>postMessage()</code> で安全に再送出するクラッシュ防止機構を搭載。</li>
+                        </ul>
+                    </li>
+                    <li><strong>内蔵Webviewスクリプト (HTML内フロントエンド制御):</strong>
+                        <ul>
+                            <li>拡張機能側（Node.js環境）からのメッセージを <code>window.addEventListener('message')</code> で受信解析。文字化け検知時は背景色を鮮烈な警告カラーへ切り替え、操作領域を強制非表示にする。</li>
+                            <li><code>checkMode</code> が <code>Manual</code> のときのみ「再チェックボタン」を表示する動的レイアウト制御を実装。</li>
+                            <li><code>createFormatHtml()</code>: 渡された辞書の引数メタデータ（<code>preRequired, required, optional, suffix</code> 等）を解析し、セマンティックな色付けを施したHTMLスニペットを動的にアセンブルして描画する。</li>
+                        </ul>
+                    </li>
+                </ul>
+            </td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.12 辞書保存マネージャ <span class="tag tag-service">dictionaryManager.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>編集画面やインポートから受け取ったフラットな項目を、辞書JSONの階層オブジェクトへ変換して保存する。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li><code>buildNestedObject()</code>: フラット項目から <code>format</code> / <code>conflicts</code> / <code>macroArgs</code> / <code>label</code> 等の階層を組み立てる。</li>
+                    <li><strong>未知キーの保持:</strong> 保存対象エントリに既知キー以外の項目があれば、保存時にそのまま引き継ぐ（将来の拡張や手編集の設定を消さない）。</li>
+                    <li><code>sortDictionary()</code>: G/Mコードは数値順、それ以外は文字列順にキーを整列する。</li>
+                </ul>
+            </td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.13 インポート解析・Excel雛形生成 <span class="tag tag-service">importParser.ts / templateExporter.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>Excel（25列）および JSON 形式の辞書インポート解析と、入力用Excel雛形の生成を担う。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li>Excel列にはスペースチェック列と、ラベル設定5列（接頭辞・文字種・最大桁数・飛び先接頭辞・スペース必須）が含まれる。</li>
+                    <li>Excelのセル前後スペースは読み取り時に除去されるため、テンプレートの先頭・末尾スペースはExcel経由では入力できない（JSON・編集画面では保持される）。</li>
+                </ul>
+            </td></tr>
+        </table>
+    </div>
+
+    <div class="module-card">
+        <h3>2.14 辞書編集画面 <span class="tag tag-service">editViewHtml.ts</span></h3>
+        <table>
+            <tr><th>役割・受け持ち処理</th><td>辞書エントリの編集フォーム（Webview）。基本項目に加え、高度な設定をアコーディオンに格納する。</td></tr>
+            <tr><th>主要な処理ロジック</th><td>
+                <ul>
+                    <li>スペースチェックの有効/無効チェックボックスはタイトル入力欄の直上に配置。</li>
+                    <li>アコーディオン: 記述フォーマット制約（フォーマット制約 / 競合制約 / マクロ引数制約）と、ラベル設定（特殊項目）。</li>
+                </ul>
+            </td></tr>
+        </table>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Compile All",
+			"dependsOn": [
+				"Compile gcode-debug",
+				"Compile gcode-macro-engine",
+				"Compile gcode-fingerprint-engine"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Compile gcode-debug",
+			"type": "npm",
+			"script": "compile",
+			"path": "gcode-debug/",
+			"problemMatcher": "$tsc"
+		},
+		{
+			"label": "Compile gcode-macro-engine",
+			"type": "npm",
+			"script": "compile",
+			"path": "gcode-macro-engine/",
+			"problemMatcher": "$tsc"
+		},
+		{
+			"label": "Compile gcode-fingerprint-engine",
+			"type": "npm",
+			"script": "compile",
+			"path": "gcode-fingerprint-engine/",
+			"problemMatcher": "$tsc"
+		}
+	]
+}

@@ -1,0 +1,110 @@
+import * as vscode from 'vscode';
+
+export class ConfigViewProvider implements vscode.WebviewViewProvider {
+    private _view?: vscode.WebviewView;
+    private _languages: { id: string, alias: string }[] = [];
+
+    constructor(
+        private readonly _extensionUri: vscode.Uri,
+        private readonly _onLanguageChanged: (langId: string) => void
+    ) { }
+
+    public setLanguages(langs: { id: string, alias: string }[]) {
+        this._languages = langs;
+        this._updateWebview();
+    }
+
+    public updateActiveLanguage(langId: string) {
+        if (this._view) {
+            this._view.webview.postMessage({ type: 'updateActive', langId });
+        }
+    }
+
+    public resolveWebviewView(
+        webviewView: vscode.WebviewView,
+        context: vscode.WebviewViewResolveContext,
+        _token: vscode.CancellationToken,
+    ) {
+        this._view = webviewView;
+        webviewView.webview.options = {
+            enableScripts: true,
+            localResourceRoots: [this._extensionUri]
+        };
+
+        webviewView.webview.html = this._getHtmlForWebview();
+
+        webviewView.webview.onDidReceiveMessage(data => {
+            switch (data.type) {
+                case 'languageSelected':
+                    this._onLanguageChanged(data.value);
+                    break;
+            }
+        });
+
+        this._updateWebview();
+    }
+
+    private _updateWebview() {
+        if (this._view) {
+            this._view.webview.postMessage({ type: 'setLanguages', languages: this._languages });
+        }
+    }
+
+    private _getHtmlForWebview() {
+        return `<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>言語・辞書設定</title>
+    <style>
+        body { font-family: var(--vscode-font-family); padding: 5px 1px; color: var(--vscode-foreground); }
+        label { display: block; margin-bottom: 1px; font-weight: 600; font-size: 0.95em; }
+        select { 
+            width: 100%; 
+            padding: 6px; 
+            margin-bottom: 0px; 
+            background: var(--vscode-dropdown-background); 
+            color: var(--vscode-dropdown-foreground); 
+            border: 1px solid var(--vscode-dropdown-border); 
+            border-radius: 2px;
+        }
+        .info { font-size: 0.85em; color: var(--vscode-descriptionForeground); line-height: 1.4; }
+    </style>
+</head>
+<body>
+    <label for="lang-select">NC機械の変更 (辞書)</label>
+    <select id="lang-select">
+        <option value="">読込中...</option>
+    </select>
+
+    <script>
+        const vscode = acquireVsCodeApi();
+        const select = document.getElementById('lang-select');
+
+        window.addEventListener('message', event => {
+            const message = event.data;
+            if (message.type === 'setLanguages') {
+                select.innerHTML = '';
+                message.languages.forEach(lang => {
+                    const option = document.createElement('option');
+                    option.value = lang.id;
+                    option.textContent = lang.alias;
+                    select.appendChild(option);
+                });
+            } else if (message.type === 'updateActive') {
+                select.value = message.langId;
+            }
+        });
+
+        select.addEventListener('change', (e) => {
+            vscode.postMessage({
+                type: 'languageSelected',
+                value: e.target.value
+            });
+        });
+    </script>
+</body>
+</html>`;
+    }
+}

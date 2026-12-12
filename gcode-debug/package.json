@@ -1,0 +1,297 @@
+{
+  "publisher": "ykid",
+  "name": "gcode-debug",
+  "displayName": "gcode-debug",
+  "description": "NCプログラム（Gコード）のチェックと編集を支援する拡張機能。制御盤・機械ごとの辞書を外部JSONで持ち、現場に合わせて直しながら使える汎用エディタです。",
+  "version": "0.3.31",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "gcode",
+    "Gコード",
+    "NC",
+    "CNC",
+    "FANUC",
+    "OSP",
+    "Brother",
+    "マシニングセンタ",
+    "旋盤"
+  ],
+  "activationEvents": [
+    "onView:gcode.hintView",
+    "onLanguage:OSP",
+    "onLanguage:FANUC",
+    "onLanguage:brother"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configurationDefaults": {
+      "[OSP]": {
+        "files.encoding": "shiftjis"
+      },
+      "[FANUC]": {
+        "files.encoding": "utf8"
+      },
+      "[brother]": {
+        "files.encoding": "windows1252"
+      }
+    },
+    "languages": [
+      {
+        "id": "OSP",
+        "aliases": [
+          "OSP"
+        ],
+        "extensions": [
+          ".min",
+          ".ssb",
+          ".sub",
+          ".lib"
+        ]
+      },
+      {
+        "id": "FANUC",
+        "aliases": [
+          "FANUC"
+        ],
+        "extensions": [
+          ".nc",
+          ".txt"
+        ]
+      },
+      {
+        "id": "brother",
+        "aliases": [
+          "brother"
+        ],
+        "extensions": [
+          ".NC"
+        ]
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gcode-sidebar",
+          "title": "G-Code Helper",
+          "icon": "media/icon1.svg"
+        },
+        {
+          "id": "gcode-editor-sidebar",
+          "title": "gcode.editView",
+          "icon": "media/icon2.svg"
+        },
+        {
+          "id": "gcode-import-sidebar",
+          "title": "gcode.importView",
+          "icon": "media/icon3.svg"
+        }
+      ]
+    },
+    "views": {
+      "gcode-sidebar": [
+        {
+          "type": "webview",
+          "id": "gcode.configView",
+          "name": "言語・辞書設定",
+          "icon": "media/icon1.svg"
+        },
+        {
+          "type": "webview",
+          "id": "gcode.hintView",
+          "name": "ヒントと解説",
+          "icon": "media/icon1.svg"
+        }
+      ],
+      "gcode-editor-sidebar": [
+        {
+          "type": "webview",
+          "id": "gcode.editView",
+          "name": "辞書編集",
+          "when": "config.gcode.showEditPanel",
+          "icon": "media/icon2.svg"
+        }
+      ],
+      "gcode-import-sidebar": [
+        {
+          "type": "webview",
+          "id": "gcode.importView",
+          "name": "📥 一括インポート (Excel)",
+          "when": "config.gcode.showImportPanel",
+          "icon": "media/icon3.svg"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "gcode-debug",
+      "properties": {
+        "gcode.checkMode": {
+          "type": "string",
+          "default": "Realtime",
+          "order": 1,
+          "enum": [
+            "Realtime",
+            "Manual"
+          ],
+          "description": "チェックを実行するタイミングを設定します。Manualにした場合は、サイドバーのボタンから手動で実行します。"
+        },
+        "gcode.useMemoryCache": {
+          "type": "boolean",
+          "default": false,
+          "order": 2,
+          "description": "辞書データのメモリキャッシュを有効にして高速化します。"
+        },
+        "gcode.highlight.memorySavingMode": {
+          "type": "boolean",
+          "default": false,
+          "order": 3,
+          "description": "メモリー節約モードを有効にします。有効時はスクロール時に表示範囲の前後50行だけを色分けし、全行分の色分け範囲をメモリに保持しません。巨大ファイルでメモリ使用量を抑えられますが、表示範囲から離れた行の色はスクロールで消えます。"
+        },
+        "gcode.validators.axisRuleCheck": {
+          "type": "boolean",
+          "default": true,
+          "order": 4,
+          "description": "軸の小数点ルール（X10.など）のチェックを有効にします。"
+        },
+        "gcode.validators.commandFormatCheck": {
+          "type": "boolean",
+          "default": true,
+          "order": 5,
+          "description": "G/Mコードの引数フォーマットや禁止文字列のチェックを有効にします。"
+        },
+        "gcode.validators.blockNestingCheck": {
+          "type": "boolean",
+          "default": true,
+          "order": 6,
+          "description": "括弧 () の入れ子や閉じ忘れチェックを有効にします。"
+        },
+        "gcode.validators.finalNewlineCheck": {
+          "type": "boolean",
+          "default": true,
+          "order": 7,
+          "description": "最終行の改行のチェックを有効にします。最終行には改行が必要な場合、これを検査します。"
+        },
+        "gcode.validators.warnUnknownCommands": {
+          "type": "boolean",
+          "default": false,
+          "order": 8,
+          "description": "辞書に登録されていないコマンド（N番号・軸指令を除く）に対して、警告（黄色の波線）を表示します。"
+        },
+        "gcode.validators.syntaxRulesCheck": {
+          "type": "boolean",
+          "default": true,
+          "order": 9,
+          "description": "settings.json の syntaxRules（ファイル名規則・行形式・行末文字）のチェックを有効にします。"
+        },
+        "gcode.showImportPanel": {
+          "type": "boolean",
+          "default": false,
+          "order": 11,
+          "markdownDescription": "チェックを入れると、インポートサイドバーが表示されます。\n\n \n\n \n\n \n\n[Excel雛形を出力](command:gcode.exportTemplate)"
+        },
+        "gcode.showEditPanel": {
+          "type": "boolean",
+          "default": false,
+          "order": 10,
+          "description": "チェックを入れると、辞書編集専用のサイドバーが表示されます。"
+        },
+        "gcode.highlight.customStrings.enabled": {
+          "type": "boolean",
+          "default": true,
+          "order": 12,
+          "description": "辞書に登録されていない指定文字列（X・Y・Z など）の色分けを有効にします。検索順序は辞書照合より後になります。"
+        },
+        "gcode.highlight.customStrings.colorMap": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {
+            "X": "#f14c4c",
+            "Y": "#66bb6a",
+            "Z": "#4fc3f7"
+          },
+          "order": 13,
+          "description": "文字列ごとの個別文字色（キー: 対象文字列、値: 16進数カラー）。辞書に登録済みのものは辞書側のルールが優先されます。"
+        },
+        "gcode.highlight.customStrings.words": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "order": 14,
+          "description": "共通色でまとめて色分けする追加文字列リスト（例: A, B, C, F, S）。colorMap に個別指定がある文字列は colorMap が優先されます。"
+        },
+        "gcode.highlight.customStrings.textColor": {
+          "type": "string",
+          "default": "#9cdcfe",
+          "order": 15,
+          "description": "words に指定した文字列の共通文字色（16進数カラーまたは \"transparent\"）。"
+        },
+        "gcode.highlight.customStrings.backgroundColor": {
+          "type": "string",
+          "default": "transparent",
+          "order": 16,
+          "description": "words に指定した文字列の共通背景色（16進数カラーまたは \"transparent\"）。"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "gcode.exportTemplate",
+        "title": "Excel雛形の出力",
+        "category": "Gコード辞書"
+      },
+      {
+        "command": "gcode.selectMachineLanguage",
+        "title": "NC言語の切り替え",
+        "category": "Gコード辞書"
+      },
+      {
+        "command": "gcode.openMacroEngine",
+        "title": "マクロシミュレーターを起動して動作を確認",
+        "category": "Gコード辞書",
+        "icon": "$(play-circle)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "gcode.openMacroEngine",
+          "group": "navigation",
+          "when": "gcode.hasActiveDictionary"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "gcode.openMacroEngine",
+          "group": "navigation",
+          "when": "view == gcode.hintView"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.19",
+    "@types/vscode": "^1.107.0",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "iconv-lite": "^0.7.2"
+  }
+}

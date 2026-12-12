@@ -1,0 +1,463 @@
+//memoryCache.ts
+import * as vscode from 'vscode';
+import * as path from 'path';
+import * as fs from 'fs';
+import * as iconv from 'iconv-lite';
+import { resolveLanguageId, buildDictPath } from './dictionaryResolver';
+import { getLanguageEncoding } from '../coreModule/environmentResolver';
+import { parseCommentSpec, extractCommentContent } from '../coreModule/commentSpec';
+import { collectUserVariableNodes, collectReservedWords } from './userVariables';
+
+let cachedDictionaries: { [key: string]: any } = {};
+
+// パース済みJSONのキャッシュ。mtime+size が一致する間だけ再利用するので、
+// 外部で辞書ファイルを編集すれば次回読み込みで反映される。
+// FANUC vars.json (12.8MB / 40,210キー) のような巨大辞書を
+// loadDictionary のたびに再パースしないための対策。
+const parsedJsonCache = new Map<string, { mtimeMs: number, size: number, parsed: any, parseError?: string }>();
+// loadDictionary 結果のキャッシュ。候補ファイル群の mtime+size 署名が
+// 一致する間だけ再利用する (cmdRegex 構築・キー列生成の繰り返し回避)。
+const dictionaryResultCache = new Map<string, { signature: string, result: any }>();
+// cmdRegex のキャッシュ (キー集合が同一なら再コンパイルしない)。
+let cmdRegexCache: { signature: string, regex: RegExp } | null = null;
+// 機種フォルダ検索のキャッシュ (制御盤+機種名 -> フォルダ)。
+const folderSearchCache = new Map<string, string | null>();
+
+let manualSelectedDictPaths: { [uri: string]: string } = {};
+export function setManualDictionaryPath(uri: string, dictPath: string | null) {
+    if (dictPath) {
+        manualSelectedDictPaths[uri] = dictPath;
+    } else {
+        delete manualSelectedDictPaths[uri];
+    }
+    clearDictionaryCache();
+}
+
+export function getExtensionConfig() {
+    const config = vscode.workspace.getConfiguration('gcode');
+    return {
+        checkMode: config.get<string>('checkMode', 'Realtime'),
+        useMemoryCache: config.get<boolean>('useMemoryCache', false)
+    };
+}
+
+function findFolderRecursive(currentPath: string, targetFolderName: string): string | null {
+    if (!fs.existsSync(currentPath)) { return null; }
+    // 各階層で名前順に並べ、深さ優先で辿る。同名機種が複数ある場合は
+    // この順序で最初に見つかったフォルダが決定的に選ばれる。
+    const items = fs.readdirSync(currentPath).sort();
+    for (const item of items) {
+        const itemPath = path.join(currentPath, item);
+        if (fs.statSync(itemPath).isDirectory()) {
+            if (item === targetFolderName) { return itemPath; }
+            const foundBelow = findFolderRecursive(itemPath, targetFolderName);
+            if (foundBelow) { return foundBelow; }
+        }
+    }
+    return null;
+}
+
+// ファイル不存在・空ファイル・parse失敗は別物として区別する
+// (2026-12-12 No.007 / No.102)。空{}は「コード無し」という意図的な状態、
+// 不在は辞書の欠落、parse失敗は辞書の破損。parse失敗を空辞書として
+// 黙って進めないよう parseError に理由を残し、警告ログにも出す
+// (キャッシュにより同一ファイル版では1回だけ)。
+// exists=false / parseError ありのとき parsed は {} (呼び出し側の従来挙動は維持)。
+function readJsonParsedState(filePath: string, jsonEncodings: string[]): { exists: boolean, parsed: any, parseError?: string } {
+    let stat: fs.Stats;
+    try {
+        stat = fs.statSync(filePath);
+    } catch {
+        return { exists: false, parsed: {} };
+    }
+    const cached = parsedJsonCache.get(filePath);
+    if (cached && cached.mtimeMs === stat.mtimeMs && cached.size === stat.size) {
+        return { exists: true, parsed: cached.parsed, parseError: cached.parseError };
+    }
+    let parsed: any = {};
+    let parseError: string | undefined;
+    try {
+        const buffer = fs.readFileSync(filePath);
+        let lastError: any = null;
+        let ok = false;
+        for (const enc of jsonEncodings) {
+            try {
+                parsed = JSON.parse(iconv.decode(buffer, enc));
+                ok = true;
+                break;
+            } catch (e) { lastError = e; continue; }
+        }
+        if (!ok) {
+            parseError = `JSON parse失敗: ${lastError?.message ?? lastError}`;
+            parsed = {};
+        } else if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            parseError = 'JSONのトップレベルがオブジェクトではありません';
+            parsed = {};
+        }
+    } catch (e: any) {
+        parseError = `読み取り失敗: ${e?.message ?? e}`;
+        parsed = {};
+    }
+    if (parseError) {
+        console.warn(`[GCode] 辞書ファイルを読めません: ${filePath} (${parseError})`);
+    }
+    parsedJsonCache.set(filePath, { mtimeMs: stat.mtimeMs, size: stat.size, parsed, parseError });
+    if (getExtensionConfig().useMemoryCache) { cachedDictionaries[filePath] = parsed; }
+    return { exists: true, parsed, parseError };
+}
+
+function readJsonParsed(filePath: string, jsonEncodings: string[]): any {
+    return readJsonParsedState(filePath, jsonEncodings).parsed;
+}
+
+interface ResolvedTarget {
+    langId: string;
+    segments: string[];
+    dbPath: string;
+    jsonEncodings: string[];
+    dataDir: string;
+}
+
+// 機種フォルダ検索。制御盤フォルダ配下全体 (世代フォルダ OSP300 / OSP500 を含む)
+// を名前順の深さ優先で探す。同名機種が複数ある場合は、名前順で先に
+// 見つかったフォルダを決定的に選ぶ (世代を区別したい場合は機種名で区別する)。
+function findMachineFolder(baseDir: string, machineModel: string): string | null {
+    return findFolderRecursive(baseDir, machineModel);
+}
+
+// ドキュメントに適用される辞書フォルダを解決する。
+// 優先順位: 手動割当 > 機種名コメント検索 > 制御盤汎用 (segments は [langId] のみ)。
+function resolveTarget(document: vscode.TextDocument, context: vscode.ExtensionContext): ResolvedTarget {
+    const langId = resolveLanguageId(document);
+    const encoding = getLanguageEncoding(langId);
+    const jsonEncodings = ['utf8', encoding].filter((value, index, self) => self.indexOf(value) === index);
+    const dataDir = path.join(context.extensionPath, 'data');
+    const baseDir = path.join(dataDir, langId);
+
+    // 手動割当は実在するフォルダパスのみ有効。旧形式パス等の読み替えはしない
+    // (2026-12-12 No.020: data のディレクトリ構造そのものが辞書階層)。
+    const manualPath = manualSelectedDictPaths[document.uri.toString()];
+    if (manualPath) {
+        const fullPath = path.join(dataDir, manualPath);
+        if (fs.existsSync(fullPath)) {
+            const segments = manualPath.split(/[\\/]/).filter(s => s.length > 0);
+            return {
+                langId,
+                segments,
+                dbPath: segments.join('\n'),
+                jsonEncodings,
+                dataDir
+            };
+        }
+        console.warn(`[NC Dictionary Core] 手動割当の辞書パスが実在しません: ${manualPath}`);
+    }
+
+    // 制御盤フォルダ配下で宣言ファイル (settings.json / macro_rules.json) を探す。
+    // 機種フォルダが決まる前でも制御盤 (langId) は決まっているため、
+    // 配下の宣言は機種名コメント抽出の前に読める。
+    // 探索順: default → 制御盤直下 → 配下を浅い順・名前順 (BFS)。
+    // ディレクトリ階層の深さ上限は既定10 (settings項目は設けない)。
+    // 世代フォルダ構造 (OSP/OSP300/...) では既定世代が先に見つかる。
+    const searchDepth = 10;
+    const findDeclarationUnderBase = <T>(fileName: string, read: (filePath: string) => T | undefined): T | undefined => {
+        let found = read(path.join(baseDir, 'default', fileName))
+            ?? read(path.join(baseDir, fileName));
+        if (found !== undefined || !fs.existsSync(baseDir)) { return found; }
+        try {
+            const queue: { dir: string, depth: number }[] = [{ dir: baseDir, depth: 0 }];
+            while (queue.length > 0 && found === undefined) {
+                const { dir, depth } = queue.shift()!;
+                if (depth > 0) {
+                    found = read(path.join(dir, fileName));
+                    if (found !== undefined) { break; }
+                }
+                if (depth >= searchDepth) { continue; }
+                for (const item of fs.readdirSync(dir).sort()) {
+                    const itemPath = path.join(dir, item);
+                    try {
+                        if (fs.statSync(itemPath).isDirectory()) {
+                            queue.push({ dir: itemPath, depth: depth + 1 });
+                        }
+                    } catch (e) { }
+                }
+            }
+        } catch (e) { }
+        return found;
+    };
+
+    let targetLine: any = 1;
+    const settingLine = findDeclarationUnderBase('settings.json', (filePath) => {
+        const s = readJsonParsed(filePath, jsonEncodings);
+        return s && s.machineNameTargetLine !== undefined ? s.machineNameTargetLine : undefined;
+    });
+    if (settingLine !== undefined) { targetLine = settingLine; }
+
+    // 機種名コメントの形式も辞書宣言 (macro_rules の
+    // expressions.brackets.comment) で決める。宣言が無ければ抽出しない
+    // (決め打ちに戻さない)。
+    const commentSpec = findDeclarationUnderBase('macro_rules.json', (filePath) =>
+        parseCommentSpec(readJsonParsed(filePath, jsonEncodings)) ?? undefined) ?? null;
+
+    let machineModel = "";
+    const linesToScan = Array.isArray(targetLine) ? targetLine : [targetLine, targetLine];
+    const startLine = Math.max(0, linesToScan[0] - 1);
+    const endLine = Math.min(document.lineCount, linesToScan[1]);
+    for (let i = startLine; i < endLine; i++) {
+        const content = extractCommentContent(document.lineAt(i).text, commentSpec);
+        if (content) {
+            machineModel = content.trim();
+            break;
+        }
+    }
+
+    if (machineModel && fs.existsSync(baseDir)) {
+        const cacheKey = baseDir + '\0' + machineModel;
+        let foundDir = folderSearchCache.get(cacheKey);
+        if (foundDir === undefined) {
+            foundDir = findMachineFolder(baseDir, machineModel);
+            folderSearchCache.set(cacheKey, foundDir);
+        }
+        if (foundDir) {
+            const rel = path.relative(dataDir, foundDir);
+            const segments = rel.split(path.sep).filter(s => s.length > 0);
+            return {
+                langId,
+                segments,
+                dbPath: buildDictPath(langId, baseDir, foundDir),
+                jsonEncodings,
+                dataDir
+            };
+        }
+    }
+
+    // 制御盤汎用: <langId>/default が独立辞書として実在すればそれを解決先にする。
+    // 実在しない制御盤 (OSP: ライン未特定) は [langId] のまま = 辞書空で明示停止。
+    // dbPath は従来通り langId のみ (表示・指紋連携の互換)。
+    if (fs.existsSync(path.join(baseDir, 'default'))) {
+        return { langId, segments: [langId, 'default'], dbPath: langId, jsonEncodings, dataDir };
+    }
+    return { langId, segments: [langId], dbPath: langId, jsonEncodings, dataDir };
+}
+
+// 独立辞書構成 (2026-12-11): 各解決先フォルダが全辞書ファイルを自前で持つ。
+// 辞書ファイルは祖先フォールバックも差分マージもしない。読むのは解決先フォルダ1件だけ。
+// 例外は settings.json のみ: 無ければ親フォルダを遡り、最初に見つかったものを
+// そのまま使う (キー単位のマージはしない)。
+
+export function loadDictionary(document: vscode.TextDocument, context: vscode.ExtensionContext): any {
+    const target = resolveTarget(document, context);
+    const { segments, dbPath, jsonEncodings, dataDir } = target;
+    const dictDir = path.join(dataDir, ...segments);
+
+    // 結果キャッシュの署名: 候補ファイル群の mtime+size。
+    const fileNames = ['gcode', 'mcode', 'vars', 'funcs', 'mnemonics', 'blocks', 'macro_rules', 'user_variables', 'settings'];
+    const signatureParts: string[] = [];
+    for (const fileName of fileNames) {
+        const filePath = path.join(dictDir, `${fileName}.json`);
+        try {
+            const stat = fs.statSync(filePath);
+            signatureParts.push(`${filePath}:${stat.mtimeMs}:${stat.size}`);
+        } catch {
+            signatureParts.push(`${filePath}:-`);
+        }
+    }
+    // settings.json は遡り対象なので祖先候補も署名に含める
+    for (let i = segments.length - 1; i >= 0; i--) {
+        const filePath = path.join(dataDir, ...segments.slice(0, i), 'settings.json');
+        try {
+            const stat = fs.statSync(filePath);
+            signatureParts.push(`${filePath}:${stat.mtimeMs}:${stat.size}`);
+        } catch {
+            signatureParts.push(`${filePath}:-`);
+        }
+    }
+    const signature = signatureParts.join('\n');
+    const resultCacheKey = segments.join('/');
+    const cachedResult = dictionaryResultCache.get(resultCacheKey);
+    if (cachedResult && cachedResult.signature === signature) {
+        const hasActiveDict = cachedResult.result.gcodeKeys.length > 0 || cachedResult.result.mcodeKeys.length > 0;
+        vscode.commands.executeCommand('setContext', 'gcode.hasActiveDictionary', hasActiveDict);
+        return cachedResult.result;
+    }
+
+    // 解決先フォルダのファイルだけを読む (祖先フォールバックなし)。
+    // 不在ファイルは欠落として missingFiles に記録する。空{}は正常な空で、
+    // 欠落扱いにしない (2026-12-12 No.007)。settings.json は遡り対象なので対象外。
+    const missingFiles: string[] = [];
+    // parse失敗は欠落とも空{}とも区別して記録する (No.102)。
+    const parseErrorFiles: { file: string, error: string }[] = [];
+    const loadJsonFile = (fileName: string): any => {
+        const { exists, parsed, parseError } = readJsonParsedState(path.join(dictDir, `${fileName}.json`), jsonEncodings);
+        if (!exists) { missingFiles.push(`${fileName}.json`); }
+        if (parseError) { parseErrorFiles.push({ file: `${fileName}.json`, error: parseError }); }
+        return Object.keys(parsed).length > 0 ? { ...parsed } : {};
+    };
+
+    // settings.json は解決先フォルダに無ければ親を遡り、最初に見つかったものを
+    // そのまま既定値の上に重ねる (フォルダ間のキー単位マージはしない)。
+    let settings: any = { theme: { backgroundColor: "#333333", textColor: "#ffffff" }, axisRules: {}, syntaxRules: {}, syntaxHighlight: {} };
+    const sectionKeys = ['theme', 'axisRules', 'syntaxRules', 'syntaxHighlight'];
+    {
+        let parsed: any = {};
+        for (let i = segments.length; i >= 0; i--) {
+            const state = readJsonParsedState(path.join(dataDir, ...segments.slice(0, i), 'settings.json'), jsonEncodings);
+            if (state.parseError) {
+                // 壊れた settings.json を祖先のもので黙って代替しない。
+                parseErrorFiles.push({ file: 'settings.json', error: state.parseError });
+                break;
+            }
+            if (Object.keys(state.parsed).length > 0) { parsed = state.parsed; break; }
+        }
+        if (Object.keys(parsed).length > 0) {
+            const flatSettings: any = {};
+            for (const key of Object.keys(parsed)) {
+                if (!sectionKeys.includes(key)) { flatSettings[key] = parsed[key]; }
+            }
+            settings = { ...settings, ...flatSettings };
+            for (const section of sectionKeys) {
+                if (parsed[section]) { settings[section] = { ...settings[section], ...parsed[section] }; }
+            }
+        }
+    }
+
+    const mergedBlocks = loadJsonFile('blocks').blocks || [];
+
+    const addAliases = (data: any) => {
+        const newData = { ...data };
+        for (const key of Object.keys(data)) {
+            if (key.match(/^[GM]\d+$/)) {
+                const letter = key[0];
+                const num = parseInt(key.substring(1), 10);
+                const norm1 = `${letter}${num}`;
+                const norm2 = `${letter}${num.toString().padStart(2, '0')}`;
+
+                if (!newData[norm1]) { newData[norm1] = { ...data[key], isAlias: true, originalCode: key }; }
+                if (!newData[norm2]) { newData[norm2] = { ...data[key], isAlias: true, originalCode: key }; }
+            }
+        }
+        return newData;
+    };
+
+    const gcodeData = addAliases(loadJsonFile('gcode'));
+    const mcodeData = addAliases(loadJsonFile('mcode'));
+    const varsData = loadJsonFile('vars');
+    const funcsData = loadJsonFile('funcs');
+    const mnemonicsData = loadJsonFile('mnemonics');
+
+    // macro_rules / user_variables も解決先フォルダのフル定義をそのまま返す
+    // (独立辞書構成。差分合成はしない)。
+    const macroRules: any = loadJsonFile('macro_rules');
+    const userVariablesRaw = loadJsonFile('user_variables');
+    const userVariables = Object.keys(userVariablesRaw).length > 0 ? userVariablesRaw : null;
+
+    // 同名キーは辞書タイプ優先順 (dictTypes.ts) の先勝ち。
+    // スプレッドは後勝ちなので、優先順の逆に重ねる。
+    const mergedDict = {
+        ...mnemonicsData, ...funcsData, ...varsData, ...mcodeData, ...gcodeData,
+        blocks: [...mergedBlocks]
+    };
+
+    const hasActiveDict = Object.keys(gcodeData).length > 0 || Object.keys(mcodeData).length > 0;
+    vscode.commands.executeCommand('setContext', 'gcode.hasActiveDictionary', hasActiveDict);
+
+    const gcodeKeys = Object.keys(gcodeData);
+    const mcodeKeys = Object.keys(mcodeData);
+    const varsKeys = Object.keys(varsData);
+    const funcsKeys = Object.keys(funcsData);
+    const mnemonicsKeys = Object.keys(mnemonicsData);
+    // user_variables は帯域・パターン定義が主で、個別キーとして抽出できるのは
+    // name/token の完全一致エントリと予約語のみ。範囲・パターンはキーにしない。
+    const userVariablesKeys: string[] = [];
+    if (userVariables) {
+        for (const node of collectUserVariableNodes(userVariables)) {
+            if (node.exactName) { userVariablesKeys.push(node.exactName); }
+        }
+        for (const w of collectReservedWords(userVariables)) { userVariablesKeys.push(w); }
+    }
+
+    const allKeys = [...gcodeKeys, ...mcodeKeys, ...varsKeys, ...funcsKeys, ...mnemonicsKeys]
+        .filter(k => k && k !== 'blocks')
+        .sort((a, b) => b.length - a.length);
+
+    // 辞書キーが無ければ何にも一致しない。コードの文字 (G/M/V) で
+    // 判断するフォールバックは置かない (2026-12-12 No.007)。
+    // 空辞書は空のまま、欠落は missingFiles で表面化させる。
+    let cmdRegex = /(?!)/g;
+    if (allKeys.length > 0) {
+        const regexSignature = allKeys.join('\0');
+        if (cmdRegexCache && cmdRegexCache.signature === regexSignature) {
+            cmdRegex = cmdRegexCache.regex;
+            cmdRegex.lastIndex = 0;
+        } else {
+            const escaped = allKeys.map(k => k.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'));
+            cmdRegex = new RegExp(`(${escaped.join('|')})`, 'gi');
+            cmdRegexCache = { signature: regexSignature, regex: cmdRegex };
+        }
+    }
+
+    if (missingFiles.length > 0) {
+        console.warn(`[GCode] 辞書ファイルが欠落しています (${segments.join('/')}): ${missingFiles.join(', ')}`);
+    }
+    if (parseErrorFiles.length > 0) {
+        console.warn(`[GCode] 辞書ファイルのparseに失敗しています (${segments.join('/')}): ${parseErrorFiles.map(p => `${p.file} (${p.error})`).join(', ')}`);
+    }
+    const result = { dict: mergedDict, dbPath, settings, cmdRegex, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, userVariablesKeys, macroRules, userVariables, missingFiles, parseErrorFiles };
+    dictionaryResultCache.set(resultCacheKey, { signature, result });
+    return result;
+}
+
+export function clearDictionaryCache() {
+    cachedDictionaries = {};
+    parsedJsonCache.clear();
+    dictionaryResultCache.clear();
+    cmdRegexCache = null;
+    folderSearchCache.clear();
+}
+
+// ==========================================================================
+// getDictionaryHierarchy（マクロエンジン連携用に追加した公開APIの実体）
+// 独立辞書構成 (2026-12-11) のため、返すのは解決先フォルダ1件だけ。
+// API名と戻り値の形 (配列) は互換のため維持するが、階層・差分合成は無い。
+// 戻り値: [{ path: "OSP/OSP300/MACHINING/MU-6300V-L" のような data ルートからの
+//            相対パス('/'区切り), macroRules: object|null, userVariables: object|null }]
+// ==========================================================================
+// ==========================================================================
+// getDictionaryLocation（マクロ辞書編集アドオン連携用の最小API）
+// 解決先の独立辞書フォルダ1件について、dataルート相対パスとdataルート
+// 絶対パスだけを返す。編集・検証・保存のロジックはアドオン側に置く。
+// 独立辞書として成立しない解決先 (制御盤汎用の空解決、macro_rules.json の
+// 無い中間フォルダ等) では null を返し、編集対象にさせない。
+// ==========================================================================
+export function getDictionaryLocation(
+    document: vscode.TextDocument,
+    context: vscode.ExtensionContext
+): { relativePath: string; dataRoot: string } | null {
+    const target = resolveTarget(document, context);
+    const { segments, dataDir } = target;
+    if (segments.length < 2 || segments.includes('..')) { return null; }
+    const dir = path.resolve(dataDir, ...segments);
+    const rel = path.relative(path.resolve(dataDir), dir);
+    if (rel.startsWith('..') || path.isAbsolute(rel)) { return null; }
+    if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) { return null; }
+    if (!fs.existsSync(path.join(dir, 'macro_rules.json'))) { return null; }
+    return { relativePath: segments.join('/'), dataRoot: dataDir };
+}
+
+export function getDictionaryHierarchy(document: vscode.TextDocument, context: vscode.ExtensionContext): any[] {
+    const target = resolveTarget(document, context);
+    if (!target.langId && target.segments.length === 0) { return []; }
+    const { segments, jsonEncodings, dataDir } = target;
+    const dir = path.join(dataDir, ...segments);
+    if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) { return []; }
+
+    const readJsonOrNull = (filePath: string): any => {
+        const parsed = readJsonParsed(filePath, jsonEncodings);
+        return Object.keys(parsed).length > 0 ? parsed : null;
+    };
+
+    return [{
+        path: segments.join('/'),
+        macroRules: readJsonOrNull(path.join(dir, 'macro_rules.json')),
+        userVariables: readJsonOrNull(path.join(dir, 'user_variables.json'))
+    }];
+}

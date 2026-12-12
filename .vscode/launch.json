@@ -1,0 +1,57 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Run All Extensions",
+			"type": "extensionHost",
+			"request": "launch",
+			"args": [
+				"--extensionDevelopmentPath=${workspaceFolder}/gcode-debug",
+				"--extensionDevelopmentPath=${workspaceFolder}/gcode-macro-engine",
+				"--extensionDevelopmentPath=${workspaceFolder}/gcode-fingerprint-engine"
+			],
+			"outFiles": [
+				"${workspaceFolder}/gcode-debug/out/**/*.js",
+				"${workspaceFolder}/gcode-macro-engine/out/**/*.js",
+				"${workspaceFolder}/gcode-fingerprint-engine/out/**/*.js"
+			],
+			"preLaunchTask": "Compile All"
+		},
+		{
+			"name": "Run gcode-debug",
+			"type": "extensionHost",
+			"request": "launch",
+			"args": [
+				"--extensionDevelopmentPath=${workspaceFolder}/gcode-debug"
+			],
+			"outFiles": [
+				"${workspaceFolder}/gcode-debug/out/**/*.js"
+			],
+			"preLaunchTask": "Compile gcode-debug"
+		},
+		{
+			"name": "Run gcode-macro-engine",
+			"type": "extensionHost",
+			"request": "launch",
+			"args": [
+				"--extensionDevelopmentPath=${workspaceFolder}/gcode-macro-engine"
+			],
+			"outFiles": [
+				"${workspaceFolder}/gcode-macro-engine/out/**/*.js"
+			],
+			"preLaunchTask": "Compile gcode-macro-engine"
+		},
+		{
+			"name": "Run gcode-fingerprint-engine",
+			"type": "extensionHost",
+			"request": "launch",
+			"args": [
+				"--extensionDevelopmentPath=${workspaceFolder}/gcode-fingerprint-engine"
+			],
+			"outFiles": [
+				"${workspaceFolder}/gcode-fingerprint-engine/out/**/*.js"
+			],
+			"preLaunchTask": "Compile gcode-fingerprint-engine"
+		}
+	]
+}

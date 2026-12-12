@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>拡張機能マニフェスト 仕様書 (package.json)</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 30px auto; padding: 20px; background: #fff; }
+        h1 { color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; margin-bottom: 20px; font-size: 24px; }
+        h2 { color: #2c5282; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-top: 30px; font-size: 18px; }
+        h3 { color: #4a5568; margin-top: 20px; font-size: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+        th, td { border: 1px solid #cbd5e0; padding: 10px; text-align: left; }
+        th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <h1>📁 拡張機能マニフェスト 仕様書 (<code>package.json</code>)</h1>
+    
+    <h2>1. 概要</h2>
+    <p>拡張機能の名前、バージョン、VS Code上での見え方、ユーザーが変更可能な設定画面（UI）、およびファイルの拡張子との紐付けなど、<strong>「VS Codeと拡張機能本体を繋ぐすべての窓口」</strong>を定義する中核ファイルです。</p>
+
+    <h2>2. 主要セクションの詳細</h2>
+
+    <h3>① 基本情報</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">プロパティ名</th>
+                <th style="width: 75%;">説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>name</code> / <code>displayName</code></td>
+                <td>システム内部の固有ID、および拡張機能一覧画面でユーザーに表示される正式名称。</td>
+            </tr>
+            <tr>
+                <td><code>engines.vscode</code></td>
+                <td>この拡張機能が動作するVS Codeの最低バージョン（例: <code>"^1.80.0"</code>）。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>② 起動条件 (activationEvents)</h3>
+    <p>無関係なファイルを開いている時は拡張機能を待機（スリープ）させ、VS Codeのパフォーマンスを重くしないための制御を行います。</p>
+    <ul>
+        <li><code>"onLanguage:osp"</code>: 拡張子が <code>.min</code> などのOSPファイルが開かれた瞬間に自動起動します。</li>
+    </ul>
+
+    <h3>③ 貢献ポイント (contributes)</h3>
+    <p>VS CodeのUIに対して、この拡張機能が何を付け加えるかを定義します。</p>
+    <ul>
+        <li><code>languages</code>: 特定の拡張子を持つファイルを、独自の言語ID（<code>osp</code>など）としてVS Codeに登録します。</li>
+        <li><code>viewsContainers</code> &amp; <code>views</code>: アクティビティバーに専用の本のマーク（<code>$(book)</code>）を追加し、サイドバーにWebView画面を割り当てます。</li>
+        <li><code>configuration</code>: ユーザーが <code>Ctrl + ,</code>（設定画面）から変更できる設定項目を定義します。チェックボックスやプルダウンがVS Code上に自動生成されます。</li>
+    </ul>
+
+    <h3>④ 依存関係 (dependencies)</h3>
+    <p>文字化けを防ぎ、Shift-JIS等のエンコーディングを正しく解釈するために必須となる外部ライブラリ <code>iconv-lite</code> を定義・固定します。</p>
+</body>
+</html>

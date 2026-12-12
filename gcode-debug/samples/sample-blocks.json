@@ -1,0 +1,22 @@
+{
+    "blocks": [
+        {
+            "start": "(",
+            "end": ")",
+            "checkNesting": true,
+            "allowNesting": false,
+            "highlightWholeLine": true,
+            "errorMessage": "コメントの括弧 () が正しく閉じられていません。",
+            "nestingErrorMessage": "コメントに括弧の入れ子があります。"
+        },
+        {
+            "start": "[",
+            "end": "]",
+            "checkNesting": true,
+            "allowNesting": true,
+            "highlightWholeLine": false,
+            "errorMessage": "演算用の括弧 [] が正しく閉じられていません。",
+            "nestingErrorMessage": "コメントに括弧の入れ子があります。"
+        }
+    ]
+}

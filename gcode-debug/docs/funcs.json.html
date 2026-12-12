@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>演算関数辞書 仕様書 (funcs.json)</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 30px auto; padding: 20px; background: #fff; }
+        h1 { color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; margin-bottom: 20px; font-size: 24px; }
+        h2 { color: #2c5282; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-top: 30px; font-size: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+        th, td { border: 1px solid #cbd5e0; padding: 10px; text-align: left; }
+        th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
+        code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <h1>📁 演算関数辞書 仕様書 (<code>funcs.json</code>)</h1>
+    
+    <h2>1. 概要</h2>
+    <p>カスタムマクロ演算や座標計算で多用される数学関数（例: <code>SIN</code>, <code>COS</code>, <code>SQRT</code>）の解説用辞書です。ここで定義されたキーワードは、エディタ内の色塗り設定（シンタックスハイライト）とも連動します。</p>
+
+    <h2>2. プロパティ詳細</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">プロパティ名</th>
+                <th style="width: 20%;">型</th>
+                <th style="width: 55%;">説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>キー名 (例: <code>"SIN"</code>)</td>
+                <td>string (Key)</td>
+                <td>大文字の関数識別文字列。</td>
+            </tr>
+            <tr>
+                <td><code>title</code></td>
+                <td>string</td>
+                <td>関数の名称（例: <code>"正弦 (サイン)"</code>、<code>"平方根"</code>）。</td>
+            </tr>
+            <tr>
+                <td><code>desc</code></td>
+                <td>string</td>
+                <td>引数の渡し方（度数法かラジアンかなど）や、戻り値の処理の仕様解説。</td>
+            </tr>
+            <tr>
+                <td><code>example</code></td>
+                <td>string</td>
+                                <td>ヒント表示に出る記入例。<code>|</code> 区切りで分割し、<code>exampleStyle</code> と対応させて色付け表示します。</td>
+            </tr>
+            <tr>
+                <td><code>macroArgs</code></td>
+                <td>object</td>
+                                <td>マクロ引数（G65 等の引数）の制約を格納する階層。</td>
+            </tr>
+            <tr>
+                <td><code>macroArgs.required</code></td>
+                <td>string</td>
+                                <td>必須の引数（カンマ区切り）。</td>
+            </tr>
+            <tr>
+                <td><code>macroArgs.optional</code></td>
+                <td>string</td>
+                                <td>任意の引数（カンマ区切り）。</td>
+            </tr>
+            <tr>
+                <td><code>macroArgs.allowedValues</code></td>
+                <td>object</td>
+                                <td>引数ごとの値制限。列挙（例: <code>{"A": ["1", "2"]}</code>）または範囲（<code>"0~100"</code>、範囲外はエラー）で指定します。</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
