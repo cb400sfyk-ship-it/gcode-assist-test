@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { ILineValidator, DictionaryItem } from '../../types';
 import { splitCommaList, parseTemplateFragment, checkPrecedingGaps, checkFollowingGaps, SpacingIssue } from '../../spacingTemplate';
-import { LabelSpec, GotoArgSpec, parseSettingsLabels, parseGotoArgSpecs, checkLabelBody, findLabelTokens, findKeywordTargets, checkGotoTarget, SequenceSpec, parseSequenceSpecs, isSequenceToken, describeCharset } from '../../labelCheck';
+import { LabelSpec, GotoArgSpec, parseSettingsLabels, parseGotoArgSpecs, checkLabelBody, findLabelTokens, findKeywordTargets, checkGotoTarget, SequenceSpec, parseSequenceSpecs, isSequenceToken, describeLabelSpec } from '../../labelCheck';
 import { CommentSpec, parseCommentSpec, stripComments } from '../../../commentSpec';
 import { extractCommandWords, headLetters, isStandardAxis, macroArgRegex } from '../../wordShape';
 
@@ -33,10 +33,10 @@ export class CommandFormatValidator implements ILineValidator {
         this.gotoArgSpecs = parseGotoArgSpecs(dict, this.labelSpecs);
         this.labelConfigIssue = null;
         if (parsedLabels.rawCount > this.labelSpecs.length) {
-            this.labelConfigIssue = '[ラベル設定エラー] settings.json の labels に不正な要素があります（prefix と charset: alnum/number または文字集合記法 例 "0-9A-Z_" が必要です）。';
-        } else if (this.labelSpecs.length > 0 && this.gotoArgSpecs.length === 0) {
+            this.labelConfigIssue = '[ラベル設定エラー] settings.json の labels に不正な要素があります（prefix と charset: alnum/number または文字集合記法 例 "0-9A-Z_" が必要です。positionCharsets は同じ記法の空でない配列にしてください）。';
+        } else if (this.labelSpecs.length > 0 && !this.gotoArgSpecs.some(g => g.forms.includes('label'))) {
             this.labelConfigIssue = '[ラベル設定エラー] settings.json に labels がありますが、辞書に macroArgs で飛び先ラベル引数を宣言したキーワード（GOTO等）がありません。どちらか一方だけでは判定できません。';
-        } else if (this.labelSpecs.length === 0 && this.gotoArgSpecs.length > 0) {
+        } else if (this.labelSpecs.length === 0 && this.gotoArgSpecs.some(g => g.forms.includes('label'))) {
             this.labelConfigIssue = '[ラベル設定エラー] 辞書に macroArgs の飛び先ラベル引数宣言がありますが、settings.json に labels（ラベル形式）がありません。どちらか一方だけでは判定できません。';
         }
         this.sequenceSpecs = parseSequenceSpecs(macroRules, this.labelSpecs);
@@ -63,6 +63,12 @@ export class CommandFormatValidator implements ILineValidator {
             }
         });
 
+        // 許可引数の照合。"A-Z" は文字列形式トークンなので英字で始まる英数字列に当てる
+        const isAllowedArgText = (textFromWord: string): boolean =>
+            Array.from(lineAllowedArgs).some(allowed => allowed === 'A-Z'
+                ? /^[A-Z][A-Z0-9]*/.test(textFromWord)
+                : new RegExp('^' + this.escapeRegex(allowed)).test(textFromWord));
+
         // 💡 CORE-7: 同一コマンドが複数回出現する場合の位置追跡用マップ
         const usedPositions: { [cmd: string]: number } = {};
         const upperText = text.toUpperCase();
@@ -83,7 +89,7 @@ export class CommandFormatValidator implements ILineValidator {
             if (!info) {
                 // 辞書に存在しない場合の未知コマンド警告
                 if (this.warnUnknown) {
-                    if (isSequenceToken(cmd, this.sequenceSpecs)) { return; } // 宣言されたシーケンス形式は除外
+                    if (isSequenceToken(word, this.sequenceSpecs)) { return; } // 宣言されたシーケンス形式は除外（大小区別のため生トークンで判定）
 
                     const baseLetter = headLetters(cmd);
                     if (baseLetter) {
@@ -93,10 +99,7 @@ export class CommandFormatValidator implements ILineValidator {
                         // cleanText上のワード位置から生テキストを取得し、辞書定義（記号含む）と正規表現で厳密照合
                         const wordPos = cleanText.toUpperCase().indexOf(cmd);
                         const textFromWord = cleanText.substring(wordPos).toUpperCase();
-                        const isArg = Array.from(lineAllowedArgs).some(allowed => {
-                            const pattern = new RegExp('^' + this.escapeRegex(allowed));
-                            return pattern.test(textFromWord);
-                        });
+                        const isArg = isAllowedArgText(textFromWord);
                         if (isArg) { return; }
                     }
 
@@ -150,16 +153,13 @@ export class CommandFormatValidator implements ILineValidator {
                     // ただし、同一行のいずれかのコマンドでマクロ引数として許可されているものは除外
                     const otherWords = words.filter(w => {
                         const wCmd = w.toUpperCase();
-                        if (wCmd === cmd || isSequenceToken(wCmd, this.sequenceSpecs)) { return false; }
+                        if (wCmd === cmd || isSequenceToken(w, this.sequenceSpecs)) { return false; }
 
                         // cleanText上のワード位置から生テキストを取得し、辞書定義（記号含む）と正規表現で厳密照合
                         const wPos = cleanText.toUpperCase().indexOf(wCmd);
                         if (wPos !== -1) {
                             const textFromW = cleanText.substring(wPos).toUpperCase();
-                            const isAllowed = Array.from(lineAllowedArgs).some(allowed => {
-                                const pattern = new RegExp('^' + this.escapeRegex(allowed));
-                                return pattern.test(textFromW);
-                            });
+                            const isAllowed = isAllowedArgText(textFromW);
                             if (isAllowed) { return false; }
                         }
                         return true;
@@ -256,7 +256,7 @@ export class CommandFormatValidator implements ILineValidator {
 
                 // 必須引数が書かれているかチェック（飛び先形式トークンは⑤で判定するので除く）
                 const isGotoEntry = this.gotoArgSpecs.some(g => g.keyword === cmd);
-                reqArgs.filter(req => !(isGotoEntry && (req === '0' || req === '#' || req === '[]' || this.labelSpecs.some(sp => sp.prefix === req)))).forEach(req => {
+                reqArgs.filter(req => !(isGotoEntry && (req === '0' || req === '#' || req === '[]' || req.toUpperCase() === 'A-Z' || this.labelSpecs.some(sp => sp.prefix === req)))).forEach(req => {
                     if (!foundArgs.has(req)) {
                         diagnostics.push(new vscode.Diagnostic(range, `[マクロ必須エラー] ${cmd} には引数 '${req}' が必要です。`, vscode.DiagnosticSeverity.Error));
                     }
@@ -322,7 +322,7 @@ export class CommandFormatValidator implements ILineValidator {
                 searchFrom[key] = idx + key.length;
                 return new vscode.Range(lineIndex, idx, lineIndex, idx + key.length);
             };
-            const charsetText = (spec: LabelSpec) => describeCharset(spec.charset);
+            const charsetText = (spec: LabelSpec) => describeLabelSpec(spec);
             const lineCommentStart = this.commentSpec?.end === '' ? this.commentSpec.start : '';
 
             const gotoSpans: { start: number; end: number }[] = [];
@@ -338,7 +338,8 @@ export class CommandFormatValidator implements ILineValidator {
                     // 中で最も長いもの (同点は先に宣言されたもの) の判定を出す。
                     const upperTarget = t.target.toUpperCase();
                     const matching = this.labelSpecs
-                        .filter(sp => upperTarget.startsWith(sp.prefix) && upperTarget.length > sp.prefix.length)
+                        .filter(sp => arg.labelPrefixes.includes(sp.prefix)
+                            && upperTarget.startsWith(sp.prefix) && upperTarget.length > sp.prefix.length)
                         .sort((a, b) => b.prefix.length - a.prefix.length);
                     let spec: LabelSpec | null = matching[0] || null;
                     let issues: ReturnType<typeof checkGotoTarget>;
@@ -357,7 +358,7 @@ export class CommandFormatValidator implements ILineValidator {
                     } else {
                         issues = checkGotoTarget(t, null, arg);
                         // 接頭辞必須の形式でどのspecの接頭辞にも一致しない場合は明示する
-                        if (arg.forms.includes('label') && !/^[0-9]+$/.test(t.target)
+                        if (arg.forms.includes('label') && !arg.forms.includes('string') && !/^[0-9]+$/.test(t.target)
                             && !t.target.startsWith('#') && !t.target.startsWith('[')
                             && !issues.includes('missingPrefix') && !issues.includes('form')) {
                             issues.push('missingPrefix');
@@ -367,7 +368,7 @@ export class CommandFormatValidator implements ILineValidator {
                     issues.forEach(kind => {
                         let msg: string;
                         if (kind === 'space') { msg = `[ラベルエラー] ${arg.keyword} と飛び先ラベル「${t.target}」の間にはスペースが必要です。`; }
-                        else if (kind === 'missingPrefix') { msg = `[ラベルエラー] ${arg.keyword} の飛び先「${t.target}」は「${this.labelSpecs.map(sp => sp.prefix).join('/')}」のいずれかで始まるラベルで指定してください。`; }
+                        else if (kind === 'missingPrefix') { msg = `[ラベルエラー] ${arg.keyword} の飛び先「${t.target}」は「${arg.labelPrefixes.join('/')}」のいずれかで始まるラベルで指定してください。`; }
                         else if (kind === 'form') { msg = `[ラベルエラー] ${arg.keyword} の飛び先形式「${t.target}」は辞書の macroArgs 宣言形式（${arg.forms.join('/')}）にありません。`; }
                         else if (kind === 'length') { msg = `[ラベルエラー] ラベル「${t.target}」は最大 ${spec?.maxLength} 桁までです。`; }
                         else { msg = `[ラベルエラー] ラベル「${t.target}」には ${spec ? charsetText(spec) : ''} 使用できます。`; }

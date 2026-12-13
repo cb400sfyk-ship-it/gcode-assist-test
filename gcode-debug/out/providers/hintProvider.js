@@ -23,6 +23,9 @@ function clearEncodingCheckCache() {
 }
 function pickRowColumns(code, value, options) {
     const row = { code };
+    if (value?.kind) {
+        row.kind = value.kind;
+    }
     if (options.title) {
         row.title = value?.title || '';
     }
@@ -50,53 +53,28 @@ function arrayListSource(list) {
         source = {
             length: list.length,
             getRow: (index, options) => pickRowColumns(list[index].code, list[index], options),
-            getItem: (code) => list.find((i) => i.code === code) || null
+            getItem: (code, kind) => list.find((i) => i.code === code && (!kind || i.kind === kind)) || null
         };
         arrayListSources.set(list, source);
     }
     return source;
 }
-// vars 一覧の供給元。保持するのはキー列 (varsKeys) と user_variables 由来の
-// 追加分だけで、エントリ本体は要求時に1件ずつ生成する。
-function buildVarsListSource(varsKeys, varsDictionary, userVariables, dictKeySets, keyArrays) {
-    // user_variables.json がある場合のみ、ローカル/コモン変数の定義を変数タブへ追加する。
-    // vars.json に既にあるコードはそちらを優先し、追加側は重ねない。
-    const extraItems = [];
-    if (userVariables) {
-        const existingVarCodes = new Set(varsKeys);
-        for (const entry of (0, userVariables_1.buildUserVariableListEntries)(userVariables)) {
-            if (existingVarCodes.has(entry.code)) {
-                continue;
-            }
-            existingVarCodes.add(entry.code);
-            // user_variables 由来であることを辞書名表示に出す。
-            // 他辞書にも登録があれば優先順の位置に並べる。
-            const entryDictTypes = (0, dictTypes_1.resolveDictTypes)(entry.code, dictKeySets);
-            if (!entryDictTypes.includes('user_variables')) {
-                entryDictTypes.push('user_variables');
-                entryDictTypes.sort((a, b) => dictTypes_1.DICT_TYPE_PRIORITY.indexOf(a) - dictTypes_1.DICT_TYPE_PRIORITY.indexOf(b));
-            }
-            extraItems.push({ code: entry.code, title: entry.title, desc: entry.desc, format: null, conflicts: null, macroArgs: null, example: null, exampleStyle: null, checkSpace: false, dictTypes: entryDictTypes });
-        }
-    }
-    const extraByCode = new Map(extraItems.map(item => [item.code, item]));
+// vars 一覧の供給元。保持するのはキー列 (varsKeys) だけで、エントリ本体は
+// 要求時に1件ずつ生成する。user_variables 由来はユーザ変数タブへ分離済みで、
+// ここには混ぜない (システム変数タブは vars.json のみ)。
+function buildVarsListSource(varsKeys, varsDictionary, keyArrays) {
     return {
-        length: varsKeys.length + extraItems.length,
+        length: varsKeys.length,
         getRow: (index, options) => {
-            const extra = index >= varsKeys.length ? extraItems[index - varsKeys.length] : undefined;
-            const code = extra ? extra.code : varsKeys[index];
+            const code = varsKeys[index];
             // コード列だけならエントリ生成自体をしない。
             const needsValue = options.title || options.desc || options.example || options.format || options.checkSpace;
             if (!needsValue) {
                 return { code };
             }
-            return pickRowColumns(code, extra ?? varsDictionary.get(code), options);
+            return pickRowColumns(code, varsDictionary.get(code), options);
         },
         getItem: (code) => {
-            const extra = extraByCode.get(code);
-            if (extra) {
-                return extra;
-            }
             // varsKeys の集合と varsDictionary.has は等価 (帯範囲 ∪ entries)。
             if (!varsDictionary.has(code)) {
                 return null;
@@ -117,8 +95,114 @@ function buildVarsListSource(varsKeys, varsDictionary, userVariables, dictKeySet
         }
     };
 }
+// ユーザ変数タブ一覧。user_variables.json 由来の定義 (カテゴリ定義＋
+// アドレス引数対応) だけを載せる。vars.json と同名 code でもこちらにも
+// 載せ、登録辞書名表示で両方に属することが分かるようにする。
+function buildUserVariablesList(userVariables, dictKeySets) {
+    if (!userVariables) {
+        return [];
+    }
+    return (0, userVariables_1.buildUserVariableListEntries)(userVariables).map(entry => {
+        const entryDictTypes = (0, dictTypes_1.resolveDictTypes)(entry.code, dictKeySets);
+        if (!entryDictTypes.includes('user_variables')) {
+            entryDictTypes.push('user_variables');
+            entryDictTypes.sort((a, b) => dictTypes_1.DICT_TYPE_PRIORITY.indexOf(a) - dictTypes_1.DICT_TYPE_PRIORITY.indexOf(b));
+        }
+        return { code: entry.code, title: entry.title, desc: entry.desc, kind: entry.kind, format: null, conflicts: null, macroArgs: null, example: null, exampleStyle: null, checkSpace: false, dictTypes: entryDictTypes };
+    });
+}
 const MAX_CACHED_DICT_LISTS = 4;
 const dictListCache = new Map();
+// 開いている文書ごとのプログラム名集合キャッシュ (文書バージョンで無効化)
+const openProgramNamesCache = new Map();
+function openProgramNames(doc, definitionPattern) {
+    const key = doc.uri.toString() + '\0' + (definitionPattern ?? '');
+    const cached = openProgramNamesCache.get(key);
+    if (cached && cached.version === doc.version) {
+        return cached.names;
+    }
+    const names = new Set();
+    // ファイル名 (拡張子を除く) もプログラム名になる
+    const base = doc.uri.path.split('/').pop() ?? '';
+    const stem = base.replace(/\.[^.]*$/, '');
+    if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(stem)) {
+        names.add(stem.toUpperCase());
+    }
+    if (definitionPattern) {
+        try {
+            const re = new RegExp(definitionPattern, 'gim');
+            let m;
+            const text = doc.getText();
+            while ((m = re.exec(text)) !== null) {
+                if (m[1]) {
+                    names.add(m[1].toUpperCase());
+                }
+                if (m.index === re.lastIndex) {
+                    re.lastIndex++;
+                }
+            }
+        }
+        catch { /* 辞書のパターンが不正なら定義行照合はしない */ }
+    }
+    openProgramNamesCache.set(key, { version: doc.version, names });
+    return names;
+}
+function findBareNameCall(lineText, charIdx, macroRules) {
+    const decl = macroRules?.calls?.bareNameCall;
+    if (!decl || typeof decl.namePattern !== 'string' || !decl.namePattern) {
+        return null;
+    }
+    // カーソル位置の名前トークンを取る
+    let start = charIdx;
+    while (start > 0 && /[A-Za-z0-9_]/.test(lineText[start - 1])) {
+        start--;
+    }
+    let end = charIdx;
+    while (end < lineText.length && /[A-Za-z0-9_]/.test(lineText[end])) {
+        end++;
+    }
+    const token = lineText.slice(start, end);
+    if (!token) {
+        return null;
+    }
+    let nameRe;
+    try {
+        nameRe = new RegExp(decl.namePattern, 'i');
+    }
+    catch {
+        return null;
+    }
+    if (!nameRe.test(token)) {
+        return null;
+    }
+    // 呼出し位置か: 行頭 (ラベル前置可) に名前があり、後ろは引数括弧か行末だけ
+    const prefix = lineText.slice(0, start);
+    const suffix = lineText.slice(end);
+    if (!/^\s*(?:[A-Za-z_][A-Za-z0-9_]*\s*:\s*)?$/.test(prefix)) {
+        return null;
+    }
+    if (!/^\s*(?:\(.*\))?\s*(?:;.*)?$/.test(suffix)) {
+        return null;
+    }
+    const upper = token.toUpperCase();
+    const definition = {
+        title: typeof decl.title === 'string' && decl.title ? decl.title : 'サブプログラム呼出し指令',
+        desc: typeof decl.note === 'string' ? decl.note : ''
+    };
+    // 1. 開いているプログラム名と照合 (辞書より先)
+    const definitionPattern = typeof macroRules?.programs?.definitionPattern === 'string'
+        ? macroRules.programs.definitionPattern : undefined;
+    for (const doc of vscode.workspace.textDocuments) {
+        if (openProgramNames(doc, definitionPattern).has(upper)) {
+            return {
+                token: upper, programMatch: true,
+                matchedIn: doc.uri.path.split('/').pop() ?? doc.uri.toString(),
+                definition
+            };
+        }
+    }
+    return { token: upper, programMatch: false, definition };
+}
 function updateHint(editor, provider, context) {
     if (!editor) {
         return;
@@ -178,7 +262,7 @@ function updateHint(editor, provider, context) {
         }
         return list;
     };
-    let gcodeList, mcodeList, varsList, funcsList, mnemonicsList;
+    let gcodeList, mcodeList, varsList, funcsList, mnemonicsList, userVariablesList;
     const cachedLists = dictListCache.get(dictData);
     if (cachedLists
         && cachedLists.gcodeKeys === gcodeKeys
@@ -191,27 +275,27 @@ function updateHint(editor, provider, context) {
         // LRU: 直近使用を末尾へ
         dictListCache.delete(dictData);
         dictListCache.set(dictData, cachedLists);
-        ({ gcodeList, mcodeList, varsList, funcsList, mnemonicsList } = cachedLists);
+        ({ gcodeList, mcodeList, varsList, funcsList, mnemonicsList, userVariablesList } = cachedLists);
     }
     else {
         gcodeList = buildDictList(gcodeKeys);
         mcodeList = buildDictList(mcodeKeys);
-        // vars は全件生成せず、キー列だけ持つ遅延供給元にする
-        // (user_variables 由来の追加もこの中で行う)。
-        varsList = buildVarsListSource(varsKeys, varsDictionary, userVariables, dictKeySets, {
+        // vars は全件生成せず、キー列だけ持つ遅延供給元にする。
+        varsList = buildVarsListSource(varsKeys, varsDictionary, {
             gcode: gcodeKeys, mcode: mcodeKeys, vars: varsKeys,
             funcs: funcsKeys, mnemonics: mnemonicsKeys,
             user_variables: userVariablesKeys
         });
         funcsList = buildDictList(funcsKeys);
         mnemonicsList = buildDictList(mnemonicsKeys);
+        userVariablesList = buildUserVariablesList(userVariables, dictKeySets);
         if (!(0, extension_1.getExtensionConfig)().useMemoryCache) {
             dictListCache.clear();
         }
         dictListCache.delete(dictData);
         dictListCache.set(dictData, {
             gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, userVariables, varsDictionary,
-            gcodeList, mcodeList, varsList, funcsList, mnemonicsList
+            gcodeList, mcodeList, varsList, funcsList, mnemonicsList, userVariablesList
         });
         while (dictListCache.size > MAX_CACHED_DICT_LISTS) {
             dictListCache.delete(dictListCache.keys().next().value);
@@ -231,36 +315,37 @@ function updateHint(editor, provider, context) {
             desc: "この部分は注釈として扱われ、機械の動作には影響しません。"
         };
         // コマンド名を "()" として専用ヒントを送信し、ここで関数を終了(return)する
-        provider.updateHint(commentSpec ? commentSpec.start + commentSpec.end : "", dummyHint, errorMessages, dbPath, theme, gcodeList, mcodeList, checkMode, undefined, varsList, funcsList, mnemonicsList);
+        provider.updateHint(commentSpec ? commentSpec.start + commentSpec.end : "", dummyHint, errorMessages, dbPath, theme, gcodeList, mcodeList, checkMode, undefined, varsList, funcsList, mnemonicsList, userVariablesList);
+        return;
+    }
+    // 裸名前呼出し: 開いているプログラム名との照合が辞書ヘルプより先。
+    // 一致すれば辞書に無い名前でも呼出しとして表示して終わる。
+    // 照合から落ちた場合は下の辞書ヘルプへ進み、辞書にも無ければ
+    // 最後に呼出し指令の定義 (bareNameCall) を表示する。
+    const bareNameCall = findBareNameCall(currentLineText, charIdx, macroRules);
+    if (bareNameCall?.programMatch) {
+        const definition = {
+            title: `${bareNameCall.definition.title}: ${bareNameCall.token}`,
+            desc: `開いているプログラム「${bareNameCall.matchedIn}」に一致する呼出し。辞書に無い名前でも照合で通る。 ${bareNameCall.definition.desc}`.trim()
+        };
+        provider.updateHint(bareNameCall.token, definition, errorMessages, dbPath, theme, gcodeList, mcodeList, checkMode, diags.length, varsList, funcsList, mnemonicsList, userVariablesList, []);
         return;
     }
     // --- ここから下は既存のG/Mコード検索処理 ---
-    // 行中の辞書キー一致を trie 走査で順に拾い、カーソル最近傍を選ぶ。
-    // 以前は全キーの選択正規表現だった (意味論は等価: 最も早い開始位置の
-    // 最長一致を順に返し、一致末尾から走査再開)。
+    // 行中の辞書キー一致を trie 走査で順に拾うが、採用するのは
+    // カーソルを含む一致だけ (雄一決定 2026-12-13)。最近傍の一致で
+    // 代用しない。カーソルを含む一致が無ければ下の user_variables
+    // 照合へ進む (例: #100=1 でカーソルが #100 上なら = を拾わず、
+    // user_variables の #100 定義が出る)。
+    // 境界条件付きで走査し、語の途中の部分一致は候補にしない
+    // (例: MYVAR 内の Y、ABC 内の A/B/C、#10000 内の #1000)。
     let targetCommand = "";
-    let minDistance = Infinity;
-    let firstCommand = "";
-    (0, keyTrie_1.scanKeyTrie)(cmdTrie, currentLineText, undefined, match => {
-        const cmd = match.text.toUpperCase();
-        const start = match.start;
-        const end = match.end;
-        if (!firstCommand) {
-            firstCommand = cmd;
-        }
-        if (charIdx >= start && charIdx <= end) {
-            targetCommand = cmd;
+    (0, keyTrie_1.scanKeyTrie)(cmdTrie, currentLineText, (start, end) => (0, keyTrie_1.hasKeyBoundary)(currentLineText, start, end), match => {
+        if (charIdx >= match.start && charIdx <= match.end) {
+            targetCommand = match.text.toUpperCase();
             return false;
         }
-        const distance = Math.min(Math.abs(charIdx - start), Math.abs(charIdx - end));
-        if (distance < minDistance) {
-            minDistance = distance;
-            targetCommand = cmd;
-        }
     });
-    if (!targetCommand && firstCommand) {
-        targetCommand = firstCommand;
-    }
     const hintData = (targetCommand && dictData[targetCommand]) ? dictData[targetCommand] : null;
     if (hintData && extension_1.editViewProvider) {
         // dictType: 辞書の実カテゴリを優先し、なければキー集合で判定（頭文字決め打ち廃止）
@@ -306,6 +391,28 @@ function updateHint(editor, provider, context) {
             displayCommand = fallback.token;
         }
     }
+    // 裸名前呼出しで、開いているプログラムにも辞書にも無い名前は、
+    // 辞書の呼出し指令の定義 (許可されるサブプログラム名の書き方) を表示する。
+    // user_variables の名前パターン (ユーザ変数カテゴリ) より呼出し位置の
+    // 判定を優先する: 行頭の名前は変数参照ではなく呼出しの形だからである。
+    let bareNameCallShown = false;
+    if (bareNameCall && !hintData) {
+        displayHintData = bareNameCall.definition;
+        displayCommand = bareNameCall.token;
+        bareNameCallShown = true;
+    }
+    // 本体辞書の完全一致で表示する場合も、使い方メモがあれば併記する
+    // (メモは動作の定義ではなく、ユーザが決めた使い方の説明)。
+    if (hintData && userVariables) {
+        const note = (0, userVariables_1.findUsageNote)(userVariables, hintData.isAlias ? hintData.originalCode : targetCommand);
+        if (note) {
+            displayHintData = {
+                ...hintData,
+                desc: [hintData.desc, '【使い方メモ】' + (note.title ? note.title + (note.desc ? '：' + note.desc : '') : note.desc)]
+                    .filter(Boolean).join(' ')
+            };
+        }
+    }
     const titleCommand = hintData?.isAlias ? hintData.originalCode : (displayCommand || "");
     // タイトルのすぐ上に出す登録辞書名 (優先順、複数登録は全部並べる)。
     // 判定はキー集合基準。user_variables フォールバック表示では
@@ -313,12 +420,12 @@ function updateHint(editor, provider, context) {
     let displayDictTypes = [];
     if (displayHintData) {
         displayDictTypes = (0, dictTypes_1.resolveDictTypes)(titleCommand, dictKeySets);
-        if (!hintData && !displayDictTypes.includes('user_variables')) {
+        if (!hintData && !bareNameCallShown && !displayDictTypes.includes('user_variables')) {
             displayDictTypes.push('user_variables');
             displayDictTypes.sort((a, b) => dictTypes_1.DICT_TYPE_PRIORITY.indexOf(a) - dictTypes_1.DICT_TYPE_PRIORITY.indexOf(b));
         }
     }
-    provider.updateHint(titleCommand, displayHintData, errorMessages, dbPath, theme, gcodeList, mcodeList, checkMode, diags.length, varsList, funcsList, mnemonicsList, displayDictTypes);
+    provider.updateHint(titleCommand, displayHintData, errorMessages, dbPath, theme, gcodeList, mcodeList, checkMode, diags.length, varsList, funcsList, mnemonicsList, userVariablesList, displayDictTypes);
 }
 // --- GCodeHintProvider クラス ---
 class GCodeHintProvider {
@@ -450,6 +557,7 @@ class GCodeHintProvider {
                     .tab-btn { flex: 1; padding: 8px 2px; background: transparent; border: none; color: var(--vscode-foreground); opacity: 0.6; cursor: pointer; text-align: center; font-size: 0.85em; }
                     .list-options { display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 6px 10px; font-size: 0.82em; border-bottom: 1px solid var(--vscode-panel-border); align-items: center; }
                     .list-options label { display: flex; align-items: center; gap: 3px; cursor: pointer; }
+                    .usage-badge { font-size: 0.72em; border: 1px solid var(--vscode-panel-border); border-radius: 3px; padding: 0 4px; flex-shrink: 0; opacity: 0.85; }
                     .item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
                     .item-sub { font-size: 0.85em; opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
                     .space-badge { font-size: 0.72em; border: 1px solid var(--vscode-panel-border); border-radius: 3px; padding: 0 4px; flex-shrink: 0; opacity: 0.85; }
@@ -513,9 +621,10 @@ class GCodeHintProvider {
                     <div class="tabs">
                         <button class="tab-btn active" id="tab-g" onclick="switchTab('G')">Gコード</button>
                         <button class="tab-btn" id="tab-m" onclick="switchTab('M')">Mコード</button>
-                        <button class="tab-btn" id="tab-vars" onclick="switchTab('V')">変数</button>
+                        <button class="tab-btn" id="tab-vars" onclick="switchTab('V')">システム変数</button>
                         <button class="tab-btn" id="tab-funcs" onclick="switchTab('F')">関数</button>
                         <button class="tab-btn" id="tab-mnemonics" onclick="switchTab('N')">ニーモニック</button>
+                        <button class="tab-btn" id="tab-uservars" onclick="switchTab('U')">ユーザ変数</button>
                     </div>
                     <div class="list-options">
                         <span>表示:</span>
@@ -557,7 +666,7 @@ class GCodeHintProvider {
 
                     // 一覧は拡張側が保持し、ここには件数と表示範囲の行だけが来る。
                     let listId = 0;
-                    let listCounts = { G: 0, M: 0, V: 0, F: 0, N: 0 };
+                    let listCounts = { G: 0, M: 0, V: 0, F: 0, N: 0, U: 0 };
                     let rowCache = {};
                     let pendingChunks = {};
                     const ROW_CHUNK = 200;
@@ -589,7 +698,7 @@ class GCodeHintProvider {
                             const code = item.getAttribute('data-code');
                             if (code) {
                                 // 詳細 (desc/format/example等) はクリック時に引く。
-                                vscode.postMessage({ command: 'requestListItem', listId: listId, tab: activeTab, code: code });
+                                vscode.postMessage({ command: 'requestListItem', listId: listId, tab: activeTab, code: code, kind: item.getAttribute('data-kind') || undefined });
                             }
                         }
                     });
@@ -871,8 +980,9 @@ class GCodeHintProvider {
                                 html += '<div class="list-item" style="height:' + rh + 'px;"><span class="item-code"></span><span class="item-main"><span class="item-title" style="opacity:0.4;">…</span></span></div>';
                                 continue;
                             }
-                            html += '<div class="list-item" data-code="' + escapeHtml(item.code) + '" style="height:' + rh + 'px;">' +
+                            html += '<div class="list-item" data-code="' + escapeHtml(item.code) + '" data-kind="' + escapeHtml(item.kind || '') + '" style="height:' + rh + 'px;">' +
                                     '<span class="item-code">' + escapeHtml(item.code) + '</span>' +
+                                    (item.kind === 'usageNote' ? '<span class="usage-badge">使い方メモ</span>' : '') +
                                     '<span class="item-main">';
                             if (listOptions.title && item.title) {
                                 html += '<span class="item-title">' + escapeHtml(item.title) + '</span>';
@@ -906,7 +1016,9 @@ class GCodeHintProvider {
                         if (item.macroArgs) { macroArgsHtml = createMacroArgsHtml(item.macroArgs); }
 
                         const descHtml = item.desc ? '<p>' + escapeHtml(item.desc) + '</p>' : '';
-                        div.innerHTML = '<div class="box">' + dictNamesHtml(item.dictTypes) + '<h3>' + escapeHtml(item.code) + ': ' + escapeHtml(item.title) + '</h3>' + descHtml + formatAndExampleHtml + conflictsHtml + macroArgsHtml + '</div>';
+                        const usageHtml = item.kind === 'usageNote'
+                            ? '<div class="dict-names"><span class="dict-name">使い方メモ（説明専用・動作には影響しません）</span></div>' : '';
+                        div.innerHTML = '<div class="box">' + dictNamesHtml(item.dictTypes) + usageHtml + '<h3>' + escapeHtml(item.code) + ': ' + escapeHtml(item.title) + '</h3>' + descHtml + formatAndExampleHtml + conflictsHtml + macroArgsHtml + '</div>';
                     }
 
                     function switchTab(tab) {
@@ -916,6 +1028,7 @@ class GCodeHintProvider {
                         document.getElementById('tab-vars').classList.toggle('active', tab === 'V');
                         document.getElementById('tab-funcs').classList.toggle('active', tab === 'F');
                         document.getElementById('tab-mnemonics').classList.toggle('active', tab === 'N');
+                        document.getElementById('tab-uservars').classList.toggle('active', tab === 'U');
                         listArea.scrollTop = 0;
                         renderList();
                     }
@@ -993,7 +1106,7 @@ class GCodeHintProvider {
         const lists = this._currentLists;
         return {
             listId: this._listId,
-            counts: { G: lists.G.length, M: lists.M.length, V: lists.V.length, F: lists.F.length, N: lists.N.length }
+            counts: { G: lists.G.length, M: lists.M.length, V: lists.V.length, F: lists.F.length, N: lists.N.length, U: lists.U.length }
         };
     }
     // 表示範囲の行だけ、表示オプションで必要な列だけ送る。
@@ -1025,14 +1138,15 @@ class GCodeHintProvider {
         if (!list) {
             return;
         }
-        const item = list.getItem(message.code) || null;
+        const item = list.getItem(message.code, message.kind) || null;
         this._view.webview.postMessage({ command: 'listItemDetail', listId: this._listId, item });
     }
-    updateHint(command, hintInfo, errorMessages, dbPath, theme, gcodeList, mcodeList, checkMode, totalErrors, varsList, funcsList, mnemonicsList, dictTypes) {
+    updateHint(command, hintInfo, errorMessages, dbPath, theme, gcodeList, mcodeList, checkMode, totalErrors, varsList, funcsList, mnemonicsList, userVariablesList, dictTypes) {
         const lists = {
             G: arrayListSource(gcodeList), M: arrayListSource(mcodeList),
             V: varsList || arrayListSource(EMPTY_LIST),
-            F: arrayListSource(funcsList || EMPTY_LIST), N: arrayListSource(mnemonicsList || EMPTY_LIST)
+            F: arrayListSource(funcsList || EMPTY_LIST), N: arrayListSource(mnemonicsList || EMPTY_LIST),
+            U: arrayListSource(userVariablesList || EMPTY_LIST)
         };
         // 一覧オブジェクトが変わったときだけ listId を進め、件数メタを付ける。
         // 本体は送らない (Webviewが表示範囲の行を要求する)。

@@ -11,11 +11,12 @@ exports.resolveDictType = resolveDictType;
 exports.DICT_TYPE_PRIORITY = [
     'gcode', 'mcode', 'vars', 'funcs', 'mnemonics', 'user_variables'
 ];
-// 編集画面・保存経路で扱えるタイプ。user_variables は構造が異なるため
-// この保存経路の対象外 (黙って別ファイルに書かない)。
+// 編集画面・保存経路で扱えるタイプ。user_variables は構造が異なるため、
+// 平らな項目のまま上書きせず、表示項目 (title / desc) を元の定義ノードへ
+// 書き戻す方式で保存する (userVariables.ts applyUserVariableEdits)。
 // blocks / macro_rules / settings は dictType の対象外。
 exports.EDITABLE_DICT_TYPES = [
-    'gcode', 'mcode', 'vars', 'funcs', 'mnemonics'
+    'gcode', 'mcode', 'vars', 'funcs', 'mnemonics', 'user_variables'
 ];
 // キー集合から登録されている全辞書タイプを優先順で解決する。
 // どの辞書ファイルにも無ければ空配列 (既定に落とさない)。

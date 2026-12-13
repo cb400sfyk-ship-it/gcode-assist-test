@@ -1,1 +1,3250 @@
-{}
+{
+    "A2": {
+        "title": "Tool orientation: RPY or Euler angle",
+        "desc": "Tool orientation: RPY or Euler angle。非モーダル（未検証）"
+    },
+    "A3": {
+        "title": "Tool orientation: Direction/surface normal vector component",
+        "desc": "Tool orientation: Direction/surface normal vector component。非モーダル（未検証）"
+    },
+    "A4": {
+        "title": "Tool orientation: Surface normal vector for beginning of block",
+        "desc": "Tool orientation: Surface normal vector for beginning of block。非モーダル（未検証）"
+    },
+    "A5": {
+        "title": "Tool orientation: Surface normal vector for end of block",
+        "desc": "Tool orientation: Surface normal vector for end of block。非モーダル（未検証）"
+    },
+    "AC": {
+        "title": "Absolute dimensions of coordinates/ positions",
+        "desc": "Absolute dimensions of coordinates/ positions。非モーダル（未検証）"
+    },
+    "ACC": {
+        "title": "Effect of current axial acceleration",
+        "desc": "Effect of current axial acceleration。モーダル（未検証）"
+    },
+    "ACCLIMA": {
+        "title": "Effect of current maximum axial acceleration",
+        "desc": "Effect of current maximum axial acceleration。モーダル（未検証）"
+    },
+    "ACN": {
+        "title": "Absolute dimensions for rotary axes, approach position in negative direction",
+        "desc": "Absolute dimensions for rotary axes, approach position in negative direction。非モーダル（未検証）"
+    },
+    "ACP": {
+        "title": "Absolute dimensions for rotary axes, approach position in positive direction",
+        "desc": "Absolute dimensions for rotary axes, approach position in positive direction。非モーダル（未検証）"
+    },
+    "ACTBLOCNO": {
+        "title": "Output of current block number of an alarm block, even if \"current block display suppressed\" (DISPLOF) is active",
+        "desc": "Output of current block number of an alarm block, even if \"current block display suppressed\" (DISPLOF) is active（未検証）"
+    },
+    "ADDFRAME": {
+        "title": "Inclusion and possible activation of a measured frame",
+        "desc": "Inclusion and possible activation of a measured frame（未検証）"
+    },
+    "ADIS": {
+        "title": "Rounding clearance for path functions G1, G2, G3, ",
+        "desc": "Rounding clearance for path functions G1, G2, G3, 。モーダル（未検証）"
+    },
+    "ADISPOS": {
+        "title": "Rounding clearance for rapid traverse G0",
+        "desc": "Rounding clearance for rapid traverse G0。モーダル（未検証）"
+    },
+    "ADISPOSA": {
+        "title": "Size of the tolerance window for IPOBRKA",
+        "desc": "Size of the tolerance window for IPOBRKA。モーダル（未検証）"
+    },
+    "ALF": {
+        "title": "LIFTFAST angle",
+        "desc": "LIFTFAST angle。モーダル（未検証）"
+    },
+    "AMIRROR": {
+        "title": "Programmable frame: additive mirroring",
+        "desc": "Programmable frame: additive mirroring。Gグループ3（Programmable frame）（未検証）"
+    },
+    "ANG": {
+        "title": "Contour angle",
+        "desc": "Contour angle。非モーダル（未検証）"
+    },
+    "AP": {
+        "title": "Polar angle",
+        "desc": "Polar angle。モーダル/非モーダル（未検証）"
+    },
+    "APR": {
+        "title": "Read/show access protection",
+        "desc": "Read/show access protection（未検証）"
+    },
+    "APRB": {
+        "title": "Read access right, OPI",
+        "desc": "Read access right, OPI（未検証）"
+    },
+    "APRP": {
+        "title": "Read access right, part program",
+        "desc": "Read access right, part program（未検証）"
+    },
+    "APW": {
+        "title": "Write access protection",
+        "desc": "Write access protection（未検証）"
+    },
+    "APWB": {
+        "title": "Write access right, OPI",
+        "desc": "Write access right, OPI（未検証）"
+    },
+    "APWP": {
+        "title": "Write access right, part program",
+        "desc": "Write access right, part program（未検証）"
+    },
+    "APX": {
+        "title": "Definition of the access right for executing the specified language element",
+        "desc": "Definition of the access right for executing the specified language element（未検証）"
+    },
+    "AR": {
+        "title": "Opening angle",
+        "desc": "Opening angle。モーダル/非モーダル（未検証）"
+    },
+    "AROT": {
+        "title": "Programmable frame: additive rotation",
+        "desc": "Programmable frame: additive rotation。Gグループ3（Programmable frame）（未検証）"
+    },
+    "AROTS": {
+        "title": "Programmable frame rotations with solid angles",
+        "desc": "Programmable frame rotations with solid angles。非モーダル（未検証）"
+    },
+    "ASCALE": {
+        "title": "Programmable frame: additive scaling",
+        "desc": "Programmable frame: additive scaling。Gグループ3（Programmable frame）（未検証）"
+    },
+    "ASPLINE": {
+        "title": "Akima spline",
+        "desc": "Akima spline。モーダル（未検証）"
+    },
+    "ATOL": {
+        "title": "Axis-specific tolerance for compressor functions, orientation smoothing and smoothing types",
+        "desc": "Axis-specific tolerance for compressor functions, orientation smoothing and smoothing types（未検証）"
+    },
+    "ATRANS": {
+        "title": "Programmable frame: additive translation (zero offset)",
+        "desc": "Programmable frame: additive translation (zero offset)。Gグループ3（Programmable frame）（未検証）"
+    },
+    "AX": {
+        "title": "Variable axis identifier",
+        "desc": "Variable axis identifier。モーダル/非モーダル（未検証）"
+    },
+    "AXCTSWE": {
+        "title": "Rotate axis container",
+        "desc": "Rotate axis container（未検証）"
+    },
+    "AXCTSWEC": {
+        "title": "Canceling enable for axis container rotation",
+        "desc": "Canceling enable for axis container rotation（未検証）"
+    },
+    "AXCTSWED": {
+        "title": "Rotating axis container (command variant for commissioning!)",
+        "desc": "Rotating axis container (command variant for commissioning!)（未検証）"
+    },
+    "AXIS": {
+        "title": "Axis identifier, axis address",
+        "desc": "Axis identifier, axis address（未検証）"
+    },
+    "AXTOCHAN": {
+        "title": "Request axis for a specific channel. Possible from NC program and synchronized action",
+        "desc": "Request axis for a specific channel. Possible from NC program and synchronized action（未検証）"
+    },
+    "B2": {
+        "title": "Tool orientation: RPY or Euler angle",
+        "desc": "Tool orientation: RPY or Euler angle。非モーダル（未検証）"
+    },
+    "B3": {
+        "title": "Tool orientation: Direction/surface normal vector component",
+        "desc": "Tool orientation: Direction/surface normal vector component。非モーダル（未検証）"
+    },
+    "B4": {
+        "title": "Tool orientation: Surface normal vector for beginning of block",
+        "desc": "Tool orientation: Surface normal vector for beginning of block。非モーダル（未検証）"
+    },
+    "B5": {
+        "title": "Tool orientation: Surface normal vector for end of block",
+        "desc": "Tool orientation: Surface normal vector for end of block。非モーダル（未検証）"
+    },
+    "BAUTO": {
+        "title": "Definition of the first spline section by means of the next 3 points",
+        "desc": "Definition of the first spline section by means of the next 3 points。モーダル（未検証）"
+    },
+    "BLOCK": {
+        "title": "Together with the keyword TO defines the program part to be processed in an indirect subprogram call",
+        "desc": "Together with the keyword TO defines the program part to be processed in an indirect subprogram call（未検証）"
+    },
+    "BLSYNC": {
+        "title": "Processing of interrupt routine is only to start with the next block change",
+        "desc": "Processing of interrupt routine is only to start with the next block change（未検証）"
+    },
+    "BNAT": {
+        "title": "Natural transition to first spline block",
+        "desc": "Natural transition to first spline block。モーダル（未検証）"
+    },
+    "BOOL": {
+        "title": "Data type: Boolean value TRUE/FALSE or 1/0",
+        "desc": "Data type: Boolean value TRUE/FALSE or 1/0（未検証）"
+    },
+    "BRISK": {
+        "title": "Fast non-smoothed path acceleration",
+        "desc": "Fast non-smoothed path acceleration。モーダル（未検証）"
+    },
+    "BRISKA": {
+        "title": "Switch on brisk path acceleration for the programmed axes",
+        "desc": "Switch on brisk path acceleration for the programmed axes（未検証）"
+    },
+    "BSPLINE": {
+        "title": "B-spline",
+        "desc": "B-spline。モーダル（未検証）"
+    },
+    "BTAN": {
+        "title": "Tangential transition to first spline block",
+        "desc": "Tangential transition to first spline block。モーダル（未検証）"
+    },
+    "C2": {
+        "title": "Tool orientation: RPY or Euler angle",
+        "desc": "Tool orientation: RPY or Euler angle。非モーダル（未検証）"
+    },
+    "C3": {
+        "title": "Tool orientation: Direction/surface normal vector component",
+        "desc": "Tool orientation: Direction/surface normal vector component。非モーダル（未検証）"
+    },
+    "C4": {
+        "title": "Tool orientation: Surface normal vector for beginning of block",
+        "desc": "Tool orientation: Surface normal vector for beginning of block。非モーダル（未検証）"
+    },
+    "C5": {
+        "title": "Tool orientation: Surface normal vector for end of block",
+        "desc": "Tool orientation: Surface normal vector for end of block。非モーダル（未検証）"
+    },
+    "CAC": {
+        "title": "Absolute position approach",
+        "desc": "Absolute position approach（未検証）"
+    },
+    "CACN": {
+        "title": "Absolute approach of the value listed in the table in negative direction",
+        "desc": "Absolute approach of the value listed in the table in negative direction（未検証）"
+    },
+    "CACP": {
+        "title": "Absolute approach of the value listed in the table in positive direction",
+        "desc": "Absolute approach of the value listed in the table in positive direction（未検証）"
+    },
+    "CALCDAT": {
+        "title": "Calculates radius and center point of circle from 3 or 4 points",
+        "desc": "Calculates radius and center point of circle from 3 or 4 points（未検証）"
+    },
+    "CALCPOSI": {
+        "title": "Checking for protection zone violation, working area limitation and software limits",
+        "desc": "Checking for protection zone violation, working area limitation and software limits（未検証）"
+    },
+    "CALL": {
+        "title": "Indirect subroutine call",
+        "desc": "Indirect subroutine call（未検証）"
+    },
+    "CALLPATH": {
+        "title": "Programmable search path for subroutine calls",
+        "desc": "Programmable search path for subroutine calls（未検証）"
+    },
+    "CANCEL": {
+        "title": "Cancel modal synchronized action",
+        "desc": "Cancel modal synchronized action（未検証）"
+    },
+    "CASE": {
+        "title": "Conditional program branch",
+        "desc": "Conditional program branch（未検証）"
+    },
+    "CDC": {
+        "title": "Direct approach of a position",
+        "desc": "Direct approach of a position（未検証）"
+    },
+    "CDOF": {
+        "title": "Collision detection OFF",
+        "desc": "Collision detection OFF。モーダル（未検証）"
+    },
+    "CDOF2": {
+        "title": "Collision detection OFF, for 3D circumferential milling",
+        "desc": "Collision detection OFF, for 3D circumferential milling。モーダル（未検証）"
+    },
+    "CDON": {
+        "title": "Collision detection ON",
+        "desc": "Collision detection ON。モーダル（未検証）"
+    },
+    "CFC": {
+        "title": "Constant feedrate on contour",
+        "desc": "Constant feedrate on contour。モーダル（未検証）"
+    },
+    "CFIN": {
+        "title": "Constant feedrate for internal radius only, not for external radius",
+        "desc": "Constant feedrate for internal radius only, not for external radius。モーダル（未検証）"
+    },
+    "CFINE": {
+        "title": "Assignment of fine offset to a FRAME variable",
+        "desc": "Assignment of fine offset to a FRAME variable（未検証）"
+    },
+    "CFTCP": {
+        "title": "Constant feedrate in tool center point (center point path)",
+        "desc": "Constant feedrate in tool center point (center point path)。モーダル（未検証）"
+    },
+    "CHAN": {
+        "title": "Specify validity range for data",
+        "desc": "Specify validity range for data（未検証）"
+    },
+    "CHANDATA": {
+        "title": "Set channel number for channel data access",
+        "desc": "Set channel number for channel data access（未検証）"
+    },
+    "CHAR": {
+        "title": "Data type: ASCII character",
+        "desc": "Data type: ASCII character（未検証）"
+    },
+    "CHECKSUM": {
+        "title": "Forms the checksum over an array as a fixed-length STRING",
+        "desc": "Forms the checksum over an array as a fixed-length STRING（未検証）"
+    },
+    "CHF": {
+        "title": "Chamfer; value = length of chamfer",
+        "desc": "Chamfer; value = length of chamfer。非モーダル（未検証）"
+    },
+    "CHKDM": {
+        "title": "Uniqueness check within a magazine",
+        "desc": "Uniqueness check within a magazine（未検証）"
+    },
+    "CHKDNO": {
+        "title": "Check for unique D numbers",
+        "desc": "Check for unique D numbers（未検証）"
+    },
+    "CHR": {
+        "title": "Chamfer; value = length of chamfer in direction of movement",
+        "desc": "Chamfer; value = length of chamfer in direction of movement（未検証）"
+    },
+    "CIC": {
+        "title": "Approach position by increments",
+        "desc": "Approach position by increments（未検証）"
+    },
+    "CIP": {
+        "title": "Circular interpolation through intermediate point",
+        "desc": "Circular interpolation through intermediate point。モーダル（未検証）"
+    },
+    "CLEARM": {
+        "title": "Reset one/several markers for channel coordination",
+        "desc": "Reset one/several markers for channel coordination（未検証）"
+    },
+    "CLRINT": {
+        "title": "Deselect interrupt:",
+        "desc": "Deselect interrupt:（未検証）"
+    },
+    "COARSEA": {
+        "title": "Motion end when \"Exact stop coarse\" reached",
+        "desc": "Motion end when \"Exact stop coarse\" reached。モーダル（未検証）"
+    },
+    "COMPCAD": {
+        "title": "Compressor ON: Optimum surface quality for CAD programs",
+        "desc": "Compressor ON: Optimum surface quality for CAD programs。モーダル（未検証）"
+    },
+    "COMPCURV": {
+        "title": "Compressor ON: Polynomials with constant curvature",
+        "desc": "Compressor ON: Polynomials with constant curvature。モーダル（未検証）"
+    },
+    "COMPLETE": {
+        "title": "Control instruction for reading and writing data",
+        "desc": "Control instruction for reading and writing data（未検証）"
+    },
+    "COMPOF": {
+        "title": "Compressor OFF",
+        "desc": "Compressor OFF。モーダル（未検証）"
+    },
+    "COMPON": {
+        "title": "Compressor ON",
+        "desc": "Compressor ON（未検証）"
+    },
+    "CONTDCON": {
+        "title": "Tabular contour decoding ON",
+        "desc": "Tabular contour decoding ON（未検証）"
+    },
+    "CONTPRON": {
+        "title": "Activate reference preprocessing",
+        "desc": "Activate reference preprocessing（未検証）"
+    },
+    "CORROF": {
+        "title": "All active overlaid movements are deselected",
+        "desc": "All active overlaid movements are deselected（未検証）"
+    },
+    "COUPDEF": {
+        "title": "Definition ELG group/synchronous spindle group",
+        "desc": "Definition ELG group/synchronous spindle group（未検証）"
+    },
+    "COUPDEL": {
+        "title": "Delete ELG group",
+        "desc": "Delete ELG group（未検証）"
+    },
+    "COUPOF": {
+        "title": "ELG group/synchronous spindle pair ON",
+        "desc": "ELG group/synchronous spindle pair ON（未検証）"
+    },
+    "COUPOFS": {
+        "title": "Deactivate ELG group/synchronous spindle pair with stop of following spindle",
+        "desc": "Deactivate ELG group/synchronous spindle pair with stop of following spindle（未検証）"
+    },
+    "COUPON": {
+        "title": "ELG group/synchronous spindle pair ON",
+        "desc": "ELG group/synchronous spindle pair ON（未検証）"
+    },
+    "COUPONC": {
+        "title": "Transfer activation of ELG group/ synchronous spindle pair with previous programming",
+        "desc": "Transfer activation of ELG group/ synchronous spindle pair with previous programming（未検証）"
+    },
+    "COUPRES": {
+        "title": "Reset ELG group",
+        "desc": "Reset ELG group（未検証）"
+    },
+    "CP": {
+        "title": "Path motion",
+        "desc": "Path motion。モーダル（未検証）"
+    },
+    "CPRECOF": {
+        "title": "Programmable contour accuracy OFF",
+        "desc": "Programmable contour accuracy OFF。モーダル（未検証）"
+    },
+    "CPRECON": {
+        "title": "Programmable contour accuracy ON",
+        "desc": "Programmable contour accuracy ON。モーダル（未検証）"
+    },
+    "CPROT": {
+        "title": "Channel-specific protection zone ON/ OFF",
+        "desc": "Channel-specific protection zone ON/ OFF（未検証）"
+    },
+    "CPROTDEF": {
+        "title": "Definition of a channel-specific protection zone",
+        "desc": "Definition of a channel-specific protection zone（未検証）"
+    },
+    "CR": {
+        "title": "Circle radius",
+        "desc": "Circle radius。非モーダル（未検証）"
+    },
+    "CROTS": {
+        "title": "Programmable frame rotations with solid angles (rotation in the specified axes)",
+        "desc": "Programmable frame rotations with solid angles (rotation in the specified axes)。非モーダル（未検証）"
+    },
+    "CRPL": {
+        "title": "Frame rotation in any plane",
+        "desc": "Frame rotation in any plane（未検証）"
+    },
+    "CSPLINE": {
+        "title": "Cubic spline",
+        "desc": "Cubic spline。モーダル（未検証）"
+    },
+    "CT": {
+        "title": "Circle with tangential transition",
+        "desc": "Circle with tangential transition。モーダル（未検証）"
+    },
+    "CTAB": {
+        "title": "Define following axis position according to leading axis position from curve table",
+        "desc": "Define following axis position according to leading axis position from curve table（未検証）"
+    },
+    "CTABDEF": {
+        "title": "Table definition ON",
+        "desc": "Table definition ON（未検証）"
+    },
+    "CTABDEL": {
+        "title": "Clear curve table",
+        "desc": "Clear curve table（未検証）"
+    },
+    "CTABEND": {
+        "title": "Table definition OFF",
+        "desc": "Table definition OFF（未検証）"
+    },
+    "CTABEXISTS": {
+        "title": "Checks the curve table with number n",
+        "desc": "Checks the curve table with number n（未検証）"
+    },
+    "CTABFNO": {
+        "title": "Number of curve tables still possible in the memory",
+        "desc": "Number of curve tables still possible in the memory（未検証）"
+    },
+    "CTABFPOL": {
+        "title": "Number of polynomials still possible in the memory",
+        "desc": "Number of polynomials still possible in the memory（未検証）"
+    },
+    "CTABFSEG": {
+        "title": "Number of curve segments still possible in the memory",
+        "desc": "Number of curve segments still possible in the memory（未検証）"
+    },
+    "CTABID": {
+        "title": "Returns table number of the nth curve table",
+        "desc": "Returns table number of the nth curve table（未検証）"
+    },
+    "CTABINV": {
+        "title": "Define leading axis position according to following axis position from curve table",
+        "desc": "Define leading axis position according to following axis position from curve table（未検証）"
+    },
+    "CTABISLOCK": {
+        "title": "Returns the lock state of the curve table with number n",
+        "desc": "Returns the lock state of the curve table with number n（未検証）"
+    },
+    "CTABLOCK": {
+        "title": "Delete and overwrite, lock",
+        "desc": "Delete and overwrite, lock（未検証）"
+    },
+    "CTABMEMTYP": {
+        "title": "Returns the memory in which curve table number n is created",
+        "desc": "Returns the memory in which curve table number n is created（未検証）"
+    },
+    "CTABMPOL": {
+        "title": "Max. number of polynomials still possible in the memory",
+        "desc": "Max. number of polynomials still possible in the memory（未検証）"
+    },
+    "CTABMSEG": {
+        "title": "Max. number of curve segments still possible in the memory",
+        "desc": "Max. number of curve segments still possible in the memory（未検証）"
+    },
+    "CTABNO": {
+        "title": "Number of defined curve tables in SRAM or DRAM",
+        "desc": "Number of defined curve tables in SRAM or DRAM（未検証）"
+    },
+    "CTABNOMEM": {
+        "title": "Number of defined curve tables in SRAM or DRAM",
+        "desc": "Number of defined curve tables in SRAM or DRAM（未検証）"
+    },
+    "CTABPERIOD": {
+        "title": "Returns the table periodicity of curve table number n",
+        "desc": "Returns the table periodicity of curve table number n（未検証）"
+    },
+    "CTABPOL": {
+        "title": "Number of polynomials already used in the memory",
+        "desc": "Number of polynomials already used in the memory（未検証）"
+    },
+    "CTABPOLID": {
+        "title": "Number of the curve polynomials used by the curve table with number n",
+        "desc": "Number of the curve polynomials used by the curve table with number n（未検証）"
+    },
+    "CTABSEG": {
+        "title": "Number of curve segments already used in the memory",
+        "desc": "Number of curve segments already used in the memory（未検証）"
+    },
+    "CTABSEGID": {
+        "title": "Number of the curve segments used by the curve table with number n",
+        "desc": "Number of the curve segments used by the curve table with number n（未検証）"
+    },
+    "CTABSEV": {
+        "title": "Returns the final value of the following axis of a segment of the curve table",
+        "desc": "Returns the final value of the following axis of a segment of the curve table（未検証）"
+    },
+    "CTABSSV": {
+        "title": "Returns the initial value of the following axis of a segment of the curve table",
+        "desc": "Returns the initial value of the following axis of a segment of the curve table（未検証）"
+    },
+    "CTABTEP": {
+        "title": "Returns the value of the leading axis at curve table end",
+        "desc": "Returns the value of the leading axis at curve table end（未検証）"
+    },
+    "CTABTEV": {
+        "title": "Returns the value of the the following axis at curve table end",
+        "desc": "Returns the value of the the following axis at curve table end（未検証）"
+    },
+    "CTABTMAX": {
+        "title": "Returns the maximum value of the following axis of the curve table",
+        "desc": "Returns the maximum value of the following axis of the curve table（未検証）"
+    },
+    "CTABTMIN": {
+        "title": "Returns the minimum value of the following axis of the curve table",
+        "desc": "Returns the minimum value of the following axis of the curve table（未検証）"
+    },
+    "CTABTSP": {
+        "title": "Returns the value of the leading axis at curve table start",
+        "desc": "Returns the value of the leading axis at curve table start（未検証）"
+    },
+    "CTABTSV": {
+        "title": "Returns the value of the following axis at curve table start",
+        "desc": "Returns the value of the following axis at curve table start（未検証）"
+    },
+    "CTABUNLOCK": {
+        "title": "Revoke delete and overwrite lock",
+        "desc": "Revoke delete and overwrite lock（未検証）"
+    },
+    "CTOL": {
+        "title": "Contour tolerance for compressor functions, orientation smoothing and smoothing types",
+        "desc": "Contour tolerance for compressor functions, orientation smoothing and smoothing types（未検証）"
+    },
+    "CTRANS": {
+        "title": "Zero offset for multiple axes",
+        "desc": "Zero offset for multiple axes（未検証）"
+    },
+    "CUT2D": {
+        "title": "2D tool offset",
+        "desc": "2D tool offset。モーダル（未検証）"
+    },
+    "CUT2DF": {
+        "title": "2D tool offset The tool offset is applied relative to the current frame (inclined plane)",
+        "desc": "2D tool offset The tool offset is applied relative to the current frame (inclined plane)。モーダル（未検証）"
+    },
+    "CUT3DC": {
+        "title": "3D tool offset circumferential milling",
+        "desc": "3D tool offset circumferential milling。モーダル（未検証）"
+    },
+    "CUT3DCC": {
+        "title": "3D tool offset circumferential milling with limitation surfaces",
+        "desc": "3D tool offset circumferential milling with limitation surfaces。モーダル（未検証）"
+    },
+    "CUT3DCCD": {
+        "title": "3D tool offset circumferential milling with limitation surfaces with differential tool",
+        "desc": "3D tool offset circumferential milling with limitation surfaces with differential tool。モーダル（未検証）"
+    },
+    "CUT3DF": {
+        "title": "3D tool offset face milling",
+        "desc": "3D tool offset face milling。モーダル（未検証）"
+    },
+    "CUT3DFF": {
+        "title": "3D tool offset face milling with constant tool orientation dependent on active frame",
+        "desc": "3D tool offset face milling with constant tool orientation dependent on active frame。モーダル（未検証）"
+    },
+    "CUT3DFS": {
+        "title": "3D tool offset face milling with constant tool orientation independent of active frame",
+        "desc": "3D tool offset face milling with constant tool orientation independent of active frame。モーダル（未検証）"
+    },
+    "CUTCONOF": {
+        "title": "Constant radius compensation OFF",
+        "desc": "Constant radius compensation OFF。モーダル（未検証）"
+    },
+    "CUTCONON": {
+        "title": "Constant radius compensation ON",
+        "desc": "Constant radius compensation ON。モーダル（未検証）"
+    },
+    "CUTMOD": {
+        "title": "Activate \"Modification of the offset data for rotatable tools\"",
+        "desc": "Activate \"Modification of the offset data for rotatable tools\"（未検証）"
+    },
+    "CYCLE4071": {
+        "title": "CYCLE4071",
+        "desc": "サイクル。引数（呼出し順）: S_A, S_B, S_W, S_U, S_I, S_K, S_H, S_A1, S_A2（未検証）"
+    },
+    "CYCLE4072": {
+        "title": "CYCLE4072",
+        "desc": "サイクル。引数（呼出し順）: S_GAUGE, S_A, S_B, S_W, S_U, S_I, S_K, S_H, S_A1, S_A2（未検証）"
+    },
+    "CYCLE4073": {
+        "title": "CYCLE4073",
+        "desc": "サイクル。引数（呼出し順）: S_A, S_B, S_W, S_U, S_K, S_H, S_A1, S_A2（未検証）"
+    },
+    "CYCLE4074": {
+        "title": "CYCLE4074",
+        "desc": "サイクル。引数（呼出し順）: S_GAUGE, S_A, S_B, S_W, S_U, S_K, S_H, S_A1, S_A2（未検証）"
+    },
+    "CYCLE4075": {
+        "title": "CYCLE4075",
+        "desc": "サイクル。引数（呼出し順）: S_I, S_J, S_K, S_A, S_R, S_F, S_P, S_A1, S_A2（未検証）"
+    },
+    "CYCLE4077": {
+        "title": "CYCLE4077",
+        "desc": "サイクル。引数（呼出し順）: S_GAUGE, S_I, S_J, S_K, S_A, S_R, S_F, S_P, S_A1, S_A2（未検証）"
+    },
+    "CYCLE4078": {
+        "title": "CYCLE4078",
+        "desc": "サイクル。引数（呼出し順）: S_I, S_J, S_K, S_A, S_F, S_P, S_A1, S_A2（未検証）"
+    },
+    "CYCLE4079": {
+        "title": "CYCLE4079",
+        "desc": "サイクル。引数（呼出し順）: S_I, S_J, S_K, S_A, S_R, S_F, S_P, S_A1, S_A2（未検証）"
+    },
+    "CYCLE435": {
+        "title": "CYCLE435",
+        "desc": "サイクル。引数（呼出し順）: _T, _DD, S_TA, S_DA, S_AD, S_AL, S_PVD, S_PVL, S_PD, S_PL, _AMODE（未検証）"
+    },
+    "CYCLE495": {
+        "title": "CYCLE495",
+        "desc": "サイクル。引数（呼出し順）: _T, _DD, _SC, _F, _VARI, _D, _DX, _DZ, S_PA, S_N, _DMODE, _AMODE, S_FW, S_HW（未検証）"
+    },
+    "CYCLE60": {
+        "title": "Technological cycle: engraving cycle",
+        "desc": "Technological cycle: engraving cycle。引数（呼出し順）: _TEXT, _RTP, _RFP, _SDIS, _DP, _DPR, _PA, _PO, _STA, _CP1, _CP2, _WID, _DF, _FFD, _FFP1, _VARI, _CODEP, _UMODE, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE61": {
+        "title": "Technological cycle: face milling",
+        "desc": "Technological cycle: face milling。引数（呼出し順）: _RTP, _RFP, _SDIS, _DP, _PA, _PO, _LENG, _WID, _MID, _MIDA, _FALD, _FFP1, _VARI, _LIM, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE62": {
+        "title": "Technological cycle: contour call",
+        "desc": "Technological cycle: contour call。引数（呼出し順）: _KNAME, _TYPE, _LAB1, _LAB2（未検証）"
+    },
+    "CYCLE63": {
+        "title": "Technological cycle: milling contour pocket",
+        "desc": "Technological cycle: milling contour pocket。引数（呼出し順）: _PRG, _VARI, _RP, _Z0, _SC, _Z1, _F, _FZ, _DXY, _DZ, _UXY, _UZ, _CDIR, _XS, _YS, _ER, _EP, _EW, _FS, _ZFS, _TR, _DR, _UMODE, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE64": {
+        "title": "Technological cycle: rough-drilling of contour pocket",
+        "desc": "Technological cycle: rough-drilling of contour pocket。引数（呼出し順）: _PRG, _VARI, _RP, _Z0, _SC, _Z1, _F, _DXY, _UXY, _UZ, _CDIR, _TR, _DR, _UMODE, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE70": {
+        "title": "Technological cycle: thread milling",
+        "desc": "Technological cycle: thread milling。引数（呼出し順）: _RTP, _RFP, _SDIS, _DP, _DIATH, _H1, _FAL, _PIT, _NT, _MID, _FFR, _TYPTH, _PA, _PO, _NSP, _VARI, _PITA, _PITM, _PTAB, _PTABA, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE72": {
+        "title": "Technological cycle: path milling",
+        "desc": "Technological cycle: path milling。引数（呼出し順）: _KNAME, _RTP, _RFP, _SDIS, _DP, _MID, _FAL, _FALD, _FFP1, _FFD, _VARI, _RL, _AS1, _LP1, _FF3, _AS2, _LP2, _UMODE, _FS, _ZFS, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE76": {
+        "title": "Technological cycle: milling rectangular spigot",
+        "desc": "Technological cycle: milling rectangular spigot。引数（呼出し順）: _RTP, _RFP, _SDIS, _DP, _DPR, _LENG, _WID, _CRAD, _PA, _PO, _STA, _MID, _FAL, _FALD, _FFP1, _FFD, _CDIR, _VARI, _AP1, _AP2, _FS, _ZFS, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE77": {
+        "title": "Technological cycle: milling circular spigot",
+        "desc": "Technological cycle: milling circular spigot。引数（呼出し順）: _RTP, _RFP, _SDIS, _DP, _DPR, _CDIAM, _PA, _PO, _MID, _FAL, _FALD, _FFP1, _FFD, _CDIR, _VARI, _AP1, _FS, _ZFS, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE78": {
+        "title": "Technological cycle: drill thread milling",
+        "desc": "Technological cycle: drill thread milling。引数（呼出し順）: _RTP, _RFP, _SDIS, _DP, _ADPR, _FDPR, _LDPR, _DIAM, _PIT, _PITA, _DAM, _MDEP, _VARI, _CDIR, _GE, _FFD, _FRDP, _FFR, _FFP2, _FFA, _PITM, _PTAB, _PTABA, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE79": {
+        "title": "Technological cycle: multi-edge milling",
+        "desc": "Technological cycle: multi-edge milling。引数（呼出し順）: _RTP, _RFP, _SDIS, _DP, _NUM, _SWL, _PA, _PO, _STA, _RC, _AP1, _MIDA, _MID, _FAL, _FALD, _FFP1, _CDIR, _VARI, _FS, _ZFS, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE800": {
+        "title": "Technological cycle: swiveling",
+        "desc": "Technological cycle: swiveling。引数（呼出し順）: _FR, _TC, _ST, _MODE, _X0, _Y0, _Z0, _A, _B, _C, _X1, _Y1, _Z1, _DIR, _FR_I, _DMODE（未検証）"
+    },
+    "CYCLE801": {
+        "title": "Technological cycle: grid or frame",
+        "desc": "Technological cycle: grid or frame。引数（呼出し順）: _SPCA, _SPCO, _STA, _DIS1, _DIS2, _NUM1, _NUM2, _VARI, _UMODE, _ANG1, _ANG2, _HIDE, _NSP, _DMODE（未検証）"
+    },
+    "CYCLE802": {
+        "title": "Technological cycle: any positions",
+        "desc": "Technological cycle: any positions。引数（呼出し順）: _XA, _YA, _X0, _Y0, _X1, _Y1, _X2, _Y2, _X3, _Y3, _X4, _Y4, _X5, _Y5, _X6, _Y6, _X7, _Y7, _X8, _Y8, _VARI, _UMODE, _DMODE, S_ABA, S_AB0, S_AB1, S_AB2, S_AB3, S_AB4, S_AB5, S_AB6, S_AB7, S_AB8（未検証）"
+    },
+    "CYCLE81": {
+        "title": "Technological cycle: drilling, centering",
+        "desc": "Technological cycle: drilling, centering。引数（呼出し順）: RTP, RFP, SDIS, DP, DPR, DTB, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE82": {
+        "title": "Technological cycle: drilling, counterboring",
+        "desc": "Technological cycle: drilling, counterboring。引数（呼出し順）: RTP, RFP, SDIS, DP, DPR, DTB, _GMODE, _DMODE, _AMODE, _VARI, S_ZA, S_FA, S_ZD, S_FD（未検証）"
+    },
+    "CYCLE83": {
+        "title": "Technological cycle: deep-hole drilling",
+        "desc": "Technological cycle: deep-hole drilling。引数（呼出し順）: RTP, RFP, SDIS, DP, DPR, FDEP, FDPR, _DAM, DTB, DTS, FRF, VARI, _AXN, _MDEP, _VRT, _DTD, _DIS1, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE830": {
+        "title": "CYCLE830",
+        "desc": "サイクル。引数（呼出し順）: RTP, RFP, SDIS, _DP, FDEP, _DAM, DTB, DTS, FRF, VARI, _MDEP, _VRT, _DTD, _DIS1, S_FP, S_SDAC2, S_SV2, S_FB, _SDAC, _SV1, S_SPOS, S_ZA, S_FA, S_ZP, S_FS, S_ZS1, S_ZS2, S_N, S_ZD, S_FD, S_FR, S_SDAC3, S_SV3, S_CON, S_COFF, _GMODE, _DMODE, _AMODE, S_AMODE2, S_AMODE3, S_ZPV（未検証）"
+    },
+    "CYCLE832": {
+        "title": "Technological cycle: high-speed settings",
+        "desc": "Technological cycle: high-speed settings。引数（呼出し順）: S_TOL, S_TOLM, S_OTOL（未検証）"
+    },
+    "CYCLE84": {
+        "title": "Technological cycle: rigid tapping",
+        "desc": "Technological cycle: rigid tapping。引数（呼出し順）: RTP, RFP, SDIS, DP, DPR, DTB, SDAC, MPIT, PIT, POSS, SST, SST1, _AXN, _PITA, _TECHNO, _VARI, _DAM, _VRT, _PITM, _PTAB, _PTABA, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE840": {
+        "title": "Technological cycle: tapping with compensating chuck",
+        "desc": "Technological cycle: tapping with compensating chuck。引数（呼出し順）: RTP, RFP, SDIS, DP, DPR, DTB, SDR, SDAC, ENC, MPIT, PIT, _AXN, _PITA, _TECHNO, _PITM, _PTAB, _PTABA, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE85": {
+        "title": "Technological cycle: reaming",
+        "desc": "Technological cycle: reaming。引数（呼出し順）: RTP, RFP, SDIS, DP, DPR, DTB, FFR, RFF, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE86": {
+        "title": "Technological cycle: boring",
+        "desc": "Technological cycle: boring。引数（呼出し順）: RTP, RFP, SDIS, DP, DPR, DTB, SDIR, RPA, RPO, RPAP, POSS, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE899": {
+        "title": "Technological cycle: milling open groove",
+        "desc": "Technological cycle: milling open groove。引数（呼出し順）: _RTP, _RFP, _SDIS, _DP, _LENG, _WID, _PA, _PO, _STA, _MID, _MIDA, _FAL, _FALD, _FFP1, _CDIR, _VARI, _GMODE, _DMODE, _AMODE, _UMODE, _FS, _ZFS（未検証）"
+    },
+    "CYCLE92": {
+        "title": "Technological cycle: tapping",
+        "desc": "Technological cycle: tapping。引数（呼出し順）: _SPD, _SPL, _DIAG1, _DIAG2, _RC, _SDIS, _SV1, _SV2, _SDAC, _FF1, _FF2, _SS2, _DIAGM, _VARI, _DN, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE930": {
+        "title": "Technological cycle: groove",
+        "desc": "Technological cycle: groove。引数（呼出し順）: _SPD, _SPL, _WIDG, _WIDG2, _DIAG, _DIAG2, _STA, _ANG1, _ANG2, _RCO1, _RCI1, _RCI2, _RCO2, _FAL, _IDEP1, _SDIS, _VARI, _DN, _NUM, _DBH, _FF1, _NR, _FALX, _FALZ, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE940": {
+        "title": "Technological cycle: undercut forming",
+        "desc": "Technological cycle: undercut forming。引数（呼出し順）: _SPD, _SPL, _FORM, _LAGE, _SDIS, _FFP, _VARI, _EPD, _EPL, _R1, _R2, _STA, _VRT, _MID, _FAL, _FALX, _FALZ, _PITI, _PTAB, _PTABA, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE95": {
+        "title": "CYCLE95",
+        "desc": "サイクル。引数（呼出し順）: NPP, MID, FALZ, FALX, FAL, FF1, FF2, FF3, _VARI, DT, DAM, _VRT, _GMODE, _DMODE（未検証）"
+    },
+    "CYCLE951": {
+        "title": "Technological cycle: stock removal",
+        "desc": "Technological cycle: stock removal。引数（呼出し順）: _SPD, _SPL, _EPD, _EPL, _ZPD, _ZPL, _LAGE, _MID, _FALX, _FALZ, _VARI, _RF1, _RF2, _RF3, _SDIS, _FF1, _NR, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE952": {
+        "title": "Technological cycle: contour-grooving",
+        "desc": "Technological cycle: contour-grooving。引数（呼出し順）: _PRG, _CON, _CONR, _VARI, _F, _FR, _RP, _D, _DX, _DZ, _UX, _UZ, _U, _U1, _BL, _XD, _ZD, _XA, _ZA, _XB, _ZB, _XDA, _XDB, _N, _DP, _DI, _SC, _DN, _GMODE, _DMODE, _AMODE, _PK, _DCH, _FS（未検証）"
+    },
+    "CYCLE98": {
+        "title": "Technological cycle: thread chain",
+        "desc": "Technological cycle: thread chain。引数（呼出し順）: _PO1, _DM1, _PO2, _DM2, _PO3, _DM3, _PO4, _DM4, APP, ROP, TDEP, FAL, _IANG, NSP, NRC, NID, _PP1, _PP2, _PP3, _VARI, _NUMTH, _VRT, _MID, _GDEP, _IFLANK, _PITA, _PITM1, _PITM2, _PITM3, _DMODE, _AMODE（未検証）"
+    },
+    "CYCLE99": {
+        "title": "Technological cycle: thread turning",
+        "desc": "Technological cycle: thread turning。引数（呼出し順）: _SPL, _SPD, _FPL, _FPD, _APP, _ROP, _TDEP, _FAL, _IANG, _NSP, _NRC, _NID, _PIT, _VARI, _NUMTH, _SDIS, _MID, _GDEP, _PIT1, _FDEP, _GST, _GUD, _IFLANK, _PITA, _PITM, _PTAB, _PTABA, _DMODE, _AMODE, _S_XRS（未検証）"
+    },
+    "CYCLE_HSC": {
+        "title": "Technological cycle: high-speed cutting",
+        "desc": "Technological cycle: high-speed cutting（未検証）"
+    },
+    "D0": {
+        "title": "With D0, offsets for the tool are ineffective",
+        "desc": "With D0, offsets for the tool are ineffective（未検証）"
+    },
+    "DAC": {
+        "title": "Absolute non-modal axis-specific diameter programming",
+        "desc": "Absolute non-modal axis-specific diameter programming。非モーダル（未検証）"
+    },
+    "DC": {
+        "title": "Absolute dimensions for rotary axes, approach position directly",
+        "desc": "Absolute dimensions for rotary axes, approach position directly。非モーダル（未検証）"
+    },
+    "DEF": {
+        "title": "Variable definition",
+        "desc": "Variable definition（未検証）"
+    },
+    "DEFAULT": {
+        "title": "Branch in CASE branch",
+        "desc": "Branch in CASE branch（未検証）"
+    },
+    "DEFINE": {
+        "title": "Keyword for macro definitions",
+        "desc": "Keyword for macro definitions（未検証）"
+    },
+    "DELAYFSTOF": {
+        "title": "Define the end of a stop delay section",
+        "desc": "Define the end of a stop delay section。モーダル（未検証）"
+    },
+    "DELAYFSTON": {
+        "title": "Define the start of a stop delay section",
+        "desc": "Define the start of a stop delay section。モーダル（未検証）"
+    },
+    "DELDL": {
+        "title": "Delete additive offsets",
+        "desc": "Delete additive offsets（未検証）"
+    },
+    "DELDTG": {
+        "title": "Deletion of distance-to-go",
+        "desc": "Deletion of distance-to-go（未検証）"
+    },
+    "DELETE": {
+        "title": "Delete the specified file. The file name can be specified with path and file identifier",
+        "desc": "Delete the specified file. The file name can be specified with path and file identifier（未検証）"
+    },
+    "DELTOOLENV": {
+        "title": "Delete data records describing tool environments",
+        "desc": "Delete data records describing tool environments（未検証）"
+    },
+    "DIACYCOFA": {
+        "title": "Axis-specific modal diameter programming: OFF in cycles",
+        "desc": "Axis-specific modal diameter programming: OFF in cycles。モーダル（未検証）"
+    },
+    "DIAM90": {
+        "title": "Diameter programming for G90, radius programming for G91",
+        "desc": "Diameter programming for G90, radius programming for G91。モーダル（未検証）"
+    },
+    "DIAM90A": {
+        "title": "Axis-specific modal diameter programming for G90 and AC, radius programming for G91 and IC",
+        "desc": "Axis-specific modal diameter programming for G90 and AC, radius programming for G91 and IC。モーダル（未検証）"
+    },
+    "DIAMCHAN": {
+        "title": "Transfer of all axes from MD axis functions to diameter programming channel status",
+        "desc": "Transfer of all axes from MD axis functions to diameter programming channel status（未検証）"
+    },
+    "DIAMCHANA": {
+        "title": "Transfer of the diameter programming channel status",
+        "desc": "Transfer of the diameter programming channel status（未検証）"
+    },
+    "DIAMCYCOF": {
+        "title": "Channel-specific diameter programming: OFF in cycles",
+        "desc": "Channel-specific diameter programming: OFF in cycles。モーダル（未検証）"
+    },
+    "DIAMOF": {
+        "title": "Diameter programming: OFF Normal position, see machine manufacturer",
+        "desc": "Diameter programming: OFF Normal position, see machine manufacturer。モーダル（未検証）"
+    },
+    "DIAMOFA": {
+        "title": "Axis-specific modal diameter programming: OFF Normal position, see machine manufacturer",
+        "desc": "Axis-specific modal diameter programming: OFF Normal position, see machine manufacturer。モーダル（未検証）"
+    },
+    "DIAMON": {
+        "title": "Diameter programming: ON",
+        "desc": "Diameter programming: ON。モーダル（未検証）"
+    },
+    "DIAMONA": {
+        "title": "Axis-specific modal diameter programming: ON Activation, see machine manufacturer",
+        "desc": "Axis-specific modal diameter programming: ON Activation, see machine manufacturer。モーダル（未検証）"
+    },
+    "DIC": {
+        "title": "Relative non-modal axis-specific diameter programming",
+        "desc": "Relative non-modal axis-specific diameter programming。非モーダル（未検証）"
+    },
+    "DILF": {
+        "title": "Retraction path (length)",
+        "desc": "Retraction path (length)。モーダル（未検証）"
+    },
+    "DISABLE": {
+        "title": "Interrupt OFF",
+        "desc": "Interrupt OFF（未検証）"
+    },
+    "DISC": {
+        "title": "Transition circle overshoot tool radius compensation",
+        "desc": "Transition circle overshoot tool radius compensation。モーダル（未検証）"
+    },
+    "DISCL": {
+        "title": "Clearance between the end point of the fast infeed motion and the machining plane",
+        "desc": "Clearance between the end point of the fast infeed motion and the machining plane（未検証）"
+    },
+    "DISPLOF": {
+        "title": "Suppress current block display",
+        "desc": "Suppress current block display（未検証）"
+    },
+    "DISPLON": {
+        "title": "Revoke suppression of the current block display",
+        "desc": "Revoke suppression of the current block display（未検証）"
+    },
+    "DISPR": {
+        "title": "Path differential for repositioning",
+        "desc": "Path differential for repositioning。非モーダル（未検証）"
+    },
+    "DISR": {
+        "title": "Distance for repositioning",
+        "desc": "Distance for repositioning。非モーダル（未検証）"
+    },
+    "DITE": {
+        "title": "Thread run-out path",
+        "desc": "Thread run-out path。モーダル（未検証）"
+    },
+    "DITS": {
+        "title": "Thread run-in path",
+        "desc": "Thread run-in path。モーダル（未検証）"
+    },
+    "DL": {
+        "title": "Select location-dependent additive tool offset (DL, total set-up offset)",
+        "desc": "Select location-dependent additive tool offset (DL, total set-up offset)。モーダル（未検証）"
+    },
+    "DO": {
+        "title": "Keyword for synchronized action, triggers action when condition is fulfilled",
+        "desc": "Keyword for synchronized action, triggers action when condition is fulfilled（未検証）"
+    },
+    "DRFOF": {
+        "title": "Deactivation of handwheel offsets (DRF)",
+        "desc": "Deactivation of handwheel offsets (DRF)。モーダル（未検証）"
+    },
+    "DRIVE": {
+        "title": "Velocity-dependent path acceleration",
+        "desc": "Velocity-dependent path acceleration。モーダル（未検証）"
+    },
+    "DRIVEA": {
+        "title": "Activate bent acceleration characteristic curve for the programmed axes",
+        "desc": "Activate bent acceleration characteristic curve for the programmed axes（未検証）"
+    },
+    "DYNFINISH": {
+        "title": "Dynamic response for smooth finishing",
+        "desc": "Dynamic response for smooth finishing。モーダル（未検証）"
+    },
+    "DYNNORM": {
+        "title": "Standard dynamic response",
+        "desc": "Standard dynamic response。モーダル（未検証）"
+    },
+    "DYNPOS": {
+        "title": "Dynamic response for positioning mode, tapping",
+        "desc": "Dynamic response for positioning mode, tapping。モーダル（未検証）"
+    },
+    "DYNROUGH": {
+        "title": "Dynamic response for roughing",
+        "desc": "Dynamic response for roughing。モーダル（未検証）"
+    },
+    "DYNSEMIFIN": {
+        "title": "Dynamic response for finishing",
+        "desc": "Dynamic response for finishing。モーダル（未検証）"
+    },
+    "DZERO": {
+        "title": "Marks all D numbers of the TO unit as invalid",
+        "desc": "Marks all D numbers of the TO unit as invalid（未検証）"
+    },
+    "EAUTO": {
+        "title": "Definition of the last spline section by means of the last 3 points",
+        "desc": "Definition of the last spline section by means of the last 3 points。モーダル（未検証）"
+    },
+    "EGDEF": {
+        "title": "Definition of an electronic gear",
+        "desc": "Definition of an electronic gear（未検証）"
+    },
+    "EGDEL": {
+        "title": "Delete coupling definition for the following axis",
+        "desc": "Delete coupling definition for the following axis（未検証）"
+    },
+    "EGOFC": {
+        "title": "Turn off electronic gear continuously",
+        "desc": "Turn off electronic gear continuously（未検証）"
+    },
+    "EGOFS": {
+        "title": "Turn off electronic gear selectively",
+        "desc": "Turn off electronic gear selectively（未検証）"
+    },
+    "EGON": {
+        "title": "Turn on electronic gear",
+        "desc": "Turn on electronic gear（未検証）"
+    },
+    "EGONSYN": {
+        "title": "Turn on electronic gear",
+        "desc": "Turn on electronic gear（未検証）"
+    },
+    "EGONSYNE": {
+        "title": "Turn on electronic gear, with specification of approach mode",
+        "desc": "Turn on electronic gear, with specification of approach mode（未検証）"
+    },
+    "ELSE": {
+        "title": "Program branch, if IF condition not fulfilled",
+        "desc": "Program branch, if IF condition not fulfilled（未検証）"
+    },
+    "ENABLE": {
+        "title": "Interrupt ON",
+        "desc": "Interrupt ON（未検証）"
+    },
+    "ENAT": {
+        "title": "Natural transition to next traversing block",
+        "desc": "Natural transition to next traversing block。モーダル（未検証）"
+    },
+    "ENDFOR": {
+        "title": "End line of FOR counter loop",
+        "desc": "End line of FOR counter loop（未検証）"
+    },
+    "ENDIF": {
+        "title": "End line of IF branch",
+        "desc": "End line of IF branch（未検証）"
+    },
+    "ENDLABEL": {
+        "title": "End label for part program repetitions with REPEAT",
+        "desc": "End label for part program repetitions with REPEAT（未検証）"
+    },
+    "ENDLOOP": {
+        "title": "End line of endless program loop LOOP",
+        "desc": "End line of endless program loop LOOP（未検証）"
+    },
+    "ENDPROC": {
+        "title": "End line of program with start line PROC",
+        "desc": "End line of program with start line PROC（未検証）"
+    },
+    "ENDWHILE": {
+        "title": "End line of WHILE loop",
+        "desc": "End line of WHILE loop（未検証）"
+    },
+    "ESRR": {
+        "title": "Parameterizing drive-autonomous ESR retraction in the drive",
+        "desc": "Parameterizing drive-autonomous ESR retraction in the drive（未検証）"
+    },
+    "ESRS": {
+        "title": "Parameterizing drive-autonomous ESR shutdown in the drive",
+        "desc": "Parameterizing drive-autonomous ESR shutdown in the drive（未検証）"
+    },
+    "ETAN": {
+        "title": "Tangential transition to next traversing block at spline begin",
+        "desc": "Tangential transition to next traversing block at spline begin。モーダル（未検証）"
+    },
+    "EVERY": {
+        "title": "Execute synchronized action on transition of condition from FALSE to TRUE",
+        "desc": "Execute synchronized action on transition of condition from FALSE to TRUE（未検証）"
+    },
+    "EX": {
+        "title": "Keyword for value assignment in exponential notation",
+        "desc": "Keyword for value assignment in exponential notation（未検証）"
+    },
+    "EXECSTRING": {
+        "title": "Transfer of a string variable with the executing part program line",
+        "desc": "Transfer of a string variable with the executing part program line（未検証）"
+    },
+    "EXECTAB": {
+        "title": "Execute an element from a motion table",
+        "desc": "Execute an element from a motion table（未検証）"
+    },
+    "EXECUTE": {
+        "title": "Program execution ON",
+        "desc": "Program execution ON（未検証）"
+    },
+    "EXTCALL": {
+        "title": "Execute external subprogram",
+        "desc": "Execute external subprogram（未検証）"
+    },
+    "EXTCLOSE": {
+        "title": "Closing external device / file that was opened for writing",
+        "desc": "Closing external device / file that was opened for writing（未検証）"
+    },
+    "EXTERN": {
+        "title": "Declaration of a subprogram with parameter transfer",
+        "desc": "EXTERNAL の別表記。Declaration of a subprogram with parameter transfer（未検証）"
+    },
+    "EXTERNAL": {
+        "title": "Declaration of a subprogram with parameter transfer",
+        "desc": "Declaration of a subprogram with parameter transfer（未検証）"
+    },
+    "EXTOPEN": {
+        "title": "Opening external device / file for the channel for writing",
+        "desc": "Opening external device / file for the channel for writing（未検証）"
+    },
+    "FA": {
+        "title": "Axial feedrate",
+        "desc": "Axial feedrate。モーダル（未検証）"
+    },
+    "FAD": {
+        "title": "Infeed rate for soft approach and retraction",
+        "desc": "Infeed rate for soft approach and retraction（未検証）"
+    },
+    "FALSE": {
+        "title": "Logical constant: Incorrect",
+        "desc": "Logical constant: Incorrect（未検証）"
+    },
+    "FB": {
+        "title": "Non-modal feedrate",
+        "desc": "Non-modal feedrate（未検証）"
+    },
+    "FCTDEF": {
+        "title": "Define polynomial function",
+        "desc": "Define polynomial function（未検証）"
+    },
+    "FCUB": {
+        "title": "Feedrate variable according to cubic spline",
+        "desc": "Feedrate variable according to cubic spline。モーダル（未検証）"
+    },
+    "FD": {
+        "title": "Path feedrate for handwheel override",
+        "desc": "Path feedrate for handwheel override。非モーダル（未検証）"
+    },
+    "FDA": {
+        "title": "Axis feedrate for handwheel override",
+        "desc": "Axis feedrate for handwheel override。非モーダル（未検証）"
+    },
+    "FENDNORM": {
+        "title": "Corner deceleration OFF",
+        "desc": "Corner deceleration OFF。モーダル（未検証）"
+    },
+    "FFWOF": {
+        "title": "Feedforward control OFF",
+        "desc": "Feedforward control OFF。モーダル（未検証）"
+    },
+    "FFWON": {
+        "title": "Feedforward control ON",
+        "desc": "Feedforward control ON。モーダル（未検証）"
+    },
+    "FGREF": {
+        "title": "Reference radius for rotary axes or path reference factors for orientation axes (vector interpolation)",
+        "desc": "Reference radius for rotary axes or path reference factors for orientation axes (vector interpolation)。モーダル（未検証）"
+    },
+    "FGROUP": {
+        "title": "Definition of axis/axes with path feedrate",
+        "desc": "Definition of axis/axes with path feedrate（未検証）"
+    },
+    "FI": {
+        "title": "Parameter for access to frame data: Fine offset",
+        "desc": "Parameter for access to frame data: Fine offset（未検証）"
+    },
+    "FIFOCTRL": {
+        "title": "Control of preprocessing buffer",
+        "desc": "Control of preprocessing buffer。モーダル（未検証）"
+    },
+    "FILEDATE": {
+        "title": "Returns date of most recent write access to file",
+        "desc": "Returns date of most recent write access to file（未検証）"
+    },
+    "FILEINFO": {
+        "title": "Returns summary information listing FILEDATE, FILESIZE, FILESTAT, and FILETIME",
+        "desc": "Returns summary information listing FILEDATE, FILESIZE, FILESTAT, and FILETIME（未検証）"
+    },
+    "FILESIZE": {
+        "title": "Returns current file size",
+        "desc": "Returns current file size（未検証）"
+    },
+    "FILESTAT": {
+        "title": "Returns file status of rights for read, write, execute, display, delete (rwxsd)",
+        "desc": "Returns file status of rights for read, write, execute, display, delete (rwxsd)（未検証）"
+    },
+    "FILETIME": {
+        "title": "Returns time of most recent write access to file",
+        "desc": "Returns time of most recent write access to file（未検証）"
+    },
+    "FINEA": {
+        "title": "End of motion when \"Exact stop fine\" reached",
+        "desc": "End of motion when \"Exact stop fine\" reached。モーダル（未検証）"
+    },
+    "FL": {
+        "title": "Limit velocity for synchronized axis",
+        "desc": "Limit velocity for synchronized axis。モーダル（未検証）"
+    },
+    "FLIN": {
+        "title": "Feed linear variable",
+        "desc": "Feed linear variable。モーダル（未検証）"
+    },
+    "FMA": {
+        "title": "Multiple feedrates axial",
+        "desc": "Multiple feedrates axial。モーダル（未検証）"
+    },
+    "FNORM": {
+        "title": "Feedrate normal to DIN 66025",
+        "desc": "Feedrate normal to DIN 66025。モーダル（未検証）"
+    },
+    "FOCOF": {
+        "title": "Deactivate travel with limited torque/ force",
+        "desc": "Deactivate travel with limited torque/ force。モーダル（未検証）"
+    },
+    "FOCON": {
+        "title": "Activate travel with limited torque/force",
+        "desc": "Activate travel with limited torque/force。モーダル（未検証）"
+    },
+    "FOR": {
+        "title": "Counter loop with fixed number of passes",
+        "desc": "Counter loop with fixed number of passes（未検証）"
+    },
+    "FP": {
+        "title": "Fixed point: Number of fixed point to be approached",
+        "desc": "Fixed point: Number of fixed point to be approached。非モーダル（未検証）"
+    },
+    "FPO": {
+        "title": "Feedrate characteristic programmed via a polynomial",
+        "desc": "Feedrate characteristic programmed via a polynomial（未検証）"
+    },
+    "FPR": {
+        "title": "Rotary axis identifier",
+        "desc": "Rotary axis identifier（未検証）"
+    },
+    "FPRAOF": {
+        "title": "Deactivate revolutional feedrate",
+        "desc": "Deactivate revolutional feedrate（未検証）"
+    },
+    "FPRAON": {
+        "title": "Activate revolutional feedrate",
+        "desc": "Activate revolutional feedrate（未検証）"
+    },
+    "FRAME": {
+        "title": "Data type for the definition of coordinate systems",
+        "desc": "Data type for the definition of coordinate systems（未検証）"
+    },
+    "FRC": {
+        "title": "Feedrate for radius and chamfer",
+        "desc": "Feedrate for radius and chamfer。非モーダル（未検証）"
+    },
+    "FRCM": {
+        "title": "Feedrate for radius and chamfer, modal",
+        "desc": "Feedrate for radius and chamfer, modal。モーダル（未検証）"
+    },
+    "FROM": {
+        "title": "The action is executed if the condition is fulfilled once and as long as the synchronized action is active",
+        "desc": "The action is executed if the condition is fulfilled once and as long as the synchronized action is active（未検証）"
+    },
+    "FTOC": {
+        "title": "Change fine tool offset",
+        "desc": "Change fine tool offset（未検証）"
+    },
+    "FTOCOF": {
+        "title": "Online fine tool offset OFF",
+        "desc": "Online fine tool offset OFF。モーダル（未検証）"
+    },
+    "FTOCON": {
+        "title": "Online fine tool offset ON",
+        "desc": "Online fine tool offset ON。モーダル（未検証）"
+    },
+    "FXS": {
+        "title": "Travel to fixed stop ON",
+        "desc": "Travel to fixed stop ON。モーダル（未検証）"
+    },
+    "FXST": {
+        "title": "Torque limit for travel to fixed stop",
+        "desc": "Torque limit for travel to fixed stop。モーダル（未検証）"
+    },
+    "FXSW": {
+        "title": "Monitoring window for travel to fixed stop",
+        "desc": "Monitoring window for travel to fixed stop（未検証）"
+    },
+    "FZ": {
+        "title": "Tooth feedrate",
+        "desc": "Tooth feedrate。モーダル（未検証）"
+    },
+    "GEOAX": {
+        "title": "Assign new channel axes to geometry axes 1 - 3",
+        "desc": "Assign new channel axes to geometry axes 1 - 3（未検証）"
+    },
+    "GET": {
+        "title": "Replace enabled axis between channels",
+        "desc": "Replace enabled axis between channels（未検証）"
+    },
+    "GETACTT": {
+        "title": "Gets active tool from a group of tools with the same name",
+        "desc": "Gets active tool from a group of tools with the same name（未検証）"
+    },
+    "GETACTTD": {
+        "title": "Gets the T number associated with an absolute D number",
+        "desc": "Gets the T number associated with an absolute D number（未検証）"
+    },
+    "GETD": {
+        "title": "Replace axis directly between channels",
+        "desc": "Replace axis directly between channels（未検証）"
+    },
+    "GETDNO": {
+        "title": "Returns the D number of a cutting edge (CE) of a tool (T)",
+        "desc": "Returns the D number of a cutting edge (CE) of a tool (T)（未検証）"
+    },
+    "GETEXET": {
+        "title": "Reading of the loaded T number",
+        "desc": "Reading of the loaded T number（未検証）"
+    },
+    "GETFREELOC": {
+        "title": "Find a free space in the magazine for a given tool",
+        "desc": "Find a free space in the magazine for a given tool（未検証）"
+    },
+    "GETSELT": {
+        "title": "Return selected T number",
+        "desc": "Return selected T number（未検証）"
+    },
+    "GETT": {
+        "title": "Get T number for tool name",
+        "desc": "Get T number for tool name（未検証）"
+    },
+    "GETTCOR": {
+        "title": "Read out tool lengths and/or tool length components",
+        "desc": "Read out tool lengths and/or tool length components（未検証）"
+    },
+    "GETTENV": {
+        "title": "Read T, D and DL numbers",
+        "desc": "Read T, D and DL numbers（未検証）"
+    },
+    "GOTO": {
+        "title": "Jump operation first forward then backward (direction initially to end of program and then to beginning of program)",
+        "desc": "Jump operation first forward then backward (direction initially to end of program and then to beginning of program)（未検証）"
+    },
+    "GOTOB": {
+        "title": "Jump backward (toward the beginning of the program)",
+        "desc": "Jump backward (toward the beginning of the program)（未検証）"
+    },
+    "GOTOC": {
+        "title": "As GOTO, but suppress alarm 14080 \"Jump destination not found\"",
+        "desc": "As GOTO, but suppress alarm 14080 \"Jump destination not found\"（未検証）"
+    },
+    "GOTOF": {
+        "title": "Jump forward (toward the end of the program)",
+        "desc": "Jump forward (toward the end of the program)（未検証）"
+    },
+    "GOTOS": {
+        "title": "Jump back to beginning of program",
+        "desc": "Jump back to beginning of program（未検証）"
+    },
+    "GP": {
+        "title": "Keyword for the indirect programming of position attributes",
+        "desc": "Keyword for the indirect programming of position attributes（未検証）"
+    },
+    "GWPSOF": {
+        "title": "Deselect constant grinding wheel peripheral speed (GWPS)",
+        "desc": "Deselect constant grinding wheel peripheral speed (GWPS)。非モーダル（未検証）"
+    },
+    "GWPSON": {
+        "title": "Select constant grinding wheel peripheral speed (GWPS)",
+        "desc": "Select constant grinding wheel peripheral speed (GWPS)。非モーダル（未検証）"
+    },
+    "HOLES1": {
+        "title": "Technological cycle: line of holes",
+        "desc": "Technological cycle: line of holes。引数（呼出し順）: SPCA, SPCO, STA1, FDIS, DBH, NUM, _VARI, _UMODE, _HIDE, _NSP, _DMODE（未検証）"
+    },
+    "HOLES2": {
+        "title": "Technological cycle: hole circle",
+        "desc": "Technological cycle: hole circle。引数（呼出し順）: CPA, CPO, RAD, STA1, INDA, NUM, _VARI, _UMODE, _HIDE, _NSP, _DMODE（未検証）"
+    },
+    "I1": {
+        "title": "Intermediate point coordinate",
+        "desc": "Intermediate point coordinate。非モーダル（未検証）"
+    },
+    "IC": {
+        "title": "Incremental dimensions",
+        "desc": "Incremental dimensions。非モーダル（未検証）"
+    },
+    "ICYCOF": {
+        "title": "All blocks of a technology cycle are processed in one interpolation cycle following ICYCOF",
+        "desc": "All blocks of a technology cycle are processed in one interpolation cycle following ICYCOF（未検証）"
+    },
+    "ICYCON": {
+        "title": "Each block of a technology cycle is processed in a separate interpolation cycle following ICYCON",
+        "desc": "Each block of a technology cycle is processed in a separate interpolation cycle following ICYCON（未検証）"
+    },
+    "ID": {
+        "title": "Identifier for modal synchronized actions",
+        "desc": "Identifier for modal synchronized actions。モーダル（未検証）"
+    },
+    "IDS": {
+        "title": "Identifier for modal static synchronized actions",
+        "desc": "Identifier for modal static synchronized actions。モーダル（未検証）"
+    },
+    "IF": {
+        "title": "Introduction of a conditional jump in the part program/technology cycle",
+        "desc": "Introduction of a conditional jump in the part program/technology cycle（未検証）"
+    },
+    "INICF": {
+        "title": "Initialization of variables at NewConfig",
+        "desc": "Initialization of variables at NewConfig（未検証）"
+    },
+    "INIPO": {
+        "title": "Initialization of variables at POWER ON",
+        "desc": "Initialization of variables at POWER ON（未検証）"
+    },
+    "INIRE": {
+        "title": "Initialization of variables at reset",
+        "desc": "Initialization of variables at reset（未検証）"
+    },
+    "INIT": {
+        "title": "Selection of a particular NC program for execution in a particular channel",
+        "desc": "Selection of a particular NC program for execution in a particular channel（未検証）"
+    },
+    "INITIAL": {
+        "title": "Generation of an INI file across all areas",
+        "desc": "Generation of an INI file across all areas（未検証）"
+    },
+    "INT": {
+        "title": "Data type: Integer with sign",
+        "desc": "Data type: Integer with sign（未検証）"
+    },
+    "INTERSEC": {
+        "title": "Calculate intersection between two contour elements",
+        "desc": "Calculate intersection between two contour elements（未検証）"
+    },
+    "INVCCW": {
+        "title": "Trace involute, counter-clockwise",
+        "desc": "Trace involute, counter-clockwise。モーダル（未検証）"
+    },
+    "INVCW": {
+        "title": "Trace involute, clockwise",
+        "desc": "Trace involute, clockwise。モーダル（未検証）"
+    },
+    "INVFRAME": {
+        "title": "Calculate the inverse frame from a frame",
+        "desc": "Calculate the inverse frame from a frame（未検証）"
+    },
+    "IP": {
+        "title": "Variable interpolation parameter",
+        "desc": "Variable interpolation parameter（未検証）"
+    },
+    "IPOBRKA": {
+        "title": "Motion criterion from braking ramp activation",
+        "desc": "Motion criterion from braking ramp activation。モーダル（未検証）"
+    },
+    "IPOENDA": {
+        "title": "End of motion when “IPO stop” reached",
+        "desc": "End of motion when “IPO stop” reached。モーダル（未検証）"
+    },
+    "IPTRLOCK": {
+        "title": "Freeze start of the untraceable program section at next machine function block",
+        "desc": "Freeze start of the untraceable program section at next machine function block。モーダル（未検証）"
+    },
+    "IPTRUNLOCK": {
+        "title": "Set end of untraceable program section at current block at time of interruption",
+        "desc": "Set end of untraceable program section at current block at time of interruption。モーダル（未検証）"
+    },
+    "ISD": {
+        "title": "Insertion depth",
+        "desc": "Insertion depth。モーダル（未検証）"
+    },
+    "ISFILE": {
+        "title": "Check whether the file exists in the NCK application memory",
+        "desc": "Check whether the file exists in the NCK application memory（未検証）"
+    },
+    "ISNUMBER": {
+        "title": "Check whether the input string can be converted to a number",
+        "desc": "Check whether the input string can be converted to a number（未検証）"
+    },
+    "ISOCALL": {
+        "title": "Indirect call of a program programmed in an ISO language",
+        "desc": "Indirect call of a program programmed in an ISO language（未検証）"
+    },
+    "J1": {
+        "title": "Intermediate point coordinate",
+        "desc": "Intermediate point coordinate。非モーダル（未検証）"
+    },
+    "JERKA": {
+        "title": "Activate acceleration response set via MD for programmed axes",
+        "desc": "Activate acceleration response set via MD for programmed axes（未検証）"
+    },
+    "JERKLIM": {
+        "title": "Reduction or overshoot of maximum axial jerk",
+        "desc": "Reduction or overshoot of maximum axial jerk。モーダル（未検証）"
+    },
+    "JERKLIMA": {
+        "title": "Reduction or overshoot of maximum axial jerk",
+        "desc": "Reduction or overshoot of maximum axial jerk。モーダル（未検証）"
+    },
+    "K1": {
+        "title": "Intermediate point coordinate",
+        "desc": "Intermediate point coordinate。非モーダル（未検証）"
+    },
+    "KONT": {
+        "title": "Travel around contour on tool offset",
+        "desc": "Travel around contour on tool offset。モーダル（未検証）"
+    },
+    "KONTC": {
+        "title": "Approach/retract with continuous- curvature polynomial",
+        "desc": "Approach/retract with continuous- curvature polynomial。モーダル（未検証）"
+    },
+    "KONTT": {
+        "title": "Approach/retract with continuous- tangent polynomial",
+        "desc": "Approach/retract with continuous- tangent polynomial。モーダル（未検証）"
+    },
+    "LEAD": {
+        "title": "Lead angle 1. Tool orientation 2. Orientation polynomial",
+        "desc": "Lead angle 1. Tool orientation 2. Orientation polynomial。モーダル（未検証）"
+    },
+    "LEADOF": {
+        "title": "Master value coupling OFF",
+        "desc": "Master value coupling OFF（未検証）"
+    },
+    "LEADON": {
+        "title": "Master value coupling ON",
+        "desc": "Master value coupling ON（未検証）"
+    },
+    "LENTOAX": {
+        "title": "Provides information about the assignment of tool lengths L1, L2, and L3 of the active tool to the abscissa, ordinate and applicate",
+        "desc": "Provides information about the assignment of tool lengths L1, L2, and L3 of the active tool to the abscissa, ordinate and applicate（未検証）"
+    },
+    "LFOF": {
+        "title": "Fast retraction for thread cutting OFF",
+        "desc": "Fast retraction for thread cutting OFF。モーダル（未検証）"
+    },
+    "LFON": {
+        "title": "Fast retraction for thread cutting ON",
+        "desc": "Fast retraction for thread cutting ON。モーダル（未検証）"
+    },
+    "LFPOS": {
+        "title": "Retraction of the axis declared with POLFMASK or POLFMLIN to the absolute axis position programmed with POLF",
+        "desc": "Retraction of the axis declared with POLFMASK or POLFMLIN to the absolute axis position programmed with POLF。モーダル（未検証）"
+    },
+    "LFTXT": {
+        "title": "The plane of the retraction movement for fast retraction is determined from the path tangent and the current tool direction",
+        "desc": "The plane of the retraction movement for fast retraction is determined from the path tangent and the current tool direction。モーダル（未検証）"
+    },
+    "LFWP": {
+        "title": "The plane of the retraction movement for fast retraction is determined by the current working plane (G17/G18/G19)",
+        "desc": "The plane of the retraction movement for fast retraction is determined by the current working plane (G17/G18/G19)。モーダル（未検証）"
+    },
+    "LIFTFAST": {
+        "title": "Fast retraction",
+        "desc": "Fast retraction（未検証）"
+    },
+    "LIMS": {
+        "title": "Speed limitation for G96/G961 and G97",
+        "desc": "Speed limitation for G96/G961 and G97。モーダル（未検証）"
+    },
+    "LLI": {
+        "title": "Lower limit value of variables",
+        "desc": "Lower limit value of variables（未検証）"
+    },
+    "LOCK": {
+        "title": "Disable synchronized action with ID (stop technology cycle)",
+        "desc": "Disable synchronized action with ID (stop technology cycle)（未検証）"
+    },
+    "LONGHOLE": {
+        "title": "Technological cycle: elongated hole",
+        "desc": "Technological cycle: elongated hole。引数（呼出し順）: RTP, RFP, SDIS, _DP, _DPR, NUM, LENG, _CPA, _CPO, RAD, STA1, INDA, FFD, FFP1, MID, _VARI, _UMODE, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "LOOP": {
+        "title": "Introduction of an endless loop",
+        "desc": "Introduction of an endless loop（未検証）"
+    },
+    "MASLDEF": {
+        "title": "Define master/slave axis grouping",
+        "desc": "Define master/slave axis grouping（未検証）"
+    },
+    "MASLDEL": {
+        "title": "Uncouple master/slave axis grouping and clear grouping definition",
+        "desc": "Uncouple master/slave axis grouping and clear grouping definition（未検証）"
+    },
+    "MASLOF": {
+        "title": "Deactivation of a temporary coupling",
+        "desc": "Deactivation of a temporary coupling（未検証）"
+    },
+    "MASLOFS": {
+        "title": "Deactivation of a temporary coupling with automatic slave axis stop",
+        "desc": "Deactivation of a temporary coupling with automatic slave axis stop（未検証）"
+    },
+    "MASLON": {
+        "title": "Activation of a temporary coupling",
+        "desc": "Activation of a temporary coupling（未検証）"
+    },
+    "MATCH": {
+        "title": "Search for string in string",
+        "desc": "Search for string in string（未検証）"
+    },
+    "MCALL": {
+        "title": "Modal subprogram call",
+        "desc": "Modal subprogram call（未検証）"
+    },
+    "MEAC": {
+        "title": "Continuous measurement without deletion of distance-to-go",
+        "desc": "Continuous measurement without deletion of distance-to-go。非モーダル（未検証）"
+    },
+    "MEAFRAME": {
+        "title": "Frame calculation from measuring points",
+        "desc": "Frame calculation from measuring points（未検証）"
+    },
+    "MEAS": {
+        "title": "Measurement with touch-trigger probe",
+        "desc": "Measurement with touch-trigger probe。非モーダル（未検証）"
+    },
+    "MEASA": {
+        "title": "Measurement with deletion of distance- to-go",
+        "desc": "Measurement with deletion of distance- to-go。非モーダル（未検証）"
+    },
+    "MEASURE": {
+        "title": "Calculation method for workpiece and tool measurement",
+        "desc": "Calculation method for workpiece and tool measurement（未検証）"
+    },
+    "MEAW": {
+        "title": "Measurement with touch-trigger probe without deletion of distance-to-go",
+        "desc": "Measurement with touch-trigger probe without deletion of distance-to-go。非モーダル（未検証）"
+    },
+    "MEAWA": {
+        "title": "Measurement without deletion of distance-to-go",
+        "desc": "Measurement without deletion of distance-to-go。非モーダル（未検証）"
+    },
+    "MI": {
+        "title": "Access to frame data: Mirroring",
+        "desc": "Access to frame data: Mirroring（未検証）"
+    },
+    "MINDEX": {
+        "title": "Define index of character in input string",
+        "desc": "Define index of character in input string（未検証）"
+    },
+    "MIRROR": {
+        "title": "Programmable frame: absolute mirroring",
+        "desc": "Programmable frame: absolute mirroring。Gグループ3（Programmable frame）（未検証）"
+    },
+    "MMC": {
+        "title": "Call the dialog window interactively from the part program on the HMI",
+        "desc": "Call the dialog window interactively from the part program on the HMI（未検証）"
+    },
+    "MOV": {
+        "title": "Start positioning axis",
+        "desc": "Start positioning axis（未検証）"
+    },
+    "MSG": {
+        "title": "Programmable messages",
+        "desc": "Programmable messages。モーダル（未検証）"
+    },
+    "MVTOOL": {
+        "title": "Language command to move tool",
+        "desc": "Language command to move tool（未検証）"
+    },
+    "NCK": {
+        "title": "Specify validity range for data",
+        "desc": "Specify validity range for data（未検証）"
+    },
+    "NEWCONF": {
+        "title": "Apply modified machine data (corresponds to \"Activate machine data\")",
+        "desc": "Apply modified machine data (corresponds to \"Activate machine data\")（未検証）"
+    },
+    "NEWT": {
+        "title": "Create new tool",
+        "desc": "Create new tool（未検証）"
+    },
+    "NORM": {
+        "title": "Standard setting in starting point and end point with tool offset",
+        "desc": "Standard setting in starting point and end point with tool offset。モーダル（未検証）"
+    },
+    "NPROT": {
+        "title": "Machine-specific protection zone ON/ OFF",
+        "desc": "Machine-specific protection zone ON/ OFF（未検証）"
+    },
+    "NPROTDEF": {
+        "title": "Definition of a machine-specific protection zone",
+        "desc": "Definition of a machine-specific protection zone（未検証）"
+    },
+    "NUMBER": {
+        "title": "Convert input string to number",
+        "desc": "Convert input string to number（未検証）"
+    },
+    "OEMIPO1": {
+        "title": "OEM interpolation 1",
+        "desc": "OEM interpolation 1。モーダル（未検証）"
+    },
+    "OEMIPO2": {
+        "title": "OEM interpolation 2",
+        "desc": "OEM interpolation 2。モーダル（未検証）"
+    },
+    "OF": {
+        "title": "Keyword in CASE branch",
+        "desc": "Keyword in CASE branch（未検証）"
+    },
+    "OFFN": {
+        "title": "Allowance on the programmed contour",
+        "desc": "Allowance on the programmed contour。モーダル（未検証）"
+    },
+    "OMA1": {
+        "title": "OEM address 1",
+        "desc": "OEM address 1。モーダル（未検証）"
+    },
+    "OMA2": {
+        "title": "OEM address 2",
+        "desc": "OEM address 2。モーダル（未検証）"
+    },
+    "OMA3": {
+        "title": "OEM address 3",
+        "desc": "OEM address 3。モーダル（未検証）"
+    },
+    "OMA4": {
+        "title": "OEM address 4",
+        "desc": "OEM address 4。モーダル（未検証）"
+    },
+    "OMA5": {
+        "title": "OEM address 5",
+        "desc": "OEM address 5。モーダル（未検証）"
+    },
+    "ORIAXES": {
+        "title": "Linear interpolation of machine axes or orientation axes",
+        "desc": "Linear interpolation of machine axes or orientation axes。モーダル（未検証）"
+    },
+    "ORIAXPOS": {
+        "title": "Orientation angle via virtual orientation axes with rotary axis positions",
+        "desc": "Orientation angle via virtual orientation axes with rotary axis positions。モーダル（未検証）"
+    },
+    "ORIC": {
+        "title": "Orientation changes at outside corners are overlaid on the circle block to be inserted",
+        "desc": "Orientation changes at outside corners are overlaid on the circle block to be inserted。モーダル（未検証）"
+    },
+    "ORICONCCW": {
+        "title": "Interpolation on a circular peripheral surface in CCW direction",
+        "desc": "Interpolation on a circular peripheral surface in CCW direction。モーダル（未検証）"
+    },
+    "ORICONCW": {
+        "title": "Interpolation on a circular peripheral surface in CW direction",
+        "desc": "Interpolation on a circular peripheral surface in CW direction。モーダル（未検証）"
+    },
+    "ORICONIO": {
+        "title": "Interpolation on a circular peripheral surface with intermediate orientation setting",
+        "desc": "Interpolation on a circular peripheral surface with intermediate orientation setting。モーダル（未検証）"
+    },
+    "ORICONTO": {
+        "title": "Interpolation on circular peripheral surface in tangential transition (final orientation)",
+        "desc": "Interpolation on circular peripheral surface in tangential transition (final orientation)。モーダル（未検証）"
+    },
+    "ORICURVE": {
+        "title": "Interpolation of orientation with specification of motion of two contact points of tool",
+        "desc": "Interpolation of orientation with specification of motion of two contact points of tool。モーダル（未検証）"
+    },
+    "ORID": {
+        "title": "Orientation changes are performed before the circle block",
+        "desc": "Orientation changes are performed before the circle block。モーダル（未検証）"
+    },
+    "ORIEULER": {
+        "title": "Orientation angle via Euler angle",
+        "desc": "Orientation angle via Euler angle。モーダル（未検証）"
+    },
+    "ORIMKS": {
+        "title": "Tool orientation in the machine coordinate system",
+        "desc": "Tool orientation in the machine coordinate system。モーダル（未検証）"
+    },
+    "ORIPATH": {
+        "title": "Tool orientation in relation to path",
+        "desc": "Tool orientation in relation to path。モーダル（未検証）"
+    },
+    "ORIPATHS": {
+        "title": "Tool orientation in relation to path, blips in the orientation characteristic are smoothed",
+        "desc": "Tool orientation in relation to path, blips in the orientation characteristic are smoothed。モーダル（未検証）"
+    },
+    "ORIPLANE": {
+        "title": "Interpolation in a plane (corresponds to ORIVECT), large-radius circular interpolation",
+        "desc": "Interpolation in a plane (corresponds to ORIVECT), large-radius circular interpolation。モーダル（未検証）"
+    },
+    "ORIRESET": {
+        "title": "Initial tool orientation with up to 3 orientation axes",
+        "desc": "Initial tool orientation with up to 3 orientation axes（未検証）"
+    },
+    "ORIROTA": {
+        "title": "Angle of rotation to an absolute direction of rotation",
+        "desc": "Angle of rotation to an absolute direction of rotation。モーダル（未検証）"
+    },
+    "ORIROTC": {
+        "title": "Tangential rotational vector in relation to path tangent",
+        "desc": "Tangential rotational vector in relation to path tangent。モーダル（未検証）"
+    },
+    "ORIROTR": {
+        "title": "Angle of rotation relative to the plane between the start and end orientation",
+        "desc": "Angle of rotation relative to the plane between the start and end orientation。モーダル（未検証）"
+    },
+    "ORIROTT": {
+        "title": "Angle of rotation relative to the change in the orientation vector",
+        "desc": "Angle of rotation relative to the change in the orientation vector。モーダル（未検証）"
+    },
+    "ORIRPY": {
+        "title": "Orientation angle via RPY angle (XYZ)",
+        "desc": "Orientation angle via RPY angle (XYZ)。モーダル（未検証）"
+    },
+    "ORIRPY2": {
+        "title": "Orientation angle via RPY angle (ZYX)",
+        "desc": "Orientation angle via RPY angle (ZYX)。モーダル（未検証）"
+    },
+    "ORIS": {
+        "title": "Change in orientation",
+        "desc": "Change in orientation。モーダル（未検証）"
+    },
+    "ORISOF": {
+        "title": "Smoothing of the orientation characteristic OFF",
+        "desc": "Smoothing of the orientation characteristic OFF。モーダル（未検証）"
+    },
+    "ORISON": {
+        "title": "Smoothing of the orientation characteristic ON",
+        "desc": "Smoothing of the orientation characteristic ON。モーダル（未検証）"
+    },
+    "ORIVECT": {
+        "title": "Large-radius circular interpolation (identical to ORIPLANE)",
+        "desc": "Large-radius circular interpolation (identical to ORIPLANE)。モーダル（未検証）"
+    },
+    "ORIVIRT1": {
+        "title": "Orientation angle via virtual orientation axes (definition 1)",
+        "desc": "Orientation angle via virtual orientation axes (definition 1)。モーダル（未検証）"
+    },
+    "ORIVIRT2": {
+        "title": "Orientation angle via virtual orientation axes (definition 1)",
+        "desc": "Orientation angle via virtual orientation axes (definition 1)。モーダル（未検証）"
+    },
+    "ORIWKS": {
+        "title": "Tool orientation in the workpiece coordinate system",
+        "desc": "Tool orientation in the workpiece coordinate system。モーダル（未検証）"
+    },
+    "OS": {
+        "title": "Oscillation on/off",
+        "desc": "Oscillation on/off（未検証）"
+    },
+    "OSB": {
+        "title": "Oscillating: Starting point",
+        "desc": "Oscillating: Starting point。モーダル（未検証）"
+    },
+    "OSC": {
+        "title": "Continuous tool orientation smoothing",
+        "desc": "Continuous tool orientation smoothing。モーダル（未検証）"
+    },
+    "OSCILL": {
+        "title": "Axis: 1 - 3 infeed axes",
+        "desc": "Axis: 1 - 3 infeed axes。モーダル（未検証）"
+    },
+    "OSCTRL": {
+        "title": "Oscillation options",
+        "desc": "Oscillation options。モーダル（未検証）"
+    },
+    "OSD": {
+        "title": "Smoothing of tool orientation by specifying smoothing distance with SD",
+        "desc": "Smoothing of tool orientation by specifying smoothing distance with SD。モーダル（未検証）"
+    },
+    "OSE": {
+        "title": "Oscillation end position",
+        "desc": "Oscillation end position。モーダル（未検証）"
+    },
+    "OSNSC": {
+        "title": "Oscillating: Number of spark-out cycles",
+        "desc": "Oscillating: Number of spark-out cycles。モーダル（未検証）"
+    },
+    "OSOF": {
+        "title": "Tool orientation smoothing OFF",
+        "desc": "Tool orientation smoothing OFF。モーダル（未検証）"
+    },
+    "OSP1": {
+        "title": "Oscillating: Left reversal point",
+        "desc": "Oscillating: Left reversal point。モーダル（未検証）"
+    },
+    "OSP2": {
+        "title": "Oscillation right reversal point",
+        "desc": "Oscillation right reversal point。モーダル（未検証）"
+    },
+    "OSS": {
+        "title": "Tool orientation smoothing at end of block",
+        "desc": "Tool orientation smoothing at end of block。モーダル（未検証）"
+    },
+    "OSSE": {
+        "title": "Tool orientation smoothing at start and end of block",
+        "desc": "Tool orientation smoothing at start and end of block。モーダル（未検証）"
+    },
+    "OST": {
+        "title": "Smoothing of tool orientation by specifying angular tolerance in degrees with SD (maximum deviation from programmed orientation characteristic)",
+        "desc": "Smoothing of tool orientation by specifying angular tolerance in degrees with SD (maximum deviation from programmed orientation characteristic)。モーダル（未検証）"
+    },
+    "OST1": {
+        "title": "Oscillating: Stopping point in left reversal point",
+        "desc": "Oscillating: Stopping point in left reversal point。モーダル（未検証）"
+    },
+    "OST2": {
+        "title": "Oscillating: Stopping point in right reversal point",
+        "desc": "Oscillating: Stopping point in right reversal point。モーダル（未検証）"
+    },
+    "OTOL": {
+        "title": "Orientation tolerance for compressor functions, orientation smoothing and smoothing types",
+        "desc": "Orientation tolerance for compressor functions, orientation smoothing and smoothing types（未検証）"
+    },
+    "OVR": {
+        "title": "Speed offset",
+        "desc": "Speed offset。モーダル（未検証）"
+    },
+    "OVRA": {
+        "title": "Axial speed offset",
+        "desc": "Axial speed offset。モーダル（未検証）"
+    },
+    "OVRRAP": {
+        "title": "Rapid traverse override",
+        "desc": "Rapid traverse override。モーダル（未検証）"
+    },
+    "PAROT": {
+        "title": "Align workpiece coordinate system on workpiece",
+        "desc": "Align workpiece coordinate system on workpiece。モーダル（未検証）"
+    },
+    "PAROTOF": {
+        "title": "Deactivate frame rotation in relation to workpiece",
+        "desc": "Deactivate frame rotation in relation to workpiece。モーダル（未検証）"
+    },
+    "PCALL": {
+        "title": "Call subprograms with absolute path and parameter transfer",
+        "desc": "Call subprograms with absolute path and parameter transfer（未検証）"
+    },
+    "PDELAYOF": {
+        "title": "Punching with delay OFF",
+        "desc": "Punching with delay OFF。モーダル（未検証）"
+    },
+    "PDELAYON": {
+        "title": "Punching with delay ON",
+        "desc": "Punching with delay ON。モーダル（未検証）"
+    },
+    "PHU": {
+        "title": "Physical unit of a variable",
+        "desc": "Physical unit of a variable（未検証）"
+    },
+    "PL": {
+        "title": "1. B spline: Node clearance 2. Polynomial interpolation: Length of the parameter interval for polynomial interpolation",
+        "desc": "1. B spline: Node clearance 2. Polynomial interpolation: Length of the parameter interval for polynomial interpolation。非モーダル（未検証）"
+    },
+    "PM": {
+        "title": "Per minute",
+        "desc": "Per minute（未検証）"
+    },
+    "PO": {
+        "title": "Polynomial coefficient for polynomial interpolation",
+        "desc": "Polynomial coefficient for polynomial interpolation。非モーダル（未検証）"
+    },
+    "POCKET3": {
+        "title": "Technological cycle: milling rectangular pocket",
+        "desc": "Technological cycle: milling rectangular pocket。引数（呼出し順）: _RTP, _RFP, _SDIS, _DP, _LENG, _WID, _CRAD, _PA, _PO, _STA, _MID, _FAL, _FALD, _FFP1, _FFD, _CDIR, _VARI, _MIDA, _AP1, _AP2, _AD, _RAD1, _DP1, _UMODE, _FS, _ZFS, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "POCKET4": {
+        "title": "Technological cycle: milling circular pocket",
+        "desc": "Technological cycle: milling circular pocket。引数（呼出し順）: _RTP, _RFP, _SDIS, _DP, _CDIAM, _PA, _PO, _MID, _FAL, _FALD, _FFP1, _FFD, _CDIR, _VARI, _MIDA, _AP1, _AD, _RAD1, _DP1, _UMODE, _FS, _ZFS, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "POLF": {
+        "title": "LIFTFAST retraction position",
+        "desc": "LIFTFAST retraction position。モーダル（未検証）"
+    },
+    "POLFA": {
+        "title": "Start retraction position of single axes with $AA_ESR_TRIGGER",
+        "desc": "Start retraction position of single axes with $AA_ESR_TRIGGER。モーダル（未検証）"
+    },
+    "POLFMASK": {
+        "title": "Enable axes for retraction without a connection between the axes",
+        "desc": "Enable axes for retraction without a connection between the axes。モーダル（未検証）"
+    },
+    "POLFMLIN": {
+        "title": "Enable axes for retraction with a linear connection between the axes",
+        "desc": "Enable axes for retraction with a linear connection between the axes。モーダル（未検証）"
+    },
+    "POLY": {
+        "title": "Polynomial interpolation",
+        "desc": "Polynomial interpolation。モーダル（未検証）"
+    },
+    "POLYPATH": {
+        "title": "Polynomial interpolation can be selected for the AXIS or VECT axis groups",
+        "desc": "Polynomial interpolation can be selected for the AXIS or VECT axis groups。モーダル（未検証）"
+    },
+    "PON": {
+        "title": "Punching ON",
+        "desc": "Punching ON。モーダル（未検証）"
+    },
+    "PONS": {
+        "title": "Punching ON in interpolation cycle",
+        "desc": "Punching ON in interpolation cycle。モーダル（未検証）"
+    },
+    "POS": {
+        "title": "Position axis",
+        "desc": "Position axis（未検証）"
+    },
+    "POSA": {
+        "title": "Position axis across block boundary",
+        "desc": "Position axis across block boundary（未検証）"
+    },
+    "POSM": {
+        "title": "Position magazine",
+        "desc": "Position magazine（未検証）"
+    },
+    "POSP": {
+        "title": "Positioning in sections (oscillating)",
+        "desc": "Positioning in sections (oscillating)（未検証）"
+    },
+    "POSRANGE": {
+        "title": "Determine whether the currently interpolated position setpoint of an axis is located in a window at a predefined reference position",
+        "desc": "Determine whether the currently interpolated position setpoint of an axis is located in a window at a predefined reference position（未検証）"
+    },
+    "PR": {
+        "title": "Per revolution",
+        "desc": "Per revolution（未検証）"
+    },
+    "PREPRO": {
+        "title": "Identify subprograms with preparation",
+        "desc": "Identify subprograms with preparation（未検証）"
+    },
+    "PRESETON": {
+        "title": "Set actual values for programmed axes",
+        "desc": "Set actual values for programmed axes（未検証）"
+    },
+    "PRIO": {
+        "title": "Keyword for setting the priority for interrupt processing",
+        "desc": "Keyword for setting the priority for interrupt processing（未検証）"
+    },
+    "PROC": {
+        "title": "First operation in a program",
+        "desc": "First operation in a program（未検証）"
+    },
+    "PTP": {
+        "title": "Point-to-point motion",
+        "desc": "Point-to-point motion。モーダル（未検証）"
+    },
+    "PTPG0": {
+        "title": "Point-to-point motion only with G0, otherwise CP",
+        "desc": "Point-to-point motion only with G0, otherwise CP。モーダル（未検証）"
+    },
+    "PUNCHACC": {
+        "title": "Travel-dependent acceleration for nibbling",
+        "desc": "Travel-dependent acceleration for nibbling（未検証）"
+    },
+    "PUTFTOC": {
+        "title": "Tool fine offset for parallel dressing",
+        "desc": "Tool fine offset for parallel dressing（未検証）"
+    },
+    "PUTFTOCF": {
+        "title": "Tool fine offset dependent on a function for parallel dressing defined with FCTDEF",
+        "desc": "Tool fine offset dependent on a function for parallel dressing defined with FCTDEF（未検証）"
+    },
+    "PW": {
+        "title": "B spline, point weight",
+        "desc": "B spline, point weight。非モーダル（未検証）"
+    },
+    "QECLRNOF": {
+        "title": "Quadrant error compensation learning OFF",
+        "desc": "Quadrant error compensation learning OFF（未検証）"
+    },
+    "QECLRNON": {
+        "title": "Quadrant error compensation learning ON",
+        "desc": "Quadrant error compensation learning ON（未検証）"
+    },
+    "QU": {
+        "title": "Fast additional (auxiliary) function output",
+        "desc": "Fast additional (auxiliary) function output（未検証）"
+    },
+    "RAC": {
+        "title": "Absolute non-modal axis-specific radius programming",
+        "desc": "Absolute non-modal axis-specific radius programming。非モーダル（未検証）"
+    },
+    "RDISABLE": {
+        "title": "Read-in disable",
+        "desc": "Read-in disable（未検証）"
+    },
+    "READ": {
+        "title": "Reads one or more lines in the specified file and stores the information read in the array",
+        "desc": "Reads one or more lines in the specified file and stores the information read in the array（未検証）"
+    },
+    "REAL": {
+        "title": "Data type: Floating-point variable with sign (real numbers)",
+        "desc": "Data type: Floating-point variable with sign (real numbers)（未検証）"
+    },
+    "REDEF": {
+        "title": "Setting for machine data, NC language elements and system variables, specifying the user groups they are displayed for",
+        "desc": "Setting for machine data, NC language elements and system variables, specifying the user groups they are displayed for（未検証）"
+    },
+    "RELEASE": {
+        "title": "Release machine axes for axis exchange",
+        "desc": "Release machine axes for axis exchange（未検証）"
+    },
+    "REP": {
+        "title": "Keyword for initialization of all elements of an array with the same value",
+        "desc": "Keyword for initialization of all elements of an array with the same value（未検証）"
+    },
+    "REPEAT": {
+        "title": "Repetition of a program loop",
+        "desc": "Repetition of a program loop（未検証）"
+    },
+    "REPEATB": {
+        "title": "Repetition of a program line",
+        "desc": "Repetition of a program line（未検証）"
+    },
+    "REPOSA": {
+        "title": "Linear repositioning with all axes",
+        "desc": "Linear repositioning with all axes。非モーダル（未検証）"
+    },
+    "REPOSH": {
+        "title": "Repositioning with semicircle",
+        "desc": "Repositioning with semicircle。非モーダル（未検証）"
+    },
+    "REPOSHA": {
+        "title": "Repositioning with all axes; geometry axes in semicircle",
+        "desc": "Repositioning with all axes; geometry axes in semicircle。非モーダル（未検証）"
+    },
+    "REPOSL": {
+        "title": "Linear repositioning",
+        "desc": "Linear repositioning。非モーダル（未検証）"
+    },
+    "REPOSQ": {
+        "title": "Repositioning in a quadrant",
+        "desc": "Repositioning in a quadrant。非モーダル（未検証）"
+    },
+    "REPOSQA": {
+        "title": "Linear repositioning with all axes, geometry axes in quadrant",
+        "desc": "Linear repositioning with all axes, geometry axes in quadrant。非モーダル（未検証）"
+    },
+    "RESET": {
+        "title": "Reset technology cycle",
+        "desc": "Reset technology cycle（未検証）"
+    },
+    "RESETMON": {
+        "title": "Language command for setpoint activation",
+        "desc": "Language command for setpoint activation（未検証）"
+    },
+    "RET": {
+        "title": "End of subprogram",
+        "desc": "End of subprogram（未検証）"
+    },
+    "RIC": {
+        "title": "Relative non-modal axis-specific radius programming",
+        "desc": "Relative non-modal axis-specific radius programming。非モーダル（未検証）"
+    },
+    "RINDEX": {
+        "title": "Define index of character in input string",
+        "desc": "Define index of character in input string（未検証）"
+    },
+    "RMB": {
+        "title": "Repositioning to start of block",
+        "desc": "Repositioning to start of block。モーダル（未検証）"
+    },
+    "RME": {
+        "title": "Repositioning to end of block",
+        "desc": "Repositioning to end of block。モーダル（未検証）"
+    },
+    "RMI": {
+        "title": "Repositioning to interrupt point",
+        "desc": "Repositioning to interrupt point。モーダル（未検証）"
+    },
+    "RMN": {
+        "title": "Repositioning to the nearest path point",
+        "desc": "Repositioning to the nearest path point。モーダル（未検証）"
+    },
+    "RND": {
+        "title": "Round the contour corner",
+        "desc": "Round the contour corner。非モーダル（未検証）"
+    },
+    "RNDM": {
+        "title": "Modal rounding",
+        "desc": "Modal rounding。モーダル（未検証）"
+    },
+    "ROT": {
+        "title": "Programmable frame: absolute rotation",
+        "desc": "Programmable frame: absolute rotation。Gグループ3（Programmable frame）（未検証）"
+    },
+    "ROTS": {
+        "title": "Programmable frame rotations with solid angles",
+        "desc": "Programmable frame rotations with solid angles。非モーダル（未検証）"
+    },
+    "RP": {
+        "title": "Polar radius",
+        "desc": "Polar radius。モーダル/非モーダル（未検証）"
+    },
+    "RPL": {
+        "title": "Rotation in the plane",
+        "desc": "Rotation in the plane。非モーダル（未検証）"
+    },
+    "RT": {
+        "title": "Parameter for access to frame data: Rotation",
+        "desc": "Parameter for access to frame data: Rotation（未検証）"
+    },
+    "RTLIOF": {
+        "title": "G0 without linear interpolation (single- axis interpolation)",
+        "desc": "G0 without linear interpolation (single- axis interpolation)。モーダル（未検証）"
+    },
+    "RTLION": {
+        "title": "G0 with linear interpolation",
+        "desc": "G0 with linear interpolation。モーダル（未検証）"
+    },
+    "SAVE": {
+        "title": "Attribute for saving information when subprograms are called",
+        "desc": "Attribute for saving information when subprograms are called（未検証）"
+    },
+    "SBLOF": {
+        "title": "Suppress single block",
+        "desc": "Suppress single block（未検証）"
+    },
+    "SBLON": {
+        "title": "Revoke suppression of single block",
+        "desc": "Revoke suppression of single block（未検証）"
+    },
+    "SC": {
+        "title": "Parameter for access to frame data: Scaling",
+        "desc": "Parameter for access to frame data: Scaling（未検証）"
+    },
+    "SCALE": {
+        "title": "Programmable frame: absolute scaling",
+        "desc": "Programmable frame: absolute scaling。Gグループ3（Programmable frame）（未検証）"
+    },
+    "SCC": {
+        "title": "Selective assignment of transverse axis to G96/G961/G962. Axis identifiers may take the form of geometry, channel or machine axes",
+        "desc": "Selective assignment of transverse axis to G96/G961/G962. Axis identifiers may take the form of geometry, channel or machine axes（未検証）"
+    },
+    "SCPARA": {
+        "title": "Program servo parameter set",
+        "desc": "Program servo parameter set（未検証）"
+    },
+    "SD": {
+        "title": "Spline degree",
+        "desc": "Spline degree。非モーダル（未検証）"
+    },
+    "SEFORM": {
+        "title": "Structuring operation in the Step editor to generate the step view for HMI Advanced",
+        "desc": "Structuring operation in the Step editor to generate the step view for HMI Advanced（未検証）"
+    },
+    "SET": {
+        "title": "Keyword for initialization of all elements of an array with listed values",
+        "desc": "Keyword for initialization of all elements of an array with listed values（未検証）"
+    },
+    "SETAL": {
+        "title": "Set alarm",
+        "desc": "Set alarm（未検証）"
+    },
+    "SETDNO": {
+        "title": "Assign the D number of a cutting edge (CE) of a tool (T)",
+        "desc": "Assign the D number of a cutting edge (CE) of a tool (T)（未検証）"
+    },
+    "SETINT": {
+        "title": "Define which interrupt routine is to be activated when an NCK input is present",
+        "desc": "Define which interrupt routine is to be activated when an NCK input is present（未検証）"
+    },
+    "SETM": {
+        "title": "Setting of markers in dedicated channel",
+        "desc": "Setting of markers in dedicated channel（未検証）"
+    },
+    "SETMS": {
+        "title": "written SETMS(n): Set spindle n as master spindle / bare SETMS: Reset to the master spindle defined in machine data",
+        "desc": "written SETMS(n): Set spindle n as master spindle / bare SETMS: Reset to the master spindle defined in machine data（未検証）"
+    },
+    "SETMTH": {
+        "title": "Set master toolholder number",
+        "desc": "Set master toolholder number（未検証）"
+    },
+    "SETPIECE": {
+        "title": "Set piece number for all tools assigned to the spindle",
+        "desc": "Set piece number for all tools assigned to the spindle（未検証）"
+    },
+    "SETTA": {
+        "title": "Activate tool from wear group",
+        "desc": "Activate tool from wear group（未検証）"
+    },
+    "SETTCOR": {
+        "title": "Modification of tool components taking all general conditions into account",
+        "desc": "Modification of tool components taking all general conditions into account（未検証）"
+    },
+    "SETTIA": {
+        "title": "Deactivate tool from wear group",
+        "desc": "Deactivate tool from wear group（未検証）"
+    },
+    "SF": {
+        "title": "Starting point offset for thread cutting",
+        "desc": "Starting point offset for thread cutting。モーダル（未検証）"
+    },
+    "SIRELAY": {
+        "title": "Activate the safety functions parameterized with SIRELIN, SIRELOUT, and SIRELTIME",
+        "desc": "Activate the safety functions parameterized with SIRELIN, SIRELOUT, and SIRELTIME（未検証）"
+    },
+    "SIRELIN": {
+        "title": "Initialize input variables of function block",
+        "desc": "Initialize input variables of function block（未検証）"
+    },
+    "SIRELOUT": {
+        "title": "Initialize output variables of function block",
+        "desc": "Initialize output variables of function block（未検証）"
+    },
+    "SIRELTIME": {
+        "title": "Initialize timers of function block",
+        "desc": "Initialize timers of function block（未検証）"
+    },
+    "SL": {
+        "title": "Macro definition",
+        "desc": "Macro definition（未検証）"
+    },
+    "SLOT1": {
+        "title": "Technological cycle: longitudinal groove",
+        "desc": "Technological cycle: longitudinal groove。引数（呼出し順）: RTP, RFP, SDIS, _DP, _DPR, NUM, LENG, WID, _CPA, _CPO, RAD, STA1, INDA, FFD, FFP1, _MID, CDIR, _FAL, VARI, _MIDF, FFP2, SSF, _FALD, _STA2, _DP1, _UMODE, _FS, _ZFS, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "SLOT2": {
+        "title": "Technological cycle: circumferential groove",
+        "desc": "Technological cycle: circumferential groove。引数（呼出し順）: RTP, RFP, SDIS, _DP, _DPR, NUM, AFSL, WID, _CPA, _CPO, RAD, STA1, INDA, FFD, FFP1, _MID, CDIR, _FAL, VARI, _MIDF, FFP2, SSF, _FFCP, _UMODE, _FS, _ZFS, _GMODE, _DMODE, _AMODE（未検証）"
+    },
+    "SOFT": {
+        "title": "Soft path acceleration",
+        "desc": "Soft path acceleration。モーダル（未検証）"
+    },
+    "SOFTA": {
+        "title": "Activate soft axis acceleration for the programmed axes",
+        "desc": "Activate soft axis acceleration for the programmed axes（未検証）"
+    },
+    "SON": {
+        "title": "Nibbling ON",
+        "desc": "Nibbling ON。モーダル（未検証）"
+    },
+    "SONS": {
+        "title": "Nibbling ON in interpolation cycle",
+        "desc": "Nibbling ON in interpolation cycle。モーダル（未検証）"
+    },
+    "SPATH": {
+        "title": "Path reference for FGROUP axes is arc length",
+        "desc": "Path reference for FGROUP axes is arc length。モーダル（未検証）"
+    },
+    "SPCOF": {
+        "title": "Switch master spindle or spindle(s) from position control to speed control",
+        "desc": "Switch master spindle or spindle(s) from position control to speed control。モーダル（未検証）"
+    },
+    "SPCON": {
+        "title": "Switch master spindle or spindle(s) from speed control to position control",
+        "desc": "Switch master spindle or spindle(s) from speed control to position control。モーダル（未検証）"
+    },
+    "SPIF1": {
+        "title": "Fast NCK inputs/outputs for punching/ nibbling byte 1",
+        "desc": "Fast NCK inputs/outputs for punching/ nibbling byte 1。モーダル（未検証）"
+    },
+    "SPIF2": {
+        "title": "Fast NCK inputs/outputs for punching/ nibbling byte 2",
+        "desc": "Fast NCK inputs/outputs for punching/ nibbling byte 2。モーダル（未検証）"
+    },
+    "SPLINEPATH": {
+        "title": "Define spline grouping",
+        "desc": "Define spline grouping（未検証）"
+    },
+    "SPN": {
+        "title": "Number of path sections per block",
+        "desc": "Number of path sections per block。非モーダル（未検証）"
+    },
+    "SPOF": {
+        "title": "Stroke OFF, nibbling, punching OFF",
+        "desc": "Stroke OFF, nibbling, punching OFF。モーダル（未検証）"
+    },
+    "SPOS": {
+        "title": "Spindle position",
+        "desc": "Spindle position。モーダル（未検証）"
+    },
+    "SPOSA": {
+        "title": "Spindle position across block boundaries",
+        "desc": "Spindle position across block boundaries。モーダル（未検証）"
+    },
+    "SPP": {
+        "title": "Length of a path section",
+        "desc": "Length of a path section。モーダル（未検証）"
+    },
+    "SR": {
+        "title": "Oscillation retraction path for synchronized action",
+        "desc": "Oscillation retraction path for synchronized action。非モーダル（未検証）"
+    },
+    "SRA": {
+        "title": "Oscillation retraction path with external input axial for synchronized action",
+        "desc": "Oscillation retraction path with external input axial for synchronized action。モーダル（未検証）"
+    },
+    "ST": {
+        "title": "Oscillation sparking-out time for synchronized action",
+        "desc": "Oscillation sparking-out time for synchronized action。非モーダル（未検証）"
+    },
+    "STA": {
+        "title": "Oscillation sparking-out time axial for synchronized action",
+        "desc": "Oscillation sparking-out time axial for synchronized action。モーダル（未検証）"
+    },
+    "START": {
+        "title": "Start selected programs simultaneously in several channels from current program",
+        "desc": "Start selected programs simultaneously in several channels from current program（未検証）"
+    },
+    "STARTFIFO": {
+        "title": "Execute; fill preprocessing memory simultaneously",
+        "desc": "Execute; fill preprocessing memory simultaneously。モーダル（未検証）"
+    },
+    "STAT": {
+        "title": "Position of joints",
+        "desc": "Position of joints。非モーダル（未検証）"
+    },
+    "STOLF": {
+        "title": "G0 tolerance factor",
+        "desc": "G0 tolerance factor。モーダル（未検証）"
+    },
+    "STOPFIFO": {
+        "title": "Stop machining; fill preprocessing memory until STARTFIFO is detected, preprocessing memory is full or end of program",
+        "desc": "Stop machining; fill preprocessing memory until STARTFIFO is detected, preprocessing memory is full or end of program。モーダル（未検証）"
+    },
+    "STOPRE": {
+        "title": "Preprocessing stop until all prepared blocks in main run are executed",
+        "desc": "Preprocessing stop until all prepared blocks in main run are executed（未検証）"
+    },
+    "STOPREOF": {
+        "title": "Revoke preprocessing stop",
+        "desc": "Revoke preprocessing stop（未検証）"
+    },
+    "STRING": {
+        "title": "Data type: Character string",
+        "desc": "Data type: Character string（未検証）"
+    },
+    "STRINGFELD": {
+        "title": "Selection of a single character from the progr. string field",
+        "desc": "Selection of a single character from the progr. string field（未検証）"
+    },
+    "STRINGIS": {
+        "title": "Checks the present scope of NC language and the NC cycle names, user variables, macros, and label names belonging specifically to this command to establish whether these exist, are valid, defined or active",
+        "desc": "Checks the present scope of NC language and the NC cycle names, user variables, macros, and label names belonging specifically to this command to establish whether these exist, are valid, defined or active（未検証）"
+    },
+    "STRINGVAR": {
+        "title": "Selection of a single character from the progr. string",
+        "desc": "Selection of a single character from the progr. string（未検証）"
+    },
+    "SUPA": {
+        "title": "Suppression of current work offset, including programmed offsets, system frames, handwheel offsets (DRF), external work offset, and overlaid movement",
+        "desc": "Suppression of current work offset, including programmed offsets, system frames, handwheel offsets (DRF), external work offset, and overlaid movement。非モーダル（未検証）"
+    },
+    "SVC": {
+        "title": "Tool cutting rate",
+        "desc": "Tool cutting rate。モーダル（未検証）"
+    },
+    "SYNFCT": {
+        "title": "Evaluation of a polynomial as a function of a condition in the motion- synchronous action",
+        "desc": "Evaluation of a polynomial as a function of a condition in the motion- synchronous action（未検証）"
+    },
+    "SYNR": {
+        "title": "The variable is read synchronously, i.e. at the time of execution",
+        "desc": "The variable is read synchronously, i.e. at the time of execution（未検証）"
+    },
+    "SYNRW": {
+        "title": "The variable is read and written synchronously, i.e. at the time of execution",
+        "desc": "The variable is read and written synchronously, i.e. at the time of execution（未検証）"
+    },
+    "SYNW": {
+        "title": "The variable is written synchronously, i.e. at the time of execution",
+        "desc": "The variable is written synchronously, i.e. at the time of execution（未検証）"
+    },
+    "TANG": {
+        "title": "Definition of axis grouping tangential correction",
+        "desc": "Definition of axis grouping tangential correction（未検証）"
+    },
+    "TANGDEL": {
+        "title": "Deletion of definition of axis grouping tangential correction",
+        "desc": "Deletion of definition of axis grouping tangential correction（未検証）"
+    },
+    "TANGOF": {
+        "title": "Tangential correction OFF",
+        "desc": "Tangential correction OFF（未検証）"
+    },
+    "TANGON": {
+        "title": "Tangential correction ON",
+        "desc": "Tangential correction ON（未検証）"
+    },
+    "TCA": {
+        "title": "Tool selection/tool change irrespective of tool status",
+        "desc": "Tool selection/tool change irrespective of tool status。828D: _TCA（未検証）"
+    },
+    "TCARR": {
+        "title": "Request toolholder (number \"m\")",
+        "desc": "Request toolholder (number \"m\")（未検証）"
+    },
+    "TCI": {
+        "title": "Load tool from buffer into magazine",
+        "desc": "Load tool from buffer into magazine（未検証）"
+    },
+    "TCOABS": {
+        "title": "Determine tool length components from the orientation of the current toolholder",
+        "desc": "Determine tool length components from the orientation of the current toolholder。モーダル（未検証）"
+    },
+    "TCOFR": {
+        "title": "Determine tool length components from the orientation of the active frame",
+        "desc": "Determine tool length components from the orientation of the active frame。モーダル（未検証）"
+    },
+    "TCOFRX": {
+        "title": "Determine tool orientation of an active frame on selection of tool, tool points in X direction",
+        "desc": "Determine tool orientation of an active frame on selection of tool, tool points in X direction。モーダル（未検証）"
+    },
+    "TCOFRY": {
+        "title": "Determine tool orientation of an active frame on selection of tool, tool points in Y direction",
+        "desc": "Determine tool orientation of an active frame on selection of tool, tool points in Y direction。モーダル（未検証）"
+    },
+    "TCOFRZ": {
+        "title": "Determine tool orientation of an active frame on selection of tool, tool points in Z direction",
+        "desc": "Determine tool orientation of an active frame on selection of tool, tool points in Z direction。モーダル（未検証）"
+    },
+    "THETA": {
+        "title": "Angle of rotation",
+        "desc": "Angle of rotation。非モーダル（未検証）"
+    },
+    "TILT": {
+        "title": "Tilt angle",
+        "desc": "Tilt angle。モーダル（未検証）"
+    },
+    "TLIFT": {
+        "title": "In tangential control insert intermediate block at contour corners",
+        "desc": "In tangential control insert intermediate block at contour corners（未検証）"
+    },
+    "TMOF": {
+        "title": "Deselect tool monitoring",
+        "desc": "Deselect tool monitoring（未検証）"
+    },
+    "TMON": {
+        "title": "Activate tool monitoring",
+        "desc": "Activate tool monitoring（未検証）"
+    },
+    "TO": {
+        "title": "Designates the end value in a FOR counter loop",
+        "desc": "Designates the end value in a FOR counter loop（未検証）"
+    },
+    "TOFF": {
+        "title": "Tool length offset in the direction of the tool length component that is effective parallel to the geometry axis specified in the index",
+        "desc": "Tool length offset in the direction of the tool length component that is effective parallel to the geometry axis specified in the index。モーダル（未検証）"
+    },
+    "TOFFL": {
+        "title": "Tool length offset in the direction of the tool length component L1, L2 or L3",
+        "desc": "Tool length offset in the direction of the tool length component L1, L2 or L3。モーダル（未検証）"
+    },
+    "TOFFOF": {
+        "title": "Deactivate online tool offset",
+        "desc": "Deactivate online tool offset（未検証）"
+    },
+    "TOFFON": {
+        "title": "Activate online tool length offset",
+        "desc": "Activate online tool length offset（未検証）"
+    },
+    "TOFFR": {
+        "title": "Tool radius offset",
+        "desc": "Tool radius offset。モーダル（未検証）"
+    },
+    "TOFRAME": {
+        "title": "Align the Z axis of the workpiece coordinate system parallel to the workpiece orientation by rotating the frame",
+        "desc": "Align the Z axis of the workpiece coordinate system parallel to the workpiece orientation by rotating the frame。モーダル（未検証）"
+    },
+    "TOFRAMEX": {
+        "title": "Align the X axis of the workpiece coordinate system parallel to the workpiece orientation by rotating the frame",
+        "desc": "Align the X axis of the workpiece coordinate system parallel to the workpiece orientation by rotating the frame。モーダル（未検証）"
+    },
+    "TOFRAMEY": {
+        "title": "Align the Y axis of the workpiece coordinate system parallel to the workpiece orientation by rotating the frame",
+        "desc": "Align the Y axis of the workpiece coordinate system parallel to the workpiece orientation by rotating the frame。モーダル（未検証）"
+    },
+    "TOFRAMEZ": {
+        "title": "As TOFRAME",
+        "desc": "As TOFRAME。モーダル（未検証）"
+    },
+    "TOLOWER": {
+        "title": "Convert the letters of a string into lowercase",
+        "desc": "Convert the letters of a string into lowercase（未検証）"
+    },
+    "TOOLENV": {
+        "title": "Save current states which are of significance to the evaluation of the tool data stored in the memory",
+        "desc": "Save current states which are of significance to the evaluation of the tool data stored in the memory（未検証）"
+    },
+    "TOROT": {
+        "title": "Align the Z axis of the workpiece coordinate system parallel to the workpiece orientation by rotating the frame",
+        "desc": "Align the Z axis of the workpiece coordinate system parallel to the workpiece orientation by rotating the frame。モーダル（未検証）"
+    },
+    "TOROTOF": {
+        "title": "Frame rotations in tool direction OFF",
+        "desc": "Frame rotations in tool direction OFF。モーダル（未検証）"
+    },
+    "TOROTX": {
+        "title": "Align the X axis of the workpiece coordinate system parallel to the workpiece orientation by rotating the frame",
+        "desc": "Align the X axis of the workpiece coordinate system parallel to the workpiece orientation by rotating the frame。モーダル（未検証）"
+    },
+    "TOROTY": {
+        "title": "Align the Y axis of the workpiece coordinate system parallel to the workpiece orientation by rotating the frame",
+        "desc": "Align the Y axis of the workpiece coordinate system parallel to the workpiece orientation by rotating the frame。モーダル（未検証）"
+    },
+    "TOROTZ": {
+        "title": "As TOROT",
+        "desc": "As TOROT。モーダル（未検証）"
+    },
+    "TOUPPER": {
+        "title": "Convert the letters of a string into uppercase",
+        "desc": "Convert the letters of a string into uppercase（未検証）"
+    },
+    "TOWBCS": {
+        "title": "Wear values in basic coordinate system (BCS)",
+        "desc": "Wear values in basic coordinate system (BCS)。モーダル（未検証）"
+    },
+    "TOWKCS": {
+        "title": "Wear values in the coordinate system of the tool head for kinetic transformation (differs from machine coordinate system through tool rotation)",
+        "desc": "Wear values in the coordinate system of the tool head for kinetic transformation (differs from machine coordinate system through tool rotation)。モーダル（未検証）"
+    },
+    "TOWMCS": {
+        "title": "Wear values in machine coordinate system",
+        "desc": "Wear values in machine coordinate system。モーダル（未検証）"
+    },
+    "TOWSTD": {
+        "title": "Initial setting value for offsets in tool length",
+        "desc": "Initial setting value for offsets in tool length。モーダル（未検証）"
+    },
+    "TOWTCS": {
+        "title": "Wear values in the tool coordinate system (toolholder ref. point T at the tool holder)",
+        "desc": "Wear values in the tool coordinate system (toolholder ref. point T at the tool holder)。モーダル（未検証）"
+    },
+    "TOWWCS": {
+        "title": "Wear values in workpiece coordinate system",
+        "desc": "Wear values in workpiece coordinate system。モーダル（未検証）"
+    },
+    "TR": {
+        "title": "Offset component of a frame variable",
+        "desc": "Offset component of a frame variable（未検証）"
+    },
+    "TRAANG": {
+        "title": "Transformation inclined axis",
+        "desc": "Transformation inclined axis（未検証）"
+    },
+    "TRACON": {
+        "title": "Cascaded transformation",
+        "desc": "Cascaded transformation（未検証）"
+    },
+    "TRACYL": {
+        "title": "Cylinder: Peripheral surface transformation",
+        "desc": "Cylinder: Peripheral surface transformation（未検証）"
+    },
+    "TRAFOOF": {
+        "title": "Deactivate active transformations in the channel",
+        "desc": "Deactivate active transformations in the channel（未検証）"
+    },
+    "TRAILOF": {
+        "title": "Asynchronous coupled motion OFF",
+        "desc": "Asynchronous coupled motion OFF（未検証）"
+    },
+    "TRAILON": {
+        "title": "Asynchronous coupled motion ON",
+        "desc": "Asynchronous coupled motion ON（未検証）"
+    },
+    "TRANS": {
+        "title": "Programmable frame: absolute translation (zero offset)",
+        "desc": "Programmable frame: absolute translation (zero offset)。Gグループ3（Programmable frame）（未検証）"
+    },
+    "TRANSMIT": {
+        "title": "Pole transformation (face machining)",
+        "desc": "Pole transformation (face machining)（未検証）"
+    },
+    "TRAORI": {
+        "title": "4-axis, 5-axis transformation, generic transformation",
+        "desc": "4-axis, 5-axis transformation, generic transformation（未検証）"
+    },
+    "TRUE": {
+        "title": "Logical constant: True",
+        "desc": "Logical constant: True（未検証）"
+    },
+    "TU": {
+        "title": "Axis angle",
+        "desc": "Axis angle。非モーダル（未検証）"
+    },
+    "TURN": {
+        "title": "Number of turns for helix",
+        "desc": "Number of turns for helix。非モーダル（未検証）"
+    },
+    "ULI": {
+        "title": "Upper limit value of variables",
+        "desc": "Upper limit value of variables（未検証）"
+    },
+    "UNLOCK": {
+        "title": "Enable synchronized action with ID (continue technology cycle)",
+        "desc": "Enable synchronized action with ID (continue technology cycle)（未検証）"
+    },
+    "UNTIL": {
+        "title": "Condition for end of REPEAT loop",
+        "desc": "Condition for end of REPEAT loop（未検証）"
+    },
+    "UPATH": {
+        "title": "Path reference for FGROUP axes is curve parameter",
+        "desc": "Path reference for FGROUP axes is curve parameter。モーダル（未検証）"
+    },
+    "VAR": {
+        "title": "Keyword: Type of parameter transfer",
+        "desc": "Keyword: Type of parameter transfer（未検証）"
+    },
+    "VELOLIM": {
+        "title": "Reduction of the maximum axial velocity",
+        "desc": "Reduction of the maximum axial velocity。モーダル（未検証）"
+    },
+    "VELOLIMA": {
+        "title": "Reduction or increase of the maximum axial velocity of the following axis",
+        "desc": "Reduction or increase of the maximum axial velocity of the following axis。モーダル（未検証）"
+    },
+    "WAITC": {
+        "title": "Wait for the coupling block change criterion to be fulfilled for the axes/ spindles",
+        "desc": "Wait for the coupling block change criterion to be fulfilled for the axes/ spindles（未検証）"
+    },
+    "WAITE": {
+        "title": "Wait for end of program in another channel",
+        "desc": "Wait for end of program in another channel（未検証）"
+    },
+    "WAITENC": {
+        "title": "Wait for synchronized or restored axis positions",
+        "desc": "Wait for synchronized or restored axis positions（未検証）"
+    },
+    "WAITM": {
+        "title": "Wait for marker in specified channel; terminate previous block with exact stop",
+        "desc": "Wait for marker in specified channel; terminate previous block with exact stop（未検証）"
+    },
+    "WAITMC": {
+        "title": "Wait for marker in specified channel; exact stop only if the other channels have not yet reached the marker",
+        "desc": "Wait for marker in specified channel; exact stop only if the other channels have not yet reached the marker（未検証）"
+    },
+    "WAITP": {
+        "title": "Wait for end of travel of the positioning axis",
+        "desc": "Wait for end of travel of the positioning axis（未検証）"
+    },
+    "WAITS": {
+        "title": "Wait for spindle position to be reached",
+        "desc": "Wait for spindle position to be reached（未検証）"
+    },
+    "WALCS0": {
+        "title": "Workpiece coordinate system working area limitation deselected",
+        "desc": "Workpiece coordinate system working area limitation deselected。モーダル（未検証）"
+    },
+    "WALCS1": {
+        "title": "Workpiece coordinate system working area limitation group 1 active",
+        "desc": "Workpiece coordinate system working area limitation group 1 active。モーダル（未検証）"
+    },
+    "WALCS10": {
+        "title": "Workpiece coordinate system working area limitation group 10 active",
+        "desc": "Workpiece coordinate system working area limitation group 10 active。モーダル（未検証）"
+    },
+    "WALCS2": {
+        "title": "Workpiece coordinate system working area limitation group 2 active",
+        "desc": "Workpiece coordinate system working area limitation group 2 active。モーダル（未検証）"
+    },
+    "WALCS3": {
+        "title": "Workpiece coordinate system working area limitation group 3 active",
+        "desc": "Workpiece coordinate system working area limitation group 3 active。モーダル（未検証）"
+    },
+    "WALCS4": {
+        "title": "Workpiece coordinate system working area limitation group 4 active",
+        "desc": "Workpiece coordinate system working area limitation group 4 active。モーダル（未検証）"
+    },
+    "WALCS5": {
+        "title": "Workpiece coordinate system working area limitation group 5 active",
+        "desc": "Workpiece coordinate system working area limitation group 5 active。モーダル（未検証）"
+    },
+    "WALCS6": {
+        "title": "Workpiece coordinate system working area limitation group 6 active",
+        "desc": "Workpiece coordinate system working area limitation group 6 active。モーダル（未検証）"
+    },
+    "WALCS7": {
+        "title": "Workpiece coordinate system working area limitation group 7 active",
+        "desc": "Workpiece coordinate system working area limitation group 7 active。モーダル（未検証）"
+    },
+    "WALCS8": {
+        "title": "Workpiece coordinate system working area limitation group 8 active",
+        "desc": "Workpiece coordinate system working area limitation group 8 active。モーダル（未検証）"
+    },
+    "WALCS9": {
+        "title": "Workpiece coordinate system working area limitation group 9 active",
+        "desc": "Workpiece coordinate system working area limitation group 9 active。モーダル（未検証）"
+    },
+    "WALIMOF": {
+        "title": "BCS working area limitation OFF",
+        "desc": "BCS working area limitation OFF。モーダル（未検証）"
+    },
+    "WALIMON": {
+        "title": "BCS working area limitation ON",
+        "desc": "BCS working area limitation ON。モーダル（未検証）"
+    },
+    "WHEN": {
+        "title": "The action is executed once when the condition is fulfilled",
+        "desc": "The action is executed once when the condition is fulfilled（未検証）"
+    },
+    "WHENEVER": {
+        "title": "The action is executed in each interpolation cycle while the condition is fulfilled",
+        "desc": "The action is executed in each interpolation cycle while the condition is fulfilled（未検証）"
+    },
+    "WHILE": {
+        "title": "Start of WHILE program loop",
+        "desc": "Start of WHILE program loop（未検証）"
+    },
+    "WRITE": {
+        "title": "Write text to file system Appends a block to the end of the specified file",
+        "desc": "Write text to file system Appends a block to the end of the specified file（未検証）"
+    },
+    "WRTPR": {
+        "title": "Delays the machining job without interrupting continuous-path mode",
+        "desc": "Delays the machining job without interrupting continuous-path mode（未検証）"
+    },
+    "_TCA": {
+        "title": "Tool selection/tool change irrespective of tool status",
+        "desc": "TCA の別表記。Tool selection/tool change irrespective of tool status（未検証）"
+    },
+    "AS": {
+        "title": "AS",
+        "desc": "Siemensキーワードとしてシンタックス定義に収録があるが、説明が無く意味は未確認（未検証）"
+    },
+    "AUXFUDEL": {
+        "title": "AUXFUDEL",
+        "desc": "補助機能（AUXFU）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "AUXFUDELG": {
+        "title": "AUXFUDELG",
+        "desc": "補助機能（AUXFU）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "AUXFUMSEQ": {
+        "title": "AUXFUMSEQ",
+        "desc": "補助機能（AUXFU）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "AUXFUSYNC": {
+        "title": "AUXFUSYNC",
+        "desc": "補助機能（AUXFU）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "AXTOINT": {
+        "title": "AXTOINT",
+        "desc": "Siemensキーワードとしてシンタックス定義に収録があるが、説明が無く意味は未確認（未検証）"
+    },
+    "COLLPAIR": {
+        "title": "干渉ペア（COLLPAIR）",
+        "desc": "干渉チェックのペア定義関連キーワードとして収録があるが、詳細は未確認（未検証）"
+    },
+    "CPBC": {
+        "title": "CPBC",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPDEF": {
+        "title": "CPDEF",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPDEL": {
+        "title": "CPDEL",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPFMOF": {
+        "title": "CPFMOF",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPFMON": {
+        "title": "CPFMON",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPFMSON": {
+        "title": "CPFMSON",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPFPOS": {
+        "title": "CPFPOS",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPFRS": {
+        "title": "CPFRS",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLA": {
+        "title": "CPLA",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLCTID": {
+        "title": "CPLCTID",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLDEF": {
+        "title": "CPLDEF",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLDEL": {
+        "title": "CPLDEL",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLDEN": {
+        "title": "CPLDEN",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLINSC": {
+        "title": "CPLINSC",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLINTR": {
+        "title": "CPLINTR",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLNUM": {
+        "title": "CPLNUM",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLOF": {
+        "title": "CPLOF",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLON": {
+        "title": "CPLON",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLOUTSC": {
+        "title": "CPLOUTSC",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLOUTTR": {
+        "title": "CPLOUTTR",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLPOS": {
+        "title": "CPLPOS",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPLSETVAL": {
+        "title": "CPLSETVAL",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPMALARM": {
+        "title": "CPMALARM",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPMBRAKE": {
+        "title": "CPMBRAKE",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPMPRT": {
+        "title": "CPMPRT",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPMRESET": {
+        "title": "CPMRESET",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPMSTART": {
+        "title": "CPMSTART",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPOF": {
+        "title": "CPOF",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPON": {
+        "title": "CPON",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPRES": {
+        "title": "CPRES",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPSETTYPE": {
+        "title": "CPSETTYPE",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPSYNCOP": {
+        "title": "CPSYNCOP",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPSYNCOP2": {
+        "title": "CPSYNCOP2",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPSYNCOV": {
+        "title": "CPSYNCOV",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPSYNFIP": {
+        "title": "CPSYNFIP",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPSYNFIP2": {
+        "title": "CPSYNFIP2",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "CPSYNFIV": {
+        "title": "CPSYNFIV",
+        "desc": "軸カップリング（CP/CPL/CPM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "DELMLOWNER": {
+        "title": "DELMLOWNER",
+        "desc": "削除（DEL）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "DELMLRES": {
+        "title": "DELMLRES",
+        "desc": "削除（DEL）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "DELMT": {
+        "title": "DELMT",
+        "desc": "削除（DEL）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "DELOBJ": {
+        "title": "DELOBJ",
+        "desc": "削除（DEL）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "DELT": {
+        "title": "DELT",
+        "desc": "削除（DEL）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "DELTC": {
+        "title": "DELTC",
+        "desc": "削除（DEL）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "DISRP": {
+        "title": "DISRP",
+        "desc": "Siemensキーワードとしてシンタックス定義に収録があるが、説明が無く意味は未確認（未検証）"
+    },
+    "FOC": {
+        "title": "FOC",
+        "desc": "Siemensキーワードとしてシンタックス定義に収録があるが、説明が無く意味は未確認（未検証）"
+    },
+    "GETVARAP": {
+        "title": "GETVARAP",
+        "desc": "変数情報取得（GETVAR）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "GETVARDFT": {
+        "title": "GETVARDFT",
+        "desc": "変数情報取得（GETVAR）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "GETVARLIM": {
+        "title": "GETVARLIM",
+        "desc": "変数情報取得（GETVAR）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "GETVARPHU": {
+        "title": "GETVARPHU",
+        "desc": "変数情報取得（GETVAR）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "GETVARTYP": {
+        "title": "GETVARTYP",
+        "desc": "変数情報取得（GETVAR）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "INTTOAX": {
+        "title": "INTTOAX",
+        "desc": "Siemensキーワードとしてシンタックス定義に収録があるが、説明が無く意味は未確認（未検証）"
+    },
+    "MOVT": {
+        "title": "MOVT",
+        "desc": "Siemensキーワードとしてシンタックス定義に収録があるが、説明が無く意味は未確認（未検証）"
+    },
+    "MSGS": {
+        "title": "メッセージ出力（MSGS）",
+        "desc": "MSGの変形として収録があるが、詳細は未確認（未検証）"
+    },
+    "NAMETOINT": {
+        "title": "NAMETOINT",
+        "desc": "Siemensキーワードとしてシンタックス定義に収録があるが、説明が無く意味は未確認（未検証）"
+    },
+    "NEWMT": {
+        "title": "NEWMT",
+        "desc": "Siemensキーワードとしてシンタックス定義に収録があるが、説明が無く意味は未確認（未検証）"
+    },
+    "PHI": {
+        "title": "工具姿勢角 PHI",
+        "desc": "工具姿勢を表す角度アドレスPHIとして収録がある（未検証）"
+    },
+    "POSMT": {
+        "title": "POSMT",
+        "desc": "Siemensキーワードとしてシンタックス定義に収録があるが、説明が無く意味は未確認（未検証）"
+    },
+    "PRLOC": {
+        "title": "PRLOC",
+        "desc": "Siemensキーワードとしてシンタックス定義に収録があるが、説明が無く意味は未確認（未検証）"
+    },
+    "PROTA": {
+        "title": "PROTA",
+        "desc": "保護領域（PROT）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "PROTD": {
+        "title": "PROTD",
+        "desc": "保護領域（PROT）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "PROTS": {
+        "title": "PROTS",
+        "desc": "保護領域（PROT）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "PSI": {
+        "title": "工具姿勢角 PSI",
+        "desc": "工具姿勢を表す角度アドレスPSIとして収録がある（未検証）"
+    },
+    "RMBBL": {
+        "title": "RMBBL",
+        "desc": "ブロックサーチ／再位置付け（RM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "RMEBL": {
+        "title": "RMEBL",
+        "desc": "ブロックサーチ／再位置付け（RM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "RMIBL": {
+        "title": "RMIBL",
+        "desc": "ブロックサーチ／再位置付け（RM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "RMNBL": {
+        "title": "RMNBL",
+        "desc": "ブロックサーチ／再位置付け（RM）関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "TML": {
+        "title": "TML",
+        "desc": "Siemensキーワードとしてシンタックス定義に収録があるが、説明が無く意味は未確認（未検証）"
+    },
+    "TOOLGNT": {
+        "title": "TOOLGNT",
+        "desc": "工具関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "TOOLGT": {
+        "title": "TOOLGT",
+        "desc": "工具関連のキーワードとして収録があるが、個別の意味は未確認（未検証）"
+    },
+    "DAM": {
+        "title": "サイクル引数 DAM",
+        "desc": "固定サイクルの引数名。深穴サイクルの切込み減衰量（未検証）"
+    },
+    "DP": {
+        "title": "サイクル引数 DP",
+        "desc": "固定サイクルの引数名。最終深さ（絶対）（未検証）"
+    },
+    "DPR": {
+        "title": "サイクル引数 DPR",
+        "desc": "固定サイクルの引数名。基準面からの最終深さ（相対）（未検証）"
+    },
+    "DTB": {
+        "title": "サイクル引数 DTB",
+        "desc": "固定サイクルの引数名。穴底でのドウェル時間（未検証）"
+    },
+    "DTS": {
+        "title": "サイクル引数 DTS",
+        "desc": "固定サイクルの引数名。切込み開始位置でのドウェル時間（未検証）"
+    },
+    "ENC": {
+        "title": "サイクル引数 ENC",
+        "desc": "固定サイクルの引数名。タッピング時のエンコーダ有無（未検証）"
+    },
+    "FDEP": {
+        "title": "サイクル引数 FDEP",
+        "desc": "固定サイクルの引数名。最初の切込み深さ（絶対）（未検証）"
+    },
+    "FDPR": {
+        "title": "サイクル引数 FDPR",
+        "desc": "固定サイクルの引数名。最初の切込み深さ（相対）（未検証）"
+    },
+    "FFR": {
+        "title": "サイクル引数 FFR",
+        "desc": "固定サイクルの引数名。送り速度（未検証）"
+    },
+    "FRF": {
+        "title": "サイクル引数 FRF",
+        "desc": "固定サイクルの引数名。最初の切込みの送り係数（未検証）"
+    },
+    "MPIT": {
+        "title": "サイクル引数 MPIT",
+        "desc": "固定サイクルの引数名。ねじピッチ（呼び径表記）（未検証）"
+    },
+    "PIT": {
+        "title": "サイクル引数 PIT",
+        "desc": "固定サイクルの引数名。ねじピッチ（未検証）"
+    },
+    "POSS": {
+        "title": "サイクル引数 POSS",
+        "desc": "固定サイクルの引数名。主軸停止位置（未検証）"
+    },
+    "RFF": {
+        "title": "サイクル引数 RFF",
+        "desc": "固定サイクルの引数名。戻り送り速度（未検証）"
+    },
+    "RFP": {
+        "title": "サイクル引数 RFP",
+        "desc": "固定サイクルの引数名。基準面（加工面）（未検証）"
+    },
+    "RPA": {
+        "title": "サイクル引数 RPA",
+        "desc": "固定サイクルの引数名。戻り位置（横軸）（未検証）"
+    },
+    "RPO": {
+        "title": "サイクル引数 RPO",
+        "desc": "固定サイクルの引数名。戻り位置（縦軸）（未検証）"
+    },
+    "RPAP": {
+        "title": "サイクル引数 RPAP",
+        "desc": "固定サイクルの引数名。戻り位置（アプリケート軸）（未検証）"
+    },
+    "RTP": {
+        "title": "サイクル引数 RTP",
+        "desc": "固定サイクルの引数名。戻り面（退避面）（未検証）"
+    },
+    "SDAC": {
+        "title": "サイクル引数 SDAC",
+        "desc": "固定サイクルの引数名。サイクル終了後の主軸回転方向（未検証）"
+    },
+    "SDIR": {
+        "title": "サイクル引数 SDIR",
+        "desc": "固定サイクルの引数名。主軸回転方向（未検証）"
+    },
+    "SDIS": {
+        "title": "サイクル引数 SDIS",
+        "desc": "固定サイクルの引数名。安全距離（未検証）"
+    },
+    "SDR": {
+        "title": "サイクル引数 SDR",
+        "desc": "固定サイクルの引数名。戻り時の主軸回転方向（未検証）"
+    },
+    "VARI": {
+        "title": "サイクル引数 VARI",
+        "desc": "固定サイクルの引数名。加工方式の選択（未検証）"
+    },
+    "CYCLE71": {
+        "title": "面フライスサイクル",
+        "desc": "CYCLE71(_RTP, _RFP, _SDIS, _DP, _PA, _PO, _LENG, _WID, _STA, _MID, _MIDA, _FDP, _FALD, _FFP1, _VARI, _FDP1)（未検証）"
+    },
+    "CYCLE73": {
+        "title": "島付きポケットサイクル",
+        "desc": "CYCLE73(_VARI, _BNAME, _PNAME, _TN, _RTP, _RFP, _SDIS, _DP, _DPR, _MID, _MIDA, _FAL, _FALD, _FFP1, _FFD, _CDIR, _PA, _PO, _RAD, _DP1, _DN)（未検証）"
+    },
+    "CYCLE74": {
+        "title": "ポケット輪郭転送サイクル",
+        "desc": "CYCLE74(_KNAME, _LSANF, _LSEND)（未検証）"
+    },
+    "CYCLE75": {
+        "title": "島輪郭転送サイクル",
+        "desc": "CYCLE75(_KNAME, _LSANF, _LSEND)（未検証）"
+    },
+    "CYCLE87": {
+        "title": "ボーリングサイクル",
+        "desc": "CYCLE87(RTP, RFP, SDIS, DP, DPR, SDIR)（未検証）"
+    },
+    "CYCLE88": {
+        "title": "ボーリングサイクル",
+        "desc": "CYCLE88(RTP, RFP, SDIS, DP, DPR, DTB, SDIR)（未検証）"
+    },
+    "CYCLE89": {
+        "title": "ボーリングサイクル",
+        "desc": "CYCLE89(RTP, RFP, SDIS, DP, DPR, DTB)（未検証）"
+    },
+    "CYCLE90": {
+        "title": "ねじフライスサイクル",
+        "desc": "CYCLE90(RTP, RFP, SDIS, DP, DPR, DIATH, KDIAM, PIT, FFR, CDIR, TYPTH, CPA, CPO)（未検証）"
+    },
+    "CYCLE97": {
+        "title": "ねじ切りサイクル",
+        "desc": "旋盤ねじ切りサイクル（未検証）"
+    },
+    "POCKET1": {
+        "title": "矩形ポケットサイクル",
+        "desc": "POCKET1(RTP, RFP, SDIS, DP, DPR, LENG, WID, CRAD, CPA, CPO, STA1, FFD, FFP1, MID, CDIR, FAL, VARI, MIDF, FFP2, SSF)（未検証）"
+    },
+    "POCKET2": {
+        "title": "円形ポケットサイクル",
+        "desc": "POCKET2(RTP, RFP, SDIS, DP, DPR, PRAD, CPA, CPO, FFD, FFP1, MID, CDIR, FAL, VARI, MIDF, FFP2, SSF)（未検証）"
+    },
+    "SUPD": {
+        "title": "工具オフセット抑制",
+        "desc": "工具オフセットを抑制する指令として収録がある（未検証）"
+    },
+    "TOFFLR": {
+        "title": "工具長・半径オフセット",
+        "desc": "工具長と半径のオフセット指定として収録がある（未検証）"
+    },
+    "CTOLG0": {
+        "title": "早送り時の輪郭公差",
+        "desc": "G0（早送り）時の輪郭公差の適応指定として収録がある。出典スニペットの表記が曖昧で、OTOLG0との対かは未確認（未検証）"
+    },
+    "OTOLG0": {
+        "title": "早送り時の方向公差",
+        "desc": "G0（早送り）時の方向公差の適応指定と推定されるが、出典スニペットの表記が曖昧で未確認（未検証）"
+    },
+    "WORKPIECE": {
+        "title": "ワークピース定義（ShopMill/ShopTurn系）",
+        "desc": "プログラム冒頭のワークピース定義行のキーワードとして収録がある（未検証）"
+    },
+    "NULLPUNKT": {
+        "title": "ゼロ点定義（ShopMill/ShopTurn系）",
+        "desc": "プログラム冒頭のゼロ点定義行のキーワードとして収録がある（未検証）"
+    },
+    "PTPG": {
+        "title": "点対点移動（PTPの変形表記）",
+        "desc": "PTPG0と並んで点対点移動として処理される例がある（未検証）"
+    },
+    "PI": {
+        "title": "円周率",
+        "desc": "円周率の定数として収録がある（未検証）"
+    }
+}

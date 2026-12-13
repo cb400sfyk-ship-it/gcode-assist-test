@@ -3,6 +3,9 @@ import * as vscode from 'vscode';
 export class ConfigViewProvider implements vscode.WebviewViewProvider {
     private _view?: vscode.WebviewView;
     private _languages: { id: string, alias: string }[] = [];
+    // 現在開いているファイルの解決済み辞書パス（表示追随専用。
+    // 手動設定の保存はしない。ビュー未生成時に来た分も保持して生成後に送る）
+    private _activeLangId: string = '';
 
     constructor(
         private readonly _extensionUri: vscode.Uri,
@@ -15,6 +18,7 @@ export class ConfigViewProvider implements vscode.WebviewViewProvider {
     }
 
     public updateActiveLanguage(langId: string) {
+        this._activeLangId = langId;
         if (this._view) {
             this._view.webview.postMessage({ type: 'updateActive', langId });
         }
@@ -47,6 +51,10 @@ export class ConfigViewProvider implements vscode.WebviewViewProvider {
     private _updateWebview() {
         if (this._view) {
             this._view.webview.postMessage({ type: 'setLanguages', languages: this._languages });
+            // 項目を作り直すと選択が先頭に戻るため、解決済み辞書を再送する
+            if (this._activeLangId) {
+                this._view.webview.postMessage({ type: 'updateActive', langId: this._activeLangId });
+            }
         }
     }
 
@@ -93,7 +101,10 @@ export class ConfigViewProvider implements vscode.WebviewViewProvider {
                     select.appendChild(option);
                 });
             } else if (message.type === 'updateActive') {
-                select.value = message.langId;
+                // 項目に無い値では現状表示を維持する（空表示にしない）
+                if ([...select.options].some(o => o.value === message.langId)) {
+                    select.value = message.langId;
+                }
             }
         });
 

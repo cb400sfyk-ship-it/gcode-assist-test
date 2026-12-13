@@ -1,38 +1,106 @@
 {
   "G00": {
-    "title": "位置決め",
     "desc": "指定された座標へ早送りで移動します。",
+    "example": "G00|X100.0|Y50.0",
+    "exampleStyle": "025",
     "format": {
       "requireOneOf": "X,Y,Z,A,B,C",
       "suffix": ""
-    }
+    },
+    "title": "位置決め"
   },
   "G01": {
-    "title": "直線補間",
     "desc": "指定位置まで直線切削を行います。F（送り速度）が必須です。",
+    "example": "G01|X100.0|Z-50.0|F0.2",
+    "exampleStyle": "0252",
     "format": {
+      "optional": "A,B,C",
+      "preOptional": "G90,G91",
       "requireOneOf": "X,Y,Z",
       "required": "F"
-    }
+    },
+    "title": "直線補間"
   },
   "G04": {
-    "title": "ドウェル（一時停止）",
+    "conflicts": {
+      "alone": true
+    },
     "desc": "指定した時間、プログラムの実行を一時停止します。",
+    "example": "G04|K1.0",
+    "exampleStyle": "02",
     "format": {
       "requireOneOf": "F,K"
     },
-    "conflicts": {
-      "alone": true
-    }
+    "title": "ドウェル（一時停止）"
   },
   "G65": {
-    "title": "マクロ呼び出し",
+    "conflicts": {
+      "anywhere": [
+        "M02",
+        "M30",
+        "M99"
+      ]
+    },
     "desc": "カスタムマクロを呼び出します。",
+    "example": "G65|P1000|A1|B2.0",
+    "exampleStyle": "0252",
     "format": {
       "required": "P"
     },
+    "macroArgs": {
+      "allowedValues": {
+        "A": [
+          "1",
+          "2"
+        ],
+        "B": [
+          "0~100"
+        ]
+      },
+      "optional": "I,J,K",
+      "required": "A,B"
+    },
+    "title": "マクロ呼び出し"
+  },
+  "G999": {
+    "checkSpace": true,
     "conflicts": {
-      "anywhere": ["M02", "M30", "M99"]
-    }
+      "alone": true,
+      "anywhere": [
+        "M30"
+      ],
+      "postForbidden": [
+        "M02"
+      ],
+      "preForbidden": [
+        "M00"
+      ]
+    },
+    "desc": "入力できる項目を全部並べた記入例です。全部を同時に使う前提ではなく、項目の置き場所と書き方の例です。title / desc / example / exampleStyle / checkSpace と format / conflicts / macroArgs が全辞書ファイル共通の項目です。example は | 区切りで分割表示され、exampleStyle は区切りごとの色ID（0=自動色、1〜9・A=色指定）を区切りの数だけ並べます。format の各項目はカンマ区切りで、__ は数値のプレースホルダです。required / preRequired / postRequired / requireOneOf は有無を検査し、optional / preOptional はヒント表示と checkSpace の照合用、suffix はヒント表示のみです。checkSpace=true のとき、format の記述中のスペースがそのまま正解のスペースとして照合されます（この例では required の先頭スペース、preRequired / preOptional の末尾スペース、optional の先頭スペース）。conflicts は anywhere=行内同時記述禁止、preForbidden / postForbidden=前 / 後への記述禁止、alone=単独行のみ。macroArgs は required / optional が引数名のカンマ区切り、allowedValues は引数ごとの値制限で、列挙または 0~100 のような範囲で書きます。",
+    "example": "G90 |G999| P1000| R1.0",
+    "exampleStyle": "0252",
+    "format": {
+      "optional": " R, S",
+      "postRequired": "Q",
+      "preOptional": "N__ ",
+      "preRequired": "G90 ",
+      "requireOneOf": "X,Y,Z",
+      "required": " P",
+      "suffix": ";"
+    },
+    "macroArgs": {
+      "allowedValues": {
+        "A": [
+          "1",
+          "2"
+        ],
+        "B": [
+          "0~100"
+        ]
+      },
+      "optional": "B",
+      "required": "A"
+    },
+    "title": "全項目の記入例（実在しないコード）"
   }
 }

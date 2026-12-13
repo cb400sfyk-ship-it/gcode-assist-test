@@ -1030,8 +1030,10 @@ async function pinDictionaryViaCoreApi(uri, newLanguageId, dictPath) {
  * 階層判別: 制御盤が確定した文書について、フォルダツリーを1段ずつ判別して降りる。
  * 各階層では兄弟プロファイル同士を比較し、確定できれば降り、確定できなければ
  * 上位N個＋default の提案を出す。到達したフォルダが「実際に指してよいフォルダ」
- * （解決先になったことのあるフォルダ）ならそのパスを、default が選ばれた場合は
- * '<制御盤>/default' を返す。決まらなければ undefined（呼び出し側が従来動作に落とす）。
+ * （解決先になったことのあるフォルダ）ならそのパスを、葉の祖先フォルダ
+ * （世代・ライン等）まで確定した場合は '<到達フォルダ>/default' を、
+ * default が選ばれた場合は '<制御盤>/default' を返す。
+ * 決まらなければ undefined（呼び出し側が従来動作に落とす）。
  */
 async function descendHierarchy(context, fingerprints, transitions, controllerLangId) {
     const config = vscode.workspace.getConfiguration('gcode-fingerprint-engine');
@@ -1091,7 +1093,17 @@ async function descendHierarchy(context, fingerprints, transitions, controllerLa
         }
         break;
     }
-    return (node !== controllerLangId && targetFolders.includes(node)) ? node : undefined;
+    if (node === controllerLangId) {
+        return undefined;
+    }
+    if (targetFolders.includes(node)) {
+        return node;
+    }
+    // 葉の祖先フォルダ (世代フォルダ FAGOR/8055 やライン OSP/OSP300/MACHINING 等)
+    // まで確定した場合は、その配下の default ユニットを指す。実在しない
+    // パスは本体 updateLanguageId の検証で弾かれる (何も変更されない)。
+    const hasKnownChildren = knownPaths.some(p => parentPathOf(p) === node);
+    return hasKnownChildren ? undefined : `${node}/default`;
 }
 /**
  * 本体（gcode-debug）のAPIを呼び出して言語IDを強制上書きする。

@@ -1,0 +1,332 @@
+{
+ "calls": {
+  "gen8055": {
+   "argumentSchemes": [
+    {
+     "id": "pcallInit",
+     "maxParameters": 26,
+     "note": "(PCALL (式), 代入文…) / (MCALL …) で最大26個のローカルパラメータを初期化できる。代入は P 番号形式と文字別名形式の混在可（例: (PCALL 52, A3, B5, C4, P10=20)）。(CALL (式)) は初期化不可。パラメータが定義されたかは CALLP 変数で判定できる。",
+     "type": "pcallInit"
+    }
+   ],
+   "commands": [
+    {
+     "argumentScheme": "pcallInit",
+     "kind": "subprogram",
+     "localNesting": true,
+     "name": "G180 / MG180",
+     "note": "OEM 命令も引数付き呼び出しをサポートする。",
+     "target": "external"
+    },
+    {
+     "kind": "subprogram",
+     "localNesting": true,
+     "name": "CALL",
+     "note": "(CALL (式))。ローカルパラメータの初期化は不可。",
+     "target": "program"
+    },
+    {
+     "argumentScheme": "pcallInit",
+     "kind": "modal",
+     "localNesting": true,
+     "name": "MCALL",
+     "note": "モーダル版。初期化可。",
+     "target": "program"
+    },
+    {
+     "argumentScheme": "pcallInit",
+     "kind": "subprogram",
+     "localNesting": true,
+     "name": "PCALL",
+     "note": "(PCALL (式), 代入文…)。初期化可。",
+     "target": "program"
+    }
+   ],
+   "endCommands": [
+    {
+     "kind": "end",
+     "name": "M02"
+    },
+    {
+     "kind": "end",
+     "name": "M30"
+    }
+   ],
+   "maxNesting": {
+    "localLevels": 6,
+    "overall": 15
+   },
+   "returnCommands": [
+    {
+     "kind": "return",
+     "name": "RET",
+     "note": "サブルーチン定義は (SUB n)、終了は (RET)。"
+    }
+   ]
+  }
+ },
+ "controlFlow": {
+  "gen8055": {
+   "goto": {
+    "note": "GOTO は基本的に IF と組み合わせて使う。飛び先は N 番号のみ。",
+    "targetForms": [
+     "number"
+    ]
+   },
+   "if": {
+    "form": "(IF 条件 動作1 ELSE 動作2)",
+    "note": "ブロック型の IF/WHILE は存在しない。条件分岐は単一命令形式のみ。"
+   },
+   "label": {
+    "forms": [
+     "numericSequence"
+    ],
+    "prefix": "N"
+   },
+   "repeat": {
+    "form": "(RPT N(式), N(式), P(式))",
+    "note": "区間繰返しは RPT 命令で表す。"
+   }
+  }
+ },
+ "expressions": {
+  "gen8055": {
+   "assignment": {
+    "note": "代入を含む高水準文全体を () で囲む（(P1 = 式)）。定数代入では = を省略できる。注意: (M30) は文字別名により P12 = 30 への代入と解釈される（警告がある）。",
+    "statementForm": true,
+    "wrapper": [
+     "(",
+     ")"
+    ]
+   },
+   "brackets": {
+    "statementWrapper": [
+     "(",
+     ")"
+    ]
+   },
+   "functions": [
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "abs",
+     "name": "ABS"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "inverseTrigDeg",
+     "name": "ACOS"
+    },
+    {
+     "arity": 2,
+     "form": "suffixNoParens",
+     "kind": "argDeg",
+     "name": "ARG",
+     "note": "ARG(x,y)。値域 0〜360°。"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "inverseTrigDeg",
+     "name": "ASIN"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "inverseTrigDeg",
+     "name": "ATAN"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "binToBcd",
+     "name": "BCD"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "bcdToBin",
+     "name": "BIN"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "trigDeg",
+     "name": "COS"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "intPart",
+     "name": "FIX",
+     "note": "整数部。FANUC と同名同義。"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "ceilAbs",
+     "name": "FUP"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "log10",
+     "name": "LOG",
+     "note": "常用対数。"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "roundHalf",
+     "name": "ROUND",
+     "note": "四捨五入。"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "trigDeg",
+     "name": "SIN"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "sqrt",
+     "name": "SQRT"
+    },
+    {
+     "arity": 1,
+     "form": "suffixNoParens",
+     "kind": "trigDeg",
+     "name": "TAN"
+    }
+   ],
+   "note": "関数は括弧なしで引数が後続する（P3 = SQRT 16）。角度は度単位。",
+   "operators": [
+    {
+     "kind": "logicAnd",
+     "notation": "word",
+     "precedence": 2,
+     "symbol": "AND"
+    },
+    {
+     "kind": "eq",
+     "notation": "word",
+     "precedence": 3,
+     "symbol": "EQ"
+    },
+    {
+     "kind": "power",
+     "notation": "wordInfix",
+     "note": "中置演算子（2 EXP 3 → 8）。",
+     "precedence": 6,
+     "symbol": "EXP"
+    },
+    {
+     "kind": "ge",
+     "notation": "word",
+     "precedence": 3,
+     "symbol": "GE"
+    },
+    {
+     "kind": "gt",
+     "notation": "word",
+     "precedence": 3,
+     "symbol": "GT"
+    },
+    {
+     "kind": "le",
+     "notation": "word",
+     "precedence": 3,
+     "symbol": "LE"
+    },
+    {
+     "kind": "lt",
+     "notation": "word",
+     "precedence": 3,
+     "symbol": "LT"
+    },
+    {
+     "kind": "mod",
+     "notation": "word",
+     "precedence": 5,
+     "symbol": "MOD"
+    },
+    {
+     "kind": "ne",
+     "notation": "word",
+     "precedence": 3,
+     "symbol": "NE"
+    },
+    {
+     "kind": "logicNot",
+     "notation": "word",
+     "precedence": 4,
+     "symbol": "NOT"
+    },
+    {
+     "kind": "logicOr",
+     "notation": "word",
+     "precedence": 1,
+     "symbol": "OR"
+    },
+    {
+     "kind": "logicXor",
+     "notation": "word",
+     "precedence": 1,
+     "symbol": "XOR"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "controller": "Fagor",
+  "generations": {
+   "gen8055": "CNC 8055 / 8055i 系（M/T は別巻だが文法系統は共通）"
+  },
+  "generationsNote": "8055 系と 8060/8065 系は別言語レベルに違うため、辞書フォルダを世代別に分割した（FAGOR/8055/default と FAGOR/8060/default、2026-12-13）。本ユニットは CNC 8055 / 8055i 系（M/T は別巻だが文法系統は共通）のみを持ち、節は gen8055 サブキーで書く。現行世代（CNCelite 8058/8070 等）との差異は未調査。",
+  "notes": "$LBL は両世代のに存在しない（文字列 LBL 自体が現れない）。V.M. 接頭辞も 8060/8065 の接頭辞一覧に存在しない。8055 系の文字別名の除外文字は原文再確認が必要（OCR で「A〜Z、ただし N を除く」と読める箇所がある）。 【独立辞書・段階1】2026-12-11 独立辞書化に伴い、旧階層解決(祖先フォールバック/差分合成) の実効内容をこのフォルダへ展開した。祖先フォルダへの依存は無い。",
+  "provenance": "web-unverified",
+  "schemaVersion": 2,
+  "scope": "FAGOR/8055/default"
+ },
+ "programs": {
+  "identification": "numberOrName",
+  "note": "8055 系はサブルーチンを番号で識別する（詳細は calls 節の記述）。"
+ },
+ "variables": {
+  "gen8055": {
+   "categories": {
+    "note": "ユーザ変数のカテゴリ定義データは user_variables.json へ移行した（2026-12-07）。本ファイルでは二重持ちをやめ、user_variables.json を正とする",
+    "reference": "user_variables.json"
+   },
+   "systemVariables": {
+    "entries": [
+     {
+      "access": "readOnly",
+      "name": "POSS",
+      "note": "実位置。",
+      "source": "position",
+      "type": "number"
+     },
+     {
+      "access": "readOnly",
+      "name": "SSREAL",
+      "note": "実主軸速度。",
+      "source": "spindle",
+      "type": "number"
+     },
+     {
+      "access": "readOnly",
+      "name": "TOOL",
+      "note": "現在の工具番号。",
+      "source": "tool",
+      "type": "number"
+     }
+    ],
+    "note": "V. 接頭辞はなく、ニーモニック名自体が変数。変数ごとに CNC/PLC/DNC それぞれの R / R-W がで定義される。工具表変数 TORn/TOLn/TOIn/TOKn の名前は M/T で異なり、旋盤では TOXn/TOZn/TOFn/NOSEAn 等を使う。原点系は ORGX54 のような形式で、書込み例として (ORGX54 = P103) がある。PLC 変数として PLCI/PLCO がある。本節の個別エントリは代表例のみで、全体は未整備。",
+    "patterns": []
+   }
+  }
+ }
+}

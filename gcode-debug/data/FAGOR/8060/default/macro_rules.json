@@ -1,0 +1,339 @@
+{
+ "calls": {
+  "gen8060": {
+   "argumentSchemes": [
+    {
+     "id": "pcallInitNamed",
+     "maxParameters": 26,
+     "note": "#PCALL / #MCALL 名前 … で初期化可（例: #PCALL Sub3.nc A12.3 F45.3 P10=6 の混在形式、初期化対象は P0〜P25）。L / LL / #CALL は初期化不可（ただし記述自体に揺れがあり未確認）。",
+     "type": "pcallInitNamed"
+    }
+   ],
+   "commands": [
+    {
+     "kind": "subprogram",
+     "localNesting": true,
+     "name": "#CALL",
+     "note": "初期化不可（記述に揺れ、未確認）。",
+     "target": "program"
+    },
+    {
+     "argumentScheme": "pcallInitNamed",
+     "kind": "modal",
+     "localNesting": true,
+     "name": "#MCALL",
+     "note": "モーダル版。",
+     "target": "program"
+    },
+    {
+     "argumentScheme": "pcallInitNamed",
+     "kind": "subprogram",
+     "localNesting": true,
+     "name": "#PCALL",
+     "note": "名前でサブルーチンを指定し初期化可。",
+     "target": "program"
+    }
+   ],
+   "endCommands": [
+    {
+     "kind": "end",
+     "name": "M02"
+    },
+    {
+     "kind": "end",
+     "name": "M30"
+    }
+   ],
+   "maxNesting": {
+    "overall": 20,
+    "parameterLevels": 7
+   },
+   "returnCommands": [
+    {
+     "kind": "return",
+     "name": "M17"
+    },
+    {
+     "kind": "return",
+     "name": "M29"
+    },
+    {
+     "kind": "return",
+     "name": "#RET",
+     "note": "サブルーチン定義はローカル %L 名前、グローバルは別ファイル。"
+    }
+   ]
+  }
+ },
+ "controlFlow": {
+  "gen8060": {
+   "goto": {
+    "targetForms": [
+     "label"
+    ]
+   },
+   "if": {
+    "forms": [
+     "$IF ... $ELSEIF ... $ELSE ... $ENDIF"
+    ]
+   },
+   "label": {
+    "forms": [
+     "numericColon",
+     "bracketName"
+    ],
+    "note": "ラベルは N<番号>:（コロン必須）または [名前]（最大14文字）。",
+    "prefix": "N"
+   },
+   "structured": [
+    "$SWITCH ... $CASE ... $BREAK ... $DEFAULT ... $ENDSWITCH",
+    "$FOR",
+    "$WHILE ... $ENDWHILE",
+    "$DO ... $ENDDO（後判定）"
+   ],
+   "while": {
+    "forms": [
+     "$WHILE ... $ENDWHILE",
+     "$DO ... $ENDDO"
+    ]
+   }
+  }
+ },
+ "expressions": {
+  "gen8060": {
+   "assignment": {
+    "compoundOperators": [
+     "+=",
+     "-=",
+     "*=",
+     "/="
+    ],
+    "note": "括弧囲みは廃止。代入は P1 = 3+4 の形式。複合代入 += 等も可。単独の = は代入であり比較ではない。",
+    "statementForm": true
+   },
+   "brackets": {
+    "expression": [
+     "[",
+     "]"
+    ],
+    "note": "式のグループ化と関数括弧は [ ]。高水準命令には # 接頭辞、フロー制御には $ 接頭辞が付く。16進数は $ 接頭辞（両世代共通）。"
+   },
+   "functions": [
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "abs",
+     "name": "ABS"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "inverseTrigDeg",
+     "name": "ACOS"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "inverseTrigDeg",
+     "name": "ASIN"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "inverseTrigDeg",
+     "name": "ATAN"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "trigDeg",
+     "name": "COS"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "expNatural",
+     "name": "DEXP"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "exists",
+     "name": "EXIST"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "fraction",
+     "name": "FRACT",
+     "note": "小数部。"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "intPart",
+     "name": "INT",
+     "note": "8055 系の FIX はこの世代で INT に改名され、FIX は関数一覧から消滅した。"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "ln",
+     "name": "LN"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "roundHalf",
+     "name": "ROUND"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "trigDeg",
+     "name": "SIN",
+     "note": "SIN[ ] 形式。"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "square",
+     "name": "SQR",
+     "note": "2乗。"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "sqrt",
+     "name": "SQRT"
+    },
+    {
+     "arity": 1,
+     "form": "bracket",
+     "kind": "trigDeg",
+     "name": "TAN"
+    }
+   ],
+   "note": "角度は度単位。",
+   "operators": [
+    {
+     "kind": "ne",
+     "notation": "symbol",
+     "precedence": 3,
+     "symbol": "!="
+    },
+    {
+     "kind": "bitAnd",
+     "notation": "symbol",
+     "precedence": 2,
+     "symbol": "&"
+    },
+    {
+     "kind": "logicAnd",
+     "notation": "symbol",
+     "note": "条件内での AND は * で表す（条件は [ ] で囲む）。",
+     "precedence": 2,
+     "symbol": "*"
+    },
+    {
+     "kind": "power",
+     "notation": "symbol",
+     "precedence": 6,
+     "symbol": "**"
+    },
+    {
+     "kind": "logicOr",
+     "notation": "symbol",
+     "note": "条件内での OR は + で表す。",
+     "precedence": 1,
+     "symbol": "+"
+    },
+    {
+     "kind": "eq",
+     "notation": "symbol",
+     "precedence": 3,
+     "symbol": "=="
+    },
+    {
+     "kind": "bitXor",
+     "notation": "symbol",
+     "precedence": 1,
+     "symbol": "^"
+    },
+    {
+     "kind": "bitOr",
+     "notation": "symbol",
+     "precedence": 1,
+     "symbol": "|"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "controller": "Fagor",
+  "generations": {
+   "gen8060": "CNC 8060 / 8065 系（M/T 単一巻）"
+  },
+  "generationsNote": "8055 系と 8060/8065 系は別言語レベルに違うため、辞書フォルダを世代別に分割した（FAGOR/8055/default と FAGOR/8060/default、2026-12-13）。本ユニットは CNC 8060 / 8065 系（M/T 単一巻）のみを持ち、節は gen8060 サブキーで書く。現行世代（CNCelite 8058/8070 等）との差異は未調査。",
+  "notes": "$LBL は両世代のに存在しない（文字列 LBL 自体が現れない）。V.M. 接頭辞も 8060/8065 の接頭辞一覧に存在しない。8055 系の文字別名の除外文字は原文再確認が必要（OCR で「A〜Z、ただし N を除く」と読める箇所がある）。 【独立辞書・段階1】2026-12-11 独立辞書化に伴い、旧階層解決(祖先フォールバック/差分合成) の実効内容をこのフォルダへ展開した。祖先フォルダへの依存は無い。",
+  "provenance": "web-unverified",
+  "schemaVersion": 2,
+  "scope": "FAGOR/8060/default"
+ },
+ "programs": {
+  "identification": "numberOrName",
+  "note": "8060/8065 系はサブルーチンを名前で識別する（詳細は calls 節の記述）。"
+ },
+ "variables": {
+  "gen8060": {
+   "categories": {
+    "note": "ユーザ変数のカテゴリ定義データは user_variables.json へ移行した（2026-12-07）。本ファイルでは二重持ちをやめ、user_variables.json を正とする",
+    "reference": "user_variables.json"
+   },
+   "indirectReference": {
+    "form": "P[P1]"
+   },
+   "systemVariables": {
+    "entries": [
+     {
+      "access": "readOnly",
+      "name": "V.A.PPOS.X",
+      "note": "指令座標。軸サフィックス付きの代表例。",
+      "source": "position",
+      "type": "number"
+     },
+     {
+      "access": "readOnly",
+      "name": "V.C.PCALLP_A",
+      "note": "PCALL で渡されたパラメータの有無を示す系。",
+      "source": "callState",
+      "type": "number"
+     },
+     {
+      "access": "readOnly",
+      "name": "V.G.FIX",
+      "source": "misc",
+      "type": "number"
+     },
+     {
+      "access": "readOnly",
+      "name": "V.TM.TOOL",
+      "source": "tool",
+      "type": "number"
+     }
+    ],
+    "note": "階層体系は (V.)[チャンネル].{接頭辞}.{名前}[.軸]。V. はパートプログラムからは必須、PLC からは省略される。接頭辞は G/A/SP/TM/C/E/PLC/P/S/MPG/MPA/MPK/MPM/MPMAN/MTB。変数ごとに「ブロック準備時の値」か「実行時の値」かが定義され、実行時変数は先読みを止める（同期には #FLUSH を使う）。個別変数は vars.json に Installation manual Ref.1402 §10.4〜10.61 から全件転記済み（アクセス・準備/実行の別つき、未検証）。本節の entries は代表例のみ。",
+    "patterns": [
+     {
+      "note": "チャンネル指定ありの形（[チャンネル] は数値）。一般形の近似であり厳密な文法は未確認。",
+      "pattern": "^V\\.[0-9]+\\.[A-Z]+\\.[A-Za-z0-9_]+(\\.[A-Za-z]+)?$"
+     },
+     {
+      "note": "チャンネル指定なしの一般形。",
+      "pattern": "^V\\.[A-Z]+\\.[A-Za-z0-9_]+(\\.[A-Za-z]+)?$"
+     }
+    ]
+   }
+  }
+ }
+}

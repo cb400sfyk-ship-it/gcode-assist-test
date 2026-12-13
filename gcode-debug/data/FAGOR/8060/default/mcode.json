@@ -1,0 +1,70 @@
+{
+    "M00": {
+        "title": "プログラム停止",
+        "desc": "プログラムの一時停止"
+    },
+    "M01": {
+        "title": "オプショナルストップ",
+        "desc": "条件付き停止"
+    },
+    "M02": {
+        "title": "プログラム終了",
+        "desc": "プログラムの終了"
+    },
+    "M03": {
+        "title": "主軸正転",
+        "desc": "主軸時計回り回転"
+    },
+    "M04": {
+        "title": "主軸逆転",
+        "desc": "主軸反時計回り回転"
+    },
+    "M05": {
+        "title": "主軸停止",
+        "desc": "主軸回転停止"
+    },
+    "M06": {
+        "title": "工具交換",
+        "desc": "工具交換の実行"
+    },
+    "M08": {
+        "title": "クーラントON",
+        "desc": "クーラントの吐出開始"
+    },
+    "M09": {
+        "title": "クーラントOFF",
+        "desc": "クーラントの吐出停止"
+    },
+    "M17": {
+        "title": "サブルーチン終了",
+        "desc": "【8060/8065系】End of a global or local subroutine。8055系は(RET)（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+    },
+    "M19": {
+        "title": "主軸オリエンテーション",
+        "desc": "Spindle orientation。主軸を閉ループで位置決めする（8055系はM19 S±角度）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+    },
+    "M29": {
+        "title": "サブルーチン終了",
+        "desc": "【8060/8065系】End of a global or local subroutine。8055系は(RET)（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+    },
+    "M30": {
+        "title": "プログラム終了",
+        "desc": "プログラム終了・先頭復帰"
+    },
+    "M41": {
+        "title": "主軸ギア1選択",
+        "desc": "【8060/8065系】Selects gear 1。Spindle gear change（M41〜M44の1段目）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+    },
+    "M42": {
+        "title": "主軸ギア2選択",
+        "desc": "【8060/8065系】Selects gear 2。Spindle gear change（M41〜M44の2段目）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+    },
+    "M43": {
+        "title": "主軸ギア3選択",
+        "desc": "【8060/8065系】Selects gear 3。Spindle gear change（M41〜M44の3段目）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+    },
+    "M44": {
+        "title": "主軸ギア4選択",
+        "desc": "【8060/8065系】Selects gear 4。Spindle gear change（M41〜M44の4段目）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+    }
+}

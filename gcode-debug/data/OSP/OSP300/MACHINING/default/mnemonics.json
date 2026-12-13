@@ -137,7 +137,10 @@
     },
     "CALL": {
         "title": "サブプログラム単純呼び出し",
-        "desc": ""
+        "desc": "",
+        "macroArgs": {
+            "required": "O,[]"
+        }
     },
     "RTS": {
         "title": "サブプログラム単純呼び出し終了コード",
@@ -145,7 +148,10 @@
     },
     "MODIN": {
         "title": "サブプログラム軸移動呼び出しモード“入”",
-        "desc": ""
+        "desc": "",
+        "macroArgs": {
+            "required": "O,[]"
+        }
     },
     "MODOUT": {
         "title": "サブプログラム軸移動呼び出しモード“切”",
@@ -153,7 +159,10 @@
     },
     "GOTO": {
         "title": "分岐命令無条件ジャンプ",
-        "desc": ""
+        "desc": "",
+        "macroArgs": {
+            "required": " N"
+        }
     },
     "IF": {
         "title": "分岐命令条件ジャンプ",

@@ -1,0 +1,167 @@
+{
+ "gen8060": {
+  "addressArguments": {
+   "entries": [
+    {
+     "letter": "A",
+     "variable": "P0"
+    },
+    {
+     "letter": "B",
+     "variable": "P1"
+    },
+    {
+     "letter": "C",
+     "variable": "P2"
+    },
+    {
+     "letter": "D",
+     "variable": "P3"
+    },
+    {
+     "letter": "E",
+     "variable": "P4"
+    },
+    {
+     "letter": "F",
+     "variable": "P5"
+    },
+    {
+     "letter": "G",
+     "variable": "P6"
+    },
+    {
+     "letter": "H",
+     "variable": "P7"
+    },
+    {
+     "letter": "I",
+     "variable": "P8"
+    },
+    {
+     "letter": "J",
+     "variable": "P9"
+    },
+    {
+     "letter": "K",
+     "variable": "P10"
+    },
+    {
+     "letter": "L",
+     "variable": "P11"
+    },
+    {
+     "letter": "M",
+     "variable": "P12"
+    },
+    {
+     "letter": "N",
+     "variable": "P13"
+    },
+    {
+     "letter": "O",
+     "variable": "P14"
+    },
+    {
+     "letter": "P",
+     "variable": "P15"
+    },
+    {
+     "letter": "Q",
+     "variable": "P16"
+    },
+    {
+     "letter": "R",
+     "variable": "P17"
+    },
+    {
+     "letter": "S",
+     "variable": "P18"
+    },
+    {
+     "letter": "T",
+     "variable": "P19"
+    },
+    {
+     "letter": "U",
+     "variable": "P20"
+    },
+    {
+     "letter": "V",
+     "variable": "P21"
+    },
+    {
+     "letter": "W",
+     "variable": "P22"
+    },
+    {
+     "letter": "X",
+     "variable": "P23"
+    },
+    {
+     "letter": "Y",
+     "variable": "P24"
+    },
+    {
+     "letter": "Z",
+     "variable": "P25"
+    }
+   ],
+   "note": "ローカルパラメータ P0〜P25 の文字別名（A=P0 … Z=P25）。サブルーチン呼出しブロックではパラメータを A〜Z の文字で参照できる（CNC 8058/8060/8065 Programming manual Ref.2102 1.11 Arithmetic parameters、Webミラーで確認・未検証）。gen8055 と同一対応で、除外文字は無い（Ñ・Ç は A〜Z 外）。対応の仕組みそのものは macro_rules の calls.gen8060.argumentSchemes が持つ"
+  },
+  "categories": [
+   {
+    "id": "common",
+    "note": "全チャンネル共有。",
+    "patterns": [
+     "^P1[0-9]{4}$"
+    ],
+    "persistence": "na",
+    "scope": "global"
+   },
+   {
+    "id": "global",
+    "note": "上限 P9999。",
+    "patterns": [
+     "^P[0-9]{3,4}$"
+    ],
+    "persistence": "na",
+    "scope": "global"
+   },
+   {
+    "id": "local",
+    "patterns": [
+     "^P[0-9]{1,2}$"
+    ],
+    "persistence": "volatile",
+    "scope": "callLevel"
+   },
+   {
+    "id": "namedGlobal",
+    "note": "名前付きユーザーグローバル変数 V.S.名前。名前形式は一般形。",
+    "patterns": [
+     "^V\\.S\\.[A-Za-z_][A-Za-z0-9_]*$"
+    ],
+    "persistence": "na",
+    "scope": "global"
+   },
+   {
+    "id": "namedLocal",
+    "note": "名前付きユーザーローカル変数 V.P.名前。名前形式は一般形。",
+    "patterns": [
+     "^V\\.P\\.[A-Za-z_][A-Za-z0-9_]*$"
+    ],
+    "persistence": "volatile",
+    "scope": "callLevel"
+   }
+  ],
+  "note": "範囲の境界は機械パラメータで可変であり、境界自体も変数（V.MPG.MAXLOCP 等）で読める。チャンネル当たりパラメータレベルは7。"
+ },
+ "meta": {
+  "controller": "Fagor",
+  "notes": "ユーザ変数（P パラメータ）の定義データのみを持つ別辞書。8055 系と 8060/8065 系は別言語レベルに違うため、辞書フォルダを世代別に分割し（2026-12-13）、本ユニットは gen8060 の定義だけを持つ。本体（gcode-debug）のヘルプ・チェックとマクロエンジンの双方が使う前提で、macro_rules の variables.gen8060 の categories と note から定義データを移した（2026-12-07）。評価意味論は本ファイルには持たず、macro_rules 側が正。根拠は Web のメーカー公式文書のみで未検証（provenance: web-unverified）",
+  "provenance": "web-unverified",
+  "schemaVersion": 2,
+  "scope": "FAGOR/8060/default"
+ }
+}

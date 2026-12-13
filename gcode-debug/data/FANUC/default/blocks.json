@@ -1,16 +1,16 @@
 {
     "blocks": [
         {
-            "start": "(",
-            "end": ")",
-            "checkNesting": true,
-            "errorMessage": "コメントの括弧 () が閉じられていません。"
-        },
-        {
             "start": "[",
             "end": "]",
             "checkNesting": true,
-            "errorMessage": "演算用の括弧 [] が閉じられていません。"
+            "errorMessage": "角括弧 [ ] のペア"
+        },
+        {
+            "start": "(",
+            "end": ")",
+            "checkNesting": true,
+            "errorMessage": "丸括弧 ( ) のペア"
         }
     ]
 }
