@@ -11,6 +11,7 @@ import { parseExcel } from './services/importParser';
 import { exportExcelTemplate } from './services/templateExporter';
 import { ImportViewProvider } from './providers/importViewProvider';
 import { clearDictionaryCache, getDictionaryHierarchy, getDictionaryLocation, getManualDictionaryPath, isDictionaryLoadPending, loadDictionary, peekDictionaryTarget, setManualDictionaryPath } from './services/memoryCache';
+import { promptRestoreOldDictionaryBackups, saveDictionaryBackup } from './services/dictionaryBackup';
 import { updateDiagnostics, clearAllInitialScanStates } from './coreModule/errorChecker/errorCheckerManager';
 import { clearEncodingCheckCache } from './providers/hintProvider';
 import { updateDecorations, disposeDecorations } from './syntax/syntaxHighlighter';
@@ -61,6 +62,10 @@ export function activate(context: vscode.ExtensionContext) {
         work: () => void,
         options?: { force?: boolean, dictionaryName?: string }
     ) => Promise<void> = async (_document, work) => { work(); };
+    // 辞書設定プルダウンの表示を、現在開いているファイルの解決済み辞書へ
+    // 追随させる（表示のみ。手動設定として保存はしない）。
+    // 実体は configProvider 生成後に差し替える。
+    let syncConfigDropdown: (document: vscode.TextDocument | undefined) => void = () => { };
     // 💡 起動時: 定義されている言語IDリストと設定を動的に取得する
     let targetLanguages: string[] = [];
     let quickPickItems: vscode.QuickPickItem[] = [];
@@ -174,19 +179,26 @@ export function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(vscode.window.registerWebviewViewProvider('gcode.hintView', provider));
 
     refreshWithDictionaryLoading = async (document, work, options) => {
+        // 辞書解決を伴う再描画のたびに、プルダウン表示を解決先へ追随させる
+        const workAndSync = () => {
+            work();
+            if (vscode.window.activeTextEditor?.document === document) {
+                syncConfigDropdown(document);
+            }
+        };
         // force 経路 (切り替え・保存後等) でも、署名が一致してキャッシュに
         // 当たるなら重いロードは走らないので表示を出さず同期実行する。
         // gcode.useMemoryCache ON で辞書を往復した場合がこれに当たる。
         const peek = peekDictionaryTarget(document, context);
         if (peek.cached) {
-            work();
+            workAndSync();
             return;
         }
         const name = options?.dictionaryName
             ?? (options?.force
                 ? getManualDictionaryPath(document.uri.toString()) ?? document.languageId
                 : peek.name);
-        await provider.runWithDictionaryLoading(name, work);
+        await provider.runWithDictionaryLoading(name, workAndSync);
     };
 
     // ==========================================
@@ -209,7 +221,8 @@ export function activate(context: vscode.ExtensionContext) {
     };
     
     const dataDir = path.join(context.extensionPath, 'data');
-    const dictPaths = scanDictionaries(dataDir);
+    // 辞書バックアップ復旧でフォルダ構成が変わり得るため let (復旧後に再走査)
+    let dictPaths = scanDictionaries(dataDir);
     const dictsForUi = dictPaths.map(p => ({ id: p, alias: p })); // data配下の全辞書リスト
 
     const configProvider = new ConfigViewProvider(context.extensionUri, async (dictPath: string) => {
@@ -251,8 +264,34 @@ export function activate(context: vscode.ExtensionContext) {
     );
     configProvider.setLanguages(dictsForUi);
 
+    // プルダウン表示追随の実体。解決済み辞書パス (peekDictionaryTarget の
+    // name = segments の '/' 区切り。dbPath は既定辞書では言語IDのみで
+    // 項目idと一致しないため使わない) が項目に在るときだけ表示を合わせる。
+    // 解決できないファイル (制御盤汎用の空解決・NC以外) では現状表示を維持。
+    // setManualDictionaryPath は呼ばない (表示追随のみ)。
+    syncConfigDropdown = (document) => {
+        if (!document) { return; }
+        const resolvedPath = peekDictionaryTarget(document, context).name;
+        if (dictPaths.includes(resolvedPath)) {
+            configProvider.updateActiveLanguage(resolvedPath);
+        }
+    };
+    syncConfigDropdown(vscode.window.activeTextEditor?.document);
+
+    // 💡 辞書バックアップ (バージョンアップ対策)
+    // 保存タイミングは編集画面・インポート画面からの保存完了時だけ。
+    // 起動時の保存はしない。失敗は握り潰さず表示する (辞書自体の保存は
+    // 完了しているため、その旨を文面で分ける)。
+    const backupDictionaryAfterSave = () => {
+        void saveDictionaryBackup(context).catch(error => {
+            console.error('[GCode] 辞書バックアップの保存に失敗しました:', error);
+            void vscode.window.showErrorMessage(`辞書は保存しましたが、辞書バックアップの保存に失敗しました: ${error instanceof Error ? error.message : String(error)}`);
+        });
+    };
+
     // 💡 辞書マネージャーの登録
     editViewProvider = new EditViewProvider(context, () => {
+        backupDictionaryAfterSave();
         clearDictionaryCache();
         // アクティブなエディタがあれば、即座に画面を再描画する
         if (vscode.window.activeTextEditor) {
@@ -414,6 +453,7 @@ export function activate(context: vscode.ExtensionContext) {
     }, () => {
         // 💡 修正箇所：第3引数（保存完了時の処理）
         // TypeScriptエラーが出ないよう、現在のアクティブエディタとcontextを正しく渡す
+        backupDictionaryAfterSave();
         clearDictionaryCache();
 
         if (vscode.window.activeTextEditor) {
@@ -517,6 +557,17 @@ export function activate(context: vscode.ExtensionContext) {
         },
 
         /**
+         * アドオン (マクロ側の辞書編集等) が辞書を保存した後に呼ぶ
+         * 辞書バックアップ保存。保存領域は拡張ごとに分かれるため、
+         * 保存処理は本体側に一元化し、ここ経由で本体の
+         * globalStorageUri へ現在バージョン名で上書き保存する。
+         * 失敗時は例外を投げる (表示は呼び出し側の責務)。
+         */
+        saveDictionaryBackup: async (): Promise<string> => {
+            return saveDictionaryBackup(context);
+        },
+
+        /**
          * アドオンが辞書ファイルを保存した後に呼ぶキャッシュ無効化。
          */
         invalidateDictionaryCache: (): void => {
@@ -531,6 +582,30 @@ export function activate(context: vscode.ExtensionContext) {
             }
         }
     };
+
+    // 💡 起動時: 旧バージョンの辞書バックアップがあれば上書きするか聞き、
+    // その後そのバックアップを削除するか聞く (無ければ何も聞かない)。
+    // activate をブロックしないよう待たずに実行する (公開APIの取得を
+    // ダイアログ応答待ちにしない)。
+    void promptRestoreOldDictionaryBackups(context, async () => {
+        clearDictionaryCache();
+        clearAllInitialScanStates();
+        clearEncodingCheckCache();
+        // 復旧でフォルダ構成が変わり得るため辞書一覧を取り直す
+        dictPaths = scanDictionaries(dataDir);
+        configProvider.setLanguages(dictPaths.map(p => ({ id: p, alias: p })));
+        if (vscode.window.activeTextEditor) {
+            const editor = vscode.window.activeTextEditor;
+            await refreshWithDictionaryLoading(editor.document, () => {
+                updateDiagnostics(editor.document, context, undefined, true);
+                updateDecorations(editor, context);
+                updateHint(editor, provider, context);
+            }, { force: true });
+        }
+    }).catch(error => {
+        console.error('[GCode] 辞書バックアップの確認に失敗しました:', error);
+        void vscode.window.showErrorMessage(`辞書バックアップの確認に失敗しました: ${error instanceof Error ? error.message : String(error)}`);
+    });
 
     return publicApi; // 👈 これを外部へ公開
 } // 👈 🚨 ここで activate 関数を正しく閉じています！これより下は独立した関数です。

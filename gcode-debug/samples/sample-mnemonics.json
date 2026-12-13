@@ -1,29 +1,85 @@
 {
   "IF": {
-    "title": "条件分岐",
-    "desc": "条件式が真の場合に指定ブロックへ分岐します。"
+    "desc": "条件式が真の場合に指定ブロックへ分岐します。",
+    "example": "IF|[#100 GT 0]|GOTO N100",
+    "exampleStyle": "020",
+    "title": "条件分岐"
   },
   "GOTO": {
-    "title": "無条件分岐",
-    "desc": "指定したシーケンス名（ラベル）へジャンプします。飛び先の形式は N エントリの label 設定に従ってチェックされます。"
+    "desc": "指定したシーケンス名（ラベル）へジャンプします。飛び先の形式は N エントリの label 設定に従ってチェックされます。",
+    "example": "GOTO| N100",
+    "exampleStyle": "02",
+    "macroArgs": {
+      "optional": "#,[]",
+      "required": " N"
+    },
+    "title": "無条件分岐"
   },
   "CALL": {
-    "title": "サブプログラム呼び出し",
+    "checkSpace": true,
     "desc": "指定したファイル名のサブプログラムを呼び出します。checkSpace の例：CALL と O の間のスペース1つまで照合します。",
+    "example": "CALL| O1000",
+    "exampleStyle": "02",
     "format": {
       "required": " O"
     },
-    "checkSpace": true
+    "macroArgs": {
+      "required": "O,[]"
+    },
+    "title": "サブプログラム呼び出し"
   },
   "N": {
-    "title": "シーケンス名（ラベル）",
     "desc": "ラベルの定義です。label 設定により、ラベルの形式（接頭辞・文字種・最大桁数）と GOTO 飛び先の書式をチェックします。",
+    "example": "N|100",
+    "exampleStyle": "02",
     "label": {
-      "prefix": "N",
       "charset": "alnum",
-      "maxLength": 5,
       "gotoPrefix": true,
+      "maxLength": 5,
+      "prefix": "N",
       "spaceRequired": true
-    }
+    },
+    "title": "シーケンス名（ラベル）"
+  },
+  "SAMPLEMNEMONIC": {
+    "checkSpace": true,
+    "conflicts": {
+      "alone": true,
+      "anywhere": [
+        "M30"
+      ],
+      "postForbidden": [
+        "M02"
+      ],
+      "preForbidden": [
+        "M00"
+      ]
+    },
+    "desc": "入力できる項目を全部並べた記入例です。全部を同時に使う前提ではなく、項目の置き場所と書き方の例です。title / desc / example / exampleStyle / checkSpace と format / conflicts / macroArgs が全辞書ファイル共通の項目です。example は | 区切りで分割表示され、exampleStyle は区切りごとの色ID（0=自動色、1〜9・A=色指定）を区切りの数だけ並べます。format の各項目はカンマ区切りで、__ は数値のプレースホルダです。required / preRequired / postRequired / requireOneOf は有無を検査し、optional / preOptional はヒント表示と checkSpace の照合用、suffix はヒント表示のみです。checkSpace=true のとき、format の記述中のスペースがそのまま正解のスペースとして照合されます（この例では required の先頭スペース、preRequired / preOptional の末尾スペース、optional の先頭スペース）。conflicts は anywhere=行内同時記述禁止、preForbidden / postForbidden=前 / 後への記述禁止、alone=単独行のみ。macroArgs は required / optional が引数名のカンマ区切り、allowedValues は引数ごとの値制限で、列挙または 0~100 のような範囲で書きます。なお飛び先キーワード（GOTO / CALL 等）は macroArgs の書き方で宣言します。required の全トークンが飛び先形式トークン（ラベル接頭辞 / 0=数字 / #=変数 / []=式 / A-Z=文字列）のエントリが飛び先キーワードとして扱われ、先頭スペース付き（例 GOTO の  N）はスペース必須を表します。ラベル自体の形式（接頭辞・文字種・最大桁数）は settings.json の labels に書きます。N エントリの label は旧形式で現在は読まれないため、新規には書かないでください。",
+    "example": "G90 |SAMPLEMNEMONIC| P1000| R1.0",
+    "exampleStyle": "0252",
+    "format": {
+      "optional": " R, S",
+      "postRequired": "Q",
+      "preOptional": "N__ ",
+      "preRequired": "G90 ",
+      "requireOneOf": "X,Y,Z",
+      "required": " P",
+      "suffix": ";"
+    },
+    "macroArgs": {
+      "allowedValues": {
+        "A": [
+          "1",
+          "2"
+        ],
+        "B": [
+          "0~100"
+        ]
+      },
+      "optional": "B",
+      "required": "A"
+    },
+    "title": "全項目の記入例（実在しないニモニック）"
   }
 }

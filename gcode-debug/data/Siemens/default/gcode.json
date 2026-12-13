@@ -1,15 +1,914 @@
 {
-    "G00": { "title": "位置決め", "desc": "早送りによる移動" },
-    "G01": { "title": "直線補間", "desc": "送り速度（F）を指定した直線切削" },
-    "G02": { "title": "円弧補間CW", "desc": "時計回りの円弧切削" },
-    "G03": { "title": "円弧補間CCW", "desc": "反時計回りの円弧切削" },
-    "G04": { "title": "休止（ドウェル）", "desc": "指定時間または回転数による一時停止" },
-    "G17": { "title": "XY平面指定", "desc": "加工平面にXY平面を選択" },
-    "G18": { "title": "ZX平面指定", "desc": "加工平面にZX平面を選択" },
-    "G19": { "title": "YZ平面指定", "desc": "加工平面にYZ平面を選択" },
-    "G40": { "title": "工具半径補正キャンセル", "desc": "工具半径補正のキャンセル" },
-    "G41": { "title": "工具半径補正 左", "desc": "工具半径補正（左側）" },
-    "G42": { "title": "工具半径補正 右", "desc": "工具半径補正（右側）" },
-    "G90": { "title": "アブソリュート指令", "desc": "絶対座標値による指令" },
-    "G91": { "title": "インクレメンタル指令", "desc": "相対座標値による指令" }
+  "G00": {
+    "title": "位置決め",
+    "desc": "早送りによる移動"
+  },
+  "G01": {
+    "title": "直線補間",
+    "desc": "送り速度（F）を指定した直線切削"
+  },
+  "G02": {
+    "title": "円弧補間CW",
+    "desc": "時計回りの円弧切削"
+  },
+  "G03": {
+    "title": "円弧補間CCW",
+    "desc": "反時計回りの円弧切削"
+  },
+  "G04": {
+    "title": "休止（ドウェル）",
+    "desc": "指定時間または回転数による一時停止"
+  },
+  "G05": {
+    "title": "Oblique plunge-cut grinding",
+    "desc": "Oblique plunge-cut grinding。非モーダル（未検証）"
+  },
+  "G07": {
+    "title": "Compensatory motion during oblique plunge-cut grinding",
+    "desc": "Compensatory motion during oblique plunge-cut grinding。非モーダル（未検証）"
+  },
+  "G09": {
+    "title": "Exact stop - deceleration",
+    "desc": "Exact stop - deceleration。非モーダル（未検証）"
+  },
+  "G17": {
+    "title": "XY平面指定",
+    "desc": "加工平面にXY平面を選択"
+  },
+  "G18": {
+    "title": "ZX平面指定",
+    "desc": "加工平面にZX平面を選択"
+  },
+  "G19": {
+    "title": "YZ平面指定",
+    "desc": "加工平面にYZ平面を選択"
+  },
+  "G25": {
+    "title": "Lower working area limitation",
+    "desc": "Lower working area limitation。非モーダル（未検証）"
+  },
+  "G26": {
+    "title": "Upper working area limitation",
+    "desc": "Upper working area limitation。非モーダル（未検証）"
+  },
+  "G33": {
+    "title": "Thread cutting with constant lead",
+    "desc": "Thread cutting with constant lead。モーダル。Gグループ1（Motion）（未検証）"
+  },
+  "G34": {
+    "title": "Thread cutting with linear increasing lead",
+    "desc": "Thread cutting with linear increasing lead。モーダル（未検証）"
+  },
+  "G35": {
+    "title": "Thread cutting with linear decreasing lead",
+    "desc": "Thread cutting with linear decreasing lead。モーダル（未検証）"
+  },
+  "G40": {
+    "title": "工具半径補正キャンセル",
+    "desc": "工具半径補正のキャンセル"
+  },
+  "G41": {
+    "title": "工具半径補正 左",
+    "desc": "工具半径補正（左側）"
+  },
+  "G42": {
+    "title": "工具半径補正 右",
+    "desc": "工具半径補正（右側）"
+  },
+  "G43": {
+    "title": "工具長補正（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモードでの工具長補正（正方向）。Siemens本来の書き方ではG43は無く、工具長はTとD（刃先）で効き、D0で取消す（未検証）"
+  },
+  "G53": {
+    "title": "Suppression of current work offset (non-modal)",
+    "desc": "Suppression of current work offset (non-modal)。非モーダル。Gグループ9（Frame suppression）（未検証）"
+  },
+  "G54": {
+    "title": "1st adjustable work offset",
+    "desc": "1st adjustable work offset。モーダル。Gグループ8（Work offset）（未検証）"
+  },
+  "G55": {
+    "title": "2. Adjustable work offset",
+    "desc": "2. Adjustable work offset。モーダル。Gグループ8（Work offset）（未検証）"
+  },
+  "G56": {
+    "title": "3. Adjustable work offset",
+    "desc": "3. Adjustable work offset。モーダル。Gグループ8（Work offset）（未検証）"
+  },
+  "G57": {
+    "title": "4. Adjustable work offset",
+    "desc": "4. Adjustable work offset。モーダル。Gグループ8（Work offset）（未検証）"
+  },
+  "G58": {
+    "title": "(840D sl): Axial programmable work offset, absolute, coarse offset / (828D): 5. Adjustable work offset",
+    "desc": "(840D sl): Axial programmable work offset, absolute, coarse offset / (828D): 5. Adjustable work offset（未検証）"
+  },
+  "G59": {
+    "title": "(840D sl): Axial programmable work offset, additive, fine offset / (828D): 6. Adjustable work offset",
+    "desc": "(840D sl): Axial programmable work offset, additive, fine offset / (828D): 6. Adjustable work offset（未検証）"
+  },
+  "G60": {
+    "title": "Exact stop - deceleration",
+    "desc": "Exact stop - deceleration。モーダル（未検証）"
+  },
+  "G62": {
+    "title": "Corner deceleration at inside corners when tool radius offset is active (G41, G42)",
+    "desc": "Corner deceleration at inside corners when tool radius offset is active (G41, G42)。モーダル（未検証）"
+  },
+  "G63": {
+    "title": "Tapping with compensating chuck",
+    "desc": "Tapping with compensating chuck。非モーダル（未検証）"
+  },
+  "G64": {
+    "title": "Continuous-path mode",
+    "desc": "Continuous-path mode。モーダル（未検証）"
+  },
+  "G70": {
+    "title": "Inch dimensions for geometric specifications (lengths)",
+    "desc": "Inch dimensions for geometric specifications (lengths)。モーダル（未検証）"
+  },
+  "G71": {
+    "title": "Metric dimensions for geometric specifications (lengths)",
+    "desc": "Metric dimensions for geometric specifications (lengths)。モーダル（未検証）"
+  },
+  "G74": {
+    "title": "Search for reference",
+    "desc": "Search for reference。非モーダル。Gグループ2（Special commands）（未検証）"
+  },
+  "G75": {
+    "title": "Fixed point approach",
+    "desc": "Fixed point approach。非モーダル。Gグループ2（Special commands）（未検証）"
+  },
+  "G90": {
+    "title": "アブソリュート指令",
+    "desc": "絶対座標値による指令"
+  },
+  "G91": {
+    "title": "インクレメンタル指令",
+    "desc": "相対座標値による指令"
+  },
+  "G93": {
+    "title": "Inverse-time feedrate rpm",
+    "desc": "Inverse-time feedrate rpm。モーダル。Gグループ15（Feed type）（未検証）"
+  },
+  "G94": {
+    "title": "Linear feedrate F in mm/min or inch/min and degree/min",
+    "desc": "Linear feedrate F in mm/min or inch/min and degree/min。モーダル。Gグループ15（Feed type）（未検証）"
+  },
+  "G95": {
+    "title": "Revolutional feedrate F in mm/rev or inch/rev",
+    "desc": "Revolutional feedrate F in mm/rev or inch/rev。モーダル。Gグループ15（Feed type）（未検証）"
+  },
+  "G96": {
+    "title": "Constant cutting rate (as for G95) ON",
+    "desc": "Constant cutting rate (as for G95) ON。モーダル。Gグループ15（Feed type）（未検証）"
+  },
+  "G97": {
+    "title": "Constant cutting rate (as for G95) OFF",
+    "desc": "Constant cutting rate (as for G95) OFF。モーダル。Gグループ15（Feed type）（未検証）"
+  },
+  "G110": {
+    "title": "Pole programming relative to the last programmed setpoint position",
+    "desc": "Pole programming relative to the last programmed setpoint position。非モーダル（未検証）"
+  },
+  "G111": {
+    "title": "Pole programming relative to zero of current workpiece coordinate system",
+    "desc": "Pole programming relative to zero of current workpiece coordinate system。非モーダル（未検証）"
+  },
+  "G112": {
+    "title": "Pole programming relative to the last valid pole",
+    "desc": "Pole programming relative to the last valid pole。非モーダル（未検証）"
+  },
+  "G140": {
+    "title": "SAR approach direction defined by G41/G42",
+    "desc": "SAR approach direction defined by G41/G42。モーダル（未検証）"
+  },
+  "G141": {
+    "title": "SAR approach direction to left of contour",
+    "desc": "SAR approach direction to left of contour。モーダル（未検証）"
+  },
+  "G142": {
+    "title": "SAR approach direction to right of contour",
+    "desc": "SAR approach direction to right of contour。モーダル（未検証）"
+  },
+  "G143": {
+    "title": "SAR approach direction tangent- dependent",
+    "desc": "SAR approach direction tangent- dependent。モーダル（未検証）"
+  },
+  "G147": {
+    "title": "Soft approach with straight line",
+    "desc": "Soft approach with straight line。非モーダル（未検証）"
+  },
+  "G148": {
+    "title": "Soft retraction with straight line",
+    "desc": "Soft retraction with straight line。非モーダル（未検証）"
+  },
+  "G153": {
+    "title": "Suppression of current frames including basic frame",
+    "desc": "Suppression of current frames including basic frame。非モーダル（未検証）"
+  },
+  "G247": {
+    "title": "Soft approach with quadrant",
+    "desc": "Soft approach with quadrant。非モーダル（未検証）"
+  },
+  "G248": {
+    "title": "Soft retraction with quadrant",
+    "desc": "Soft retraction with quadrant。非モーダル（未検証）"
+  },
+  "G290": {
+    "title": "Switch over to SINUMERIK mode ON",
+    "desc": "Switch over to SINUMERIK mode ON。モーダル（未検証）"
+  },
+  "G291": {
+    "title": "Switch over to ISO2/3 mode ON",
+    "desc": "Switch over to ISO2/3 mode ON。モーダル（未検証）"
+  },
+  "G331": {
+    "title": "Rigid tapping, positive lead, clockwise",
+    "desc": "Rigid tapping, positive lead, clockwise。モーダル（未検証）"
+  },
+  "G332": {
+    "title": "Rigid tapping, negative lead, counter- clockwise",
+    "desc": "Rigid tapping, negative lead, counter- clockwise。モーダル（未検証）"
+  },
+  "G340": {
+    "title": "Spatial approach block (depth and in plane at the same time (helix))",
+    "desc": "Spatial approach block (depth and in plane at the same time (helix))。モーダル（未検証）"
+  },
+  "G341": {
+    "title": "Initial infeed on perpendicular axis (z), then approach in plane",
+    "desc": "Initial infeed on perpendicular axis (z), then approach in plane。モーダル（未検証）"
+  },
+  "G347": {
+    "title": "Soft approach with semicircle",
+    "desc": "Soft approach with semicircle。非モーダル（未検証）"
+  },
+  "G348": {
+    "title": "Soft retraction with semicircle",
+    "desc": "Soft retraction with semicircle。非モーダル（未検証）"
+  },
+  "G450": {
+    "title": "Transition circle",
+    "desc": "Transition circle。モーダル（未検証）"
+  },
+  "G451": {
+    "title": "Intersection of equidistances",
+    "desc": "Intersection of equidistances。モーダル（未検証）"
+  },
+  "G460": {
+    "title": "Activation of collision detection for the approach and retraction block",
+    "desc": "Activation of collision detection for the approach and retraction block。モーダル（未検証）"
+  },
+  "G461": {
+    "title": "Insertion of a circle into the TRC block",
+    "desc": "Insertion of a circle into the TRC block。モーダル（未検証）"
+  },
+  "G462": {
+    "title": "Insertion of a straight line into the TRC block",
+    "desc": "Insertion of a straight line into the TRC block。モーダル（未検証）"
+  },
+  "G500": {
+    "title": "Deactivation of all adjustable frames, basic frames are active",
+    "desc": "Deactivation of all adjustable frames, basic frames are active。モーダル。Gグループ8（Work offset）（未検証）"
+  },
+  "G505": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G506": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G507": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G508": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G509": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G510": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G511": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G512": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G513": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G514": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G515": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G516": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G517": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G518": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G519": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G520": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G521": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G522": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G523": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G524": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G525": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G526": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G527": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G528": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G529": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G530": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G531": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G532": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G533": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G534": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G535": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G536": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G537": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G538": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G539": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G540": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G541": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G542": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G543": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G544": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G545": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G546": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G547": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G548": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G549": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G550": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G551": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G552": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G553": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G554": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G555": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G556": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G557": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G558": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G559": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G560": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G561": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G562": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G563": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G564": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G565": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G566": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G567": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G568": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G569": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G570": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G571": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G572": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G573": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G574": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G575": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G576": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G577": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G578": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G579": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G580": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G581": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G582": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G583": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G584": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G585": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G586": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G587": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G588": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G589": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G590": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G591": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G592": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G593": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G594": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G595": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G596": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G597": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G598": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G599": {
+    "title": "Settable work offset",
+    "desc": "Settable work offset (from the G505–G599 range)。Gグループ8（Work offset）。モーダル（未検証）"
+  },
+  "G601": {
+    "title": "Block change on exact stop fine",
+    "desc": "Block change on exact stop fine。モーダル（未検証）"
+  },
+  "G602": {
+    "title": "Block change on exact stop coarse",
+    "desc": "Block change on exact stop coarse。モーダル（未検証）"
+  },
+  "G603": {
+    "title": "Block change at IPO block end",
+    "desc": "Block change at IPO block end。モーダル（未検証）"
+  },
+  "G621": {
+    "title": "Corner deceleration at all corners",
+    "desc": "Corner deceleration at all corners。モーダル（未検証）"
+  },
+  "G641": {
+    "title": "Continuous-path mode with smoothing as per distance criterion (= programmable rounding clearance)",
+    "desc": "Continuous-path mode with smoothing as per distance criterion (= programmable rounding clearance)。モーダル（未検証）"
+  },
+  "G642": {
+    "title": "Continuous-path mode with smoothing within the defined tolerances",
+    "desc": "Continuous-path mode with smoothing within the defined tolerances。モーダル（未検証）"
+  },
+  "G643": {
+    "title": "Continuous-path mode with smoothing within the defined tolerances (block- internal)",
+    "desc": "Continuous-path mode with smoothing within the defined tolerances (block- internal)。モーダル（未検証）"
+  },
+  "G644": {
+    "title": "Continuous-path mode with smoothing with maximum possible dynamic response",
+    "desc": "Continuous-path mode with smoothing with maximum possible dynamic response。モーダル（未検証）"
+  },
+  "G645": {
+    "title": "Continuous-path mode with smoothing and tangential block transitions within the defined tolerances",
+    "desc": "Continuous-path mode with smoothing and tangential block transitions within the defined tolerances。モーダル（未検証）"
+  },
+  "G700": {
+    "title": "Inch dimensions for geometric and technological specifications (lengths, feedrate)",
+    "desc": "Inch dimensions for geometric and technological specifications (lengths, feedrate)。モーダル（未検証）"
+  },
+  "G710": {
+    "title": "Metric dimensions for geometric and technological specifications (lengths, feedrate)",
+    "desc": "Metric dimensions for geometric and technological specifications (lengths, feedrate)。モーダル（未検証）"
+  },
+  "G751": {
+    "title": "Approach fixed point via intermediate point",
+    "desc": "Approach fixed point via intermediate point。非モーダル（未検証）"
+  },
+  "G931": {
+    "title": "Feedrate specified by traversing time",
+    "desc": "Feedrate specified by traversing time。モーダル（未検証）"
+  },
+  "G942": {
+    "title": "Freeze linear feedrate and constant cutting rate or spindle speed",
+    "desc": "Freeze linear feedrate and constant cutting rate or spindle speed。モーダル（未検証）"
+  },
+  "G952": {
+    "title": "Freeze revolutional feedrate and constant cutting rate or spindle speed",
+    "desc": "Freeze revolutional feedrate and constant cutting rate or spindle speed。モーダル（未検証）"
+  },
+  "G961": {
+    "title": "Constant cutting rate and linear feedrate",
+    "desc": "Constant cutting rate and linear feedrate。モーダル（未検証）"
+  },
+  "G962": {
+    "title": "Linear or revolutional feedrate and constant cutting rate",
+    "desc": "Linear or revolutional feedrate and constant cutting rate。モーダル（未検証）"
+  },
+  "G971": {
+    "title": "Freeze spindle speed and linear feedrate",
+    "desc": "Freeze spindle speed and linear feedrate。モーダル（未検証）"
+  },
+  "G972": {
+    "title": "Freeze linear or revolutional feedrate and constant spindle speed",
+    "desc": "Freeze linear or revolutional feedrate and constant spindle speed。モーダル（未検証）"
+  },
+  "G973": {
+    "title": "Revolutional feedrate without spindle speed limitation",
+    "desc": "Revolutional feedrate without spindle speed limitation。モーダル（未検証）"
+  },
+  "G44": {
+    "title": "工具長補正（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモードでの工具長補正（負方向）。Siemens本来の書き方ではG44は無く、工具長はTとD（刃先）で効き、D0で取消す（未検証）"
+  },
+  "G49": {
+    "title": "工具長補正取消（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモードでの工具長補正取消。Siemens本来の書き方ではG49は無く、D0で取消す（未検証）"
+  },
+  "G15": {
+    "title": "極座標指令取消（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）での極座標指令の取消。Siemens本来の書き方では極座標はAP/RPアドレスで書く（未検証）"
+  },
+  "G16": {
+    "title": "極座標指令（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）での極座標指令の有効化。Siemens本来の書き方では極座標はAP/RPアドレスで書く（未検証）"
+  },
+  "G20": {
+    "title": "インチ指令（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）でのインチ指令。SiemensモードではG70/G700がインチ（未検証）"
+  },
+  "G21": {
+    "title": "ミリ指令（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）でのミリ指令。SiemensモードではG71/G710がミリ（未検証）"
+  },
+  "G28": {
+    "title": "レファレンス点復帰（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）でのレファレンス点（原点）への復帰。SiemensモードではG74（レファレンス点サーチ）/G75（固定点アプローチ）が対応（未検証）"
+  },
+  "G73": {
+    "title": "高速深穴ドリルサイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）での高速ペックドリル固定サイクル。SiemensモードではCYCLE83が対応（未検証）"
+  },
+  "G76": {
+    "title": "ファインボーリングサイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）でのファインボーリング固定サイクル。SiemensモードではCYCLE86系が対応（未検証）"
+  },
+  "G77": {
+    "title": "固定サイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）での固定サイクル範囲（G73〜G89）として処理される例があるが、個別の意味は未確認（未検証）"
+  },
+  "G78": {
+    "title": "固定サイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）での固定サイクル範囲（G73〜G89）として処理される例があるが、個別の意味は未確認（未検証）"
+  },
+  "G79": {
+    "title": "固定サイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）での固定サイクル範囲（G73〜G89）として処理される例があるが、個別の意味は未確認（未検証）"
+  },
+  "G80": {
+    "title": "固定サイクル取消（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）での固定サイクルの取消。SiemensモードではMCALL単独ブロックでモーダルサイクルを取消す（未検証）"
+  },
+  "G81": {
+    "title": "ドリル／センタリングサイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）でのドリル／センタリング固定サイクル。SiemensモードではCYCLE81が対応（未検証）"
+  },
+  "G82": {
+    "title": "ドリル（ドウェル付き）／カウンターボアサイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）でのドリル（ドウェル付き）／カウンターボア固定サイクル。SiemensモードではCYCLE82が対応（未検証）"
+  },
+  "G83": {
+    "title": "深穴ドリル（ペック）サイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）での深穴ドリル（ペック）固定サイクル。SiemensモードではCYCLE83が対応（未検証）"
+  },
+  "G84": {
+    "title": "タッピングサイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）でのタッピング固定サイクル。SiemensモードではCYCLE84が対応（未検証）"
+  },
+  "G85": {
+    "title": "ボーリングサイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）でのボーリング固定サイクル。SiemensモードではCYCLE85が対応（未検証）"
+  },
+  "G86": {
+    "title": "ボーリング（主軸停止・早送り戻り）サイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）でのボーリング（主軸停止・早送り戻り）固定サイクル。SiemensモードではCYCLE86が対応（未検証）"
+  },
+  "G87": {
+    "title": "バックボーリングサイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）でのバックボーリング固定サイクル。SiemensモードではCYCLE87が対応（未検証）"
+  },
+  "G88": {
+    "title": "ボーリング（手動戻り）サイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）でのボーリング（手動戻り）固定サイクル。SiemensモードではCYCLE88が対応（未検証）"
+  },
+  "G89": {
+    "title": "ボーリング（ドウェル付き）サイクル（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）でのボーリング（ドウェル付き）固定サイクル。SiemensモードではCYCLE89が対応（未検証）"
+  },
+  "G92": {
+    "title": "ワーク座標系設定（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）での現在位置への座標値設定。Siemensモードではフレーム（TRANS等）や設定可能ゼロオフセットで書く（未検証）"
+  },
+  "G98": {
+    "title": "固定サイクル初期レベル復帰（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）での固定サイクルで初期レベルへ戻る指定（未検証）"
+  },
+  "G99": {
+    "title": "固定サイクルR点レベル復帰（ISOダイアレクト）",
+    "desc": "ISOダイアレクトモード（G291）での固定サイクルでR点レベルへ戻る指定（未検証）"
+  },
+  "G810": {
+    "title": "G810",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G811": {
+    "title": "G811",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G812": {
+    "title": "G812",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G813": {
+    "title": "G813",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G814": {
+    "title": "G814",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G815": {
+    "title": "G815",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G816": {
+    "title": "G816",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G817": {
+    "title": "G817",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G818": {
+    "title": "G818",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G819": {
+    "title": "G819",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G820": {
+    "title": "G820",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G821": {
+    "title": "G821",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G822": {
+    "title": "G822",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G823": {
+    "title": "G823",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G824": {
+    "title": "G824",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G825": {
+    "title": "G825",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G826": {
+    "title": "G826",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G827": {
+    "title": "G827",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G828": {
+    "title": "G828",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  },
+  "G829": {
+    "title": "G829",
+    "desc": "Siemens 840D/828D（Siemensモード）のGコード一覧に収録があるが、個別の意味は未確認（未検証）"
+  }
 }

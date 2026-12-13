@@ -1,10 +1,129 @@
 {
-  "V1": {
-    "title": "共通変数 V1",
-    "desc": "ユーザーが自由に使用できる共通変数です。"
+  "entries": {
+    "V1": {
+      "desc": "ユーザーが自由に使用できる共通変数です。",
+      "example": "V1|=100",
+      "exampleStyle": "02",
+      "title": "共通変数 V1"
+    },
+    "#100": {
+      "desc": "演算や条件分岐に使用するマクロ共通変数です。",
+      "example": "#100|=|#101+1",
+      "exampleStyle": "020",
+      "title": "マクロ変数 #100"
+    },
+    "#9000": {
+      "desc": "entries のエントリに vars を付けるとテンプレートエントリになります。title / desc 中の波括弧で囲んだ名前が vars の計算値で置換されます（i=0 で計算）。{axisName} は vars.axis の値から「第a軸・X軸」の形に展開されます（軸文字は settings.json の axisRules のキー並び順）。生成結果からは vars が除かれ、他の項目はそのまま残ります。",
+      "example": "#9000|=100",
+      "exampleStyle": "02",
+      "title": "テンプレートエントリの例 {axisName} 補正量{v0}",
+      "vars": {
+        "axis": {
+          "add": 1
+        },
+        "v0": {
+          "add": 5,
+          "mul": 10,
+          "pad": 3
+        }
+      }
+    },
+    "SAMPLEVAR": {
+      "checkSpace": true,
+      "conflicts": {
+        "alone": true,
+        "anywhere": [
+          "M30"
+        ],
+        "postForbidden": [
+          "M02"
+        ],
+        "preForbidden": [
+          "M00"
+        ]
+      },
+      "desc": "入力できる項目を全部並べた記入例です。全部を同時に使う前提ではなく、項目の置き場所と書き方の例です。title / desc / example / exampleStyle / checkSpace と format / conflicts / macroArgs が全辞書ファイル共通の項目で、vars の entries でも同じ形で書けます。example は | 区切りで分割表示され、exampleStyle は区切りごとの色ID（0=自動色、1〜9・A=色指定）を区切りの数だけ並べます。format の各項目はカンマ区切りで、__ は数値のプレースホルダです。required / preRequired / postRequired / requireOneOf は有無を検査し、optional / preOptional はヒント表示と checkSpace の照合用、suffix はヒント表示のみです。checkSpace=true のとき、format の記述中のスペースがそのまま正解のスペースとして照合されます（この例では required の先頭スペース、preRequired / preOptional の末尾スペース、optional の先頭スペース）。conflicts は anywhere=行内同時記述禁止、preForbidden / postForbidden=前 / 後への記述禁止、alone=単独行のみ。macroArgs は required / optional が引数名のカンマ区切り、allowedValues は引数ごとの値制限で、列挙または 0~100 のような範囲で書きます。",
+      "example": "G90 |SAMPLEVAR| P1000| R1.0",
+      "exampleStyle": "0252",
+      "format": {
+        "optional": " R, S",
+        "postRequired": "Q",
+        "preOptional": "N__ ",
+        "preRequired": "G90 ",
+        "requireOneOf": "X,Y,Z",
+        "required": " P",
+        "suffix": ";"
+      },
+      "macroArgs": {
+        "allowedValues": {
+          "A": [
+            "1",
+            "2"
+          ],
+          "B": [
+            "0~100"
+          ]
+        },
+        "optional": "B",
+        "required": "A"
+      },
+      "title": "全項目の記入例（実在しない変数）"
+    }
   },
-  "#100": {
-    "title": "マクロ変数 #100",
-    "desc": "演算や条件分岐に使用するマクロ共通変数です。"
-  }
+  "patterns": [
+    {
+      "desc": "patterns は #1000〜#1031 のような番号帯を1件で表します。i=番号-range[0] として、title / desc 中の波括弧で囲んだ名前を vars の計算値で置換します。この例では v0 は i を3桁ゼロ埋め（pad）、v1 は i そのまま（空の spec は mul=1、add=0）です。mul / add で mul*i+add の形も書けます。",
+      "range": [
+        1000,
+        1031
+      ],
+      "title": "パターン帯の例 UI{v0}（BIT）",
+      "vars": {
+        "v0": {
+          "pad": 3
+        },
+        "v1": {}
+      }
+    },
+    {
+      "desc": "period 付き spec は divMul*floor((i+phase)/period) + modMul*((i+phase)%period) + add で計算します（period 有りのとき mul は使えず、period 無しのとき phase / divMul / modMul は使えません）。この例では axis が20件ごとに1増え（{axisName} に展開）、v0 が周期の商側、v1 が剰余側（2桁ゼロ埋め）です。pad を使うとき係数は整数にします。",
+      "range": [
+        2000,
+        2099
+      ],
+      "title": "周期分解の例 {axisName} 位置{v0} 番号{v1}",
+      "vars": {
+        "axis": {
+          "add": 1,
+          "divMul": 1,
+          "modMul": 0,
+          "period": 20,
+          "phase": 0
+        },
+        "v0": {
+          "add": 200,
+          "divMul": 1,
+          "modMul": 0,
+          "period": 20,
+          "phase": 19
+        },
+        "v1": {
+          "add": 1,
+          "divMul": 0,
+          "modMul": 1,
+          "pad": 2,
+          "period": 20,
+          "phase": 0
+        }
+      }
+    },
+    {
+      "desc": "プレースホルダが無ければ vars は省略できます。patterns から生成されるのは title / desc のみで、format 等の共通項目は patterns には書けません（書いても生成結果に残りません）。共通項目が要る個別変数は entries 側に書き、entries が patterns の帯より優先されます。帯同士が重なる場合は配列で先に現れた pattern が勝ちます。旧形式（コードをキーにした平らな形式）も読めますが、二層形式と1ファイルに混在はできません。二層形式にする場合は既存エントリを entries の下へ移します。",
+      "range": [
+        3000,
+        3099
+      ],
+      "title": "vars無しパターン帯の例"
+    }
+  ]
 }

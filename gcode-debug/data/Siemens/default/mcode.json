@@ -1,12 +1,110 @@
 {
-    "M00": { "title": "プログラム停止", "desc": "プログラムの実行を一時停止" },
-    "M01": { "title": "オプショナル停止", "desc": "選択的プログラム停止" },
-    "M02": { "title": "プログラム終了", "desc": "プログラムの終了" },
-    "M03": { "title": "主軸正転", "desc": "主軸を時計回りに回転" },
-    "M04": { "title": "主軸逆転", "desc": "主軸を反時計回りに回転" },
-    "M05": { "title": "主軸停止", "desc": "主軸の回転を停止" },
-    "M06": { "title": "工具交換", "desc": "工具交換の実行" },
-    "M08": { "title": "クーラントON", "desc": "クーラントのオン" },
-    "M09": { "title": "クーラントOFF", "desc": "クーラントのオフ" },
-    "M30": { "title": "プログラム終了", "desc": "プログラムの終了および先頭へ戻る" }
+    "M00": {
+        "title": "プログラム停止",
+        "desc": "プログラムの実行を一時停止"
+    },
+    "M01": {
+        "title": "オプショナル停止",
+        "desc": "選択的プログラム停止"
+    },
+    "M02": {
+        "title": "プログラム終了",
+        "desc": "プログラムの終了"
+    },
+    "M03": {
+        "title": "主軸正転",
+        "desc": "主軸を時計回りに回転"
+    },
+    "M04": {
+        "title": "主軸逆転",
+        "desc": "主軸を反時計回りに回転"
+    },
+    "M05": {
+        "title": "主軸停止",
+        "desc": "主軸の回転を停止"
+    },
+    "M06": {
+        "title": "工具交換",
+        "desc": "工具交換の実行"
+    },
+    "M07": {
+        "title": "Coolant on",
+        "desc": "Coolant on。慣習的割当て（正式には機械メーカー定義）。ミストクーラントとする資料もある（未検証）"
+    },
+    "M08": {
+        "title": "クーラントON",
+        "desc": "クーラントのオン。慣習的割当て（正式には機械メーカー定義）（未検証）"
+    },
+    "M09": {
+        "title": "クーラントOFF",
+        "desc": "クーラントのオフ。慣習的割当て（正式には機械メーカー定義）（未検証）"
+    },
+    "M17": {
+        "title": "End of subprogram",
+        "desc": "End of subprogram（未検証）"
+    },
+    "M19": {
+        "title": "Spindle positioning",
+        "desc": "Spindle positioning / Spindle positioning to the position entered in SD43240（未検証）"
+    },
+    "M29": {
+        "title": "主軸軸モード切替（ISOダイアレクト）",
+        "desc": "ISOダイアレクトモードで主軸を軸モードへ切り替える（リジッドタッピング用）。番号はMD20095 $MC_EXTERN_RIGID_TAPPING_M_NRで変更可、初期値M29。Siemensモードでは同じ機能をM70で行う（未検証）"
+    },
+    "M30": {
+        "title": "プログラム終了",
+        "desc": "プログラムの終了および先頭へ戻る"
+    },
+    "M40": {
+        "title": "Automatic gear change",
+        "desc": "Automatic gear change（未検証）"
+    },
+    "M41": {
+        "title": "Gear stage 1",
+        "desc": "Gear stage 1（未検証）"
+    },
+    "M42": {
+        "title": "Gear stage 2",
+        "desc": "Gear stage 2（未検証）"
+    },
+    "M43": {
+        "title": "Gear stage 3",
+        "desc": "Gear stage 3（未検証）"
+    },
+    "M44": {
+        "title": "Gear stage 4",
+        "desc": "Gear stage 4（未検証）"
+    },
+    "M45": {
+        "title": "Gear stage 5",
+        "desc": "Gear stage 5（未検証）"
+    },
+    "M70": {
+        "title": "Spindle is switched to axis mode",
+        "desc": "Spindle is switched to axis mode / Transition to axis mode（未検証）"
+    },
+    "M82": {
+        "title": "プローブ有効化（機械依存の可能性）",
+        "desc": "計測プローブを有効化するMコードとして処理される例がある。機械メーカー依存の可能性があり、Siemens標準かは未確認（未検証）"
+    },
+    "M83": {
+        "title": "プローブ無効化（機械依存の可能性）",
+        "desc": "計測プローブを無効化するMコードとして処理される例がある。機械メーカー依存の可能性があり、Siemens標準かは未確認（未検証）"
+    },
+    "M96": {
+        "title": "割込みプログラム有効化（ISOダイアレクト）",
+        "desc": "M96 P<プログラム番号>でサブプログラムを割込みルーチン（ASUB）として定義し、外部信号（高速NC入力）の立上りで起動できるようにする。MD10808 $MN_EXTERN_INTERRUPT_BITS_M96 bit0が有効な場合のみ働き、無効時は通常の補助機能としてPLCへ出力される。SiemensモードのSETINT相当。Siemensモード自体にはM96の割込み定義は無く、SETINT/DISABLE/ENABLEで書く（未検証）"
+    },
+    "M97": {
+        "title": "割込みプログラム無効化（ISOダイアレクト）",
+        "desc": "M96で有効化した割込みルーチン（ASUB）の起動を抑止する。再度M96で有効化するまで外部信号では起動しない。MD10808 $MN_EXTERN_INTERRUPT_BITS_M96 bit0が有効な場合のみ働き、無効時は通常の補助機能としてPLCへ出力される。HaasのM97（同一プログラム内ローカル呼出し）とは別物（未検証）"
+    },
+    "M98": {
+        "title": "サブプログラム呼出し（ISOダイアレクト）",
+        "desc": "ISOダイアレクトモードでのサブプログラム呼出し。Siemensモードではプログラム名・L番号・CALLで呼ぶ（未検証）"
+    },
+    "M99": {
+        "title": "サブプログラム終了（ISOダイアレクト）",
+        "desc": "ISOダイアレクトモードでのサブプログラム終了。SiemensモードではM17またはRETで終了する（未検証）"
+    }
 }

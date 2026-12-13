@@ -1,26 +1,81 @@
 {
   "M00": {
-    "title": "プログラムストップ",
-    "desc": "プログラムの実行を停止します。起動ボタンで再開します。",
     "conflicts": {
       "alone": true
-    }
+    },
+    "desc": "プログラムの実行を停止します。起動ボタンで再開します。",
+    "example": "M00",
+    "exampleStyle": "0",
+    "title": "プログラムストップ"
   },
   "M03": {
-    "title": "主軸正転",
+    "conflicts": {
+      "anywhere": [
+        "M04",
+        "M05",
+        "M19"
+      ]
+    },
     "desc": "主軸を右回転させます。S（回転数）が必要です。",
+    "example": "M03|S1000",
+    "exampleStyle": "02",
     "format": {
+      "optional": "T",
       "required": "S"
     },
-    "conflicts": {
-      "anywhere": ["M04", "M05", "M19"]
-    }
+    "title": "主軸正転"
   },
   "M05": {
-    "title": "主軸停止",
-    "desc": "主軸の回転を停止します。",
     "conflicts": {
-      "anywhere": ["M03", "M04"]
-    }
+      "anywhere": [
+        "M03",
+        "M04"
+      ]
+    },
+    "desc": "主軸の回転を停止します。",
+    "example": "M05",
+    "exampleStyle": "0",
+    "title": "主軸停止"
+  },
+  "M999": {
+    "checkSpace": true,
+    "conflicts": {
+      "alone": true,
+      "anywhere": [
+        "M03"
+      ],
+      "postForbidden": [
+        "M30"
+      ],
+      "preForbidden": [
+        "M00"
+      ]
+    },
+    "desc": "入力できる項目を全部並べた記入例です。全部を同時に使う前提ではなく、項目の置き場所と書き方の例です。title / desc / example / exampleStyle / checkSpace と format / conflicts / macroArgs が全辞書ファイル共通の項目です。example は | 区切りで分割表示され、exampleStyle は区切りごとの色ID（0=自動色、1〜9・A=色指定）を区切りの数だけ並べます。format の各項目はカンマ区切りで、__ は数値のプレースホルダです。required / preRequired / postRequired / requireOneOf は有無を検査し、optional / preOptional はヒント表示と checkSpace の照合用、suffix はヒント表示のみです。checkSpace=true のとき、format の記述中のスペースがそのまま正解のスペースとして照合されます（この例では required の先頭スペース、preRequired / preOptional の末尾スペース、optional の先頭スペース）。conflicts は anywhere=行内同時記述禁止、preForbidden / postForbidden=前 / 後への記述禁止、alone=単独行のみ。macroArgs は required / optional が引数名のカンマ区切り、allowedValues は引数ごとの値制限で、列挙または 0~100 のような範囲で書きます。",
+    "example": "G90 |M999| S1000| Q1.0",
+    "exampleStyle": "0252",
+    "format": {
+      "optional": " Q, R",
+      "postRequired": "P",
+      "preOptional": "N__ ",
+      "preRequired": "G90 ",
+      "requireOneOf": "X,Y",
+      "required": " S",
+      "suffix": ";"
+    },
+    "macroArgs": {
+      "allowedValues": {
+        "A": [
+          "1",
+          "2"
+        ],
+        "B": [
+          "0~100"
+        ]
+      },
+      "optional": "B",
+      "required": "A"
+    },
+    "title": "全項目の記入例（実在しないコード）"
   }
 }

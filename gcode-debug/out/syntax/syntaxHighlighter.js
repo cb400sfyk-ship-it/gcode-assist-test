@@ -258,7 +258,7 @@ function updateDecorations(editor, context, visibleRanges) {
     const commentRegex = (0, commentSpec_1.buildCommentRegex)(commentSpec);
     const sequenceSpecs = (0, labelCheck_1.parseSequenceSpecs)(macroRules, (0, labelCheck_1.parseSettingsLabels)(settings).specs);
     const sequenceRegex = (0, labelCheck_1.buildSequenceRegex)(sequenceSpecs);
-    const operatorSymbols = (0, operatorSpec_1.parseOperatorSymbols)(macroRules, settings);
+    const operatorSymbols = (0, operatorSpec_1.parseOperatorSymbols)(macroRules);
     const operatorRegex = (0, operatorSpec_1.buildOperatorRegex)(operatorSymbols);
     const highlightSettings = settings.syntaxHighlight || {};
     const pkgHighlight = vscode.workspace.getConfiguration('gcode.highlight');

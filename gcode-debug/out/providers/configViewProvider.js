@@ -6,6 +6,9 @@ class ConfigViewProvider {
     _onLanguageChanged;
     _view;
     _languages = [];
+    // 現在開いているファイルの解決済み辞書パス（表示追随専用。
+    // 手動設定の保存はしない。ビュー未生成時に来た分も保持して生成後に送る）
+    _activeLangId = '';
     constructor(_extensionUri, _onLanguageChanged) {
         this._extensionUri = _extensionUri;
         this._onLanguageChanged = _onLanguageChanged;
@@ -15,6 +18,7 @@ class ConfigViewProvider {
         this._updateWebview();
     }
     updateActiveLanguage(langId) {
+        this._activeLangId = langId;
         if (this._view) {
             this._view.webview.postMessage({ type: 'updateActive', langId });
         }
@@ -38,6 +42,10 @@ class ConfigViewProvider {
     _updateWebview() {
         if (this._view) {
             this._view.webview.postMessage({ type: 'setLanguages', languages: this._languages });
+            // 項目を作り直すと選択が先頭に戻るため、解決済み辞書を再送する
+            if (this._activeLangId) {
+                this._view.webview.postMessage({ type: 'updateActive', langId: this._activeLangId });
+            }
         }
     }
     _getHtmlForWebview() {
@@ -83,7 +91,10 @@ class ConfigViewProvider {
                     select.appendChild(option);
                 });
             } else if (message.type === 'updateActive') {
-                select.value = message.langId;
+                // 項目に無い値では現状表示を維持する（空表示にしない）
+                if ([...select.options].some(o => o.value === message.langId)) {
+                    select.value = message.langId;
+                }
             }
         });
 

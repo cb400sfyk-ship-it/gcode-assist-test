@@ -7,7 +7,8 @@
             "allowNesting": false,
             "highlightWholeLine": true,
             "errorMessage": "コメントの括弧 () が正しく閉じられていません。",
-            "nestingErrorMessage": "コメントに括弧の入れ子があります。"
+            "nestingErrorMessage": "コメントに括弧の入れ子があります。",
+            "unmatchedEndMessage": "コメントの閉じ括弧 ) に対応する開き括弧 ( がありません。"
         },
         {
             "start": "[",
@@ -16,7 +17,8 @@
             "allowNesting": true,
             "highlightWholeLine": false,
             "errorMessage": "演算用の括弧 [] が正しく閉じられていません。",
-            "nestingErrorMessage": "コメントに括弧の入れ子があります。"
+            "nestingErrorMessage": "コメントに括弧の入れ子があります。",
+            "unmatchedEndMessage": "演算用の閉じ括弧 ] に対応する開き括弧 [ がありません。"
         }
     ]
 }

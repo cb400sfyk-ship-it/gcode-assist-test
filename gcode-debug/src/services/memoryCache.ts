@@ -6,7 +6,7 @@ import * as iconv from 'iconv-lite';
 import { resolveLanguageId, buildDictPath } from './dictionaryResolver';
 import { getLanguageEncoding } from '../coreModule/environmentResolver';
 import { parseCommentSpec, extractCommentContent } from '../coreModule/commentSpec';
-import { collectUserVariableNodes, collectReservedWords } from './userVariables';
+import { collectUsageNotes, collectUserVariableNodes, collectReservedWords } from './userVariables';
 import { KeyTrie, buildKeyTrie } from '../coreModule/keyTrie';
 import { VarsDictionary } from './varsDictionary';
 
@@ -508,6 +508,8 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
             if (node.exactName) { userVariablesKeys.push(node.exactName); }
         }
         for (const w of collectReservedWords(userVariables)) { userVariablesKeys.push(w); }
+        // 使い方メモのコードも user_variables 所属として扱う (説明専用)
+        for (const note of collectUsageNotes(userVariables)) { userVariablesKeys.push(note.code); }
     }
 
     const allKeys = [...gcodeKeys, ...mcodeKeys, ...varsKeys, ...funcsKeys, ...mnemonicsKeys]

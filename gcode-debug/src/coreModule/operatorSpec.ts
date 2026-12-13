@@ -16,14 +16,13 @@
 //     宣言された文字列そのもの。
 //   statementForm 宣言がある辞書では代入文の "=" も対象にする
 //     （従来 + - = を色分けしていた挙動の維持。宣言が無い辞書では出さない）。
-// FAGOR のように expressions が世代別（gen8055/gen8060）に分かれている
-// 辞書は、settings.fagorGeneration が世代キーを指していればその世代だけ、
-// 指していなければ両世代の宣言の和集合を読む（色分けのみで、実行意味論の
-// 世代判定はマクロエンジン側の担当）。
+// FAGOR のように expressions が世代サブキー（gen8055/gen8060）配下に
+// ある辞書は、その配下の宣言を読む。辞書フォルダが世代別に分割済みで
+// ユニット内には自世代分しか無いため、世代の選択はここでは行わない。
 // 宣言が無い辞書では演算子色分けを一切しない（決め打ちに戻さない）。
 
 /** macro_rules の演算子宣言から色分け対象の記号集合を読む。宣言なしは空配列 */
-export function parseOperatorSymbols(macroRules: any, settings?: any): string[] {
+export function parseOperatorSymbols(macroRules: any): string[] {
     const expressions = macroRules?.expressions;
     if (!expressions || typeof expressions !== 'object') { return []; }
 
@@ -34,10 +33,7 @@ export function parseOperatorSymbols(macroRules: any, settings?: any): string[] 
             expressions[k] && typeof expressions[k] === 'object'
             && (Array.isArray(expressions[k].operators) || expressions[k].assignment));
         if (genKeys.length > 0) {
-            const selected = settings?.fagorGeneration;
-            sections = genKeys.includes(selected)
-                ? [expressions[selected]]
-                : genKeys.map(k => expressions[k]);
+            sections = genKeys.map(k => expressions[k]);
         }
     }
 

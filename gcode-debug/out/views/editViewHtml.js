@@ -2,8 +2,36 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getHtmlContent = getHtmlContent;
 // editViewHtml.ts
+const fs = require("fs");
+const path = require("path");
 function getHtmlContent(machineDirs, styleMap) {
     const styleMapJson = JSON.stringify(styleMap);
+    // ラベル設定（settings.json の labels）編集用に、各フォルダの現在の labels を
+    // 埋め込む。settings.json が無いフォルダは labels: null（保存不可。祖先の
+    // settings.json を隠さないため新規作成しない）。parse失敗は error で表面化し、
+    // そのフォルダへのラベル保存を止める。HTML生成時点の値なので、外部で
+    // settings.json を書き換えた場合はビューを開き直すまで古い値が見える。
+    const labelsByDir = {};
+    const dataDir = path.join(__dirname, '..', '..', 'data');
+    for (const dir of machineDirs) {
+        const key = dir.replace(/\\/g, '/');
+        const settingsPath = path.join(dataDir, dir, 'settings.json');
+        if (!fs.existsSync(settingsPath)) {
+            labelsByDir[key] = { labels: null };
+            continue;
+        }
+        try {
+            const settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+            if (!settings || typeof settings !== 'object' || Array.isArray(settings)) {
+                throw new Error('JSONのトップレベルがオブジェクトではありません');
+            }
+            labelsByDir[key] = { labels: Array.isArray(settings.labels) ? settings.labels : [] };
+        }
+        catch (e) {
+            labelsByDir[key] = { labels: null, error: String(e?.message ?? e) };
+        }
+    }
+    const labelsByDirJson = JSON.stringify(labelsByDir).replace(/</g, '\\u003c');
     return `
     <!DOCTYPE html>
     <html lang="ja">
@@ -66,6 +94,12 @@ function getHtmlContent(machineDirs, styleMap) {
             .dsub-accordion > summary { padding: 6px 11.9px; font-size: 0.85em; font-weight: bold; cursor: pointer; background-color: #8a6fc0c6; color: #e0e0e0; user-select: none; outline: none; }
             .dsub-accordion > summary:hover { background-color: #7a5fb052; }
             .csub-content { padding: 10px; }
+
+            /* 🏷️ ラベル設定（settings.json labels） */
+            .label-entry { border: 1px solid var(--vscode-panel-border); border-radius: 3px; padding: 8px; margin-bottom: 8px; }
+            .label-positions { display: flex; flex-wrap: wrap; gap: 6px; }
+            .label-positions > div { flex: 1 1 30%; min-width: 0; }
+            .label-note { font-size: 0.8em; opacity: 0.85; margin-bottom: 8px; }
 
             .list-container { margin-top: 10px; max-height: 220px; overflow-y: auto; border: 1px solid var(--vscode-panel-border); background: var(--vscode-editor-background); border-radius: 3px; }
             .list-item { padding: 8px; border-bottom: 1px solid var(--vscode-panel-border); cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 0.85em; }
@@ -135,7 +169,7 @@ function getHtmlContent(machineDirs, styleMap) {
         <div class="header-panel">
             <div class="form-group" style="margin-bottom: 0;">
                 <label for="machineName">反映先マシンの階層（フォルダ名）</label>
-                <input type="text" id="machineName" placeholder="例: osp" list="existingDirs">
+                <input type="text" id="machineName" placeholder="例: osp" list="existingDirs" onchange="loadLabelsForMachine()">
                 <datalist id="existingDirs">
                     ${machineDirs.map(d => `<option value="${d}">`).join('')}
                 </datalist>
@@ -151,15 +185,25 @@ function getHtmlContent(machineDirs, styleMap) {
                     <option value="" selected>選択してください（必須）</option>
                     <option value="gcode">Gコード</option>
                     <option value="mcode">Mコード</option>
-                    <option value="vars">変数</option>
+                    <option value="vars">システム変数</option>
                     <option value="funcs">関数</option>
                     <option value="mnemonics">ニーモニック</option>
-                    <option value="user_variables">ユーザ変数定義（保存対象外）</option>
+                    <option value="user_variables">ユーザ変数</option>
                 </select>
             </div>
             <div style="flex: 1.2;">
                 <label for="code">コード名<span class="required-label">（※必須入力）</span></label>
                 <input type="text" id="code" placeholder="例: G01" oninput="validateCode(); validateForm();">
+            </div>
+        </div>
+
+        <div class="form-row" id="userVariableKindRow" style="display: none;">
+            <div style="flex: 1;">
+                <label for="userVariableKind">ユーザ変数の区分</label>
+                <select id="userVariableKind">
+                    <option value="usageNote" selected>使い方メモ（個別変数の使い方の説明）</option>
+                    <option value="definition">カテゴリ定義の説明（既存定義のタイトル/説明）</option>
+                </select>
             </div>
         </div>
 
@@ -262,7 +306,7 @@ function getHtmlContent(machineDirs, styleMap) {
                     <summary>✨ マクロ引数制約</summary>
                     <div class="csub-content">
                         <div class="form-group">
-                            <label for="macroArgsRequired">マクロ必須引数（カンマ区切り）<br>GOTO等の飛び先はここに形式トークンで書く：接頭辞（例 N）=ラベル形式、先頭スペース付き=スペース必須、0=数字、#=変数、[]=式。ラベル形式自体は settings.json の labels 側</label>
+                            <label for="macroArgsRequired">マクロ必須引数（カンマ区切り）<br>GOTO等の飛び先はここに形式トークンで書く：接頭辞（例 N、CALL のプログラム名は O）=ラベル形式、先頭スペース付き=スペース必須、0=数字、#=変数、[]=式、A-Z=文字列（英字で始まる英数字列）。接頭辞または A-Z と [] の併記では O=式 形式も可。ラベル形式自体は settings.json の labels 側</label>
                             <input type="text" id="macroArgsRequired" placeholder="例: A,B">
                         </div>
                         <div class="form-group">
@@ -273,6 +317,26 @@ function getHtmlContent(machineDirs, styleMap) {
                             <label for="macroArgsAllowedValues">マクロ値制限（カンマ区切り）<br>  例: A(1,2), B(4,5)</label>
                             <input type="text" id="macroArgsAllowedValues" placeholder="例: A(1,2), B(4,5)">
                         </div>
+                    </div>
+                </details>
+
+                <details class="dsub-accordion">
+                    <summary>🏷️ ラベル設定（settings.json labels）</summary>
+                    <div class="csub-content">
+                        <div class="label-note">
+                            反映先マシンのフォルダの settings.json の labels を編集します（反映先を変えるとそのフォルダの現在値を読み込みます）。
+                            settings.json が無いフォルダには書けません（祖先フォルダの設定を隠さないため）。
+                            文字種は alnum（英数字）/ number（数字）/ 文字集合記法（例 A-Z、0-9A-Z_）。
+                            最大桁数が桁数の選択で、その桁数分の位置別文字種欄が出ます。位置別欄が空欄の桁は一律文字種と同じ扱いで、全桁空欄なら位置別宣言は書きません。
+                            配列より長い桁は最後の位置の文字種を繰り返します。保存は保留リスト経由で「辞書ファイルへ反映」のときに行います。
+                        </div>
+                        <div id="labelsStatus" class="label-note"></div>
+                        <div id="labelEntries"></div>
+                        <div class="action-bar">
+                            <button class="tempSaveBtn" onclick="addLabelEntry()" style="flex: 1;">➕ ラベル追加</button>
+                            <button class="clearBtn" onclick="clearLabelEntries()" style="flex: 1;">🧹 ラベル設定クリア</button>
+                        </div>
+                        <button id="labelsToPendingBtn" class="tempSaveBtn" onclick="saveLabelsToPending()" disabled>🏷️ ラベル設定を保留リストへ</button>
                     </div>
                 </details>
 
@@ -296,6 +360,184 @@ function getHtmlContent(machineDirs, styleMap) {
             let currentEditId = null;
 
             const styleMap = ${styleMapJson};
+            // ラベル設定（settings.json labels）: フォルダごとの現在値（HTML生成時点）
+            let labelsByDir = ${labelsByDirJson};
+            let labelEntries = [];
+            let labelsLoadedFor = null;
+            let labelsSaveable = false;
+            let pendingSaveLabels = null;
+
+            function normalizeDirName(s) {
+                return (s || '').trim().replace(/\\\\/g, '/').replace(/\\/+$/, '');
+            }
+            function escapeHtml(s) {
+                return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+            function setLabelsStatus(text) {
+                document.getElementById('labelsStatus').textContent = text;
+            }
+            function rawToLabelEntry(raw) {
+                const r = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+                return {
+                    raw: r,
+                    prefix: typeof r.prefix === 'string' ? r.prefix : '',
+                    charset: typeof r.charset === 'string' ? r.charset : '',
+                    maxLength: (typeof r.maxLength === 'number' && r.maxLength > 0) ? r.maxLength : 0,
+                    positions: Array.isArray(r.positionCharsets) ? r.positionCharsets.map(v => String(v)) : []
+                };
+            }
+            function loadLabelsForMachine() {
+                const dir = normalizeDirName(document.getElementById('machineName').value);
+                if (!dir || dir === labelsLoadedFor) return;
+                // 反映先未選択のまま入力したラベル設定は、初回読込で消さない
+                const keepEntries = labelsLoadedFor === null && labelEntries.length > 0;
+                labelsLoadedFor = dir;
+                const info = labelsByDir[dir];
+                const btn = document.getElementById('labelsToPendingBtn');
+                if (!info) {
+                    labelEntries = [];
+                    labelsSaveable = false;
+                    btn.disabled = true;
+                    setLabelsStatus('反映先フォルダ「' + dir + '」は一覧にありません。ラベル設定は既存フォルダの settings.json に対してのみ編集できます。');
+                } else if (info.error) {
+                    labelEntries = [];
+                    labelsSaveable = false;
+                    btn.disabled = true;
+                    setLabelsStatus('「' + dir + '/settings.json」の読み込みに失敗しています: ' + info.error + '（ファイルを直してビューを開き直してください）');
+                } else if (info.labels === null) {
+                    labelEntries = [];
+                    labelsSaveable = false;
+                    btn.disabled = true;
+                    setLabelsStatus('「' + dir + '」には settings.json が無いためラベル設定を書けません（祖先フォルダの設定を隠さないよう新規作成しません）。');
+                } else if (keepEntries) {
+                    labelsSaveable = true;
+                    btn.disabled = false;
+                    setLabelsStatus('入力中のラベル設定を保持しました（「' + dir + '」の現在値は読み込んでいません。反映すると labels 全体が置き換わります）。');
+                } else {
+                    labelEntries = info.labels.map(rawToLabelEntry);
+                    labelsSaveable = true;
+                    btn.disabled = false;
+                    setLabelsStatus('「' + dir + '/settings.json」の labels ' + info.labels.length + '件を読み込みました。');
+                }
+                renderLabelEntries();
+            }
+            function renderLabelEntries() {
+                const container = document.getElementById('labelEntries');
+                if (labelEntries.length === 0) {
+                    container.innerHTML = '<div class="label-note">ラベル設定はありません。「ラベル追加」で追加できます（このまま保留リストへ入れると labels: [] になります）。</div>';
+                    return;
+                }
+                container.innerHTML = labelEntries.map(function(entry, i) {
+                    const fieldCount = Math.min(Math.max(entry.maxLength, entry.positions.length), 128);
+                    let positionsHtml = '';
+                    for (let j = 0; j < fieldCount; j++) {
+                        positionsHtml += '<div><label>' + (j + 1) + '桁目</label>'
+                            + '<input type="text" value="' + escapeHtml(entry.positions[j] || '') + '" placeholder="空欄=一律と同じ"'
+                            + ' oninput="updateLabelPosition(' + i + ',' + j + ',this.value)"></div>';
+                    }
+                    const overNote = Math.max(entry.maxLength, entry.positions.length) > 128
+                        ? '<div class="label-note">位置別欄は128桁まで表示します（それ以降の宣言は保持されます）。</div>' : '';
+                    return '<div class="label-entry">'
+                        + '<div class="form-row"><div><label>接頭辞</label>'
+                        + '<input type="text" value="' + escapeHtml(entry.prefix) + '" placeholder="例: N" oninput="updateLabelField(' + i + ',\\'prefix\\',this.value)"></div>'
+                        + '<div><label>一律文字種</label>'
+                        + '<input type="text" value="' + escapeHtml(entry.charset) + '" placeholder="例: alnum / number / A-Z" oninput="updateLabelField(' + i + ',\\'charset\\',this.value)"></div>'
+                        + '<div><label>最大桁数（桁数選択・空欄=制限なし）</label>'
+                        + '<input type="number" min="0" max="128" value="' + (entry.maxLength > 0 ? entry.maxLength : '') + '" onchange="updateLabelMaxLength(' + i + ',this.value)"></div></div>'
+                        + (fieldCount > 0 ? '<label>桁位置別の文字種</label><div class="label-positions">' + positionsHtml + '</div>' : '')
+                        + overNote
+                        + '<button class="delete-btn" onclick="removeLabelEntry(' + i + ')">このラベルを削除</button>'
+                        + '</div>';
+                }).join('');
+            }
+            function addLabelEntry() {
+                labelEntries.push({ raw: {}, prefix: '', charset: '', maxLength: 0, positions: [] });
+                renderLabelEntries();
+            }
+            function removeLabelEntry(i) {
+                labelEntries.splice(i, 1);
+                renderLabelEntries();
+            }
+            function clearLabelEntries() {
+                labelEntries = [];
+                renderLabelEntries();
+                setLabelsStatus('ラベル設定をクリアしました（保留リストへ入れて反映すると labels: [] になります）。');
+            }
+            function updateLabelField(i, field, value) {
+                if (labelEntries[i]) labelEntries[i][field] = value;
+            }
+            function updateLabelPosition(i, j, value) {
+                const entry = labelEntries[i];
+                if (!entry) return;
+                while (entry.positions.length <= j) entry.positions.push('');
+                entry.positions[j] = value;
+            }
+            function updateLabelMaxLength(i, value) {
+                const entry = labelEntries[i];
+                if (!entry) return;
+                const n = parseInt(value, 10);
+                if (!isNaN(n) && n > 0) {
+                    entry.maxLength = n;
+                    // 桁数選択に連動して位置別欄の数を合わせる（超過分は落とす）
+                    entry.positions = entry.positions.slice(0, n);
+                    while (entry.positions.length < n) entry.positions.push('');
+                } else {
+                    // 制限なしに戻しても位置別宣言は残す（以降は最後の文字種を繰り返す）
+                    entry.maxLength = 0;
+                }
+                renderLabelEntries();
+            }
+            function collectLabels() {
+                const labels = [];
+                for (let i = 0; i < labelEntries.length; i++) {
+                    const entry = labelEntries[i];
+                    const prefix = (entry.prefix || '').trim();
+                    const charset = (entry.charset || '').trim();
+                    if (!prefix || !charset) {
+                        return { error: 'ラベル' + (i + 1) + '件目: 接頭辞と一律文字種は必須です。' };
+                    }
+                    const fieldCount = Math.max(entry.maxLength, entry.positions.length);
+                    const positions = [];
+                    for (let j = 0; j < fieldCount; j++) positions.push((entry.positions[j] || '').trim());
+                    const obj = Object.assign({}, entry.raw, { prefix: prefix, charset: charset });
+                    if (entry.maxLength > 0) { obj.maxLength = entry.maxLength; } else { delete obj.maxLength; }
+                    if (positions.some(p => p !== '')) {
+                        obj.positionCharsets = positions.map(p => p || charset);
+                    } else {
+                        delete obj.positionCharsets;
+                    }
+                    labels.push(obj);
+                }
+                return { labels: labels };
+            }
+            function saveLabelsToPending() {
+                const machineName = document.getElementById('machineName').value.trim();
+                if (!machineName) {
+                    setLabelsStatus('反映先マシンの階層（フォルダ名）を先に入力してください。');
+                    return;
+                }
+                loadLabelsForMachine();
+                if (!labelsSaveable) return;
+                const collected = collectLabels();
+                if (collected.error) {
+                    setLabelsStatus(collected.error);
+                    return;
+                }
+                const item = {
+                    id: '__labels__',
+                    dictType: '__labels__',
+                    code: '(ラベル設定)',
+                    title: 'settings.json labels（' + collected.labels.length + '件）',
+                    machineName: machineName,
+                    labels: collected.labels
+                };
+                const existingIndex = pendingItems.findIndex(i => i.dictType === '__labels__');
+                if (existingIndex !== -1) { pendingItems[existingIndex] = item; } else { pendingItems.push(item); }
+                vscode.postMessage({ command: 'updatePending', items: pendingItems });
+                renderList();
+                setLabelsStatus('ラベル設定を保留リストへ入れました。「辞書ファイルへ反映」で ' + machineName + '/settings.json に保存されます。');
+            }
             const editor = document.getElementById('example-editor');
             const palette = document.getElementById('color-palette-menu');
             let savedSelection = null;
@@ -434,10 +676,14 @@ function getHtmlContent(machineDirs, styleMap) {
                 const code = document.getElementById('code').value.trim();
                 const title = document.getElementById('title').value.trim();
                 const dictType = document.getElementById('dictType').value;
+                const isUserVariables = dictType === 'user_variables';
+                document.getElementById('userVariableKindRow').style.display = isUserVariables ? 'flex' : 'none';
+                document.getElementById('code').placeholder = isUserVariables ? '例: #500' : '例: G01';
+                document.getElementById('title').placeholder = isUserVariables ? '例: ワーク個数カウンタ' : '例: 直線補間';
                 const tempSaveButtons = document.querySelectorAll('.tempSaveBtn');
 
-                // user_variables は保存形式が異なるため保存対象外。
-                const editableType = dictType && dictType !== 'user_variables';
+                // user_variables も保存できる (表示項目を定義ノードへ書き戻す方式)。
+                const editableType = !!dictType;
                 tempSaveButtons.forEach(btn => {
                     btn.disabled = !(code && title && editableType);
                 });
@@ -465,15 +711,16 @@ function getHtmlContent(machineDirs, styleMap) {
 
                 if (!code || !title) return;
                 // タイプは明示選択必須。既定でgcodeにしない。
-                // user_variables は保存対象外。
                 const selectedType = document.getElementById('dictType').value;
-                if (!selectedType || selectedType === 'user_variables') return;
+                if (!selectedType) return;
 
                 const { example, exampleStyle } = serializeExample();
 
                 const item = {
                     id: currentEditId || Date.now(),
                     dictType: document.getElementById('dictType').value,
+                    userVariableKind: selectedType === 'user_variables'
+                        ? document.getElementById('userVariableKind').value : '',
                     code: code,
                     title: title,
                     desc: document.getElementById('desc').value.trim(),
@@ -516,6 +763,7 @@ function getHtmlContent(machineDirs, styleMap) {
             function clearForm() {
                 currentEditId = null;
                 document.getElementById('dictType').value = '';
+                document.getElementById('userVariableKind').value = 'usageNote';
                 document.getElementById('code').value = '';
                 document.getElementById('title').value = '';
                 document.getElementById('desc').value = '';
@@ -554,7 +802,7 @@ function getHtmlContent(machineDirs, styleMap) {
 
                 const codeCounts = {};
                 pendingItems.forEach(i => {
-                    if(i.code) {
+                    if(i.code && i.dictType !== '__labels__') {
                         const k = i.code.toUpperCase();
                         codeCounts[k] = (codeCounts[k] || 0) + 1;
                     }
@@ -574,8 +822,16 @@ function getHtmlContent(machineDirs, styleMap) {
 
                     const typeBadge = document.createElement('span');
                     typeBadge.className = 'badge ' + (item.dictType || '');
-                    typeBadge.innerText = item.dictType ? item.dictType.replace('code','').toUpperCase() : 'タイプ未指定';
+                    typeBadge.innerText = item.dictType === '__labels__' ? 'LABELS'
+                        : item.dictType ? item.dictType.replace('code','').toUpperCase() : 'タイプ未指定';
                     mainDiv.appendChild(typeBadge);
+
+                    if (item.dictType === 'user_variables') {
+                        const kindBadge = document.createElement('span');
+                        kindBadge.className = 'badge';
+                        kindBadge.innerText = item.userVariableKind === 'definition' ? 'カテゴリ定義' : '使い方メモ';
+                        mainDiv.appendChild(kindBadge);
+                    }
 
                     if (item.code && codeCounts[item.code.toUpperCase()] > 1) {
                         const dupBadge = document.createElement('span');
@@ -611,8 +867,19 @@ function getHtmlContent(machineDirs, styleMap) {
             }
 
             function loadItemToForm(item) {
+                if (item.dictType === '__labels__') {
+                    document.getElementById('machineName').value = item.machineName || '';
+                    labelsLoadedFor = normalizeDirName(item.machineName);
+                    labelsSaveable = true;
+                    document.getElementById('labelsToPendingBtn').disabled = false;
+                    labelEntries = (item.labels || []).map(rawToLabelEntry);
+                    renderLabelEntries();
+                    setLabelsStatus('保留リストのラベル設定を読み込みました。変更したら「ラベル設定を保留リストへ」で戻してください。');
+                    return;
+                }
                 currentEditId = item.id;
                 document.getElementById('dictType').value = item.dictType || '';
+                document.getElementById('userVariableKind').value = item.userVariableKind || 'usageNote';
                 document.getElementById('code').value = item.code || '';
                 document.getElementById('title').value = item.title || '';
                 document.getElementById('desc').value = item.desc || '';
@@ -643,10 +910,15 @@ function getHtmlContent(machineDirs, styleMap) {
                 const machineName = document.getElementById('machineName').value.trim();
                 if (!machineName) return;
                 if (pendingItems.length === 0) return;
+                const labelsItem = pendingItems.find(i => i.dictType === '__labels__');
+                pendingSaveLabels = labelsItem ? { machineName: machineName, labels: labelsItem.labels } : null;
                 vscode.postMessage({ command: 'saveDictionary', machineName: machineName, items: pendingItems });
             }
 
             function clearList() {
+                if (pendingItems.some(i => i.dictType === '__labels__')) {
+                    setLabelsStatus('保留リストのラベル設定も消えました（アコーディオンの入力は残っています）。');
+                }
                 pendingItems = [];
                 vscode.postMessage({ command: 'updatePending', items: pendingItems });
                 renderList();
@@ -661,6 +933,10 @@ function getHtmlContent(machineDirs, styleMap) {
                         renderList();
                         break;
                     case 'saveComplete':
+                        if (pendingSaveLabels) {
+                            labelsByDir[normalizeDirName(pendingSaveLabels.machineName)] = { labels: pendingSaveLabels.labels };
+                            pendingSaveLabels = null;
+                        }
                         pendingItems = [];
                         renderList();
                         clearForm();
@@ -669,7 +945,9 @@ function getHtmlContent(machineDirs, styleMap) {
                         const d = message.data || {};
 
                         document.getElementById('machineName').value = message.machineName || '';
+                        loadLabelsForMachine();
                         document.getElementById('dictType').value = d.dictType || '';
+                        document.getElementById('userVariableKind').value = d.userVariableKind || 'usageNote';
                         document.getElementById('code').value = d.code || '';
                         document.getElementById('title').value = d.title || '';
                         document.getElementById('desc').value = d.desc || '';

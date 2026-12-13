@@ -7,6 +7,8 @@
 
 export interface UserVariableNode {
     label: string;
+    // 編集画面で付けた表示タイトル (title キー)。無ければ label 由来の既定表示。
+    title?: string;
     note: string;
     range?: [number, number | null];
     ranges?: [number, number | null][];
@@ -18,10 +20,13 @@ export interface UserVariableListEntry {
     code: string;
     title: string;
     desc: string;
+    // 'usageNote' はユーザが独自に決めた使い方の説明専用メモ。
+    // ローカル/コモン変数の動作・範囲 (カテゴリ定義) とは別物。
+    kind: 'definition' | 'usageNote';
 }
 
 // 定義データとして扱わないトップレベルキー（メタ情報と予約語一覧）
-const SKIP_KEYS = new Set(['meta', 'reservedWords']);
+const SKIP_KEYS = new Set(['meta', 'reservedWords', 'usageNotes']);
 
 function isNumberPair(v: any): v is [number, number | null] {
     return Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' && (typeof v[1] === 'number' || v[1] === null);
@@ -37,7 +42,10 @@ function toNode(obj: any): UserVariableNode | null {
         || (typeof obj.id === 'string' && obj.id)
         || exactName
         || (range ? `#${range[0]}-#${range[1] ?? ''}` : '変数定義');
-    return { label, note: typeof obj.note === 'string' ? obj.note : '', range, ranges, patterns, exactName };
+    // desc キーは表示説明の上書き (note が無いのに condition / グループ note で
+    // 表示されていた説明を空にした場合など)。あれば note より優先する。
+    const note = typeof obj.desc === 'string' ? obj.desc : (typeof obj.note === 'string' ? obj.note : '');
+    return { label, title: typeof obj.title === 'string' && obj.title ? obj.title : undefined, note, range, ranges, patterns, exactName };
 }
 
 // アドレス引数対応のグループ（entries を持ち、各要素が letter/address と variable/variables を持つ）
@@ -48,26 +56,86 @@ function isAddressGroup(obj: any): boolean {
             && (e.variable !== undefined || e.variables !== undefined));
 }
 
-function walk(value: any, nodes: UserVariableNode[], addressGroups: any[], isRoot: boolean) {
+interface WalkedNode { node: UserVariableNode; target: any; path: string; }
+interface WalkedAddressGroup { group: any; path: string; }
+
+function walkWithPath(value: any, nodes: WalkedNode[], addressGroups: WalkedAddressGroup[], isRoot: boolean, path: string) {
     if (Array.isArray(value)) {
-        for (const item of value) { walk(item, nodes, addressGroups, false); }
+        value.forEach((item, i) => walkWithPath(item, nodes, addressGroups, false, `${path}[${i}]`));
         return;
     }
     if (value && typeof value === 'object') {
-        if (isAddressGroup(value)) { addressGroups.push(value); }
+        if (isAddressGroup(value)) { addressGroups.push({ group: value, path }); }
         const node = toNode(value);
-        if (node) { nodes.push(node); }
+        if (node) { nodes.push({ node, target: value, path: path || '(root)' }); }
         for (const key of Object.keys(value)) {
             if (isRoot && SKIP_KEYS.has(key)) { continue; }
-            walk(value[key], nodes, addressGroups, false);
+            walkWithPath(value[key], nodes, addressGroups, false, path ? `${path}.${key}` : key);
         }
     }
 }
 
+function collectWalked(userVariables: any): { nodes: WalkedNode[]; addressGroups: WalkedAddressGroup[] } {
+    const nodes: WalkedNode[] = [];
+    const addressGroups: WalkedAddressGroup[] = [];
+    walkWithPath(userVariables, nodes, addressGroups, true, '');
+    return { nodes, addressGroups };
+}
+
 export function collectUserVariableNodes(userVariables: any): UserVariableNode[] {
-    const nodes: UserVariableNode[] = [];
-    walk(userVariables, nodes, [], true);
-    return nodes;
+    return collectWalked(userVariables).nodes.map(w => w.node);
+}
+
+// 使い方メモ (usageNotes)。user_variables.json トップレベルの説明専用キーで、
+// [{ code, title, desc }] の配列。マクロエンジンはこのキーを読まない
+// (compileUserVariables は既知の定義キーだけを読む) ため、実行意味論には
+// 一切影響しない。形式が壊れている場合は保存経路で明示エラーにするため、
+// ここでは検証付きで取り出す (表示経路では壊れた要素だけ読み飛ばす)。
+export interface UserVariableUsageNote { code: string; title: string; desc: string; target: any; index: number; }
+
+export function collectUsageNotes(userVariables: any): UserVariableUsageNote[] {
+    const raw = userVariables?.usageNotes;
+    if (!Array.isArray(raw)) { return []; }
+    const notes: UserVariableUsageNote[] = [];
+    raw.forEach((e: any, index: number) => {
+        if (e && typeof e === 'object' && typeof e.code === 'string' && e.code.trim() !== '') {
+            notes.push({
+                code: e.code,
+                title: typeof e.title === 'string' ? e.title : '',
+                desc: typeof e.desc === 'string' ? e.desc : '',
+                target: e,
+                index
+            });
+        }
+    });
+    return notes;
+}
+
+export function findUsageNote(userVariables: any, code: string): UserVariableUsageNote | null {
+    if (!code) { return null; }
+    const upper = code.toUpperCase();
+    return collectUsageNotes(userVariables).find(n => n.code.toUpperCase() === upper) ?? null;
+}
+
+function assertUsageNotesShape(userVariables: any): void {
+    const raw = userVariables?.usageNotes;
+    if (raw === undefined) { return; }
+    if (!Array.isArray(raw)) {
+        throw new Error('user_variables.json の usageNotes は配列でなければならないため保存を中止しました');
+    }
+    const seen = new Set<string>();
+    for (const e of raw) {
+        if (!e || typeof e !== 'object' || Array.isArray(e) || typeof e.code !== 'string' || e.code.trim() === ''
+            || (e.title !== undefined && typeof e.title !== 'string')
+            || (e.desc !== undefined && typeof e.desc !== 'string')) {
+            throw new Error('user_variables.json の usageNotes に不正な要素があるため保存を中止しました (各要素は { code, title, desc } です)');
+        }
+        const upper = e.code.toUpperCase();
+        if (seen.has(upper)) {
+            throw new Error(`user_variables.json の usageNotes に ${e.code} が重複しているため保存を中止しました`);
+        }
+        seen.add(upper);
+    }
 }
 
 // 予約語の一覧を集める。置き場所（ルート直下・カテゴリ内・世代別など）は制御盤で
@@ -103,7 +171,7 @@ function describeNode(node: UserVariableNode): { title: string; desc: string } {
         parts.push('変数番号 ' + node.ranges.map(r => `#${r[0]}〜#${r[1] ?? ''}`).join('、'));
     }
     if (node.note) { parts.push(node.note); }
-    return { title: node.label, desc: parts.join(' ') };
+    return { title: node.title || node.label, desc: parts.join(' ') };
 }
 
 // トークンに対する定義の照合。全体の優先順位は
@@ -114,37 +182,51 @@ export function findUserVariableDefinition(userVariables: any, token: string, kn
     const nodes = collectUserVariableNodes(userVariables);
     const t = token.toUpperCase();
 
+    let definition: { title: string; desc: string } | null = null;
     for (const node of nodes) {
-        if (node.exactName && node.exactName.toUpperCase() === t) { return describeNode(node); }
+        if (node.exactName && node.exactName.toUpperCase() === t) { definition = describeNode(node); break; }
     }
 
     const numMatch = t.match(/^#(\d+)$/);
-    if (numMatch) {
+    if (!definition && numMatch) {
         const n = parseInt(numMatch[1], 10);
         for (const node of nodes) {
-            if (node.range && n >= node.range[0] && (node.range[1] === null || n <= node.range[1])) { return describeNode(node); }
+            if (node.range && n >= node.range[0] && (node.range[1] === null || n <= node.range[1])) { definition = describeNode(node); break; }
             if (node.ranges) {
                 for (const r of node.ranges) {
-                    if (n >= r[0] && (r[1] === null || n <= r[1])) { return describeNode(node); }
+                    if (n >= r[0] && (r[1] === null || n <= r[1])) { definition = describeNode(node); break; }
                 }
+                if (definition) { break; }
             }
         }
     }
 
     // ④ 名前パターン（最弱）。①の既知の語と、その制御盤の予約語はユーザ変数名では
     // あり得ないため、パターンでは発火させない（②③の照合には影響しない）。
-    const blockedAsUserVariable = (knownWords !== undefined && knownWords.has(t))
-        || collectReservedWords(userVariables).has(t);
-    if (!blockedAsUserVariable) {
-        for (const node of nodes) {
-            for (const p of node.patterns) {
-                try {
-                    if (new RegExp(p, 'i').test(t)) { return describeNode(node); }
-                } catch { /* 不正なパターンは無視する */ }
+    if (!definition) {
+        const blockedAsUserVariable = (knownWords !== undefined && knownWords.has(t))
+            || collectReservedWords(userVariables).has(t);
+        if (!blockedAsUserVariable) {
+            for (const node of nodes) {
+                for (const p of node.patterns) {
+                    try {
+                        if (new RegExp(p, 'i').test(t)) { definition = describeNode(node); break; }
+                    } catch { /* 不正なパターンは無視する */ }
+                }
+                if (definition) { break; }
             }
         }
     }
-    return null;
+
+    // 使い方メモがあれば、カテゴリ定義と併記する。メモはユーザが独自に
+    // 決めた使い方の説明で、変数の動作・範囲そのものではないことが
+    // 分かるよう【使い方メモ】を付ける。定義に当たらなくてもメモだけで出す。
+    const note = findUsageNote(userVariables, token);
+    if (note) {
+        const memoDesc = ['【使い方メモ】' + (note.desc || note.title), definition?.desc].filter(Boolean).join(' ');
+        return { title: note.title || definition?.title || note.code, desc: memoDesc };
+    }
+    return definition;
 }
 
 // 行内候補の抽出は辞書定義基準（No.015）。変数形式は user_variables.json の
@@ -156,9 +238,12 @@ function escapeRegExp(s: string): string {
     return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function buildCandidateRegexes(nodes: UserVariableNode[]): RegExp[] {
+function buildCandidateRegexes(nodes: UserVariableNode[], usageNotes: UserVariableUsageNote[] = []): RegExp[] {
     const sources = new Set<string>();
     let hasRange = false;
+    // 使い方メモのコード自体も候補形式にする (カテゴリのパターンに
+    // 当たらない名前でも、メモを登録した変数はヒントに出る)。
+    for (const note of usageNotes) { sources.add(escapeRegExp(note.code)); }
     for (const node of nodes) {
         if (node.exactName) { sources.add(escapeRegExp(node.exactName)); }
         if (node.range || (node.ranges && node.ranges.length > 0)) { hasRange = true; }
@@ -196,8 +281,7 @@ const WORD_CHAR = /[A-Za-z0-9_]/;
 // アドレスとして扱い、変数ヒントを発火させない。アドレス定義が無い制御盤
 // （Siemens 等）では1文字変数がそのまま拾える。
 function collectAddressLetters(userVariables: any): Set<string> {
-    const groups: any[] = [];
-    walk(userVariables, [], groups, true);
+    const groups = collectWalked(userVariables).addressGroups.map(w => w.group);
     const letters = new Set<string>();
     for (const group of groups) {
         for (const e of group.entries) {
@@ -224,9 +308,11 @@ function hasTokenBoundary(lineText: string, start: number, token: string): boole
 export function findUserVariableHintInLine(lineText: string, charIdx: number, userVariables: any, knownWords?: Set<string>): { token: string; definition: { title: string; desc: string } } | null {
     if (!userVariables) { return null; }
     const nodes = collectUserVariableNodes(userVariables);
-    const regexes = buildCandidateRegexes(nodes);
+    const usageNotes = collectUsageNotes(userVariables);
+    const regexes = buildCandidateRegexes(nodes, usageNotes);
     const addressLetters = collectAddressLetters(userVariables);
-    const exactNames = new Set(nodes.filter(n => n.exactName).map(n => n.exactName!.toUpperCase()));
+    const exactNames = new Set([...nodes.filter(n => n.exactName).map(n => n.exactName!.toUpperCase()),
+        ...usageNotes.map(n => n.code.toUpperCase())]);
     if (regexes.length === 0) { return null; }
     const candidates: { token: string; distance: number }[] = [];
     let pos = 0;
@@ -261,43 +347,284 @@ export function findUserVariableHintInLine(lineText: string, charIdx: number, us
     return null;
 }
 
-// 変数タブ一覧用のエントリ（カテゴリ定義＋アドレス引数対応の個別エントリ）を組み立てる。
-export function buildUserVariableListEntries(userVariables: any): UserVariableListEntry[] {
+// ユーザ変数タブ一覧・編集保存で共通に使うエントリ。
+// code / title / desc は表示項目で、target が書き戻し先の定義ノード
+// (カテゴリ定義オブジェクト、またはアドレス対応 entries の要素) そのもの。
+// 構造 (range / patterns / scope 等) と未知キーは target に触れない限り保持される。
+export interface UserVariableEditableEntry {
+    code: string;
+    title: string;
+    desc: string;
+    // title キーが無いときの既定表示。保存時にこの値 (または code / label) と
+    // 同じタイトルなら title キーを書かず、既存の上書きがあれば消して既定に戻す。
+    defaultTitle: string;
+    label: string;
+    path: string;
+    target: any;
+    kind: 'node' | 'address' | 'usageNote';
+}
+
+export function collectUserVariableEditableEntries(userVariables: any): UserVariableEditableEntry[] {
     if (!userVariables) { return []; }
-    const nodes: UserVariableNode[] = [];
-    const addressGroups: any[] = [];
-    walk(userVariables, nodes, addressGroups, true);
+    const { nodes, addressGroups } = collectWalked(userVariables);
+    const entries: UserVariableEditableEntry[] = [];
 
-    const entries: UserVariableListEntry[] = [];
-    const seen = new Set<string>();
-    const push = (code: string, title: string, desc: string) => {
-        if (!code || seen.has(code)) { return; }
-        seen.add(code);
-        entries.push({ code, title, desc });
-    };
-
-    for (const node of nodes) {
+    for (const { node, target, path } of nodes) {
         let code: string;
         if (node.exactName) { code = node.exactName; }
         else if (node.range) { code = `#${node.range[0]}-#${node.range[1] ?? ''}`; }
         else { code = node.label; }
-        push(code, node.label !== code ? node.label : '', node.note);
+        const defaultTitle = node.label !== code ? node.label : '';
+        entries.push({
+            code,
+            title: node.title || defaultTitle,
+            desc: node.note,
+            defaultTitle,
+            label: node.label,
+            path,
+            target,
+            kind: 'node'
+        });
     }
 
-    for (const group of addressGroups) {
+    for (const { group, path } of addressGroups) {
         const groupNote = typeof group.note === 'string' ? group.note : '';
-        for (const e of group.entries) {
-            if (!e || typeof e !== 'object') { continue; }
+        group.entries.forEach((e: any, i: number) => {
+            if (!e || typeof e !== 'object') { return; }
             const letter = typeof e.letter === 'string' ? e.letter : (typeof e.address === 'string' ? e.address : '');
-            if (!letter) { continue; }
+            if (!letter) { return; }
             let code: string | null = null;
             if (typeof e.variable === 'number') { code = `#${e.variable}`; }
             else if (typeof e.variable === 'string') { code = e.variable; }
             else if (Array.isArray(e.variables) && e.variables.length > 0) { code = `#${e.variables[0]}-#${e.variables[e.variables.length - 1]}`; }
-            if (!code) { continue; }
-            const desc = (typeof e.note === 'string' && e.note) || (typeof e.condition === 'string' && e.condition) || groupNote;
-            push(code, `アドレス ${letter}`, desc);
-        }
+            if (!code) { return; }
+            const defaultTitle = `アドレス ${letter}`;
+            const desc = typeof e.desc === 'string' ? e.desc
+                : ((typeof e.note === 'string' && e.note) || (typeof e.condition === 'string' && e.condition) || groupNote);
+            entries.push({
+                code,
+                title: (typeof e.title === 'string' && e.title) || defaultTitle,
+                desc,
+                defaultTitle,
+                label: defaultTitle,
+                path: `${path}.entries[${i}]`,
+                target: e,
+                kind: 'address'
+            });
+        });
+    }
+
+    // 使い方メモは定義の後に並べる。同一 code の定義エントリとは別件として
+    // 両方載せ、kind で区別する (表示側で【使い方メモ】バッジを付ける)。
+    for (const note of collectUsageNotes(userVariables)) {
+        entries.push({
+            code: note.code,
+            title: note.title,
+            desc: note.desc,
+            defaultTitle: '',
+            label: '使い方メモ',
+            path: `usageNotes[${note.index}]`,
+            target: note.target,
+            kind: 'usageNote'
+        });
     }
     return entries;
+}
+
+// ユーザ変数タブ一覧用のエントリ (カテゴリ定義＋アドレス引数対応の個別エントリ)。
+// 同一 code が複数定義にある場合は先勝ちで1件だけ載せる (従来の表示と同じ)。
+export function buildUserVariableListEntries(userVariables: any): UserVariableListEntry[] {
+    const entries: UserVariableListEntry[] = [];
+    const seen = new Set<string>();
+    for (const entry of collectUserVariableEditableEntries(userVariables)) {
+        if (!entry.code) { continue; }
+        // 同一 code の定義は先勝ちで1件。使い方メモは定義とは別件として載せる。
+        const key = entry.code.toUpperCase() + '\0' + (entry.kind === 'usageNote' ? 'usageNote' : 'definition');
+        if (seen.has(key)) { continue; }
+        seen.add(key);
+        entries.push({
+            code: entry.code, title: entry.title, desc: entry.desc,
+            kind: entry.kind === 'usageNote' ? 'usageNote' : 'definition'
+        });
+    }
+    return entries;
+}
+
+// コードがその制御盤のローカル/コモン変数として定義されているか。
+// 使い方メモは実在するユーザ変数に対してだけ付けられる (G01 等の
+// 別種コードや範囲外番号へのメモは、説明の付け先として誤りなので弾く)。
+function isUserVariableCode(userVariables: any, code: string, entries: UserVariableEditableEntry[]): boolean {
+    const upper = code.toUpperCase();
+    if (collectReservedWords(userVariables).has(upper)) { return false; }
+    if (entries.some(e => e.kind !== 'usageNote' && e.code.toUpperCase() === upper)) { return true; }
+    const nodes = collectUserVariableNodes(userVariables);
+    const numMatch = upper.match(/^#(\d+)$/);
+    if (numMatch) {
+        const n = parseInt(numMatch[1], 10);
+        for (const node of nodes) {
+            if (node.range && n >= node.range[0] && (node.range[1] === null || n <= node.range[1])) { return true; }
+            if (node.ranges?.some(r => n >= r[0] && (r[1] === null || n <= r[1]))) { return true; }
+        }
+        return false;
+    }
+    for (const node of nodes) {
+        for (const pattern of node.patterns) {
+            try {
+                if (new RegExp(pattern, 'i').test(code)) { return true; }
+            } catch { /* 不正なパターンは無視する */ }
+        }
+    }
+    return false;
+}
+
+// 編集画面・取込の平らな項目 (code / title / desc) を書き戻す。
+// ローカル/コモン変数の動作・範囲は制御盤で決まっており、この保存で
+// 変わることはない。保存できるのは説明だけ:
+// - カテゴリ定義 (kind='definition'): 既存定義ノードの title / desc 書き戻し。
+//   対応付けは表示 code の完全一致 (大文字小文字無視)。カテゴリ label でも引ける。
+//   同一 code が複数あれば title / desc の一致で絞る。タブ一覧は同一 code
+//   先勝ち表示なので、表示されている先頭定義に title / desc のどちらかが
+//   一致すればそれを対象にする。どちらにも一致せず絞れなければ明示エラー
+//   (表示されていない後続定義はこの保存経路では編集できない)。
+//   対応する定義が無い新規追加は明示エラー (定義構造は平らな項目からは
+//   作れないため、構造の追加は user_variables.json 直接編集かマクロ側の辞書編集)。
+// - 使い方メモ (kind='usageNote'): 個別変数 (#500 等) に対してユーザが
+//   独自に決めた使い方を usageNotes へ説明専用エントリとして保存する。
+//   対象はその制御盤のユーザ変数として定義されているコードだけ。
+//   既存メモがあれば更新、無ければ新規追加する。定義構造には触れない。
+// - kind 未指定 (区分欄の無い旧Excel等): 既存エントリ (定義・メモ) への
+//   対応付けを先に試し、対応が無くユーザ変数コードなら使い方メモとして
+//   新規追加する。定義とメモの両方に一致して絞れない場合は明示エラー
+//   (区分を明示すれば保存できる)。
+// - example / format / conflicts / macroArgs 等、対応項目が無い欄に値が
+//   ある項目は明示エラー (黙って落とさない)。
+// 検証・対応付けは全項目分を先に済ませ、エラー時は1件も書き換えない。
+export function applyUserVariableEdits(userVariables: any, items: any[]): void {
+    if (!userVariables || typeof userVariables !== 'object') {
+        throw new Error('user_variables.json が無いためユーザ変数の説明を保存できません (新規作成はこの保存経路では行いません)');
+    }
+    assertUsageNotesShape(userVariables);
+    const entries = collectUserVariableEditableEntries(userVariables);
+    const extraFields = ['example', 'exampleStyle', 'checkSpace',
+        'formatRequired', 'formatPreRequired', 'formatPreOptional', 'formatPostRequired',
+        'formatOptional', 'formatSuffix', 'formatRequireOneOf',
+        'conflictsAnywhere', 'conflictsPreForbidden', 'conflictsPostForbidden', 'conflictsAlone',
+        'macroArgsRequired', 'macroArgsOptional', 'macroArgsAllowedValues', 'customColor'];
+
+    type Resolved = { item: any; entry?: UserVariableEditableEntry; newUsageNoteCode?: string };
+    const resolved: Resolved[] = [];
+    for (const item of items) {
+        const code = typeof item?.code === 'string' ? item.code.trim() : '';
+        if (!code) {
+            throw new Error('コード名が無いユーザ変数項目があるため保存を中止しました');
+        }
+        const filled = extraFields.filter(f => {
+            const v = item[f];
+            return v !== undefined && v !== null && v !== '' && v !== false;
+        });
+        if (filled.length > 0) {
+            throw new Error(`ユーザ変数 ${code} には対応項目が無い欄 (${filled.join(', ')}) に値があるため保存を中止しました (保存できるのはタイトルと説明だけです)`);
+        }
+        const kind = item.userVariableKind;
+        if (kind !== undefined && kind !== '' && kind !== 'usageNote' && kind !== 'definition') {
+            throw new Error(`ユーザ変数 ${code} の区分 (${kind}) が不正なため保存を中止しました (使い方メモ / カテゴリ定義のいずれかを明示してください)`);
+        }
+        const upper = code.toUpperCase();
+
+        if (kind === 'usageNote') {
+            const existing = entries.find(e => e.kind === 'usageNote' && e.code.toUpperCase() === upper);
+            if (existing) {
+                resolved.push({ item, entry: existing });
+            } else if (isUserVariableCode(userVariables, code, entries)) {
+                resolved.push({ item, newUsageNoteCode: code });
+            } else {
+                throw new Error(`使い方メモの対象 ${code} はこの制御盤のローカル/コモン変数として定義されていないため保存を中止しました`);
+            }
+            continue;
+        }
+
+        let candidates = entries.filter(e => e.code.toUpperCase() === upper
+            && (kind !== 'definition' || e.kind !== 'usageNote'));
+        if (candidates.length === 0 && kind !== 'definition') {
+            // label 一致はカテゴリ定義だけ (使い方メモの label は区分名)
+            candidates = entries.filter(e => e.kind !== 'usageNote' && e.label.toUpperCase() === upper);
+        } else if (candidates.length === 0) {
+            candidates = entries.filter(e => e.kind !== 'usageNote' && e.label.toUpperCase() === upper);
+        }
+        if (candidates.length === 0) {
+            if (kind !== 'definition' && isUserVariableCode(userVariables, code, entries)) {
+                // 個別変数への新規の使い方メモ
+                resolved.push({ item, newUsageNoteCode: code });
+                continue;
+            }
+            throw new Error(`ユーザ変数 ${code} に対応する定義が user_variables.json に無いため保存を中止しました (定義の新規追加はこの保存経路では行いません。個別変数の使い方は使い方メモとして保存できます)`);
+        }
+        if (candidates.length > 1) {
+            const title = typeof item.title === 'string' ? item.title.trim() : '';
+            const desc = typeof item.desc === 'string' ? item.desc : '';
+            const narrowed = candidates.filter(e =>
+                (title !== '' && (title === e.title || title === e.defaultTitle || title.toUpperCase() === e.code.toUpperCase()))
+                || desc === e.desc);
+            const hasUsageNote = candidates.some(e => e.kind === 'usageNote');
+            if (narrowed.length === 1) {
+                candidates = narrowed;
+            } else if (!hasUsageNote && narrowed.includes(candidates[0])) {
+                // タブに表示されている先頭定義への編集として扱う
+                // (例: Brother spec1/spec2 で同じ #番号・同じアドレス文字)。
+                candidates = [candidates[0]];
+            } else {
+                throw new Error(`ユーザ変数 ${code} は複数の項目 (${candidates.map(e => e.path).join(', ')}) に一致し、タイトル/説明でも絞れないため保存を中止しました (区分欄で使い方メモ / カテゴリ定義を明示してください)`);
+            }
+        }
+        resolved.push({ item, entry: candidates[0] });
+    }
+
+    // 同一対象への複数項目は先頭の項目を最終結果にする
+    // (他の辞書タイプの保存と同じ扱い)。
+    const applied = new Set<any>();
+    for (const { item, entry, newUsageNoteCode } of resolved) {
+        const title = typeof item.title === 'string' ? item.title.trim() : '';
+        const desc = typeof item.desc === 'string' ? item.desc : '';
+
+        if (newUsageNoteCode !== undefined) {
+            const key = 'usageNote:' + newUsageNoteCode.toUpperCase();
+            if (applied.has(key)) { continue; }
+            applied.add(key);
+            if (!Array.isArray(userVariables.usageNotes)) { userVariables.usageNotes = []; }
+            userVariables.usageNotes.push({ code: newUsageNoteCode, title, desc });
+            continue;
+        }
+        if (!entry || applied.has(entry.target)) { continue; }
+        applied.add(entry.target);
+        const target = entry.target;
+
+        if (entry.kind === 'usageNote') {
+            // 説明専用エントリ。未知キーは保持し、code の表記も変えない。
+            target.title = title;
+            target.desc = desc;
+            continue;
+        }
+        if (title === '' || title === entry.defaultTitle || title === entry.label
+            || title.toUpperCase() === entry.code.toUpperCase()) {
+            delete target.title;
+        } else {
+            target.title = title;
+        }
+        if (desc !== entry.desc) {
+            const fallback = entry.kind === 'address'
+                && ((typeof target.condition === 'string' && target.condition !== '')
+                    || entry.desc !== (typeof target.note === 'string' ? target.note : ''));
+            if (desc === '' && fallback) {
+                // condition / グループ note 由来の表示を空にする上書き。
+                // note 自体は定義の一部なので消さない。
+                target.desc = '';
+            } else if (desc === '') {
+                delete target.note;
+                delete target.desc;
+            } else {
+                target.note = desc;
+                delete target.desc;
+            }
+        }
+    }
 }

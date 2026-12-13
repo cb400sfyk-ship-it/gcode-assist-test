@@ -4,6 +4,7 @@ exports.parseExcel = parseExcel;
 //importParser.ts
 const ExcelJS = require("exceljs");
 const varsDictionary_1 = require("./varsDictionary");
+const userVariables_1 = require("./userVariables");
 async function parseExcel(base64Data, fileName) {
     const items = [];
     // =========================================================================
@@ -30,6 +31,28 @@ async function parseExcel(base64Data, fileName) {
                 catch (e) {
                     throw new Error(`vars二層形式が不正なため取込を中止しました: ${e?.message ?? e}`);
                 }
+            }
+            // user_variables.json は平らな辞書ではない。トップレベルキー
+            // (categories 等) を項目にせず、ユーザ変数タブと同じ表示エントリ
+            // (code / title / desc) に展開する。区分 (カテゴリ定義 / 使い方メモ)
+            // も引き継ぎ、保存時はそれぞれ元の定義ノード / usageNotes へ書き戻す。
+            if (dictType === 'user_variables') {
+                return (0, userVariables_1.buildUserVariableListEntries)(jsonData).map((entry, i) => ({
+                    id: Date.now() + i,
+                    dictType: dictType,
+                    userVariableKind: entry.kind,
+                    code: entry.code,
+                    title: entry.title,
+                    desc: entry.desc,
+                    example: '', customColor: '',
+                    formatRequired: '', formatPreRequired: '', formatPreOptional: '',
+                    formatPostRequired: '', formatOptional: '', formatSuffix: '', formatRequireOneOf: '',
+                    conflictsAnywhere: '', conflictsPreForbidden: '', conflictsPostForbidden: '',
+                    conflictsAlone: false,
+                    macroArgsRequired: '', macroArgsOptional: '', macroArgsAllowedValues: '',
+                    checkSpace: false,
+                    labelPrefix: '',
+                }));
             }
             let index = 0;
             for (const key in sourceData) {
@@ -128,6 +151,19 @@ async function parseExcel(base64Data, fileName) {
         if (code && title) {
             const item = {
                 dictType: getValueByHeader('辞書タイプ').toLowerCase().trim(),
+                // ユーザ変数の区分。使い方メモ / カテゴリ定義 (英語表記も可)。
+                // 空欄は未指定 (保存側で既存対応付け→無ければ使い方メモ新規)。
+                // 不正値はそのまま渡し、保存時に明示エラーにする。
+                userVariableKind: (() => {
+                    const raw = getValueByHeader('ユーザ変数区分').trim();
+                    if (raw === '使い方メモ' || raw.toLowerCase() === 'usagenote') {
+                        return 'usageNote';
+                    }
+                    if (raw === 'カテゴリ定義' || raw.toLowerCase() === 'definition') {
+                        return 'definition';
+                    }
+                    return raw;
+                })(),
                 code: code,
                 title: title,
                 desc: getValueByHeader('説明').trim(),
