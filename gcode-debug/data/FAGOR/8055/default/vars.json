@@ -1,0 +1,1170 @@
+{
+    "F": {
+        "title": "送り",
+        "desc": "送り速度"
+    },
+    "X": {
+        "title": "X軸",
+        "desc": "X軸座標"
+    },
+    "Y": {
+        "title": "Y軸",
+        "desc": "Y軸座標"
+    },
+    "Z": {
+        "title": "Z軸",
+        "desc": "Z軸座標"
+    },
+    "A": {
+        "title": "A軸",
+        "desc": "回転軸A。数字サフィックス1〜9可（A1〜A9、=必須）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "B": {
+        "title": "B軸",
+        "desc": "回転軸B。数字サフィックス1〜9可（B1〜B9、=必須）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "C": {
+        "title": "C軸",
+        "desc": "回転軸C。数字サフィックス1〜9可（C1〜C9、=必須）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "U": {
+        "title": "U軸",
+        "desc": "補助軸U。数字サフィックス1〜9可（U1〜U9、=必須）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "V": {
+        "title": "V軸",
+        "desc": "補助軸V。数字サフィックス1〜9可（V1〜V9、=必須）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "W": {
+        "title": "W軸",
+        "desc": "補助軸W。数字サフィックス1〜9可（W1〜W9、=必須）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "E": {
+        "title": "E軸",
+        "desc": "押出軸E。数字サフィックス1〜9可（E1〜E9、=必須）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "S": {
+        "title": "主軸速度",
+        "desc": "主軸速度指令。S1〜S9で複数主軸指定可（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "T": {
+        "title": "工具番号",
+        "desc": "工具番号指令（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "D": {
+        "title": "工具オフセット番号",
+        "desc": "工具オフセット番号指令（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "N": {
+        "title": "ブロックラベル",
+        "desc": "ブロック番号ラベル（0〜4294967295）。ジャンプ先にする場合は番号の後に:を付ける（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "G": {
+        "title": "準備機能",
+        "desc": "Gコード（準備機能）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "M": {
+        "title": "補助機能",
+        "desc": "Mコード（補助機能、0〜65535）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "H": {
+        "title": "補助機能",
+        "desc": "Hコード（補助機能、0〜65535）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "NR": {
+        "title": "ブロック繰返し回数",
+        "desc": "ブロックの繰返し回数（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "I": {
+        "title": "Iパラメータ",
+        "desc": "円弧中心・極座標・固定サイクル等のパラメータ（例: G81 I67、G93 I35 J30）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "J": {
+        "title": "Jパラメータ",
+        "desc": "円弧中心・極座標・固定サイクル等のパラメータ（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "K": {
+        "title": "Kパラメータ",
+        "desc": "ドウェル時間（G04 K）・固定サイクル等のパラメータ（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "Q": {
+        "title": "極角度",
+        "desc": "極座標の角度（例: G01 R25 Q0）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "R": {
+        "title": "極半径",
+        "desc": "極座標の半径（例: G01 R25 Q0）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "P": {
+        "title": "パラメータ",
+        "desc": "パラメータ（8055系: ローカルP0〜P25／グローバルP100〜P299。8060/8065系: ローカル最大P0〜P99、グローバル最大P100〜P9999、共通P10000〜P19999）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 §1.3-1.4 / CNC 8055M Ref.1711）"
+    },
+    "ADDORG(X-C)": {
+        "title": "Value of the active incremental zero offset of the selected axis",
+        "desc": "【8055系M】Value of the active incremental zero offset of the selected axis。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ADIOF(X-C)": {
+        "title": "Value for the selected axis of the zero offset with additive handwheel",
+        "desc": "【8055系M】Value for the selected axis of the zero offset with additive handwheel。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ANAIn": {
+        "title": "Voltage (in volts) of the indicated analog input (n)",
+        "desc": "【8055系M】Voltage (in volts) of the indicated analog input (n)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ANAOn": {
+        "title": "Voltage (in volts) to apply to the indicated output (n)",
+        "desc": "【8055系M】Voltage (in volts) to apply to the indicated output (n)。アクセス CNC/PLC/DNC = R/W R/W R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "APOS(X-C)": {
+        "title": "Part coordinates. Real coordinates of the tool base",
+        "desc": "【8055系M】Part coordinates. Real coordinates of the tool base。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ASIN(X-C)": {
+        "title": "A signal of the sinusoidal feedback for the selected axis",
+        "desc": "【8055系M】A signal of the sinusoidal feedback for the selected axis。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ASINS": {
+        "title": "A signal of the sinusoidal feedback for the spindle",
+        "desc": "【8055系M】A signal of the sinusoidal feedback for the spindle。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ASPROG": {
+        "title": "Speed programmed in M45 S (live tool, within the associated subroutine)",
+        "desc": "【8055系M】Speed programmed in M45 S (live tool, within the associated subroutine)。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ATPOS(X-C)": {
+        "title": "Part coordinates. Theoretical coordinates of the tool base",
+        "desc": "【8055系M】Part coordinates. Theoretical coordinates of the tool base。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "AXICOM": {
+        "title": "Pairs of axes switched with function G28",
+        "desc": "【8055系M】Pairs of axes switched with function G28。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "BLKN": {
+        "title": "Label number of the last executed block",
+        "desc": "【8055系M】Label number of the last executed block。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "BSIN(X-C)": {
+        "title": "B signal of the sinusoidal feedback for the selected axis",
+        "desc": "【8055系M】B signal of the sinusoidal feedback for the selected axis。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "BSINS": {
+        "title": "B signal of the sinusoidal feedback for the spindle",
+        "desc": "【8055系M】B signal of the sinusoidal feedback for the spindle。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "CALLP": {
+        "title": "Which local parameters have been defined by PCALL/MCALL",
+        "desc": "【8055系M】Which local parameters have been defined by PCALL/MCALL。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "CLOCK": {
+        "title": "System clock in seconds",
+        "desc": "【8055系M】System clock in seconds。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "CNCERR": {
+        "title": "Active CNC error number",
+        "desc": "【8055系M】Active CNC error number。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "CNCFRO": {
+        "title": "Feedrate override (%) selected from the front panel knob",
+        "desc": "【8055系M】Feedrate override (%) selected from the front panel knob。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "CNCSSO": {
+        "title": "Spindle override (%) selected from front panel",
+        "desc": "【8055系M】Spindle override (%) selected from front panel。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "CYCCHORDERR": {
+        "title": "Defines the chordal error of the canned cycles",
+        "desc": "【8055系M】Defines the chordal error of the canned cycles。アクセス CNC/PLC/DNC = R/W - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "CYCEDI": {
+        "title": "Conversational model: cycle or screen number being displayed",
+        "desc": "【8055系M】Conversational model: cycle or screen number being displayed。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "CYCLEV": {
+        "title": "Conversational model: tab number being displayed",
+        "desc": "【8055系M】Conversational model: tab number being displayed。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "CYTIME": {
+        "title": "Time to execute a part in hundredths of a second",
+        "desc": "【8055系M】Time to execute a part in hundredths of a second。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DATE": {
+        "title": "Date in year-month-day format",
+        "desc": "【8055系M】Date in year-month-day format。アクセス CNC/PLC/DNC = R R R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DATEDI": {
+        "title": "WINDRAW55: number of element (item) being executed",
+        "desc": "【8055系M】WINDRAW55: number of element (item) being executed。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DEFLEX": {
+        "title": "Probe deflection along X axis",
+        "desc": "【8055系M】Probe deflection along X axis。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DEFLEY": {
+        "title": "Probe deflection along Y axis",
+        "desc": "【8055系M】Probe deflection along Y axis。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DEFLEZ": {
+        "title": "Probe deflection along Z axis",
+        "desc": "【8055系M】Probe deflection along Z axis。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DIAM": {
+        "title": "Changes X axis programming mode between radius and diameter",
+        "desc": "【8055系M】Changes X axis programming mode between radius and diameter。アクセス CNC/PLC/DNC = R/W R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DISABMOD": {
+        "title": "Disables some actions or modes",
+        "desc": "【8055系M】Disables some actions or modes。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DISBLO": {
+        "title": "Total programmed distance in blocks with lookahead",
+        "desc": "【8055系M】Total programmed distance in blocks with lookahead。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DIST(X-C)": {
+        "title": "Distance traveled by the indicated axis",
+        "desc": "【8055系M】Distance traveled by the indicated axis。アクセス CNC/PLC/DNC = R/W R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DNCERR": {
+        "title": "Number of the error generated during DNC communications",
+        "desc": "【8055系M】Number of the error generated during DNC communications。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DNCF": {
+        "title": "Feedrate selected via DNC (G94)",
+        "desc": "【8055系M】Feedrate selected via DNC (G94)。アクセス CNC/PLC/DNC = R R R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DNCFPR": {
+        "title": "Feedrate selected via DNC (G95)",
+        "desc": "【8055系M】Feedrate selected via DNC (G95)。アクセス CNC/PLC/DNC = R R R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DNCFRO": {
+        "title": "Feedrate override (%) selected via DNC",
+        "desc": "【8055系M】Feedrate override (%) selected via DNC。アクセス CNC/PLC/DNC = R R R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DNCS": {
+        "title": "Spindle speed selected via DNC",
+        "desc": "【8055系M】Spindle speed selected via DNC。アクセス CNC/PLC/DNC = R R R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DNCSL": {
+        "title": "Spindle speed limit selected via DNC",
+        "desc": "【8055系M】Spindle speed limit selected via DNC。アクセス CNC/PLC/DNC = R R R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DNCSSO": {
+        "title": "Spindle override (%) selected via DNC",
+        "desc": "【8055系M】Spindle override (%) selected via DNC。アクセス CNC/PLC/DNC = R R R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DNCSTA": {
+        "title": "DNC transmission status",
+        "desc": "【8055系M】DNC transmission status。アクセス CNC/PLC/DNC = - R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DPLY(X-C)": {
+        "title": "Coordinate of the selected axis displayed on the screen",
+        "desc": "【8055系M】Coordinate of the selected axis displayed on the screen。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DPOS(X-C)": {
+        "title": "Theoretical position of the probe when the probe touched the part",
+        "desc": "【8055系M】Theoretical position of the probe when the probe touched the part。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DRPO(X-C)": {
+        "title": "Position indicated by the Sercos drive of the selected axis",
+        "desc": "【8055系M】Position indicated by the Sercos drive of the selected axis。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "DRPOS": {
+        "title": "Position indicated by the Sercos drive (main spindle)",
+        "desc": "【8055系M】Position indicated by the Sercos drive (main spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "EXTORG": {
+        "title": "Value of the active absolute zero offset",
+        "desc": "【8055系M】Value of the active absolute zero offset。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FBDIF(X-C)": {
+        "title": "Difference between first and second feedback coordinates (oscilloscope monitoring)",
+        "desc": "【8055系M】Difference between first and second feedback coordinates (oscilloscope monitoring)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FEED": {
+        "title": "Active feedrate at the CNC in mm/min or inch/min (G94)",
+        "desc": "【8055系M】Active feedrate at the CNC in mm/min or inch/min (G94)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FIRST": {
+        "title": "First time a program is executed",
+        "desc": "【8055系M】First time a program is executed。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FIZLO(X-C)": {
+        "title": "Work zone 5 lower limit along the selected axis",
+        "desc": "【8055系M】Work zone 5 lower limit along the selected axis。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FIZONE": {
+        "title": "Status of work zone 5",
+        "desc": "【8055系M】Status of work zone 5。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FIZUP(X-C)": {
+        "title": "Work zone 5 upper limit along the selected axis",
+        "desc": "【8055系M】Work zone 5 upper limit along the selected axis。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FLWAC(X..C)": {
+        "title": "Real error considering the second feedback",
+        "desc": "【8055系M】Real error considering the second feedback。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FLWE(X-C)": {
+        "title": "Following error of the indicated axis",
+        "desc": "【8055系M】Following error of the indicated axis。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FLWES": {
+        "title": "Spindle following error (main spindle)",
+        "desc": "【8055系M】Spindle following error (main spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FOZLO(X-C)": {
+        "title": "Work zone 4 lower limit along the selected axis",
+        "desc": "【8055系M】Work zone 4 lower limit along the selected axis。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FOZONE": {
+        "title": "Status of work zone 4",
+        "desc": "【8055系M】Status of work zone 4。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FOZUP(X-C)": {
+        "title": "Work zone 4 upper limit along the selected axis",
+        "desc": "【8055系M】Work zone 4 upper limit along the selected axis。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FPREV": {
+        "title": "Active feedrate at CNC, in m/rev or inch/rev (G95)",
+        "desc": "【8055系M】Active feedrate at CNC, in m/rev or inch/rev (G95)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FREAL": {
+        "title": "Real feedrate of the CNC in mm/min or inch/min",
+        "desc": "【8055系M】Real feedrate of the CNC in mm/min or inch/min。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FREAL(X-C)": {
+        "title": "Actual (real) CNC feedrate of the selected axis",
+        "desc": "【8055系M】Actual (real) CNC feedrate of the selected axis。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FRO": {
+        "title": "Feedrate override (%) active at the CNC",
+        "desc": "【8055系M】Feedrate override (%) active at the CNC。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FTEO(X-C)": {
+        "title": "Theoretical CNC feedrate of the selected axis",
+        "desc": "【8055系M】Theoretical CNC feedrate of the selected axis。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FTEOS": {
+        "title": "Theoretical spindle speed (main spindle)",
+        "desc": "【8055系M】Theoretical spindle speed (main spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FZLO(X-C)": {
+        "title": "Work zone 1 lower limit along the selected axis",
+        "desc": "【8055系M】Work zone 1 lower limit along the selected axis。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FZONE": {
+        "title": "Status of work zone 1",
+        "desc": "【8055系M】Status of work zone 1。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "FZUP(X-C)": {
+        "title": "Work zone 1 upper limit along the selected axis",
+        "desc": "【8055系M】Work zone 1 upper limit along the selected axis。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSA": {
+        "title": "Status of functions G00 thru G24",
+        "desc": "【8055系M】Status of functions G00 thru G24。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSB": {
+        "title": "Status of functions G25 thru G49",
+        "desc": "【8055系M】Status of functions G25 thru G49。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSC": {
+        "title": "Status of functions G50 thru G74",
+        "desc": "【8055系M】Status of functions G50 thru G74。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSD": {
+        "title": "Status of functions G75 thru G99",
+        "desc": "【8055系M】Status of functions G75 thru G99。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSE": {
+        "title": "Status of functions G100 thru G124",
+        "desc": "【8055系M】Status of functions G100 thru G124。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSF": {
+        "title": "Status of functions G125 thru G149",
+        "desc": "【8055系M】Status of functions G125 thru G149。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSG": {
+        "title": "Status of functions G150 thru G174",
+        "desc": "【8055系M】Status of functions G150 thru G174。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSH": {
+        "title": "Status of functions G175 thru G199",
+        "desc": "【8055系M】Status of functions G175 thru G199。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSI": {
+        "title": "Status of functions G200 thru G224",
+        "desc": "【8055系M】Status of functions G200 thru G224。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSJ": {
+        "title": "Status of functions G225 thru G249",
+        "desc": "【8055系M】Status of functions G225 thru G249。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSK": {
+        "title": "Status of functions G250 thru G274",
+        "desc": "【8055系M】Status of functions G250 thru G274。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSL": {
+        "title": "Status of functions G275 thru G299",
+        "desc": "【8055系M】Status of functions G275 thru G299。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSM": {
+        "title": "Status of functions G300 thru G324",
+        "desc": "【8055系M】Status of functions G300 thru G324。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSN": {
+        "title": "Status of functions G325 thru G349",
+        "desc": "【8055系M】Status of functions G325 thru G349。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSO": {
+        "title": "Status of functions G350 thru G374",
+        "desc": "【8055系M】Status of functions G350 thru G374。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSP": {
+        "title": "Status of functions G375 thru G399",
+        "desc": "【8055系M】Status of functions G375 thru G399。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GGSQ": {
+        "title": "Status of functions G400 thru G424",
+        "desc": "【8055系M】Status of functions G400 thru G424。アクセス CNC/PLC/DNC = - R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GMS": {
+        "title": "Status of M functions M(0..6, 8, 9, 19, 30, 41..44)",
+        "desc": "【8055系M】Status of M functions M(0..6, 8, 9, 19, 30, 41..44)。アクセス CNC/PLC/DNC = - - R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GPOS(X-C)n p": {
+        "title": "Coordinate of the selected axis programmed in the (n) block of program (p)",
+        "desc": "【8055系M】Coordinate of the selected axis programmed in the (n) block of program (p)。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GSn": {
+        "title": "Status of the indicated G function (n)",
+        "desc": "【8055系M】Status of the indicated G function (n)。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GTRATY": {
+        "title": "Type of G49 programmed",
+        "desc": "【8055系M】Type of G49 programmed。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "GUPn": {
+        "title": "Global parameter (P100-P299) (n)",
+        "desc": "【8055系M】Global parameter (P100-P299) (n)。アクセス CNC/PLC/DNC = - R/W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HANDSE": {
+        "title": "Handwheel selector button pressed or not",
+        "desc": "【8055系M】Handwheel selector button pressed or not。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HANFCT": {
+        "title": "Multiplying factor of each handwheel",
+        "desc": "【8055系M】Multiplying factor of each handwheel。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HANPF": {
+        "title": "Pulses received from 1st handwheel since the CNC was turned on",
+        "desc": "【8055系M】Pulses received from 1st handwheel since the CNC was turned on。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HANPFO": {
+        "title": "Pulses received from 4th handwheel since the CNC was turned on",
+        "desc": "【8055系M】Pulses received from 4th handwheel since the CNC was turned on。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HANPS": {
+        "title": "Pulses received from 2nd handwheel since the CNC was turned on",
+        "desc": "【8055系M】Pulses received from 2nd handwheel since the CNC was turned on。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HANPT": {
+        "title": "Pulses received from 3rd handwheel since the CNC was turned on",
+        "desc": "【8055系M】Pulses received from 3rd handwheel since the CNC was turned on。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HARCOA": {
+        "title": "CNC hardware configuration (bits)",
+        "desc": "【8055系M】CNC hardware configuration (bits)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HARCON": {
+        "title": "CNC hardware configuration (bits)",
+        "desc": "【8055系M】CNC hardware configuration (bits)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HARSWA": {
+        "title": "Hardware configuration (telediagnosis)",
+        "desc": "【8055系M】Hardware configuration (telediagnosis)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HARSWB": {
+        "title": "Hardware configuration (telediagnosis)",
+        "desc": "【8055系M】Hardware configuration (telediagnosis)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HARTST": {
+        "title": "Hardware test (telediagnosis)",
+        "desc": "【8055系M】Hardware test (telediagnosis)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HBEVAR": {
+        "title": "HBE handwheel: reading enabled, axis being jogged and multiplying factor (x1, x10, x100)",
+        "desc": "【8055系M】HBE handwheel: reading enabled, axis being jogged and multiplying factor (x1, x10, x100)。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HDMEGA": {
+        "title": "Hard disk size (in megabytes)",
+        "desc": "【8055系M】Hard disk size (in megabytes)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "HTOR": {
+        "title": "Tool radius being used by the CNC to do the calculations",
+        "desc": "【8055系M】Tool radius being used by the CNC to do the calculations。アクセス CNC/PLC/DNC = R/W R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "IDHARH": {
+        "title": "Hardware identifier (8 least significant bits)",
+        "desc": "【8055系M】Hardware identifier (8 least significant bits)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "IDHARL": {
+        "title": "Hardware identifier (4 most significant bits)",
+        "desc": "【8055系M】Hardware identifier (4 most significant bits)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "IONODE": {
+        "title": "Position of the ADDRESS switch of the I/O CAN bus",
+        "desc": "【8055系M】Position of the ADDRESS switch of the I/O CAN bus。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "IOSLOC": {
+        "title": "Number of local I/O available",
+        "desc": "【8055系M】Number of local I/O available。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "IOSREM": {
+        "title": "Number of remote I/O available",
+        "desc": "【8055系M】Number of remote I/O available。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "KEY": {
+        "title": "Keystroke code (CNC write only via user channel)",
+        "desc": "【8055系M】Keystroke code (CNC write only via user channel)。アクセス CNC/PLC/DNC = R/W R/W R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "KEYIDE": {
+        "title": "Keyboard code (auto-identification)",
+        "desc": "【8055系M】Keyboard code (auto-identification)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "KEYSRC": {
+        "title": "Source of the keys",
+        "desc": "【8055系M】Source of the keys。アクセス CNC/PLC/DNC = R/W R/W R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "LIMMI(X-C)": {
+        "title": "Second lower travel limit",
+        "desc": "【8055系M】Second lower travel limit。アクセス CNC/PLC/DNC = R/W R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "LIMPL(X-C)": {
+        "title": "Second upper travel limit",
+        "desc": "【8055系M】Second upper travel limit。アクセス CNC/PLC/DNC = R/W R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "LONGAX": {
+        "title": "Axis affected by the tool length compensation (G15)",
+        "desc": "【8055系M】Axis affected by the tool length compensation (G15)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "LUP(a,b)": {
+        "title": "Local parameter (P0-P25) (b) of nesting level (a)",
+        "desc": "【8055系M】Local parameter (P0-P25) (b) of nesting level (a)。アクセス CNC/PLC/DNC = - R/W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MASCFI": {
+        "title": "Arc center coordinates for Path handwheel / Path jog mode",
+        "desc": "【8055系M】Arc center coordinates for Path handwheel / Path jog mode。アクセス CNC/PLC/DNC = R/W R/W R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MASCSE": {
+        "title": "Arc center coordinates for Path handwheel / Path jog mode",
+        "desc": "【8055系M】Arc center coordinates for Path handwheel / Path jog mode。アクセス CNC/PLC/DNC = R/W R/W R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MASLAN": {
+        "title": "Linear path angle for Path handwheel / Path Jog mode",
+        "desc": "【8055系M】Linear path angle for Path handwheel / Path Jog mode。アクセス CNC/PLC/DNC = R/W R/W R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MDISL": {
+        "title": "Maximum machining spindle speed",
+        "desc": "【8055系M】Maximum machining spindle speed。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MEMTST": {
+        "title": "Memory test (telediagnosis)",
+        "desc": "【8055系M】Memory test (telediagnosis)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MIRROR": {
+        "title": "Active mirror images",
+        "desc": "【8055系M】Active mirror images。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MIXPO(X..C)": {
+        "title": "Axis position with the combined feedback",
+        "desc": "【8055系M】Axis position with the combined feedback。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MODEL": {
+        "title": "Identifies the CNC model, mill or lathe",
+        "desc": "【8055系M】Identifies the CNC model, mill or lathe。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MP(X-C)n": {
+        "title": "Value assigned to (X-C) axis machine parameter (n)",
+        "desc": "【8055系M】Value assigned to (X-C) axis machine parameter (n)。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MPASn": {
+        "title": "Value assigned to machine parameter (n) of the auxiliary spindle",
+        "desc": "【8055系M】Value assigned to machine parameter (n) of the auxiliary spindle。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MPGn": {
+        "title": "Value assigned to general machine parameter (n)",
+        "desc": "【8055系M】Value assigned to general machine parameter (n)。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MPLCn": {
+        "title": "Value assigned to machine parameter (n) of the PLC",
+        "desc": "【8055系M】Value assigned to machine parameter (n) of the PLC。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MPSSn": {
+        "title": "Value assigned to machine parameter (n) of the second spindle",
+        "desc": "【8055系M】Value assigned to machine parameter (n) of the second spindle。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MPSn": {
+        "title": "Value assigned to machine parameter (n) of the main spindle",
+        "desc": "【8055系M】Value assigned to machine parameter (n) of the main spindle。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "MSn": {
+        "title": "Status of the indicated M function (n)",
+        "desc": "【8055系M】Status of the indicated M function (n)。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "NBTOOL": {
+        "title": "Number of the tool being managed (only within tool change subroutine)",
+        "desc": "【8055系M】Number of the tool being managed (only within tool change subroutine)。アクセス CNC/PLC/DNC = R - R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "NODE": {
+        "title": "Node number in the Sercos ring",
+        "desc": "【8055系M】Node number in the Sercos ring。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "NXTOD": {
+        "title": "Number of the next tool's offset",
+        "desc": "【8055系M】Number of the next tool's offset。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "NXTOOL": {
+        "title": "Number of the next requested tool waiting for M06",
+        "desc": "【8055系M】Number of the next requested tool waiting for M06。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "OPMODA": {
+        "title": "Operating mode when working in the main channel",
+        "desc": "【8055系M】Operating mode when working in the main channel。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "OPMODB": {
+        "title": "Type of simulation",
+        "desc": "【8055系M】Type of simulation。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "OPMODC": {
+        "title": "Axes selected by handwheel",
+        "desc": "【8055系M】Axes selected by handwheel。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "OPMODE": {
+        "title": "Operation mode",
+        "desc": "【8055系M】Operation mode。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORG(X-C)": {
+        "title": "Active zero offset on the selected axis (PLC additive offset not included)",
+        "desc": "【8055系M】Active zero offset on the selected axis (PLC additive offset not included)。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORG(X-C)n": {
+        "title": "Zero offset (n) value of the selected axis",
+        "desc": "【8055系M】Zero offset (n) value of the selected axis。アクセス CNC/PLC/DNC = R/W R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROA": {
+        "title": "Value assigned to parameter A (G49)",
+        "desc": "【8055系M】Value assigned to parameter A (G49)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROB": {
+        "title": "Value assigned to parameter B (G49)",
+        "desc": "【8055系M】Value assigned to parameter B (G49)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROC": {
+        "title": "Value assigned to parameter C (G49)",
+        "desc": "【8055系M】Value assigned to parameter C (G49)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROI": {
+        "title": "Value assigned to parameter I (G49)",
+        "desc": "【8055系M】Value assigned to parameter I (G49)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROJ": {
+        "title": "Value assigned to parameter J (G49)",
+        "desc": "【8055系M】Value assigned to parameter J (G49)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROK": {
+        "title": "Value assigned to parameter K (G49)",
+        "desc": "【8055系M】Value assigned to parameter K (G49)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROQ": {
+        "title": "Value assigned to parameter Q (G49)",
+        "desc": "【8055系M】Value assigned to parameter Q (G49)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROR": {
+        "title": "Value assigned to parameter R (G49)",
+        "desc": "【8055系M】Value assigned to parameter R (G49)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROS": {
+        "title": "Value assigned to parameter S (G49)",
+        "desc": "【8055系M】Value assigned to parameter S (G49)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROT": {
+        "title": "Rotation angle (G73) of the coordinate system",
+        "desc": "【8055系M】Rotation angle (G73) of the coordinate system。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROX": {
+        "title": "X coordinate of the new part zero with respect to home (G49)",
+        "desc": "【8055系M】X coordinate of the new part zero with respect to home (G49)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROY": {
+        "title": "Y coordinate of the new part zero with respect to home (G49)",
+        "desc": "【8055系M】Y coordinate of the new part zero with respect to home (G49)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ORGROZ": {
+        "title": "Z coordinate of the new part zero with respect to home (G49)",
+        "desc": "【8055系M】Z coordinate of the new part zero with respect to home (G49)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PANEDI": {
+        "title": "WINDRAW55: number of screen being executed",
+        "desc": "【8055系M】WINDRAW55: number of screen being executed。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PARTC": {
+        "title": "Parts counter of the CNC",
+        "desc": "【8055系M】Parts counter of the CNC。アクセス CNC/PLC/DNC = R/W R/W R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLANE": {
+        "title": "Abscissa and ordinate axes of the active plane",
+        "desc": "【8055系M】Abscissa and ordinate axes of the active plane。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCCFR": {
+        "title": "Override (%) of the PLC execution channel",
+        "desc": "【8055系M】Override (%) of the PLC execution channel。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCCn": {
+        "title": "Indicated (n) PLC counter's count",
+        "desc": "【8055系M】Indicated (n) PLC counter's count。アクセス CNC/PLC/DNC = R/W - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCERR": {
+        "title": "Active PLC error number",
+        "desc": "【8055系M】Active PLC error number。アクセス CNC/PLC/DNC = - - R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCF": {
+        "title": "Feedrate selected via PLC (G94)",
+        "desc": "【8055系M】Feedrate selected via PLC (G94)。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCFPR": {
+        "title": "Feedrate selected via PLC (G95)",
+        "desc": "【8055系M】Feedrate selected via PLC (G95)。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCFRO": {
+        "title": "Feedrate override (%) selected via PLC",
+        "desc": "【8055系M】Feedrate override (%) selected via PLC。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCIn": {
+        "title": "32 PLC inputs starting from (n)",
+        "desc": "【8055系M】32 PLC inputs starting from (n)。アクセス CNC/PLC/DNC = R/W - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCMMn": {
+        "title": "Modifies the (n) mark of the PLC",
+        "desc": "【8055系M】Modifies the (n) mark of the PLC。アクセス CNC/PLC/DNC = R/W - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCMSG": {
+        "title": "Number of the active PLC message with the highest priority",
+        "desc": "【8055系M】Number of the active PLC message with the highest priority。アクセス CNC/PLC/DNC = R - R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCMn": {
+        "title": "32 PLC marks starting from (n)",
+        "desc": "【8055系M】32 PLC marks starting from (n)。アクセス CNC/PLC/DNC = R/W - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCOF(X-C)": {
+        "title": "Value of the additive zero offset activated via PLC",
+        "desc": "【8055系M】Value of the additive zero offset activated via PLC。アクセス CNC/PLC/DNC = R/W R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCOn": {
+        "title": "32 PLC outputs starting from (n)",
+        "desc": "【8055系M】32 PLC outputs starting from (n)。アクセス CNC/PLC/DNC = R/W - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCRn": {
+        "title": "(n) PLC register",
+        "desc": "【8055系M】(n) PLC register。アクセス CNC/PLC/DNC = R/W - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCS": {
+        "title": "Spindle speed selected via PLC",
+        "desc": "【8055系M】Spindle speed selected via PLC。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCSL": {
+        "title": "Spindle speed limit selected via PLC",
+        "desc": "【8055系M】Spindle speed limit selected via PLC。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCSSO": {
+        "title": "Spindle override (%) selected via PLC",
+        "desc": "【8055系M】Spindle override (%) selected via PLC。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PLCTn": {
+        "title": "Indicated (n) PLC timer's count",
+        "desc": "【8055系M】Indicated (n) PLC timer's count。アクセス CNC/PLC/DNC = R/W - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PNXTOOL": {
+        "title": "Magazine position to pick up the next tool",
+        "desc": "【8055系M】Magazine position to pick up the next tool。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PORGF": {
+        "title": "Abscissa coordinate value of polar origin",
+        "desc": "【8055系M】Abscissa coordinate value of polar origin。アクセス CNC/PLC/DNC = R - R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PORGS": {
+        "title": "Ordinate coordinate value of polar origin",
+        "desc": "【8055系M】Ordinate coordinate value of polar origin。アクセス CNC/PLC/DNC = R - R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "POS(X-C)": {
+        "title": "Machine coordinates. Real coordinates of the tool base",
+        "desc": "【8055系M】Machine coordinates. Real coordinates of the tool base。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "POSS": {
+        "title": "Real spindle position (PLC: ten-thousandths of degree, CNC: degrees)",
+        "desc": "【8055系M】Real spindle position (PLC: ten-thousandths of degree, CNC: degrees)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PPOS(X-C)": {
+        "title": "Programmed theoretical position value (coordinate)",
+        "desc": "【8055系M】Programmed theoretical position value (coordinate)。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PRBMOD": {
+        "title": "Indicates whether a probing error must be displayed or not",
+        "desc": "【8055系M】Indicates whether a probing error must be displayed or not。アクセス CNC/PLC/DNC = R/W R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PRBST": {
+        "title": "Returns probe status",
+        "desc": "【8055系M】Returns probe status。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PRGF": {
+        "title": "Feedrate selected by program (G94)",
+        "desc": "【8055系M】Feedrate selected by program (G94)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PRGFIN": {
+        "title": "Feedrate selected by program, in 1/min (G93)",
+        "desc": "【8055系M】Feedrate selected by program, in 1/min (G93)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PRGFPR": {
+        "title": "Feedrate selected by program (G95)",
+        "desc": "【8055系M】Feedrate selected by program (G95)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PRGFRO": {
+        "title": "Feedrate override (%) selected by program",
+        "desc": "【8055系M】Feedrate override (%) selected by program。アクセス CNC/PLC/DNC = R/W R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PRGN": {
+        "title": "Number of the program in execution",
+        "desc": "【8055系M】Number of the program in execution。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PRGS": {
+        "title": "Spindle speed selected by program",
+        "desc": "【8055系M】Spindle speed selected by program。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PRGSL": {
+        "title": "Spindle speed limit selected by program",
+        "desc": "【8055系M】Spindle speed limit selected by program。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PRGSP": {
+        "title": "Position programmed in M19 for the main spindle",
+        "desc": "【8055系M】Position programmed in M19 for the main spindle。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PRGSSO": {
+        "title": "Spindle override (%) selected by program",
+        "desc": "【8055系M】Spindle override (%) selected by program。アクセス CNC/PLC/DNC = R/W R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "PTOOL": {
+        "title": "Magazine position to leave the current tool",
+        "desc": "【8055系M】Magazine position to leave the current tool。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "RIP": {
+        "title": "Linear theoretical feedrate resulting from the next loop (mm/min)",
+        "desc": "【8055系M】Linear theoretical feedrate resulting from the next loop (mm/min)。アクセス CNC/PLC/DNC = - - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ROTPF": {
+        "title": "Abscissa of rotation center",
+        "desc": "【8055系M】Abscissa of rotation center。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "ROTPS": {
+        "title": "Ordinate of rotation center",
+        "desc": "【8055系M】Ordinate of rotation center。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "RPOSS": {
+        "title": "Real spindle position (PLC: -3600000..3600000, CNC: -360..360 degrees)",
+        "desc": "【8055系M】Real spindle position (PLC: -3600000..3600000, CNC: -360..360 degrees)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "RTPOSS": {
+        "title": "Theoretical spindle position (0..360 degrees)",
+        "desc": "【8055系M】Theoretical spindle position (0..360 degrees)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SASINS": {
+        "title": "A signal of the sinusoidal feedback for the second spindle",
+        "desc": "【8055系M】A signal of the sinusoidal feedback for the second spindle。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SBSINS": {
+        "title": "B signal of the sinusoidal feedback for the second spindle",
+        "desc": "【8055系M】B signal of the sinusoidal feedback for the second spindle。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SCALE": {
+        "title": "General scaling factor applied (PLC reading in ten-thousandths)",
+        "desc": "【8055系M】General scaling factor applied (PLC reading in ten-thousandths)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SCALE(X-C)": {
+        "title": "Scaling factor applied only to the indicated axis",
+        "desc": "【8055系M】Scaling factor applied only to the indicated axis。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SCNCSO": {
+        "title": "Spindle override (%) selected from front panel (second spindle)",
+        "desc": "【8055系M】Spindle override (%) selected from front panel (second spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SDNCS": {
+        "title": "Spindle speed selected via DNC (second spindle)",
+        "desc": "【8055系M】Spindle speed selected via DNC (second spindle)。アクセス CNC/PLC/DNC = R R R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SDNCSL": {
+        "title": "Spindle speed limit selected via DNC (second spindle)",
+        "desc": "【8055系M】Spindle speed limit selected via DNC (second spindle)。アクセス CNC/PLC/DNC = R R R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SDNCSO": {
+        "title": "Spindle override (%) selected via DNC (second spindle)",
+        "desc": "【8055系M】Spindle override (%) selected via DNC (second spindle)。アクセス CNC/PLC/DNC = R R R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SDRPOS": {
+        "title": "Position indicated by the Sercos drive (second spindle)",
+        "desc": "【8055系M】Position indicated by the Sercos drive (second spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SELPRO": {
+        "title": "Selects the active probe input (when having two)",
+        "desc": "【8055系M】Selects the active probe input (when having two)。アクセス CNC/PLC/DNC = R/W R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SETGE(X-C)": {
+        "title": "Gear ratio and parameter set of the (X-C) axis drive (Sercos)",
+        "desc": "【8055系M】Gear ratio and parameter set of the (X-C) axis drive (Sercos)。アクセス CNC/PLC/DNC = W W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SETGES": {
+        "title": "Gear ratio and parameter set of the main spindle (Sercos)",
+        "desc": "【8055系M】Gear ratio and parameter set of the main spindle (Sercos)。アクセス CNC/PLC/DNC = W W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SFLWES": {
+        "title": "Spindle following error (second spindle)",
+        "desc": "【8055系M】Spindle following error (second spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SFTEOS": {
+        "title": "Theoretical spindle speed (second spindle)",
+        "desc": "【8055系M】Theoretical spindle speed (second spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SLIMIT": {
+        "title": "Spindle speed limit active at the CNC",
+        "desc": "【8055系M】Spindle speed limit active at the CNC。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SOFCON": {
+        "title": "Software version of the CNC (bits 15-0) and HD (bits 31-16)",
+        "desc": "【8055系M】Software version of the CNC (bits 15-0) and HD (bits 31-16)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SPEED": {
+        "title": "Active spindle speed at the CNC",
+        "desc": "【8055系M】Active spindle speed at the CNC。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SPLCS": {
+        "title": "Spindle speed selected via PLC (second spindle)",
+        "desc": "【8055系M】Spindle speed selected via PLC (second spindle)。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SPLCSL": {
+        "title": "Spindle speed limit selected via PLC (second spindle)",
+        "desc": "【8055系M】Spindle speed limit selected via PLC (second spindle)。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SPLCSO": {
+        "title": "Spindle override (%) selected via PLC (second spindle)",
+        "desc": "【8055系M】Spindle override (%) selected via PLC (second spindle)。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SPOSS": {
+        "title": "Real spindle position (second spindle)",
+        "desc": "【8055系M】Real spindle position (second spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SPRGS": {
+        "title": "Spindle speed selected by program (second spindle)",
+        "desc": "【8055系M】Spindle speed selected by program (second spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SPRGSL": {
+        "title": "Spindle speed limit selected by program (second spindle)",
+        "desc": "【8055系M】Spindle speed limit selected by program (second spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SPRGSO": {
+        "title": "Spindle override (%) selected by program (second spindle)",
+        "desc": "【8055系M】Spindle override (%) selected by program (second spindle)。アクセス CNC/PLC/DNC = R/W R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SPRGSP": {
+        "title": "Position programmed in M19 for the second spindle",
+        "desc": "【8055系M】Position programmed in M19 for the second spindle。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SREAL": {
+        "title": "Real spindle speed (main spindle)",
+        "desc": "【8055系M】Real spindle speed (main spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SRPOSS": {
+        "title": "Real spindle position (second spindle, -360..360 degrees)",
+        "desc": "【8055系M】Real spindle position (second spindle, -360..360 degrees)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SRTPOS": {
+        "title": "Theoretical spindle position (second spindle, 0..360 degrees)",
+        "desc": "【8055系M】Theoretical spindle position (second spindle, 0..360 degrees)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SSETGS": {
+        "title": "Gear ratio and parameter set of the second spindle (Sercos)",
+        "desc": "【8055系M】Gear ratio and parameter set of the second spindle (Sercos)。アクセス CNC/PLC/DNC = W W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SSLIMI": {
+        "title": "Spindle speed limit active at the CNC (second spindle)",
+        "desc": "【8055系M】Spindle speed limit active at the CNC (second spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SSO": {
+        "title": "Spindle speed override (%) active at the CNC",
+        "desc": "【8055系M】Spindle speed override (%) active at the CNC。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SSPEED": {
+        "title": "Active spindle speed at the CNC (second spindle)",
+        "desc": "【8055系M】Active spindle speed at the CNC (second spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SSREAL": {
+        "title": "Real spindle speed (second spindle)",
+        "desc": "【8055系M】Real spindle speed (second spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SSSO": {
+        "title": "Spindle speed override (%) active at the CNC (second spindle)",
+        "desc": "【8055系M】Spindle speed override (%) active at the CNC (second spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SSVARS id": {
+        "title": "Sercos variable \"id\" for the second spindle",
+        "desc": "【8055系M】Sercos variable \"id\" for the second spindle。アクセス CNC/PLC/DNC = R/W - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "STPOSS": {
+        "title": "Theoretical spindle position (second spindle)",
+        "desc": "【8055系M】Theoretical spindle position (second spindle)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SVAR(X-C) id": {
+        "title": "Sercos variable \"id\" for the (X-C) axis",
+        "desc": "【8055系M】Sercos variable \"id\" for the (X-C) axis。アクセス CNC/PLC/DNC = R/W - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SVARS id": {
+        "title": "Sercos variable \"id\" for the main spindle",
+        "desc": "【8055系M】Sercos variable \"id\" for the main spindle。アクセス CNC/PLC/DNC = R/W - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SYNCER": {
+        "title": "Error of second spindle following the main spindle (synchronized)",
+        "desc": "【8055系M】Error of second spindle following the main spindle (synchronized)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SZLO(X-C)": {
+        "title": "Work zone 2 lower limit along the selected axis",
+        "desc": "【8055系M】Work zone 2 lower limit along the selected axis。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SZONE": {
+        "title": "Status of work zone 2",
+        "desc": "【8055系M】Status of work zone 2。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "SZUP(X-C)": {
+        "title": "Work zone 2 upper limit along the selected axis",
+        "desc": "【8055系M】Work zone 2 upper limit along the selected axis。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TANGAN": {
+        "title": "Angular position with respect to the path (G45)",
+        "desc": "【8055系M】Angular position with respect to the path (G45)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TEMPIn": {
+        "title": "Temperature in tenths of a degree detected by the PT100 (n)",
+        "desc": "【8055系M】Temperature in tenths of a degree detected by the PT100 (n)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TIME": {
+        "title": "Time in hours-minutes-seconds format",
+        "desc": "【8055系M】Time in hours-minutes-seconds format。アクセス CNC/PLC/DNC = R R R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TIMEG": {
+        "title": "Remaining time to finish the dwell block (hundredths of a second)",
+        "desc": "【8055系M】Remaining time to finish the dwell block (hundredths of a second)。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TIMER": {
+        "title": "Clock activated by PLC, in seconds",
+        "desc": "【8055系M】Clock activated by PLC, in seconds。アクセス CNC/PLC/DNC = R/W R/W R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TIPDIG": {
+        "title": "DIGIT cycle being executed",
+        "desc": "【8055系M】DIGIT cycle being executed。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TIPPRB": {
+        "title": "PROBE cycle being executed",
+        "desc": "【8055系M】PROBE cycle being executed。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TLFDn": {
+        "title": "(n) tool's offset number",
+        "desc": "【8055系M】(n) tool's offset number。アクセス CNC/PLC/DNC = R/W R/W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TLFFn": {
+        "title": "(n) tool's family code",
+        "desc": "【8055系M】(n) tool's family code。アクセス CNC/PLC/DNC = R/W R/W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TLFNn": {
+        "title": "Nominal life assigned to tool (n)",
+        "desc": "【8055系M】Nominal life assigned to tool (n)。アクセス CNC/PLC/DNC = R/W R/W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TLFRn": {
+        "title": "Real life value of tool (n)",
+        "desc": "【8055系M】Real life value of tool (n)。アクセス CNC/PLC/DNC = R/W R/W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TMZPn": {
+        "title": "(n) tool's position in the tool magazine",
+        "desc": "【8055系M】(n) tool's position in the tool magazine。アクセス CNC/PLC/DNC = R R -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TMZTn": {
+        "title": "Contents of tool magazine position (n)",
+        "desc": "【8055系M】Contents of tool magazine position (n)。アクセス CNC/PLC/DNC = R/W R/W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TOD": {
+        "title": "Number of active tool offset",
+        "desc": "【8055系M】Number of active tool offset。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TOIn": {
+        "title": "Tool radius wear of offset (n)",
+        "desc": "【8055系M】Tool radius wear of offset (n)。アクセス CNC/PLC/DNC = R/W R/W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TOKn": {
+        "title": "Tool length wear of offset (n)",
+        "desc": "【8055系M】Tool length wear of offset (n)。アクセス CNC/PLC/DNC = R/W R/W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TOLn": {
+        "title": "Tool length value of offset (n)",
+        "desc": "【8055系M】Tool length value of offset (n)。アクセス CNC/PLC/DNC = R/W R/W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TOOL": {
+        "title": "Number of the active tool",
+        "desc": "【8055系M】Number of the active tool。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TOOROF": {
+        "title": "Position to be occupied by the spindle's main rotary axis (after G49)",
+        "desc": "【8055系M】Position to be occupied by the spindle's main rotary axis (after G49)。アクセス CNC/PLC/DNC = R/W R/W R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TOOROS": {
+        "title": "Position to be occupied by the spindle's 2nd rotary axis (after G49)",
+        "desc": "【8055系M】Position to be occupied by the spindle's 2nd rotary axis (after G49)。アクセス CNC/PLC/DNC = R/W R/W R/W（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TORn": {
+        "title": "Tool radius value of offset (n)",
+        "desc": "【8055系M】Tool radius value of offset (n)。アクセス CNC/PLC/DNC = R/W R/W -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TPIOUT(X-C)": {
+        "title": "Output of the PI of the tandem master axis in rpm",
+        "desc": "【8055系M】Output of the PI of the tandem master axis in rpm。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TPOS(X-C)": {
+        "title": "Machine coordinates. Theoretical coordinates of the tool base",
+        "desc": "【8055系M】Machine coordinates. Theoretical coordinates of the tool base。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TPOSS": {
+        "title": "Theoretical spindle position",
+        "desc": "【8055系M】Theoretical spindle position。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TSSVAR id": {
+        "title": "Third attribute of the Sercos variable \"id\" for the second spindle",
+        "desc": "【8055系M】Third attribute of the Sercos variable \"id\" for the second spindle。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TSVAR(X-C) id": {
+        "title": "Third attribute of the Sercos variable \"id\" for the (X-C) axis",
+        "desc": "【8055系M】Third attribute of the Sercos variable \"id\" for the (X-C) axis。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TSVARS id": {
+        "title": "Third attribute of the Sercos variable \"id\" for the main spindle",
+        "desc": "【8055系M】Third attribute of the Sercos variable \"id\" for the main spindle。アクセス CNC/PLC/DNC = R - -（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TZLO(X-C)": {
+        "title": "Work zone 3 lower limit along the selected axis",
+        "desc": "【8055系M】Work zone 3 lower limit along the selected axis。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TZONE": {
+        "title": "Status of work zone 3",
+        "desc": "【8055系M】Status of work zone 3。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "TZUP(X-C)": {
+        "title": "Work zone 3 upper limit along the selected axis",
+        "desc": "【8055系M】Work zone 3 upper limit along the selected axis。アクセス CNC/PLC/DNC = R R/W R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    },
+    "VCHECK": {
+        "title": "Software version checksum",
+        "desc": "【8055系M】Software version checksum。アクセス CNC/PLC/DNC = R R R（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録C（内部変数要約））"
+    }
+}

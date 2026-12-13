@@ -276,7 +276,7 @@ export function updateDecorations(editor: vscode.TextEditor | undefined, context
     const commentRegex = buildCommentRegex(commentSpec);
     const sequenceSpecs = parseSequenceSpecs(macroRules, parseSettingsLabels(settings).specs);
     const sequenceRegex = buildSequenceRegex(sequenceSpecs);
-    const operatorSymbols = parseOperatorSymbols(macroRules, settings);
+    const operatorSymbols = parseOperatorSymbols(macroRules);
     const operatorRegex = buildOperatorRegex(operatorSymbols);
     const highlightSettings = settings.syntaxHighlight || {};
 

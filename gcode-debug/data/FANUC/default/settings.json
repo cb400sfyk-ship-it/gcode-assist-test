@@ -6,7 +6,7 @@
  },
  "theme": {
   "backgroundColor": "#1e1e1e",
-  "textColor": "#d4d4d4"
+  "textColor": "#f0f0f0"
  },
  "axisRules": {
   "X": {
@@ -17,22 +17,71 @@
   },
   "Z": {
    "requireDecimal": true
+  },
+  "A": {
+   "requireDecimal": true
+  },
+  "B": {
+   "requireDecimal": true
+  },
+  "C": {
+   "requireDecimal": true
+  },
+  "I": {
+   "requireDecimal": true
+  },
+  "J": {
+   "requireDecimal": true
+  },
+  "K": {
+   "requireDecimal": true
+  },
+  "U": {
+   "requireDecimal": true
+  },
+  "V": {
+   "requireDecimal": true
+  },
+  "W": {
+   "requireDecimal": true
+  },
+  "R": {
+   "requireDecimal": false
   }
  },
- "syntaxRules": {},
+ "syntaxRules": {
+  "fileNameRules": {
+   "allowedChars": "^O\\d{4}\\(.*\\)\\.nc$",
+   "errorMessage": "ファイル名は 'O1234(任意の文字列).nc' の形式である必要があります。"
+  },
+  "matchProgramName": true
+ },
  "syntaxHighlight": {
   "gcode": {
    "enabled": true,
-   "textColor": "#5dade2"
+   "textColor": "#5dade2",
+   "backgroundColor": "transparent"
   },
   "mcode": {
    "enabled": true,
-   "textColor": "#52be80"
+   "textColor": "#52be80",
+   "backgroundColor": "transparent"
+  },
+  "variable": {
+   "enabled": true,
+   "textColor": "#e59866",
+   "backgroundColor": "transparent"
+  },
+  "comment": {
+   "enabled": true,
+   "textColor": "#707b7c",
+   "backgroundColor": "transparent"
   }
  },
  "commonInstalledTier": "100",
  "machineNameTargetLine": 4,
  "settingUnit": 1e-08,
+ "commonType": "A",
  "labels": [
   {
    "prefix": "N",

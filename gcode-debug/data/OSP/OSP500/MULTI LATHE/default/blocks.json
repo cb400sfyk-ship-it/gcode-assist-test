@@ -1,1 +1,22 @@
-{}
+{
+    "blocks": [
+        {
+            "start": "[",
+            "end": "]",
+            "checkNesting": true,
+            "errorMessage": "角括弧 [ ] のペア"
+        },
+        {
+            "start": "(",
+            "end": ")",
+            "checkNesting": true,
+            "errorMessage": "丸括弧 ( ) のペア"
+        },
+        {
+            "start": "MSG",
+            "end": "NMSG",
+            "checkNesting": true,
+            "errorMessage": "MSG/NMSG のペア"
+        }
+    ]
+}

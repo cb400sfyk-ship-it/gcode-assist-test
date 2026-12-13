@@ -1,4 +1,139 @@
 {
+ "addresses": {
+  "entries": [
+   {
+    "form": "axis",
+    "letter": "A",
+    "note": "A軸。（未検証）"
+   },
+   {
+    "form": "axis",
+    "letter": "B",
+    "note": "B軸。（未検証）"
+   },
+   {
+    "form": "axis",
+    "letter": "C",
+    "note": "C軸。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "D",
+    "note": "工具径補正番号。文脈により周速一定時の上限回転数等にも使う。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "E",
+    "note": "アナログ入出力チャンネル番号 (M66 アナログ入力 / M67・M68 アナログ出力)。概要のアドレス文字表には無く、公式 M コード解説で定義される。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "F",
+    "note": "送り速度。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "G",
+    "note": "一般機能 (Gコード)。コード表は gcode.json。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "H",
+    "note": "工具長オフセット番号。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "I",
+    "note": "円弧および G87 固定サイクルの X オフセット。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "J",
+    "note": "円弧および G87 固定サイクルの Y オフセット。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "K",
+    "note": "円弧および G87 固定サイクルの Z オフセット。G33 主軸同期動作では主軸1回転あたりの移動量。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "L",
+    "note": "G10・M66 等の汎用パラメータワード。文脈により繰り返し回数、G10 の操作種別等を指定する。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "M",
+    "note": "補助機能 (Mコード)。コード表は mcode.json。（未検証）"
+   },
+   {
+    "form": "lineNumber",
+    "letter": "N",
+    "note": "行番号。ワードではないが、アドレス文字表には完全性のため含まれる。（未検証）"
+   },
+   {
+    "form": "oCode",
+    "letter": "O",
+    "note": "oコード (プログラムフロー制御)。ワードではないが、アドレス文字表には完全性のため含まれる。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "P",
+    "note": "固定サイクルおよび G4 のドウェル時間、G10 のキー。文脈により番号指定等にも使う。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "Q",
+    "note": "G73・G83 固定サイクルのペック送り量。文脈により工具番号等にも使う。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "R",
+    "note": "円弧半径、または固定サイクルの R 点レベル。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "S",
+    "note": "主軸回転数。周速一定モードでは周速。（未検証）"
+   },
+   {
+    "form": "word",
+    "letter": "T",
+    "note": "工具選択 (工具番号)。（未検証）"
+   },
+   {
+    "form": "axis",
+    "letter": "U",
+    "note": "U軸。（未検証）"
+   },
+   {
+    "form": "axis",
+    "letter": "V",
+    "note": "V軸。（未検証）"
+   },
+   {
+    "form": "axis",
+    "letter": "W",
+    "note": "W軸。（未検証）"
+   },
+   {
+    "form": "axis",
+    "letter": "X",
+    "note": "X軸。（未検証）"
+   },
+   {
+    "form": "axis",
+    "letter": "Y",
+    "note": "Y軸。（未検証）"
+   },
+   {
+    "form": "axis",
+    "letter": "Z",
+    "note": "Z軸。（未検証）"
+   }
+  ],
+  "note": "アドレス文字一覧は LinuxCNC 公式ドキュメント (linuxcnc.org) Overview of G-Code Programming Table 1. Words and their meanings の25文字 (A〜D・F〜Z) に、同公式 M コード解説で定義される E (M66/M67/M68 のアナログ入出力チャンネル) を加えた全26文字 (2026-12-13 確認、Web由来・未検証)。form は axis=軸ワード、word=通常のワード、lineNumber/oCode=ワードではない構造文字。アドレス文字の宣言はこの節が正で、エンジン strict 照合が読む。"
+ },
  "calls": {
   "argumentSchemes": [
    {
@@ -290,7 +425,7 @@
  },
  "meta": {
   "controller": "LinuxCNC (RS274NGC)",
-  "notes": "機種ラインの区別は基本的にない（汎用制御。旋盤要素は G7/G8 や #<_lathe_diameter_mode> 等の追加として存在）。バージョン差が実在する項目（番号上限、#5600 番台、戻り値の有無、elseif、HAL/INI アクセス）があるため、辞書として使う際は対象バージョンを固定して再検証が必要。#<_ini[...]>（INI 読取り）と #<_hal[...]>（HAL ピン読取り）はバージョン不詳の現行情報でのみ確認した項目であり、本ファイルの patterns には含めていない。 【独立辞書・段階1】2026-12-11 独立辞書化に伴い、旧階層解決(祖先フォールバック/差分合成) の実効内容をこのフォルダへ展開した。祖先フォルダへの依存は無い。",
+  "notes": "機種ラインの区別は基本的にない（汎用制御。旋盤要素は G7/G8 や #<_lathe_diameter_mode> 等の追加として存在）。バージョン差が実在する項目（番号上限、#5600 番台、戻り値の有無、elseif、HAL/INI アクセス）があるため、辞書として使う際は対象バージョンを固定して再検証が必要。#<_ini[...]>（INI 読取り）と #<_hal[...]>（HAL ピン読取り）はバージョン不詳の現行情報でのみ確認した項目であり、本ファイルの patterns に未検証として含める。 【独立辞書・段階1】2026-12-11 独立辞書化に伴い、旧階層解決(祖先フォールバック/差分合成) の実効内容をこのフォルダへ展開した。祖先フォルダへの依存は無い。",
   "provenance": "web-unverified",
   "schemaVersion": 2,
   "scope": "LinuxCNC/default"
@@ -308,7 +443,9 @@
   "indirectReference": {
    "forms": [
     "##n",
-    "#[expression]"
+    "#[expression]",
+    "##<name>",
+    "##<_name>"
    ]
   },
   "systemVariables": {
@@ -322,6 +459,13 @@
     "scope": "global"
    },
    "entries": [
+    {
+     "access": "readOnly",
+     "name": "#<_absolute>",
+     "note": "絶対／相対指令（G90/G91）の状態（未検証）。",
+     "source": "modal",
+     "type": "number"
+    },
     {
      "access": "readOnly",
      "name": "#<_abs_x>",
@@ -344,6 +488,13 @@
     {
      "access": "readOnly",
      "name": "#<_feed>",
+     "source": "modal",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#<_imperial>",
+     "note": "インチ／ミリ指令（G20/G21）の状態（未検証）。",
      "source": "modal",
      "type": "number"
     },
@@ -475,6 +626,22 @@
      "note": "現在位置 #5420〜#5428。",
      "pattern": "^#542[0-8]$",
      "source": "position",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#<_hal[...]>",
+     "note": "HAL ピン等の読取り。バージョン不詳（未検証）。",
+     "pattern": "^#<_hal\\[.+\\]>$",
+     "source": "hal",
+     "type": "number"
+    },
+    {
+     "access": "readOnly",
+     "name": "#<_ini[...]>",
+     "note": "INI 設定値の読取り。#<_ini[section]name> 形式も含む。バージョン不詳（未検証）。",
+     "pattern": "^#<_ini\\[.+\\][a-z0-9_]*>$",
+     "source": "ini",
      "type": "number"
     }
    ]

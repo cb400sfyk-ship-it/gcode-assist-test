@@ -5,7 +5,7 @@
         "example": "CALL O***",
         "exampleStyle": "0",
         "macroArgs": {
-            "required": "O"
+            "required": "O,[]"
         }
     },
     "GOTO": {

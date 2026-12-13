@@ -94,6 +94,11 @@
    "prefix": "N",
    "charset": "alnum",
    "maxLength": 5
+  },
+  {
+   "prefix": "O",
+   "charset": "alnum",
+   "maxLength": 4
   }
  ]
 }

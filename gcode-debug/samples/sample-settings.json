@@ -1,12 +1,47 @@
 {
   "axisRules": {
-    "X": { "requireDecimal": true },
-    "Y": { "requireDecimal": true },
-    "Z": { "requireDecimal": true },
-    "I": { "requireDecimal": true },
-    "J": { "requireDecimal": true },
-    "K": { "requireDecimal": true },
-    "F": { "requireDecimal": true }
+    "X": {
+      "requireDecimal": true
+    },
+    "Y": {
+      "requireDecimal": true
+    },
+    "Z": {
+      "requireDecimal": true
+    },
+    "I": {
+      "requireDecimal": true
+    },
+    "J": {
+      "requireDecimal": true
+    },
+    "K": {
+      "requireDecimal": true
+    },
+    "F": {
+      "requireDecimal": true
+    },
+    "A": {
+      "requireDecimal": true
+    },
+    "B": {
+      "requireDecimal": true
+    },
+    "C": {
+      "requireDecimal": true
+    },
+    "U": {
+      "requireDecimal": true
+    },
+    "V": {
+      "requireDecimal": true
+    },
+    "W": {
+      "requireDecimal": true
+    },
+    "R": {
+      "requireDecimal": false
+    }
   },
   "syntaxRules": {
     "lineFormatCheck": {
@@ -14,7 +49,14 @@
       "format": "^O\\d{4}$",
       "errorMessage": "1行目は O番号 (例: O1234) のみで記述してください。"
     },
-    "requireEob": ";"
+    "requireEob": ";",
+    "fileNameRules": {
+      "minLen": 1,
+      "maxLen": 16,
+      "allowedChars": "^[A-Z][A-Z0-9_-]+\\.(MIN|SSB|min|ssb|lib)$",
+      "errorMessage": "ファイル名は初め英文字、その後英数字とハイフン、アンダーバーのみで１６文字まで、拡張子は .MIN または .SSB である必要があります。"
+    },
+    "matchProgramName": true
   },
   "syntaxHighlight": {
     "enabled": true,
@@ -52,10 +94,42 @@
       "enabled": true,
       "textColor": "#B5CEA8",
       "backgroundColor": "transparent"
+    },
+    "mnemonics": {
+      "enabled": true,
+      "textColor": "#C586C0",
+      "backgroundColor": "transparent"
     }
   },
   "theme": {
     "backgroundColor": "#1E1E1E",
     "textColor": "#D4D4D4"
-  }
+  },
+  "controller": "FANUC",
+  "validators": {
+    "axisRuleCheck": true,
+    "commandFormatCheck": true,
+    "blockNestingCheck": true,
+    "finalNewlineCheck": true,
+    "syntaxRulesCheck": true
+  },
+  "axisRuleCheck": true,
+  "labels": [
+    {
+      "prefix": "N",
+      "charset": "alnum",
+      "maxLength": 4
+    },
+    {
+      "prefix": "O",
+      "charset": "alnum",
+      "maxLength": 16
+    }
+  ],
+  "machineNameTargetLine": 4,
+  "settingUnit": 1e-08,
+  "commonInstalledTier": "100",
+  "commonType": "A",
+  "commonCapacity": "standard",
+  "parameter.G67": 1
 }

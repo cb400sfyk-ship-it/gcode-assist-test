@@ -17,7 +17,10 @@
     },
     "CALL": {
         "title": "サブプログラム 単純呼び出し",
-        "desc": ""
+        "desc": "",
+        "macroArgs": {
+            "required": " O"
+        }
     },
     "CALOUT": {
         "title": "サブプログラム毎ブロック呼び出し キャンセル",
@@ -213,7 +216,10 @@
     },
     "MODIN": {
         "title": "サブプログラム 軸移動呼び出しモード“入”",
-        "desc": ""
+        "desc": "",
+        "macroArgs": {
+            "required": " O"
+        }
     },
     "MODOUT": {
         "title": "サブプログラム 軸移動呼び出しモード“切”",

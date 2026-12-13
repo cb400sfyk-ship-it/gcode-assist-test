@@ -526,6 +526,10 @@ function loadDictionary(document, context) {
         for (const w of (0, userVariables_1.collectReservedWords)(userVariables)) {
             userVariablesKeys.push(w);
         }
+        // 使い方メモのコードも user_variables 所属として扱う (説明専用)
+        for (const note of (0, userVariables_1.collectUsageNotes)(userVariables)) {
+            userVariablesKeys.push(note.code);
+        }
     }
     const allKeys = [...gcodeKeys, ...mcodeKeys, ...varsKeys, ...funcsKeys, ...mnemonicsKeys]
         .filter(k => k && k !== 'blocks');

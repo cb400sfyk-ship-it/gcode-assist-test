@@ -1,4 +1,134 @@
 {
+ "addresses": {
+  "entries": [
+   {
+    "form": "settable",
+    "letter": "A",
+    "note": "設定可能アドレス識別子 (数値拡張可)。既定は軸値・終点 (機械設定依存)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "B",
+    "note": "設定可能アドレス識別子 (数値拡張可)。既定は軸値・終点 (機械設定依存)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "C",
+    "note": "設定可能アドレス識別子 (数値拡張可)。既定は軸値・終点 (機械設定依存)。（未検証）"
+   },
+   {
+    "form": "fixed",
+    "letter": "D",
+    "note": "工具長補正の選択/解除、工具刃先 (オフセット番号)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "E",
+    "note": "設定可能アドレス識別子 (数値拡張可)。（未検証）"
+   },
+   {
+    "form": "fixed",
+    "letter": "F",
+    "note": "送り速度 (数値拡張可)。G4 ではドウェル時間 (秒)。（未検証）"
+   },
+   {
+    "form": "fixed",
+    "letter": "G",
+    "note": "Gコマンド。コード表は gcode.json。（未検証）"
+   },
+   {
+    "form": "fixed",
+    "letter": "H",
+    "note": "H機能 (補助機能、数値拡張可)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "I",
+    "note": "設定可能アドレス識別子 (数値拡張可)。既定は補間パラメータ (中間点座標)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "J",
+    "note": "設定可能アドレス識別子 (数値拡張可)。既定は補間パラメータ (中間点座標)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "K",
+    "note": "設定可能アドレス識別子 (数値拡張可)。既定は補間パラメータ (中間点座標)。（未検証）"
+   },
+   {
+    "form": "fixed",
+    "letter": "L",
+    "note": "サブプログラム名、サブプログラム呼出し (サブプログラム番号)。（未検証）"
+   },
+   {
+    "form": "fixed",
+    "letter": "M",
+    "note": "M機能 (数値拡張可)。コード表は mcode.json。（未検証）"
+   },
+   {
+    "form": "fixed",
+    "letter": "N",
+    "note": "サブブロック番号 (ブロック番号)。（未検証）"
+   },
+   {
+    "form": "fixed",
+    "letter": "P",
+    "note": "プログラム実行回数 (サブプログラム繰り返し回数)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "Q",
+    "note": "設定可能アドレス識別子 (数値拡張可)。（未検証）"
+   },
+   {
+    "form": "variable",
+    "letter": "R",
+    "note": "変数識別子 (Rパラメータ、数値拡張可)。数値拡張なしでは設定可能アドレス識別子。（未検証）"
+   },
+   {
+    "form": "fixed",
+    "letter": "S",
+    "note": "主軸値 (数値拡張可)。ドウェルでは主軸回転数単位の時間。（未検証）"
+   },
+   {
+    "form": "fixed",
+    "letter": "T",
+    "note": "工具番号 (数値拡張可)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "U",
+    "note": "設定可能アドレス識別子 (数値拡張可)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "V",
+    "note": "設定可能アドレス識別子 (数値拡張可)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "W",
+    "note": "設定可能アドレス識別子 (数値拡張可)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "X",
+    "note": "設定可能アドレス識別子 (数値拡張可)。既定は軸値・終点 (幾何軸、機械設定依存)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "Y",
+    "note": "設定可能アドレス識別子 (数値拡張可)。既定は軸値・終点 (幾何軸、機械設定依存)。（未検証）"
+   },
+   {
+    "form": "settable",
+    "letter": "Z",
+    "note": "設定可能アドレス識別子 (数値拡張可)。既定は軸値・終点 (幾何軸、機械設定依存)。（未検証）"
+   }
+  ],
+  "note": "アドレス文字一覧は Siemens 公式 SINUMERIK 840D sl Fundamentals Programming Manual (12/2018, A5E40869423B AB) 17.3.1 Address letters (p.508) の全26文字のうち、O は Unassigned (未割当て) のため除外した25文字 (2026-12-13 確認、Web取得・未検証、世代差は未調査)。form は同 17.3.2 Fixed addresses=fixed、17.3.3 Settable addresses および設定可能識別子=settable、R の変数識別子=variable。アドレス文字の宣言はこの節が正で、エンジン strict 照合が読む。"
+ },
  "calls": {
   "argumentSchemes": [
    {
@@ -10,6 +140,15 @@
     "type": "typedDeclaration"
    }
   ],
+  "bareNameCall": {
+   "argumentScheme": "procParams",
+   "kind": "subprogram",
+   "localNesting": true,
+   "namePattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+   "note": "プログラム名をそのまま書く呼出し指令。許可されるサブプログラム名は英字または _ で始まり、英数字と _ が続く形。引数は名前(引数) 形式で PROC 宣言の仮引数へ位置で渡る。開いている／解決できるプログラムに同名があればその実体を実行し、無ければ外部呼出しとして未解決に列挙する（未検証）",
+   "target": "program",
+   "title": "サブプログラム呼出し指令"
+  },
   "commands": [
    {
     "argumentScheme": "procParams",
@@ -408,8 +547,9 @@
   "scope": "Siemens/default"
  },
  "programs": {
+  "definitionPattern": "^\\s*PROC\\s+([A-Za-z_][A-Za-z0-9_]*)",
   "identification": "name",
-  "note": "手続きは名前で識別する。解決規則の詳細は前端実装時に確定する。"
+  "note": "手続きは名前で識別する。名前は PROC 宣言の名前、または PROC 宣言の無いファイルではファイル名（拡張子を除く）。呼出しは開いている／解決できるプログラムとの照合を先に行い、照合から落ちた名前だけ辞書のヘルプ（呼出し指令の定義）を出す（未検証）"
  },
  "variables": {
   "categories": {

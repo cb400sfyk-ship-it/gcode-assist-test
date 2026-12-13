@@ -9,11 +9,12 @@ export const DICT_TYPE_PRIORITY = [
 
 export type DictType = typeof DICT_TYPE_PRIORITY[number];
 
-// 編集画面・保存経路で扱えるタイプ。user_variables は構造が異なるため
-// この保存経路の対象外 (黙って別ファイルに書かない)。
+// 編集画面・保存経路で扱えるタイプ。user_variables は構造が異なるため、
+// 平らな項目のまま上書きせず、表示項目 (title / desc) を元の定義ノードへ
+// 書き戻す方式で保存する (userVariables.ts applyUserVariableEdits)。
 // blocks / macro_rules / settings は dictType の対象外。
 export const EDITABLE_DICT_TYPES: readonly string[] = [
-    'gcode', 'mcode', 'vars', 'funcs', 'mnemonics'
+    'gcode', 'mcode', 'vars', 'funcs', 'mnemonics', 'user_variables'
 ];
 
 // キー集合から登録されている全辞書タイプを優先順で解決する。

@@ -170,5 +170,93 @@
     "XOR": {
         "title": "排他的論理和",
         "desc": "論理演算子 XOR。結果は BOOL（出典: Web情報・未検証）"
+    },
+    "AXNAME": {
+        "title": "Converts input string into axis identifier",
+        "desc": "Converts input string into axis identifier（未検証）"
+    },
+    "AXSTRING": {
+        "title": "Converts an axis identifier into a string",
+        "desc": "Converts an axis identifier into a string（未検証）"
+    },
+    "AXTOSPI": {
+        "title": "Converts axis identifier into a spindle index",
+        "desc": "Converts axis identifier into a spindle index（未検証）"
+    },
+    "CMIRROR": {
+        "title": "Mirror on a coordinate axis",
+        "desc": "Mirror on a coordinate axis（未検証）"
+    },
+    "CROT": {
+        "title": "Rotation of the current coordinate system",
+        "desc": "Rotation of the current coordinate system（未検証）"
+    },
+    "CSCALE": {
+        "title": "Scale factor for multiple axes",
+        "desc": "Scale factor for multiple axes（未検証）"
+    },
+    "ISAXIS": {
+        "title": "Checks whether the specified geometry axis exists",
+        "desc": "Checks whether the specified geometry axis exists（未検証）"
+    },
+    "ISVAR": {
+        "title": "Check whether the transfer parameter contains a variable declared in the NC",
+        "desc": "Check whether the transfer parameter contains a variable declared in the NC（未検証）"
+    },
+    "MODAXVAL": {
+        "title": "Determine modulo position of a modulo rotary axis",
+        "desc": "Determine modulo position of a modulo rotary axis（未検証）"
+    },
+    "SPI": {
+        "title": "Converts spindle number into axis identifier",
+        "desc": "Converts spindle number into axis identifier（未検証）"
+    },
+    "EQ": {
+        "title": "等しい（==）",
+        "desc": "比較演算子EQ（==と同義）（未検証）"
+    },
+    "NE": {
+        "title": "等しくない（<>）",
+        "desc": "比較演算子NE（<>と同義）（未検証）"
+    },
+    "LT": {
+        "title": "より小さい（<）",
+        "desc": "比較演算子LT（<と同義）（未検証）"
+    },
+    "GT": {
+        "title": "より大きい（>）",
+        "desc": "比較演算子GT（>と同義）（未検証）"
+    },
+    "LE": {
+        "title": "以下（<=）",
+        "desc": "比較演算子LE（<=と同義）（未検証）"
+    },
+    "GE": {
+        "title": "以上（>=）",
+        "desc": "比較演算子GE（>=と同義）（未検証）"
+    },
+    "FIX": {
+        "title": "整数部（切捨て）",
+        "desc": "小数部を切り捨てて整数部を返す関数（未検証）"
+    },
+    "FUP": {
+        "title": "切上げ",
+        "desc": "小数部を切り上げる関数（未検証）"
+    },
+    "ATAN": {
+        "title": "アークタンジェント",
+        "desc": "アークタンジェント関数として収録がある。Siemens本来のATAN2との関係は未確認（未検証）"
+    },
+    "BIN": {
+        "title": "BCDから2進への変換",
+        "desc": "BCD値を2進値へ変換する関数として収録がある（未検証）"
+    },
+    "BCD": {
+        "title": "2進からBCDへの変換",
+        "desc": "2進値をBCD値へ変換する関数として収録がある（未検証）"
+    },
+    "**": {
+        "title": "べき乗",
+        "desc": "べき乗演算子（未検証）"
     }
 }

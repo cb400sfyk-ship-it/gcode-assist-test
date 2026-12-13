@@ -1,0 +1,160 @@
+{
+ "gen8055": {
+  "addressArguments": {
+   "entries": [
+    {
+     "letter": "A",
+     "variable": "P0"
+    },
+    {
+     "letter": "B",
+     "variable": "P1"
+    },
+    {
+     "letter": "C",
+     "variable": "P2"
+    },
+    {
+     "letter": "D",
+     "variable": "P3"
+    },
+    {
+     "letter": "E",
+     "variable": "P4"
+    },
+    {
+     "letter": "F",
+     "variable": "P5"
+    },
+    {
+     "letter": "G",
+     "variable": "P6"
+    },
+    {
+     "letter": "H",
+     "variable": "P7"
+    },
+    {
+     "letter": "I",
+     "variable": "P8"
+    },
+    {
+     "letter": "J",
+     "variable": "P9"
+    },
+    {
+     "letter": "K",
+     "variable": "P10"
+    },
+    {
+     "letter": "L",
+     "variable": "P11"
+    },
+    {
+     "letter": "M",
+     "variable": "P12"
+    },
+    {
+     "letter": "N",
+     "variable": "P13"
+    },
+    {
+     "letter": "O",
+     "variable": "P14"
+    },
+    {
+     "letter": "P",
+     "variable": "P15"
+    },
+    {
+     "letter": "Q",
+     "variable": "P16"
+    },
+    {
+     "letter": "R",
+     "variable": "P17"
+    },
+    {
+     "letter": "S",
+     "variable": "P18"
+    },
+    {
+     "letter": "T",
+     "variable": "P19"
+    },
+    {
+     "letter": "U",
+     "variable": "P20"
+    },
+    {
+     "letter": "V",
+     "variable": "P21"
+    },
+    {
+     "letter": "W",
+     "variable": "P22"
+    },
+    {
+     "letter": "X",
+     "variable": "P23"
+    },
+    {
+     "letter": "Y",
+     "variable": "P24"
+    },
+    {
+     "letter": "Z",
+     "variable": "P25"
+    }
+   ],
+   "note": "ローカルパラメータ P0〜P25 の文字別名（A=P0 … Z=P25）。別名は呼出し時の初期化（PCALL/MCALL の代入文）で使われ、パラメータ番号と等価に扱われるため、文字ごとに個別表記する。ただし除外文字の有無は原文再確認が必要（OCR で「A〜Z、ただし N を除く」と読める箇所があり未確認）。対応の仕組みそのものは macro_rules の calls.gen8055.argumentSchemes が持つ"
+  },
+  "categories": [
+   {
+    "id": "global",
+    "patterns": [
+     "^P(1[0-9][0-9]|2[0-9][0-9])$"
+    ],
+    "persistence": "na",
+    "scope": "global"
+   },
+   {
+    "id": "local",
+    "note": "P0〜P25。文字別名 A=P0 … Z=P25 が対応する。",
+    "patterns": [
+     "^P([0-9]|1[0-9]|2[0-5])$"
+    ],
+    "persistence": "volatile",
+    "scope": "callLevel"
+   },
+   {
+    "availability": "laterAddition",
+    "id": "oem",
+    "note": "後期追加の OEP 帯。OEM からの書込みにはパスワードが必要。",
+    "patterns": [
+     "^P2[0-2][0-9][0-9]$"
+    ],
+    "persistence": "na",
+    "scope": "global"
+   },
+   {
+    "availability": "laterAddition",
+    "id": "userSystem",
+    "note": "後期追加の USP 帯。",
+    "patterns": [
+     "^P1[0-2][0-9][0-9]$"
+    ],
+    "persistence": "na",
+    "scope": "global"
+   }
+  ],
+  "note": "読専保護は機械パラメータ範囲 ROPARMIN / ROPARMAX で設定される。"
+ },
+ "meta": {
+  "controller": "Fagor",
+  "notes": "ユーザ変数（P パラメータ）の定義データのみを持つ別辞書。8055 系と 8060/8065 系は別言語レベルに違うため、辞書フォルダを世代別に分割し（2026-12-13）、本ユニットは gen8055 の定義だけを持つ。本体（gcode-debug）のヘルプ・チェックとマクロエンジンの双方が使う前提で、macro_rules の variables.gen8055 の categories と note から定義データを移した（2026-12-07）。評価意味論は本ファイルには持たず、macro_rules 側が正。根拠は Web のメーカー公式文書のみで未検証（provenance: web-unverified）",
+  "provenance": "web-unverified",
+  "schemaVersion": 2,
+  "scope": "FAGOR/8055/default"
+ }
+}

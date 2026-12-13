@@ -5,6 +5,8 @@ import * as path from 'path';
 import { clearDictionaryCache } from './memoryCache';
 import { EDITABLE_DICT_TYPES } from './dictTypes';
 import { isTwoLayerVars, VarsDictionary } from './varsDictionary';
+import { applyUserVariableEdits, buildUserVariableListEntries } from './userVariables';
+import { parseSettingsLabels } from '../coreModule/errorChecker/labelCheck';
 
 // 編集画面に項目がある既知キー。labelはsettings側へ移行済み。旧labelキーは
 // 未知キーとして保持し、黙って消さない。
@@ -36,6 +38,9 @@ export class DictionaryManager {
                         // 片方だけ・型違い等の書き損じも平らな形式とみなさず、
                         // VarsDictionary構築例外として下のparse失敗表面化に乗せる。
                         keys[type] = new VarsDictionary(data).keys().map(k => k.toUpperCase());
+                    } else if (type === 'user_variables') {
+                        // 平らなキーではなく、ユーザ変数タブに載る表示 code の集合。
+                        keys[type] = [...new Set(buildUserVariableListEntries(data).map(e => e.code.toUpperCase()))];
                     } else {
                         keys[type] = Object.keys(data).map(k => k.toUpperCase());
                     }
@@ -58,6 +63,54 @@ export class DictionaryManager {
         const dataDir = path.join(this._context.extensionUri.fsPath, 'data');
         const targetDir = path.join(dataDir, machineName.replace(/\\/g, '/'));
 
+        // ラベル設定（settings.json の labels）は編集画面の保留リストに
+        // dictType='__labels__' の項目として相乗りして届く（保存経路はこの
+        // saveDictionary のみのため）。辞書項目とは分けて先に検証し、不正なら
+        // 辞書ファイルも含めて何も書かずに中止する。
+        const labelItems = items.filter(item => item.dictType === '__labels__');
+        const dictItems = items.filter(item => item.dictType !== '__labels__');
+        let labelsToSave: { settingsPath: string; settings: any; labels: any[] } | null = null;
+        if (labelItems.length > 1) {
+            vscode.window.showErrorMessage('ラベル設定の保留項目が複数あるため保存を中止しました（ラベル設定は1件にまとめてください）');
+            return;
+        }
+        if (labelItems.length === 1) {
+            const labelItem = labelItems[0];
+            const normalizeDir = (s: string) => s.replace(/\\/g, '/').replace(/\/+$/, '');
+            if (typeof labelItem.machineName !== 'string'
+                || normalizeDir(labelItem.machineName) !== normalizeDir(machineName)) {
+                vscode.window.showErrorMessage(`ラベル設定の反映先（${labelItem.machineName ?? '未指定'}）と保存先（${machineName}）が違うため保存を中止しました`);
+                return;
+            }
+            if (!Array.isArray(labelItem.labels)) {
+                vscode.window.showErrorMessage('ラベル設定の形式が不正なため保存を中止しました（labels は配列が必要です）');
+                return;
+            }
+            const parsed = parseSettingsLabels({ labels: labelItem.labels });
+            if (parsed.rawCount !== parsed.specs.length) {
+                vscode.window.showErrorMessage('ラベル設定に不正な要素があるため保存を中止しました（prefix と charset: alnum/number または文字集合記法 例 "0-9A-Z_" が必要です。positionCharsets は同じ記法の空でない配列にしてください）');
+                return;
+            }
+            // settings.json が無いフォルダには書かない。新規作成すると祖先の
+            // settings.json（axisRules 等）を丸ごと隠してしまうため。
+            const settingsPath = path.join(targetDir, 'settings.json');
+            if (!fs.existsSync(settingsPath)) {
+                vscode.window.showErrorMessage(`反映先フォルダに settings.json が無いためラベル設定を保存できません: ${machineName}（祖先フォルダの設定を隠さないよう新規作成はしません）`);
+                return;
+            }
+            let settings: any;
+            try {
+                settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+                if (!settings || typeof settings !== 'object' || Array.isArray(settings)) {
+                    throw new Error('JSONのトップレベルがオブジェクトではありません');
+                }
+            } catch (e: any) {
+                vscode.window.showErrorMessage(`既存の settings.json のparseに失敗しているため保存を中止しました: ${e?.message ?? e}（ファイルを直してから保存してください）`);
+                return;
+            }
+            labelsToSave = { settingsPath, settings, labels: labelItem.labels };
+        }
+
         if (!fs.existsSync(targetDir)) {
             fs.mkdirSync(targetDir, { recursive: true });
         }
@@ -67,22 +120,22 @@ export class DictionaryManager {
         // コードの頭文字からの推測や既定値補完はしない。決まらない項目があれば
         // 保存全体を中止して明示エラーにする（黙ってgcode/mcodeに落とさない）。
         const validTypes = EDITABLE_DICT_TYPES;
-        const untyped = items.filter(item => !validTypes.includes(item.dictType));
+        const untyped = dictItems.filter(item => !validTypes.includes(item.dictType));
         if (untyped.length > 0) {
             const codes = untyped.map(item => item.code || '(コード名なし)').join(', ');
-            vscode.window.showErrorMessage(`辞書タイプが未指定または不正な項目があるため保存を中止しました: ${codes}（辞書タイプは gcode/mcode/vars/funcs/mnemonics のいずれかを明示してください。user_variables は保存形式が異なるためこの保存経路の対象外です）`);
+            vscode.window.showErrorMessage(`辞書タイプが未指定または不正な項目があるため保存を中止しました: ${codes}（辞書タイプは gcode/mcode/vars/funcs/mnemonics/user_variables のいずれかを明示してください）`);
             return;
         }
         // 旧ラベル設定（接頭辞・文字種・桁数）は辞書エントリではなく settings.json の labels へ移行済み。
         // 旧形式の取込データは黙って落とさず、保存を中止して表面化する。
-        const legacyLabel = items.filter(item => item.labelPrefix);
+        const legacyLabel = dictItems.filter(item => item.labelPrefix);
         if (legacyLabel.length > 0) {
             const codes = legacyLabel.map(item => item.code || '(コード名なし)').join(', ');
             vscode.window.showErrorMessage(`旧ラベル設定を含む項目があるため保存を中止しました: ${codes}（ラベル形式は settings.json の labels に、飛び先は辞書エントリの macroArgs の書き方（required に接頭辞トークン等）で記述してください）`);
             return;
         }
         const categorized: { [type: string]: any[] } = {};
-        for (const item of items) {
+        for (const item of dictItems) {
             const type = item.dictType;
             if (!categorized[type]) { categorized[type] = []; }
             categorized[type].push(item);
@@ -93,7 +146,7 @@ export class DictionaryManager {
         // 二層形式varsの不正（VarsDictionary構築例外）と、生成文照合に使う
         // settings.json のparse失敗も、他タイプを書き始める前にここで検出して
         // 保存全体を中止する（部分書き込みを残さない）。
-        const prepared: { [type: string]: { existing: any, varsTwoLayer?: { withAxis: VarsDictionary, noAxis: VarsDictionary } } } = {};
+        const prepared: { [type: string]: { existing: any, varsTwoLayer?: { withAxis: VarsDictionary, noAxis: VarsDictionary }, userVariablesEdited?: any } } = {};
         for (const type in categorized) {
             const filePath = path.join(targetDir, `${type}.json`);
             let existing: any = null;
@@ -109,6 +162,22 @@ export class DictionaryManager {
                 }
             }
             prepared[type] = { existing };
+            if (type === 'user_variables') {
+                // 表示項目の書き戻しは複製に対して先に全件検証する。対応付け
+                // できない項目があれば、他タイプを書き始める前に保存全体を中止する。
+                if (!existing) {
+                    vscode.window.showErrorMessage(`user_variables.json が無いためユーザ変数の説明を保存できません（新規作成はこの保存経路では行いません）`);
+                    return;
+                }
+                try {
+                    const edited = JSON.parse(JSON.stringify(existing));
+                    applyUserVariableEdits(edited, categorized[type]);
+                    prepared[type].userVariablesEdited = edited;
+                } catch (e: any) {
+                    vscode.window.showErrorMessage(`${e?.message ?? e}`);
+                    return;
+                }
+            }
             // entries/patterns の片方だけ・型違いも二層形式の書き損じとして
             // VarsDictionary構築例外で保存全体を中止する（平らな形式として
             // 上書きしない）。
@@ -142,6 +211,13 @@ export class DictionaryManager {
             const filePath = path.join(targetDir, `${type}.json`);
             const typeItems = categorized[type];
 
+            if (type === 'user_variables') {
+                // 定義構造とキー順は保持したまま、検証済みの複製をそのまま書く
+                // (sortDictionary は平らな辞書用なので通さない)。
+                fs.writeFileSync(filePath, JSON.stringify(prepared[type].userVariablesEdited, null, 4), 'utf8');
+                continue;
+            }
+
             if (prepared[type].varsTwoLayer) {
                 // 二層形式vars: patternsとトップレベルの未知キーは保持したまま
                 // entriesだけを更新する。
@@ -174,6 +250,12 @@ export class DictionaryManager {
 
             dict = this.sortDictionary(dict);
             fs.writeFileSync(filePath, JSON.stringify(dict, null, 4), 'utf8');
+        }
+
+        if (labelsToSave) {
+            // labels 以外のキー（未知キー含む）とキー順は保持し、labels だけ差し替える
+            const settings = { ...labelsToSave.settings, labels: labelsToSave.labels };
+            fs.writeFileSync(labelsToSave.settingsPath, JSON.stringify(settings, null, 4), 'utf8');
         }
 
         vscode.window.showInformationMessage(`辞書データを [${machineName}] に保存しました。`);
