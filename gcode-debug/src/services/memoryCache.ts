@@ -8,7 +8,7 @@ import { getLanguageEncoding } from '../coreModule/environmentResolver';
 import { parseCommentSpec, extractCommentContent } from '../coreModule/commentSpec';
 import { collectUsageNotes, collectUserVariableNodes, collectReservedWords } from './userVariables';
 import { KeyTrie, buildKeyTrie } from '../coreModule/keyTrie';
-import { VarsDictionary } from './varsDictionary';
+import { parseAxisOrder, VarsDictionary } from './varsDictionary';
 
 // gcode.useMemoryCache が ON のとき、辞書切り替え (clearDictionaryCache) で
 // キャッシュを消さず辞書ごとに保持する。無効化は mtime+size 署名で行うため、
@@ -351,6 +351,7 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
     const missingFiles: string[] = [];
     // parse失敗は欠落とも空{}とも区別して記録する (No.102)。
     const parseErrorFiles: { file: string, error: string }[] = [];
+    const configErrors: string[] = [];
     const loadJsonFile = (fileName: string): any => {
         const { exists, parsed, parseError } = readJsonParsedState(path.join(dictDir, `${fileName}.json`), jsonEncodings);
         if (!exists) { missingFiles.push(`${fileName}.json`); }
@@ -410,13 +411,18 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
     const mnemonicsData = loadJsonFile('mnemonics');
 
     // vars は旧形式 (平ら) / 二層形式 (entries + patterns) の両対応。
-    // {axisName} の軸文字は settings.json axisRules のキー並び順で決まるため、
-    // settings 読み込み後に構築する。二層形式の検証失敗は parse 失敗と同様に
-    // parseErrorFiles へ vars.json として記録し、vars は空扱いにする
+    // {axisName} の軸文字は settings.json axisOrder だけで決まるため、
+    // settings 読み込み後に構築する。宣言なしは文字なし、不正宣言は
+    // 構成エラーとして表面化して文字なしにする（axisRules順へ戻さない）。
+    // 二層形式の検証失敗は parse 失敗と同様に parseErrorFiles へ
+    // vars.json として記録し、vars は空扱いにする
     // (黙って空にしない。欠落・parse失敗の記録は loadJsonFile 側で済んでいる)。
-    const axisLetters = (settings.axisRules && typeof settings.axisRules === 'object' && !Array.isArray(settings.axisRules))
-        ? Object.keys(settings.axisRules)
-        : [];
+    let axisLetters: string[] = [];
+    try {
+        axisLetters = parseAxisOrder(settings);
+    } catch (e: any) {
+        configErrors.push(`settings.json の ${e?.message ?? e}`);
+    }
     let varsDictionary: VarsDictionary;
     let varsLoadFailed = false;
     try {
@@ -540,7 +546,7 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
     if (parseErrorFiles.length > 0) {
         console.warn(`[GCode] 辞書ファイルのparseに失敗しています (${segments.join('/')}): ${parseErrorFiles.map(p => `${p.file} (${p.error})`).join(', ')}`);
     }
-    const result = { dict: mergedDict, dbPath, settings, cmdTrie, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, userVariablesKeys, macroRules, userVariables, missingFiles, parseErrorFiles, varsDictionary };
+    const result = { dict: mergedDict, dbPath, settings, cmdTrie, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, userVariablesKeys, macroRules, userVariables, missingFiles, parseErrorFiles, configErrors, varsDictionary };
     touchLru(dictionaryResultCache, resultCacheKey, { signature, result }, MAX_CACHED_DICTIONARIES);
     dictionaryLoadPending = false;
     return result;

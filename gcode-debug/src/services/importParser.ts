@@ -29,7 +29,7 @@ export async function parseExcel(base64Data: string, fileName?: string): Promise
                 try {
                     sourceData = new VarsDictionary(jsonData, []).expandAll();
                 } catch (e: any) {
-                    throw new Error(`vars二層形式が不正なため取込を中止しました: ${e?.message ?? e}`);
+                    throw new Error(`vars二層形式が不正。取込中止: ${e?.message ?? e}`);
                 }
             }
 
@@ -109,7 +109,7 @@ export async function parseExcel(base64Data: string, fileName?: string): Promise
         } catch (e: any) {
             // 二層形式の不正は原因が分かるよう、そのまま表面化する
             if (e instanceof Error && e.message.startsWith('vars二層形式が不正')) { throw e; }
-            throw new Error('JSONファイルのパースに失敗しました。');
+            throw new Error('JSON parse失敗。');
         }
     }
 

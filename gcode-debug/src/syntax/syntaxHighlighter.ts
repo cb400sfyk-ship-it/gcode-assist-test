@@ -294,7 +294,7 @@ export function updateDecorations(editor: vscode.TextEditor | undefined, context
     // and ranges outside it are dropped instead of merged back in.
     // Clearing here also drops ranges retained before the mode was
     // switched on, whichever document they belong to.
-    const memorySavingMode = pkgHighlight.get<boolean>('memorySavingMode', false);
+    const memorySavingMode = pkgHighlight.get<boolean>('memorySavingMode', true);
     if (memorySavingMode) {
         decorationRangeCache.clear();
     }

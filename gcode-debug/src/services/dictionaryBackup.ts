@@ -56,7 +56,7 @@ function enqueue<T>(operation: () => Promise<T>): Promise<T> {
 function getExtensionVersion(context: vscode.ExtensionContext): string {
     const version = context.extension.packageJSON?.version;
     if (typeof version !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9.+-]*$/.test(version)) {
-        throw new Error(`拡張機能のバージョンを取得できませんでした (packageJSON.version: ${String(version)})`);
+        throw new Error(`バージョン不明 (packageJSON.version: ${String(version)})`);
     }
     return version;
 }
@@ -141,7 +141,7 @@ export function saveDictionaryBackup(context: vscode.ExtensionContext): Promise<
 
         const scanned = await scanDataDir(dataDir);
         if (scanned.files.length === 0) {
-            throw new Error(`辞書フォルダにファイルが無いためバックアップを保存しません: ${dataDir}`);
+            throw new Error(`辞書ファイルが無いため保存しません: ${dataDir}`);
         }
 
         const contents = await Promise.all(scanned.files.map(async relativePath => {
@@ -314,11 +314,11 @@ export async function promptRestoreOldDictionaryBackups(
     for (const backup of oldBackups) {
         const savedAt = await readBackupSavedAt(backup);
         const choice = await vscode.window.showWarningMessage(
-            `別バージョン (${backup.version}) の辞書バックアップが見つかりました。現在のバージョンは ${currentVersion} です。このバックアップで現在の辞書 (data 配下) を上書きしますか？`,
+            `辞書バックアップ ${backup.version}（現在 ${currentVersion}）で上書きしますか？`,
             {
                 modal: true,
                 detail: (savedAt ? `バックアップ作成日時: ${savedAt}\n` : '')
-                    + '上書きすると、現在の辞書ファイルはバックアップ時点の内容に戻ります。バックアップに無いファイルは削除されません。'
+                    + 'バックアップに無いファイルは残ります。'
             },
             '上書きする', '上書きしない'
         );
@@ -335,7 +335,7 @@ export async function promptRestoreOldDictionaryBackups(
             } catch (error: any) {
                 console.error('[GCode] 辞書バックアップからの復旧に失敗しました:', error);
                 await vscode.window.showErrorMessage(
-                    `辞書バックアップ (${backup.version}) からの復旧に失敗しました: ${error?.message ?? error}（バックアップは削除せず残しています）`
+                    `復旧失敗 (${backup.version}): ${error?.message ?? error}（バックアップ保持）`
                 );
                 return;
             }
@@ -344,20 +344,20 @@ export async function promptRestoreOldDictionaryBackups(
             } catch (error: any) {
                 console.error('[GCode] 辞書復旧後の画面更新に失敗しました:', error);
                 await vscode.window.showErrorMessage(
-                    `辞書の復旧は完了しましたが、画面の更新に失敗しました: ${error?.message ?? error}`
+                    `復旧済み。画面更新失敗: ${error?.message ?? error}`
                 );
             }
         }
 
         const deleteChoice = await vscode.window.showWarningMessage(
             restored
-                ? `辞書を別バージョン (${backup.version}) のバックアップで上書きしました。このバックアップファイルを削除しますか？`
-                : `上書きしなかった別バージョン (${backup.version}) の辞書バックアップを削除しますか？`,
+                ? `上書き済み。バックアップ ${backup.version}を削除しますか？`
+                : `バックアップ ${backup.version}を削除しますか？`,
             {
                 modal: true,
                 detail: restored
-                    ? '削除すると、このバックアップからは復旧できなくなります。'
-                    : '削除すると、このバックアップからは復旧できなくなります。削除しない場合、次回起動時に再度確認します。'
+                    ? '削除後は復旧不可。'
+                    : '削除後は復旧不可。残すと次回も確認します。'
             },
             '削除する', '削除しない'
         );
@@ -367,7 +367,7 @@ export async function promptRestoreOldDictionaryBackups(
             } catch (error: any) {
                 console.error('[GCode] 辞書バックアップの削除に失敗しました:', error);
                 await vscode.window.showErrorMessage(
-                    `辞書バックアップ (${backup.version}) の削除に失敗しました: ${error?.message ?? error}（ファイル: ${backup.filePath}）`
+                    `バックアップ削除失敗 (${backup.version}): ${error?.message ?? error}（ファイル: ${backup.filePath}）`
                 );
             }
         }

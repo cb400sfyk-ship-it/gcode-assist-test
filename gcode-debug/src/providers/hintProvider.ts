@@ -318,7 +318,7 @@ export function updateHint(editor: vscode.TextEditor | undefined, provider: GCod
     if (isInsideComment) {
         const dummyHint = {
             title: "ユーザーコメント",
-            desc: "この部分は注釈として扱われ、機械の動作には影響しません。"
+            desc: "注釈。"
         };
         // コマンド名を "()" として専用ヒントを送信し、ここで関数を終了(return)する
         provider.updateHint(commentSpec ? commentSpec.start + commentSpec.end : "", dummyHint, errorMessages, dbPath, theme, gcodeList, mcodeList, checkMode, undefined, varsList, funcsList, mnemonicsList, userVariablesList);
@@ -333,7 +333,7 @@ export function updateHint(editor: vscode.TextEditor | undefined, provider: GCod
     if (bareNameCall?.programMatch) {
         const definition = {
             title: `${bareNameCall.definition.title}: ${bareNameCall.token}`,
-            desc: `開いているプログラム「${bareNameCall.matchedIn}」に一致する呼出し。辞書に無い名前でも照合で通る。 ${bareNameCall.definition.desc}`.trim()
+            desc: `「${bareNameCall.matchedIn}」への呼出し。 ${bareNameCall.definition.desc}`.trim()
         };
         provider.updateHint(bareNameCall.token, definition, errorMessages, dbPath, theme, gcodeList, mcodeList, checkMode, diags.length, varsList, funcsList, mnemonicsList, userVariablesList, []);
         return;
@@ -592,7 +592,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                     <div id="loading-text">辞書ロード中…</div>
                 </div>
                 <div id="warning-screen" style="display: none; padding: 16px; text-align: center; height: 100%; box-sizing: border-box; flex-direction: column; justify-content: flex-start; overflow-y: auto;">
-                   <div onclick="openSettings()" style="position: relative; display: flex; align-items: center; justify-content: center; align-self: center; width: 100px; height: 90px; margin-top: 20px; margin-bottom: 25px; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1.0)'" title="クリックして文字コード設定を開く">
+                   <div onclick="openSettings()" style="position: relative; display: flex; align-items: center; justify-content: center; align-self: center; width: 100px; height: 90px; margin-top: 20px; margin-bottom: 25px; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1.0)'" title="文字コード設定">
                         <svg width="100%" height="100%" viewBox="0 0 100 90" style="position: absolute; top: 0; left: 0;">
                             <path d="M 50 10 L 90 80 L 10 80 Z" fill="#f1c40f" stroke="#c09b09" stroke-width="8" stroke-linejoin="round" />
                         </svg>
@@ -600,25 +600,25 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                             ここをクリック
                         </div>
                     </div>
-                    <h2 style="color: #e51400; font-size: 1.3em; margin: 0 0 10px 0; font-weight: bold;">文字化けを検知しました</h2>
+                    <h2 style="color: #e51400; font-size: 1.3em; margin: 0 0 10px 0; font-weight: bold;">文字化け</h2>
                     <p style="margin: 0 0 20px 0; font-size: 1.0em; line-height: 1.5; color: #000000;">
-                        日本語が正しく読み込めていません。<br>
-                        <span style="opacity: 0.8; font-size: 0.9em;">(<span id="encoding-name">宣言された文字コード</span>形式の可能性があります)</span>
+                        日本語を読めていません。<br>
+                        <span style="opacity: 0.8; font-size: 0.9em;">(<span id="encoding-name">宣言された文字コード</span>の可能性)</span>
                     </p>
                     <div style="background: #ffffff; border: 1px solid var(--vscode-panel-border); border-radius: 6px; padding: 15px; text-align: left; margin-bottom: 20px;">
-                        <p style="font-weight: bold; margin-top: 0; margin-bottom: 10px; background-color: #007acc;color: #88e417; font-size: 1.5em;">💡 解決手順：</p>
+                        <p style="font-weight: bold; margin-top: 0; margin-bottom: 10px; background-color: #007acc;color: #88e417; font-size: 1.5em;">手順</p>
                         <ol style="padding-left: 20px; line-height: 1.8; margin: 0; font-size: 1em; color: #000000;">
                             <li>上部の <b style="background-color: #007acc;color: #d7f20d">「▲」</b> をクリック</li>
                             <li>上のメニューから <b style="background-color: #007acc;color: #d7f20d">「エンコード付きで再度開く」</b> を選択</li>
                             <li><b style="background-color: #007acc;color:  #d7f20d">「<span id="encoding-name-2">宣言された文字コード</span>」</b> を選択</li>
                         </ol>
                     </div>
-                    <p style="font-size: 1.5em; opacity: 0.6; margin: 0; padding-bottom: 20px;color: #0d46f2">※文字化けが無くなるとすると、自動でこの画面は消えます</p>
+                    <p style="font-size: 1.5em; opacity: 0.6; margin: 0; padding-bottom: 20px;color: #0d46f2">直ると自動で消えます</p>
                 </div>
                 
                 <div class="btn-container">
-                    <button id="recheck-eco-btn" class="recheck-btn" title="画面に表示されている範囲のみを高速チェックします">🔄 表示範囲</button>
-                    <button id="recheck-full-btn" class="recheck-btn" title="ファイル全体の構文を再チェックします">📄 全文</button>
+                    <button id="recheck-eco-btn" class="recheck-btn" title="表示範囲のみ">🔄 表示範囲</button>
+                    <button id="recheck-full-btn" class="recheck-btn" title="ファイル全体">📄 全文</button>
                 </div>      
                 <div class="main-content">
                     <div class="header" id="sidebar-header">
@@ -628,7 +628,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                     <div class="content">
                         <div id="overflow-warning" style="display: none; background-color: rgba(255, 165, 0, 0.1); border: 1px solid orange; padding: 10px; border-radius: 4px; margin-bottom: 10px; font-size: 0.9em; color: var(--vscode-editorWarning-foreground);"></div>
                         <div id="error-content" style="display: none;"></div>
-                        <div id="hint-content">コマンドを選択してください。</div>
+                        <div id="hint-content">コマンド未選択</div>
                     </div>
                 </div>
 
@@ -801,7 +801,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
 
                         const overflowDiv = document.getElementById('overflow-warning');
                         if (msg.totalErrors && msg.totalErrors > 950) {
-                            overflowDiv.innerHTML = '<strong>⚠️ 警告</strong><br>エラー量が多いためすべて描写できていない可能性あり、画面表示範囲は描写されるのでスクロールで最後まで目を通すこと推奨';
+                            overflowDiv.innerHTML = '<strong>⚠️ 警告</strong><br>エラーが多く全件表示できない可能性。スクロールで確認してください';
                             overflowDiv.style.display = 'block';
                         } else {
                             overflowDiv.style.display = 'none';
@@ -835,7 +835,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                             const descHtml = msg.hint.desc ? '<p>' + escapeHtml(msg.hint.desc) + '</p>' : '';
                             hintDiv.innerHTML = '<div class="box">' + dictNamesHtml(msg.dictTypes) + '<h3>' + escapeHtml(msg.command) + ': ' + escapeHtml(msg.hint.title) + '</h3>' + descHtml + formatAndExampleHtml + conflictsHtml + macroArgsHtml + '</div>';
                         } else {
-                            hintDiv.innerHTML = '<div>ヒントはありません。</div>';
+                            hintDiv.innerHTML = '<div>ヒントなし</div>';
                         }
                     });
 
@@ -863,7 +863,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                         }
 
                         if (format) {
-                            html += '<details class="format-container"><summary class="format-title">📋 記入フォーマット制約</summary><div class="format-content"><div class="format-block">';
+                            html += '<details class="format-container"><summary class="format-title">📋 形式</summary><div class="format-content"><div class="format-block">';
                             if (typeof format === 'string') {
                                 html += '<span class="fmt-code">' + escapeHtml(format) + '</span>';
                             } else {
@@ -874,7 +874,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                                 if (format.required) { html += '<span class="fmt-req" title="後ろに必須">' + escapeHtml(format.required) + '</span>'; }
                                 if (format.optional) { html += '<span class="fmt-opt" title="後ろに任意">[' + escapeHtml(format.optional) + ']</span>'; }
                                 if (format.suffix) { html += '<span class="fmt-suf" title="最後尾">' + escapeHtml(format.suffix) + '</span>'; }
-                                if (format.requireOneOf) { html += '<br><span class="fmt-opt" style="margin-top:6px; display:inline-block;" title="最低1つ選択必須">※次のうち1つ必須: ' + escapeHtml(format.requireOneOf) + '</span>'; }
+                                if (format.requireOneOf) { html += '<br><span class="fmt-opt" style="margin-top:6px; display:inline-block;" title="最低1つ選択必須">※1つ必須: ' + escapeHtml(format.requireOneOf) + '</span>'; }
                             }
                             html += '</div></div></details>';
                         }
@@ -895,7 +895,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                             return '';
                         }
 
-                        let html = '<details class="conflict-container"><summary class="conflict-title">⚠️ 制約・競合ルール</summary><div class="conflict-content"><ul class="conflict-list">';
+                        let html = '<details class="conflict-container"><summary class="conflict-title">⚠️ 制約</summary><div class="conflict-content"><ul class="conflict-list">';
                         if (hasAnywhere) {
                             html += '<li><span class="conflict-badge">同時記述不可</span>' + escapeHtml(conflicts.anywhere.join(', ')) + '</li>';
                         }
@@ -906,7 +906,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                             html += '<li><span class="conflict-badge">右側配置不可</span>' + escapeHtml(conflicts.postForbidden.join(', ')) + '</li>';
                         }
                         if (hasAlone) {
-                            html += '<li><span class="conflict-badge">単独行必須</span>他のコマンドと同じ行には記述できません。</li>';
+                            html += '<li><span class="conflict-badge">単独行必須</span></li>';
                         }
                         html += '</ul></div></details>';
                         return html;
@@ -923,7 +923,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                             return '';
                         }
 
-                        let html = '<details class="macro-container"><summary class="macro-title">🧩 マクロ引数ルール</summary><div class="macro-content"><ul class="macro-list">';
+                        let html = '<details class="macro-container"><summary class="macro-title">🧩 マクロ引数</summary><div class="macro-content"><ul class="macro-list">';
                         if (hasReq) {
                             html += '<li><strong>必須:</strong> <span class="macro-code">' + escapeHtml(macroArgs.required) + '</span></li>';
                         }
@@ -976,7 +976,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                         if (total === 0) {
                             listSpacer.style.height = 'auto';
                             listWindow.style.transform = '';
-                            listWindow.innerHTML = '<div style="padding:12px;opacity:0.5;font-size:0.9em;">コードが登録されていません</div>';
+                            listWindow.innerHTML = '<div style="padding:12px;opacity:0.5;font-size:0.9em;">登録なし</div>';
                             return;
                         }
                         listSpacer.style.height = (total * rh) + 'px';
@@ -1032,7 +1032,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
 
                         const descHtml = item.desc ? '<p>' + escapeHtml(item.desc) + '</p>' : '';
                         const usageHtml = item.kind === 'usageNote'
-                            ? '<div class="dict-names"><span class="dict-name">使い方メモ（説明専用・動作には影響しません）</span></div>' : '';
+                            ? '<div class="dict-names"><span class="dict-name">使い方メモ</span></div>' : '';
                         div.innerHTML = '<div class="box">' + dictNamesHtml(item.dictTypes) + usageHtml + '<h3>' + escapeHtml(item.code) + ': ' + escapeHtml(item.title) + '</h3>' + descHtml + formatAndExampleHtml + conflictsHtml + macroArgsHtml + '</div>';
                     }
 
