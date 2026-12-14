@@ -1,91 +1,95 @@
 {
     "*": {
         "title": "乗算",
-        "desc": "乗算演算子（出典: Web情報・未検証）"
+        "desc": "乗算演算子（未検証）"
     },
     "+": {
         "title": "加算",
-        "desc": "加算演算子（出典: Web情報・未検証）"
+        "desc": "加算演算子（未検証）"
     },
     "-": {
         "title": "減算",
-        "desc": "減算演算子（出典: Web情報・未検証）"
+        "desc": "減算演算子（未検証）"
     },
     "/": {
         "title": "除算",
-        "desc": "除算演算子（出典: Web情報・未検証）"
+        "desc": "除算演算子（未検証）"
     },
     ":": {
         "title": "フレーム合成",
-        "desc": "FRAME 型の合成演算子（出典: Web情報・未検証）"
+        "desc": "FRAME 型の合成演算子（未検証）"
     },
     "<": {
         "title": "小なり",
-        "desc": "比較演算子（より小さい）。結果は BOOL（出典: Web情報・未検証）"
+        "desc": "比較演算子（より小さい）。結果は BOOL（未検証）"
     },
     "<<": {
         "title": "文字列連結",
-        "desc": "文字列連結演算子（出典: Web情報・未検証）"
+        "desc": "文字列連結演算子（未検証）"
     },
     "<=": {
         "title": "小なりイコール",
-        "desc": "比較演算子（以下）。結果は BOOL（出典: Web情報・未検証）"
+        "desc": "比較演算子（以下）。結果は BOOL（未検証）"
     },
     "<>": {
         "title": "等しくない",
-        "desc": "比較演算子（等しくない）。結果は BOOL（出典: Web情報・未検証）"
+        "desc": "比較演算子（等しくない）。結果は BOOL（未検証）"
     },
     "==": {
         "title": "等しい",
-        "desc": "比較演算子（等しい）。結果は BOOL（出典: Web情報・未検証）"
+        "desc": "比較演算子（等しい）。結果は BOOL（未検証）"
     },
     ">": {
         "title": "大なり",
-        "desc": "比較演算子（より大きい）。結果は BOOL（出典: Web情報・未検証）"
+        "desc": "比較演算子（より大きい）。結果は BOOL（未検証）"
     },
     ">=": {
         "title": "大なりイコール",
-        "desc": "比較演算子（以上）。結果は BOOL（出典: Web情報・未検証）"
+        "desc": "比較演算子（以上）。結果は BOOL（未検証）"
     },
     "ABS": {
         "title": "絶対値",
-        "desc": "絶対値を返す（出典: Web情報・未検証）"
+        "desc": "未検証"
     },
     "ACOS": {
         "title": "アークコサイン",
-        "desc": "逆余弦関数（出典: Web情報・未検証）"
+        "desc": "逆余弦関数（未検証）"
     },
     "AND": {
         "title": "論理積",
-        "desc": "論理演算子 AND。結果は BOOL（出典: Web情報・未検証）"
+        "desc": "論理演算子 AND。結果は BOOL（未検証）"
     },
     "ASIN": {
         "title": "アークサイン",
-        "desc": "逆正弦関数（出典: Web情報・未検証）"
+        "desc": "逆正弦関数（未検証）"
     },
     "ATAN2": {
         "title": "アークタンジェント2",
-        "desc": "2引数の逆正接関数。値域は -180°<θ<+180°（出典: Web情報・未検証）"
+        "desc": "逆正接。値域 -180°<θ<+180°（未検証）",
+        "example": "ATAN2(_, _)",
+        "exampleStyle": "0"
     },
     "BOUND": {
         "title": "範囲制限",
-        "desc": "値を範囲内に制限する（3引数）（出典: Web情報・未検証）"
+        "desc": "値を範囲内に制限（未検証）",
+        "example": "BOUND(_, _, _)",
+        "exampleStyle": "0"
     },
     "B_AND": {
         "title": "ビットAND",
-        "desc": "ビットごとの AND（出典: Web情報・未検証）"
+        "desc": "ビットごとの AND（未検証）"
     },
     "B_NOT": {
         "title": "ビットNOT",
-        "desc": "ビットごとの NOT（出典: Web情報・未検証）"
+        "desc": "ビットごとの NOT（未検証）"
     },
     "B_OR": {
         "title": "ビットOR",
-        "desc": "ビットごとの OR（出典: Web情報・未検証）"
+        "desc": "ビットごとの OR（未検証）"
     },
     "B_XOR": {
         "title": "ビットXOR",
-        "desc": "ビットごとの XOR（出典: Web情報・未検証）"
+        "desc": "ビットごとの XOR（未検証）"
     },
     "COS": {
         "title": "コサイン",
@@ -93,51 +97,51 @@
     },
     "DIV": {
         "title": "整数除算",
-        "desc": "除算演算子。REAL に対しても使用可（出典: Web情報・未検証）"
+        "desc": "除算演算子。REAL に対しても使用可（未検証）"
     },
     "EXP": {
         "title": "指数関数",
-        "desc": "指数関数（出典: Web情報・未検証）"
+        "desc": "未検証"
     },
     "INDEX": {
         "title": "文字列検索",
-        "desc": "文字列中の位置を検索する（出典: Web情報・未検証）"
+        "desc": "文字列中の位置を検索する（未検証）"
     },
     "LN": {
         "title": "自然対数",
-        "desc": "自然対数（出典: Web情報・未検証）"
+        "desc": "未検証"
     },
     "MAXVAL": {
         "title": "最大値",
-        "desc": "2値のうち大きい方を返す（出典: Web情報・未検証）"
+        "desc": "2値のうち大きい方を返す（未検証）"
     },
     "MINVAL": {
         "title": "最小値",
-        "desc": "2値のうち小さい方を返す（出典: Web情報・未検証）"
+        "desc": "2値のうち小さい方を返す（未検証）"
     },
     "MOD": {
         "title": "剰余",
-        "desc": "剰余演算子。REAL に対しても使用可（出典: Web情報・未検証）"
+        "desc": "剰余演算子。REALにも使用可（未検証）"
     },
     "NOT": {
         "title": "論理否定",
-        "desc": "論理演算子 NOT。結果は BOOL（出典: Web情報・未検証）"
+        "desc": "論理演算子 NOT。結果は BOOL（未検証）"
     },
     "OR": {
         "title": "論理和",
-        "desc": "論理演算子 OR。結果は BOOL（出典: Web情報・未検証）"
+        "desc": "論理演算子 OR。結果は BOOL（未検証）"
     },
     "POT": {
         "title": "2乗",
-        "desc": "2乗専用（一般の累乗ではない）（出典: Web情報・未検証）"
+        "desc": "2乗専用（一般の累乗ではない）（未検証）"
     },
     "ROUND": {
         "title": "四捨五入",
-        "desc": "四捨五入（出典: Web情報・未検証）"
+        "desc": "未検証"
     },
     "ROUNDUP": {
         "title": "切り上げ",
-        "desc": "切り上げ。使用例の確認のみで、詳細は未確認（出典: Web情報・未検証）"
+        "desc": "詳細未確定（未検証）"
     },
     "SIN": {
         "title": "サイン",
@@ -145,7 +149,7 @@
     },
     "SPRINT": {
         "title": "文字列フォーマット",
-        "desc": "文字列の書式化（出典: Web情報・未検証）"
+        "desc": "文字列の書式化（未検証）"
     },
     "SQRT": {
         "title": "平方根",
@@ -153,15 +157,15 @@
     },
     "STRLEN": {
         "title": "文字列長",
-        "desc": "文字列の長さを返す（出典: Web情報・未検証）"
+        "desc": "文字列の長さを返す（未検証）"
     },
     "SUBSTR": {
         "title": "部分文字列",
-        "desc": "文字列の一部を取り出す（出典: Web情報・未検証）"
+        "desc": "文字列の一部を取り出す（未検証）"
     },
     "TAN": {
         "title": "タンジェント",
-        "desc": "正接関数（出典: Web情報・未検証）"
+        "desc": "正接関数（未検証）"
     },
     "TRUNC": {
         "title": "切り捨て",
@@ -169,47 +173,47 @@
     },
     "XOR": {
         "title": "排他的論理和",
-        "desc": "論理演算子 XOR。結果は BOOL（出典: Web情報・未検証）"
+        "desc": "論理演算子 XOR。結果は BOOL（未検証）"
     },
     "AXNAME": {
         "title": "Converts input string into axis identifier",
-        "desc": "Converts input string into axis identifier（未検証）"
+        "desc": "未検証"
     },
     "AXSTRING": {
         "title": "Converts an axis identifier into a string",
-        "desc": "Converts an axis identifier into a string（未検証）"
+        "desc": "未検証"
     },
     "AXTOSPI": {
         "title": "Converts axis identifier into a spindle index",
-        "desc": "Converts axis identifier into a spindle index（未検証）"
+        "desc": "未検証"
     },
     "CMIRROR": {
         "title": "Mirror on a coordinate axis",
-        "desc": "Mirror on a coordinate axis（未検証）"
+        "desc": "未検証"
     },
     "CROT": {
         "title": "Rotation of the current coordinate system",
-        "desc": "Rotation of the current coordinate system（未検証）"
+        "desc": "未検証"
     },
     "CSCALE": {
         "title": "Scale factor for multiple axes",
-        "desc": "Scale factor for multiple axes（未検証）"
+        "desc": "未検証"
     },
     "ISAXIS": {
         "title": "Checks whether the specified geometry axis exists",
-        "desc": "Checks whether the specified geometry axis exists（未検証）"
+        "desc": "未検証"
     },
     "ISVAR": {
         "title": "Check whether the transfer parameter contains a variable declared in the NC",
-        "desc": "Check whether the transfer parameter contains a variable declared in the NC（未検証）"
+        "desc": "未検証"
     },
     "MODAXVAL": {
         "title": "Determine modulo position of a modulo rotary axis",
-        "desc": "Determine modulo position of a modulo rotary axis（未検証）"
+        "desc": "未検証"
     },
     "SPI": {
         "title": "Converts spindle number into axis identifier",
-        "desc": "Converts spindle number into axis identifier（未検証）"
+        "desc": "未検証"
     },
     "EQ": {
         "title": "等しい（==）",
@@ -245,15 +249,15 @@
     },
     "ATAN": {
         "title": "アークタンジェント",
-        "desc": "アークタンジェント関数として収録がある。Siemens本来のATAN2との関係は未確認（未検証）"
+        "desc": "関数。ATAN2との関係未確定（未検証）"
     },
     "BIN": {
         "title": "BCDから2進への変換",
-        "desc": "BCD値を2進値へ変換する関数として収録がある（未検証）"
+        "desc": "BCD値を2進値へ変換（未検証）"
     },
     "BCD": {
         "title": "2進からBCDへの変換",
-        "desc": "2進値をBCD値へ変換する関数として収録がある（未検証）"
+        "desc": "2進値をBCD値へ変換（未検証）"
     },
     "**": {
         "title": "べき乗",
