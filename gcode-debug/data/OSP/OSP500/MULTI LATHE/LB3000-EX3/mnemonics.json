@@ -102,12 +102,20 @@
         "title": "割り込みプログラム機能  無効",
         "desc": ""
     },
+    "DO": {
+        "title": "WHILE DO m～END m指令",
+        "desc": ""
+    },
     "DRAW": {
         "title": "動画グラフィック機能 素材描画",
         "desc": ""
     },
     "EIN": {
         "title": "割り込みプログラム機能  有効",
+        "desc": ""
+    },
+    "END": {
+        "title": "WHILE DO m～END m指令",
         "desc": ""
     },
     "FMILF": {
@@ -129,6 +137,15 @@
     "FWRITC": {
         "title": "READ/WRITE  GET/PUT機能  ファイルへの書込み",
         "desc": ""
+    },
+    "GOTO": {
+        "title": "分岐命令  無条件ジャンプ",
+        "desc": "式はコモン・ローカル・システム変数可、四捨五入、1〜99999。N0…へは不可",
+        "example": "GOTO N…\nGOTO 式",
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": " N,<>"
+        }
     },
     "GRCI": {
         "title": "軌跡画グラフィック 軌跡描画グラフィック座標系無効（ワーク座標）",
@@ -181,6 +198,12 @@
     "HORN": {
         "title": "I-MAP-B機能 稜線加工（円弧凹）",
         "desc": ""
+    },
+    "IF": {
+        "title": "分岐命令  条件ジャンプ",
+        "desc": "比較演算子LT/LE/EQ/NE/GT/GEの両側にスペース。GOTO省略可。ローカル変数名のみは定義済み判定。THEN後は変数指令・CALL・GOTO・MODIN・MODOUT・G/Mコードマクロのみ",
+        "example": "IF [V1 EQ 10] GOTO N2000\nIF [V1 EQ 10] N2000\nIF ABC GOTO N2000\nIF ABC N2000\nIF [V1 LT 10] THEN V2=20 V3=30",
+        "exampleStyle": "0"
     },
     "LAA": {
         "title": "座標計算機能 ラインアットアングル",
@@ -448,6 +471,12 @@
     "TRDT": {
         "title": "ネジ切り複合固定サイクル 平面第二軸方向",
         "desc": ""
+    },
+    "WHILE": {
+        "title": "WHILE DO m～END m指令",
+        "desc": "比較演算子LT/LE/EQ/NE/GT/GEの両側にスペース。m=1〜3、3重まで。DO/ENDとmの間スペース必須、DO m後・END m前で改行。同番号の入子・交差不可。LAP・リングバッファ・MDI不可。WHILE省略時は無限実行",
+        "example": "WHILE [V1 LE 3] DO 1\nV1=V1+1\nEND 1\n\nDO 1\nV1=V1+1\nEND 1",
+        "exampleStyle": "0"
     },
     "WRITE": {
         "title": "READ/WRITE  GET/PUT機能 外部機器への書込み",

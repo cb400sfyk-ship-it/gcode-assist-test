@@ -1,104 +1,119 @@
 {
- "controller": "OSP",
- "validators": {
-  "finalNewlineCheck": true,
-  "syntaxRulesCheck": true
- },
-    "axisRules": {
-        "X": {
-            "requireDecimal": true
-        },
-        "Y": {
-            "requireDecimal": true
-        },
-        "Z": {
-            "requireDecimal": true
-        },
-        "A": {
-            "requireDecimal": true
-        },
-        "B": {
-            "requireDecimal": true
-        },
-        "C": {
-            "requireDecimal": true
-        },
-        "I": {
-            "requireDecimal": true
-        },
-        "J": {
-            "requireDecimal": true
-        },
-        "K": {
-            "requireDecimal": true
-        },
-        "U": {
-            "requireDecimal": true
-        },
-        "V": {
-            "requireDecimal": true
-        },
-        "W": {
-            "requireDecimal": true
-        },
-        "R": {
-            "requireDecimal": false
-        }
-    },
-    "commonCapacity": "standard",
-    "machineNameTargetLine": 4,
-    "settingUnit": 0.00000001,
-    "syntaxRules": {
-        "fileNameRules": {
-            "minLen": 1,
-            "maxLen": 16,
-            "allowedChars": "^[A-Z][A-Z0-9_-]+\\.(MIN|SSB|min|ssb|lib)$",
-            "errorMessage": "ファイル名は初め英文字、その後英数字とハイフン、アンダーバーのみで１６文字まで、拡張子は .MIN または .SSB である必要があります。"
-        }
-    },
-    "syntaxHighlight": {
-        "gcode": {
-            "enabled": true,
-            "textColor": "#000000",
-            "backgroundColor": "#5dade2"
-        },
-        "mcode": {
-            "enabled": true,
-            "textColor": "#000000",
-            "backgroundColor": "#52be80"
-        },
-        "variable": {
-            "enabled": true,
-            "textColor": "#000000",
-            "backgroundColor": "#e59866"
-                    },
-        "function": {
-            "enabled": true,
-            "textColor": "#000000",
-            "backgroundColor": "#c4bc54"
-
-        },
-        "comment": {
-            "enabled": true,
-            "textColor": "#707b7c",
-            "backgroundColor": "transparent"
-        }
-
-    },
-    "theme": {
-        "backgroundColor": "#1e1e1e",
-        "textColor": "#ffffff"
-    },
- "labels": [
-  {
-   "prefix": "N",
-   "charset": "alnum",
-   "maxLength": 8
+  "controller": "OSP",
+  "validators": {
+    "finalNewlineCheck": true,
+    "syntaxRulesCheck": true
   },
-  {
-   "prefix": "O",
-   "charset": "alnum",
-   "maxLength": 16
-  }
- ]
+  "axisRules": {
+    "X": {
+      "requireDecimal": true
+    },
+    "Y": {
+      "requireDecimal": true
+    },
+    "Z": {
+      "requireDecimal": true
+    },
+    "A": {
+      "requireDecimal": true
+    },
+    "B": {
+      "requireDecimal": true
+    },
+    "C": {
+      "requireDecimal": true
+    },
+    "I": {
+      "requireDecimal": true
+    },
+    "J": {
+      "requireDecimal": true
+    },
+    "K": {
+      "requireDecimal": true
+    },
+    "U": {
+      "requireDecimal": true
+    },
+    "V": {
+      "requireDecimal": true
+    },
+    "W": {
+      "requireDecimal": true
+    },
+    "R": {
+      "requireDecimal": false
+    }
+  },
+  "commonCapacity": "standard",
+  "machineNameTargetLine": 4,
+  "settingUnit": 1e-08,
+  "syntaxRules": {
+    "fileNameRules": {
+      "minLen": 1,
+      "maxLen": 16,
+      "allowedChars": "^[A-Z][A-Z0-9-]+\\.[^.]+$",
+      "errorMessage": "主名2文字以上、英字始まり、英数字・ハイフン。ファイル名は16文字まで。"
+    }
+  },
+  "syntaxHighlight": {
+    "gcode": {
+      "enabled": true,
+      "textColor": "#000000",
+      "backgroundColor": "#5dade2"
+    },
+    "mcode": {
+      "enabled": true,
+      "textColor": "#000000",
+      "backgroundColor": "#52be80"
+    },
+    "variable": {
+      "enabled": true,
+      "textColor": "#000000",
+      "backgroundColor": "#e59866"
+    },
+    "function": {
+      "enabled": true,
+      "textColor": "#000000",
+      "backgroundColor": "#c4bc54"
+    },
+    "comment": {
+      "enabled": true,
+      "textColor": "#707b7c",
+      "backgroundColor": "transparent"
+    }
+  },
+  "theme": {
+    "backgroundColor": "#1e1e1e",
+    "textColor": "#ffffff"
+  },
+  "labels": [
+    {
+      "prefix": "N",
+      "charset": "number",
+      "maxLength": 8
+    },
+    {
+      "prefix": "N",
+      "charset": "alnum",
+      "maxLength": 8,
+      "positionCharsets": [
+        "A-Za-z",
+        "alnum"
+      ],
+      "trailingSpaceOrTabRequired": true
+    },
+    {
+      "prefix": "O",
+      "charset": "alnum",
+      "maxLength": 8,
+      "charsetSequence": [
+        "A-Za-z",
+        "0-9"
+      ],
+      "reservedBodyPrefixes": [
+        "O"
+      ]
+    }
+  ]
 }

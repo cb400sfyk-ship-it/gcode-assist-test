@@ -122,8 +122,8 @@
    "forms": [
     "sequenceName"
    ],
-   "maxLength": 4,
-   "note": "シーケンス名は N + 4桁英数字（NLAP1 形式含む）。ラベル直後のスペース/タブ必須（LJ33-022）。",
+   "maxLength": 8,
+   "note": "シーケンス名はアドレス N に続けて最大 8 文字（LJ33-021 1-3。NLAP1 形式含む）。ラベル直後のスペース/タブ必須（LJ33-022）。",
    "prefix": "N",
    "spaceAfterLabel": true
   },
@@ -134,7 +134,13 @@
     3
    ],
    "maxNesting": 3,
-   "note": "WHILE は m=1〜3、3重まで（LJ33-022）。WHILE を省略した DO m だけの形式（無限ループ形）の記載は LJ33-021/022 に無い。"
+   "idSpaceRequired": true,
+   "sameIdNesting": false,
+   "note": "m=1〜3、3重まで。同番号入子・交差不可。DO/ENDとmの間スペース必須。",
+   "unconditionalForm": {
+    "form": "DO m ... END m",
+    "note": "WHILE[条件式]省略時はDO-END間を無限実行。無限ループ警告を出して受理する。"
+   }
   }
  },
  "expressions": {

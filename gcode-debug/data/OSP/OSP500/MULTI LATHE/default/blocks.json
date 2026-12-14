@@ -4,18 +4,22 @@
             "start": "[",
             "end": "]",
             "checkNesting": true,
+            "allowNesting": true,
+            "highlightWholeLine": true,
             "errorMessage": "角括弧 [ ] のペア"
         },
         {
             "start": "(",
             "end": ")",
             "checkNesting": true,
+            "highlightWholeLine": true,
             "errorMessage": "丸括弧 ( ) のペア"
         },
         {
             "start": "MSG",
             "end": "NMSG",
             "checkNesting": true,
+            "highlightWholeLine": false,
             "errorMessage": "MSG/NMSG のペア"
         }
     ]
