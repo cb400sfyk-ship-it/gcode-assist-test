@@ -25,7 +25,10 @@ function getHtmlContent(machineDirs, styleMap) {
             if (!settings || typeof settings !== 'object' || Array.isArray(settings)) {
                 throw new Error('JSONのトップレベルがオブジェクトではありません');
             }
-            labelsByDir[key] = { labels: Array.isArray(settings.labels) ? settings.labels : [] };
+            labelsByDir[key] = {
+                labels: Array.isArray(settings.labels) ? settings.labels : [],
+                ...(Object.prototype.hasOwnProperty.call(settings, 'axisOrder') ? { axisOrder: settings.axisOrder } : {})
+            };
         }
         catch (e) {
             labelsByDir[key] = { labels: null, error: String(e?.message ?? e) };
@@ -168,7 +171,7 @@ function getHtmlContent(machineDirs, styleMap) {
 
         <div class="header-panel">
             <div class="form-group" style="margin-bottom: 0;">
-                <label for="machineName">反映先マシンの階層（フォルダ名）</label>
+                <label for="machineName">反映先フォルダ</label>
                 <input type="text" id="machineName" placeholder="例: osp" list="existingDirs" onchange="loadLabelsForMachine()">
                 <datalist id="existingDirs">
                     ${machineDirs.map(d => `<option value="${d}">`).join('')}
@@ -176,13 +179,13 @@ function getHtmlContent(machineDirs, styleMap) {
             </div>
         </div>
 
-        <div class="section-title">📝 コード情報入力</div>
+        <div class="section-title">📝 コード情報</div>
         
         <div class="form-row">
             <div style="flex: 1;">
                 <label for="dictType">タイプ</label>
                 <select id="dictType" onchange="validateForm();">
-                    <option value="" selected>選択してください（必須）</option>
+                    <option value="" selected>必須</option>
                     <option value="gcode">Gコード</option>
                     <option value="mcode">Mコード</option>
                     <option value="vars">システム変数</option>
@@ -192,8 +195,8 @@ function getHtmlContent(machineDirs, styleMap) {
                 </select>
             </div>
             <div style="flex: 1.2;">
-                <label for="code">コード名<span class="required-label">（※必須入力）</span></label>
-                <input type="text" id="code" placeholder="例: G01" oninput="validateCode(); validateForm();">
+                <label for="code">コード名<span class="required-label">（必須）</span></label>
+                <input type="text" id="code" placeholder="例: G01" oninput="validateForm();">
             </div>
         </div>
 
@@ -201,25 +204,25 @@ function getHtmlContent(machineDirs, styleMap) {
             <div style="flex: 1;">
                 <label for="userVariableKind">ユーザ変数の区分</label>
                 <select id="userVariableKind">
-                    <option value="usageNote" selected>使い方メモ（個別変数の使い方の説明）</option>
-                    <option value="definition">カテゴリ定義の説明（既存定義のタイトル/説明）</option>
+                    <option value="usageNote" selected>使い方メモ</option>
+                    <option value="definition">カテゴリ定義</option>
                 </select>
             </div>
         </div>
 
         <div class="form-row" style="margin-top: 8px;">
             <input type="checkbox" id="checkSpace">
-            <label for="checkSpace" class="checkbox-label">スペースチェック（記述通りのスペースか、有無・個数まで照合する）</label>
+            <label for="checkSpace" class="checkbox-label">スペースチェック（有無・個数）</label>
         </div>
 
         <div class="form-group">
-            <label for="title">タイトル<span class="required-label">（※必須入力）</span></label>
+            <label for="title">タイトル<span class="required-label">（必須）</span></label>
             <input type="text" id="title" placeholder="例: 直線補間" oninput="validateForm();">
         </div>
 
         <div class="form-group">
-            <label for="desc">詳細な説明</label>
-            <textarea id="desc" rows="2" placeholder="コードの説明文を入力..."></textarea>
+            <label for="desc">説明</label>
+            <textarea id="desc" rows="2" placeholder="説明"></textarea>
         </div>
 
         <div class="form-group">
@@ -241,7 +244,7 @@ function getHtmlContent(machineDirs, styleMap) {
             <div class="main-content">
                 
                 <details class="asub-accordion">
-                    <summary>🔍 記述フォーマット制約</summary>
+                    <summary>🔍 形式</summary>
                     <div class="asub-content">
                         <div class="form-group">
                             <label for="formatRequired">必須引数<br>（カンマ区切り）</label>
@@ -272,41 +275,41 @@ function getHtmlContent(machineDirs, styleMap) {
                             <input type="text" id="formatSuffix" placeholder="例: M">
                         </div>
                         <div class="form-group">
-                            <label for="formatRequireOneOf">最低1つ選択必須グループ<br>（カンマ区切り）</label>
+                            <label for="formatRequireOneOf">最低1つ必須<br>（カンマ区切り）</label>
                             <input type="text" id="formatRequireOneOf" placeholder="例: X,Y,Z">
                         </div>
                     </div>
                 </details>
 
                 <details class="bsub-accordion">
-                    <summary>🚫 競合・記述位置制約</summary>
+                    <summary>🚫 競合</summary>
                     <div class="bsub-content">
                         <div class="form-group">
-                            <label for="conflictsAnywhere">行内同時記述禁止コード<br>（カンマ区切り）</label>
+                            <label for="conflictsAnywhere">行内禁止<br>（カンマ区切り）</label>
                             <input type="text" id="conflictsAnywhere" placeholder="例: G00, G02, G03">
                         </div>
                         <div class="form-row">
                             <div>
-                                <label for="conflictsPreForbidden">コマンド「前」禁止<br>（カンマ区切り）</label>
+                                <label for="conflictsPreForbidden">前禁止<br>（カンマ区切り）</label>
                                 <input type="text" id="conflictsPreForbidden" placeholder="例: M03">
                             </div>
                             <div>
-                                <label for="conflictsPostForbidden">コマンド「後」禁止<br>（カンマ区切り）</label>
+                                <label for="conflictsPostForbidden">後禁止<br>（カンマ区切り）</label>
                                 <input type="text" id="conflictsPostForbidden" placeholder="例: M30">
                             </div>
                         </div>
                         <div class="form-row" style="margin-top: 8px;">
                             <input type="checkbox" id="conflictsAlone">
-                            <label for="conflictsAlone" class="checkbox-label">このコードは単独行(ブロック)のみ許可</label>
+                            <label for="conflictsAlone" class="checkbox-label">単独行のみ</label>
                         </div>
                     </div>
                 </details>
 
                 <details class="csub-accordion">
-                    <summary>✨ マクロ引数制約</summary>
+                    <summary>✨ マクロ引数</summary>
                     <div class="csub-content">
                         <div class="form-group">
-                            <label for="macroArgsRequired">マクロ必須引数（カンマ区切り）<br>GOTO等の飛び先はここに形式トークンで書く：接頭辞（例 N、CALL のプログラム名は O）=ラベル形式、先頭スペース付き=スペース必須、0=数字、#=変数、[]=式、A-Z=文字列（英字で始まる英数字列）。接頭辞または A-Z と [] の併記では O=式 形式も可。ラベル形式自体は settings.json の labels 側</label>
+                            <label for="macroArgsRequired">マクロ必須引数（カンマ区切り）<br>飛び先: 接頭辞（N／O等）=ラベル、先頭スペース=スペース必須、0=数字、#=変数、[]=式、&lt;&gt;=裸式、A-Z=文字列。接頭辞／A-Z＋[]はO=式も可</label>
                             <input type="text" id="macroArgsRequired" placeholder="例: A,B">
                         </div>
                         <div class="form-group">
@@ -314,7 +317,7 @@ function getHtmlContent(machineDirs, styleMap) {
                             <input type="text" id="macroArgsOptional" placeholder="例: I,J,K">
                         </div>
                         <div class="form-group">
-                            <label for="macroArgsAllowedValues">マクロ値制限（カンマ区切り）<br>  例: A(1,2), B(4,5)</label>
+                            <label for="macroArgsAllowedValues">マクロ値制限</label>
                             <input type="text" id="macroArgsAllowedValues" placeholder="例: A(1,2), B(4,5)">
                         </div>
                     </div>
@@ -324,11 +327,7 @@ function getHtmlContent(machineDirs, styleMap) {
                     <summary>🏷️ ラベル設定（settings.json labels）</summary>
                     <div class="csub-content">
                         <div class="label-note">
-                            反映先マシンのフォルダの settings.json の labels を編集します（反映先を変えるとそのフォルダの現在値を読み込みます）。
-                            settings.json が無いフォルダには書けません（祖先フォルダの設定を隠さないため）。
-                            文字種は alnum（英数字）/ number（数字）/ 文字集合記法（例 A-Z、0-9A-Z_）。
-                            最大桁数が桁数の選択で、その桁数分の位置別文字種欄が出ます。位置別欄が空欄の桁は一律文字種と同じ扱いで、全桁空欄なら位置別宣言は書きません。
-                            配列より長い桁は最後の位置の文字種を繰り返します。保存は保留リスト経由で「辞書ファイルへ反映」のときに行います。
+                            settings.jsonが無いフォルダには書けません。文字種: alnum／number／文字集合（A-Z、0-9A-Z_等）。位置別空欄=一律と同じ、全桁空欄=宣言なし。長い桁は最後を繰返し。文字群の順序と位置別は併用不可。
                         </div>
                         <div id="labelsStatus" class="label-note"></div>
                         <div id="labelEntries"></div>
@@ -340,6 +339,19 @@ function getHtmlContent(machineDirs, styleMap) {
                     </div>
                 </details>
 
+                <details class="dsub-accordion">
+                    <summary>軸順設定（settings.json axisOrder）</summary>
+                    <div class="csub-content">
+                        <div class="label-note">第1軸から空白区切り。空欄=宣言なし。</div>
+                        <div id="axisOrderStatus" class="label-note"></div>
+                        <div class="form-group">
+                            <label for="axisOrder">軸順</label>
+                            <input type="text" id="axisOrder" placeholder="例: X Y Z B">
+                        </div>
+                        <button id="axisOrderToPendingBtn" class="tempSaveBtn" onclick="saveAxisOrderToPending()" disabled>軸順設定を保留リストへ</button>
+                    </div>
+                </details>
+
             </div>
         </details>
 
@@ -348,7 +360,7 @@ function getHtmlContent(machineDirs, styleMap) {
             <button class="clearBtn" onclick="clearForm()" style="flex: 1;">🧹 クリア</button>
         </div>
 
-        <div class="section-title" style="margin-top:25px;">⏳ 保留リスト (未反映データ)</div>
+        <div class="section-title" style="margin-top:25px;">⏳ 保留リスト</div>
         
         <div id="list" class="list-container"></div>
         
@@ -366,6 +378,8 @@ function getHtmlContent(machineDirs, styleMap) {
             let labelsLoadedFor = null;
             let labelsSaveable = false;
             let pendingSaveLabels = null;
+            let axisOrderInvalidText = null;
+            let pendingSaveAxisOrder = null;
 
             function normalizeDirName(s) {
                 return (s || '').trim().replace(/\\\\/g, '/').replace(/\\/+$/, '');
@@ -377,14 +391,71 @@ function getHtmlContent(machineDirs, styleMap) {
             function setLabelsStatus(text) {
                 document.getElementById('labelsStatus').textContent = text;
             }
+            function setAxisOrderStatus(text) {
+                document.getElementById('axisOrderStatus').textContent = text;
+            }
+            function loadAxisOrder(info) {
+                const input = document.getElementById('axisOrder');
+                const btn = document.getElementById('axisOrderToPendingBtn');
+                axisOrderInvalidText = null;
+                if (!info || info.error || info.labels === null) {
+                    input.value = '';
+                    btn.disabled = true;
+                    setAxisOrderStatus('settings.jsonがあるフォルダのみ。');
+                    return;
+                }
+                btn.disabled = false;
+                if (!Object.prototype.hasOwnProperty.call(info, 'axisOrder')) {
+                    input.value = '';
+                    setAxisOrderStatus('軸順なし。');
+                    return;
+                }
+                const raw = info.axisOrder;
+                const shapeOk = Array.isArray(raw) && raw.length > 0
+                    && raw.every(v => typeof v === 'string' && v !== '' && !/\\s/.test(v));
+                input.value = shapeOk ? raw.join(' ') : JSON.stringify(raw);
+                if (!shapeOk) { axisOrderInvalidText = input.value; }
+                setAxisOrderStatus(shapeOk ? '現在の軸順。' : 'axisOrder不正。軸名を空白区切りで入力。');
+            }
             function rawToLabelEntry(raw) {
                 const r = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+                const sequence = r.charsetSequence;
+                // 文字種記法に空白は無いため、通常の宣言は空白区切りで正確に往復できる。
+                // 形の違う宣言は消さずに見せ、保存時の検証で表面化させる。
+                const sequenceShapeOk = sequence === undefined
+                    || (Array.isArray(sequence) && sequence.length > 0
+                        && sequence.every(v => typeof v === 'string' && v !== '' && !/\\s/.test(v)));
+                const sequenceText = sequence === undefined ? ''
+                    : (sequenceShapeOk ? sequence.join(' ') : JSON.stringify(sequence));
+                const minValueShapeOk = r.minValue === undefined
+                    || (typeof r.minValue === 'number' && Number.isSafeInteger(r.minValue) && r.minValue >= 0);
+                const minValueText = r.minValue === undefined ? ''
+                    : (minValueShapeOk ? String(r.minValue) : JSON.stringify(r.minValue));
+                const trailingShapeOk = r.trailingSpaceOrTabRequired === undefined
+                    || typeof r.trailingSpaceOrTabRequired === 'boolean';
+                const trailingText = r.trailingSpaceOrTabRequired === undefined ? ''
+                    : (trailingShapeOk ? String(r.trailingSpaceOrTabRequired) : JSON.stringify(r.trailingSpaceOrTabRequired));
+                const reserved = r.reservedBodyPrefixes;
+                const reservedShapeOk = reserved === undefined
+                    || (Array.isArray(reserved) && reserved.length > 0
+                        && reserved.every(v => typeof v === 'string' && v !== '' && !/\\s/.test(v))
+                        && new Set(reserved).size === reserved.length);
+                const reservedText = reserved === undefined ? ''
+                    : (reservedShapeOk ? reserved.join(' ') : JSON.stringify(reserved));
                 return {
                     raw: r,
                     prefix: typeof r.prefix === 'string' ? r.prefix : '',
                     charset: typeof r.charset === 'string' ? r.charset : '',
                     maxLength: (typeof r.maxLength === 'number' && r.maxLength > 0) ? r.maxLength : 0,
-                    positions: Array.isArray(r.positionCharsets) ? r.positionCharsets.map(v => String(v)) : []
+                    positions: Array.isArray(r.positionCharsets) ? r.positionCharsets.map(v => String(v)) : [],
+                    sequenceText: sequenceText,
+                    sequenceInvalidText: sequenceShapeOk ? null : sequenceText,
+                    minValueText: minValueText,
+                    minValueInvalidText: minValueShapeOk ? null : minValueText,
+                    trailingText: trailingText,
+                    trailingInvalidText: trailingShapeOk ? null : trailingText,
+                    reservedText: reservedText,
+                    reservedInvalidText: reservedShapeOk ? null : reservedText
                 };
             }
             function loadLabelsForMachine() {
@@ -399,33 +470,34 @@ function getHtmlContent(machineDirs, styleMap) {
                     labelEntries = [];
                     labelsSaveable = false;
                     btn.disabled = true;
-                    setLabelsStatus('反映先フォルダ「' + dir + '」は一覧にありません。ラベル設定は既存フォルダの settings.json に対してのみ編集できます。');
+                    setLabelsStatus('「' + dir + '」は一覧にありません。既存フォルダのみ編集可。');
                 } else if (info.error) {
                     labelEntries = [];
                     labelsSaveable = false;
                     btn.disabled = true;
-                    setLabelsStatus('「' + dir + '/settings.json」の読み込みに失敗しています: ' + info.error + '（ファイルを直してビューを開き直してください）');
+                    setLabelsStatus('「' + dir + '/settings.json」読込失敗: ' + info.error');
                 } else if (info.labels === null) {
                     labelEntries = [];
                     labelsSaveable = false;
                     btn.disabled = true;
-                    setLabelsStatus('「' + dir + '」には settings.json が無いためラベル設定を書けません（祖先フォルダの設定を隠さないよう新規作成しません）。');
+                    setLabelsStatus('「' + dir + '」にsettings.jsonがありません。新規作成しません。');
                 } else if (keepEntries) {
                     labelsSaveable = true;
                     btn.disabled = false;
-                    setLabelsStatus('入力中のラベル設定を保持しました（「' + dir + '」の現在値は読み込んでいません。反映すると labels 全体が置き換わります）。');
+                    setLabelsStatus('入力中を保持。「' + dir + '」の現在値は未読込。反映でlabels全体を置換。');
                 } else {
                     labelEntries = info.labels.map(rawToLabelEntry);
                     labelsSaveable = true;
                     btn.disabled = false;
-                    setLabelsStatus('「' + dir + '/settings.json」の labels ' + info.labels.length + '件を読み込みました。');
+                    setLabelsStatus('「' + dir + '/settings.json」labels ' + info.labels.length + '件。');
                 }
+                loadAxisOrder(info);
                 renderLabelEntries();
             }
             function renderLabelEntries() {
                 const container = document.getElementById('labelEntries');
                 if (labelEntries.length === 0) {
-                    container.innerHTML = '<div class="label-note">ラベル設定はありません。「ラベル追加」で追加できます（このまま保留リストへ入れると labels: [] になります）。</div>';
+                    container.innerHTML = '<div class="label-note">ラベルなし。このまま反映するとlabels: []。</div>';
                     return;
                 }
                 container.innerHTML = labelEntries.map(function(entry, i) {
@@ -437,22 +509,30 @@ function getHtmlContent(machineDirs, styleMap) {
                             + ' oninput="updateLabelPosition(' + i + ',' + j + ',this.value)"></div>';
                     }
                     const overNote = Math.max(entry.maxLength, entry.positions.length) > 128
-                        ? '<div class="label-note">位置別欄は128桁まで表示します（それ以降の宣言は保持されます）。</div>' : '';
+                        ? '<div class="label-note">表示は128桁まで。以降は保持。</div>' : '';
                     return '<div class="label-entry">'
                         + '<div class="form-row"><div><label>接頭辞</label>'
                         + '<input type="text" value="' + escapeHtml(entry.prefix) + '" placeholder="例: N" oninput="updateLabelField(' + i + ',\\'prefix\\',this.value)"></div>'
                         + '<div><label>一律文字種</label>'
                         + '<input type="text" value="' + escapeHtml(entry.charset) + '" placeholder="例: alnum / number / A-Z" oninput="updateLabelField(' + i + ',\\'charset\\',this.value)"></div>'
-                        + '<div><label>最大桁数（桁数選択・空欄=制限なし）</label>'
+                        + '<div><label>最大桁数（空欄=制限なし）</label>'
                         + '<input type="number" min="0" max="128" value="' + (entry.maxLength > 0 ? entry.maxLength : '') + '" onchange="updateLabelMaxLength(' + i + ',this.value)"></div></div>'
-                        + (fieldCount > 0 ? '<label>桁位置別の文字種</label><div class="label-positions">' + positionsHtml + '</div>' : '')
+                        + (fieldCount > 0 ? '<label>位置別文字種</label><div class="label-positions">' + positionsHtml + '</div>' : '')
                         + overNote
-                        + '<button class="delete-btn" onclick="removeLabelEntry(' + i + ')">このラベルを削除</button>'
+                        + '<label>文字群の順序（位置別と併用不可）</label>'
+                        + '<input type="text" value="' + escapeHtml(entry.sequenceText || '') + '" placeholder="例: A-Za-z 0-9" oninput="updateLabelField(' + i + ',\\'sequenceText\\',this.value)">'
+                        + '<label>数値下限（数字のみ）</label>'
+                        + '<input type="text" inputmode="numeric" value="' + escapeHtml(entry.minValueText || '') + '" placeholder="例: 1" oninput="updateLabelField(' + i + ',\\'minValueText\\',this.value)">'
+                        + '<label>直後スペース／タブ必須（true／false）</label>'
+                        + '<input type="text" value="' + escapeHtml(entry.trailingText || '') + '" placeholder="例: true" oninput="updateLabelField(' + i + ',\\'trailingText\\',this.value)">'
+                        + '<label>予約接頭辞（後続文字必須）</label>'
+                        + '<input type="text" value="' + escapeHtml(entry.reservedText || '') + '" placeholder="例: O" oninput="updateLabelField(' + i + ',\\'reservedText\\',this.value)">'
+                        + '<button class="delete-btn" onclick="removeLabelEntry(' + i + ')">削除</button>'
                         + '</div>';
                 }).join('');
             }
             function addLabelEntry() {
-                labelEntries.push({ raw: {}, prefix: '', charset: '', maxLength: 0, positions: [] });
+                labelEntries.push({ raw: {}, prefix: '', charset: '', maxLength: 0, positions: [], sequenceText: '', minValueText: '', trailingText: '', reservedText: '' });
                 renderLabelEntries();
             }
             function removeLabelEntry(i) {
@@ -462,7 +542,7 @@ function getHtmlContent(machineDirs, styleMap) {
             function clearLabelEntries() {
                 labelEntries = [];
                 renderLabelEntries();
-                setLabelsStatus('ラベル設定をクリアしました（保留リストへ入れて反映すると labels: [] になります）。');
+                setLabelsStatus('クリア済み。反映するとlabels: []。');
             }
             function updateLabelField(i, field, value) {
                 if (labelEntries[i]) labelEntries[i][field] = value;
@@ -495,11 +575,45 @@ function getHtmlContent(machineDirs, styleMap) {
                     const prefix = (entry.prefix || '').trim();
                     const charset = (entry.charset || '').trim();
                     if (!prefix || !charset) {
-                        return { error: 'ラベル' + (i + 1) + '件目: 接頭辞と一律文字種は必須です。' };
+                        return { error: 'ラベル' + (i + 1) + '件目: 接頭辞・一律文字種は必須。' };
                     }
                     const fieldCount = Math.max(entry.maxLength, entry.positions.length);
                     const positions = [];
                     for (let j = 0; j < fieldCount; j++) positions.push((entry.positions[j] || '').trim());
+                    const sequenceText = (entry.sequenceText || '').trim();
+                    if (entry.sequenceInvalidText != null && sequenceText === entry.sequenceInvalidText) {
+                        return { error: 'ラベル' + (i + 1) + '件目: 文字群の順序が不正。空白区切りで入力。' };
+                    }
+                    const sequence = sequenceText ? sequenceText.split(/\\s+/) : [];
+                    if (positions.some(p => p !== '') && sequence.length > 0) {
+                        return { error: 'ラベル' + (i + 1) + '件目: 位置別文字種と文字群の順序は併用できません。' };
+                    }
+                    const minValueText = (entry.minValueText || '').trim();
+                    if (entry.minValueInvalidText != null && minValueText === entry.minValueInvalidText) {
+                        return { error: 'ラベル' + (i + 1) + '件目: 数値下限は0以上の整数。' };
+                    }
+                    let minValue = null;
+                    if (minValueText) {
+                        if (!/^[0-9]+$/.test(minValueText) || !Number.isSafeInteger(Number(minValueText))) {
+                            return { error: 'ラベル' + (i + 1) + '件目: 数値下限は0以上の整数。' };
+                        }
+                        minValue = Number(minValueText);
+                    }
+                    const trailingText = (entry.trailingText || '').trim();
+                    if (entry.trailingInvalidText != null && trailingText === entry.trailingInvalidText) {
+                        return { error: 'ラベル' + (i + 1) + '件目: 直後スペース／タブ必須はtrue／false。' };
+                    }
+                    if (trailingText && trailingText !== 'true' && trailingText !== 'false') {
+                        return { error: 'ラベル' + (i + 1) + '件目: 直後スペース／タブ必須はtrue／false。' };
+                    }
+                    const reservedText = (entry.reservedText || '').trim();
+                    if (entry.reservedInvalidText != null && reservedText === entry.reservedInvalidText) {
+                        return { error: 'ラベル' + (i + 1) + '件目: 予約接頭辞が不正。空白区切りで入力。' };
+                    }
+                    const reserved = reservedText ? reservedText.split(/\\s+/) : [];
+                    if (new Set(reserved).size !== reserved.length) {
+                        return { error: 'ラベル' + (i + 1) + '件目: 予約接頭辞が重複。' };
+                    }
                     const obj = Object.assign({}, entry.raw, { prefix: prefix, charset: charset });
                     if (entry.maxLength > 0) { obj.maxLength = entry.maxLength; } else { delete obj.maxLength; }
                     if (positions.some(p => p !== '')) {
@@ -507,6 +621,10 @@ function getHtmlContent(machineDirs, styleMap) {
                     } else {
                         delete obj.positionCharsets;
                     }
+                    if (sequence.length > 0) { obj.charsetSequence = sequence; } else { delete obj.charsetSequence; }
+                    if (minValue !== null) { obj.minValue = minValue; } else { delete obj.minValue; }
+                    if (trailingText) { obj.trailingSpaceOrTabRequired = trailingText === 'true'; } else { delete obj.trailingSpaceOrTabRequired; }
+                    if (reserved.length > 0) { obj.reservedBodyPrefixes = reserved; } else { delete obj.reservedBodyPrefixes; }
                     labels.push(obj);
                 }
                 return { labels: labels };
@@ -514,7 +632,7 @@ function getHtmlContent(machineDirs, styleMap) {
             function saveLabelsToPending() {
                 const machineName = document.getElementById('machineName').value.trim();
                 if (!machineName) {
-                    setLabelsStatus('反映先マシンの階層（フォルダ名）を先に入力してください。');
+                    setLabelsStatus('反映先フォルダを入力してください。');
                     return;
                 }
                 loadLabelsForMachine();
@@ -536,7 +654,39 @@ function getHtmlContent(machineDirs, styleMap) {
                 if (existingIndex !== -1) { pendingItems[existingIndex] = item; } else { pendingItems.push(item); }
                 vscode.postMessage({ command: 'updatePending', items: pendingItems });
                 renderList();
-                setLabelsStatus('ラベル設定を保留リストへ入れました。「辞書ファイルへ反映」で ' + machineName + '/settings.json に保存されます。');
+                setLabelsStatus('保留リストへ追加。反映先: ' + machineName + '/settings.json');
+            }
+            function saveAxisOrderToPending() {
+                const machineName = document.getElementById('machineName').value.trim();
+                if (!machineName) {
+                    setAxisOrderStatus('反映先フォルダを入力してください。');
+                    return;
+                }
+                loadLabelsForMachine();
+                if (document.getElementById('axisOrderToPendingBtn').disabled) return;
+                const text = document.getElementById('axisOrder').value.trim();
+                if (axisOrderInvalidText != null && text === axisOrderInvalidText) {
+                    setAxisOrderStatus('axisOrder不正。軸名を空白区切りで入力。');
+                    return;
+                }
+                const axisOrder = text ? text.split(/\\s+/) : null;
+                if (axisOrder && new Set(axisOrder).size !== axisOrder.length) {
+                    setAxisOrderStatus('軸名が重複。');
+                    return;
+                }
+                const item = {
+                    id: '__axisOrder__',
+                    dictType: '__axisOrder__',
+                    code: '(軸順設定)',
+                    title: axisOrder ? 'settings.json axisOrder（' + axisOrder.join(' ') + '）' : 'settings.json axisOrder（宣言なし）',
+                    machineName: machineName,
+                    axisOrder: axisOrder
+                };
+                const existingIndex = pendingItems.findIndex(i => i.dictType === '__axisOrder__');
+                if (existingIndex !== -1) { pendingItems[existingIndex] = item; } else { pendingItems.push(item); }
+                vscode.postMessage({ command: 'updatePending', items: pendingItems });
+                renderList();
+                setAxisOrderStatus('保留リストへ追加。反映先: ' + machineName + '/settings.json');
             }
             const editor = document.getElementById('example-editor');
             const palette = document.getElementById('color-palette-menu');
@@ -700,11 +850,6 @@ function getHtmlContent(machineDirs, styleMap) {
                 }
             }
 
-            function validateCode() {
-                const codeInput = document.getElementById('code');
-                codeInput.value = codeInput.value.toUpperCase().replace(/\\s+/g, '');
-            }
-
             function saveCurrentItem() {
                 const code = document.getElementById('code').value.trim();
                 const title = document.getElementById('title').value.trim();
@@ -795,14 +940,14 @@ function getHtmlContent(machineDirs, styleMap) {
                 listDiv.innerHTML = '';
 
                 if (pendingItems.length === 0) {
-                    listDiv.innerHTML = '<div style="padding:10px;color:gray;font-size:0.8em;text-align:center;">一時保存された項目はありません</div>';
+                    listDiv.innerHTML = '<div style="padding:10px;color:gray;font-size:0.8em;text-align:center;">保留なし</div>';
                     validateForm();
                     return;
                 }
 
                 const codeCounts = {};
                 pendingItems.forEach(i => {
-                    if(i.code && i.dictType !== '__labels__') {
+                    if(i.code && i.dictType !== '__labels__' && i.dictType !== '__axisOrder__') {
                         const k = i.code.toUpperCase();
                         codeCounts[k] = (codeCounts[k] || 0) + 1;
                     }
@@ -822,7 +967,7 @@ function getHtmlContent(machineDirs, styleMap) {
 
                     const typeBadge = document.createElement('span');
                     typeBadge.className = 'badge ' + (item.dictType || '');
-                    typeBadge.innerText = item.dictType === '__labels__' ? 'LABELS'
+                    typeBadge.innerText = item.dictType === '__labels__' ? 'LABELS' : item.dictType === '__axisOrder__' ? 'AXIS'
                         : item.dictType ? item.dictType.replace('code','').toUpperCase() : 'タイプ未指定';
                     mainDiv.appendChild(typeBadge);
 
@@ -869,12 +1014,24 @@ function getHtmlContent(machineDirs, styleMap) {
             function loadItemToForm(item) {
                 if (item.dictType === '__labels__') {
                     document.getElementById('machineName').value = item.machineName || '';
-                    labelsLoadedFor = normalizeDirName(item.machineName);
-                    labelsSaveable = true;
-                    document.getElementById('labelsToPendingBtn').disabled = false;
+                    labelsLoadedFor = null;
+                    labelEntries = [];
+                    loadLabelsForMachine();
+                    if (!labelsSaveable) return;
                     labelEntries = (item.labels || []).map(rawToLabelEntry);
                     renderLabelEntries();
-                    setLabelsStatus('保留リストのラベル設定を読み込みました。変更したら「ラベル設定を保留リストへ」で戻してください。');
+                    setLabelsStatus('保留中のラベル設定。変更後は保留リストへ戻してください。');
+                    return;
+                }
+                if (item.dictType === '__axisOrder__') {
+                    document.getElementById('machineName').value = item.machineName || '';
+                    labelsLoadedFor = null;
+                    labelEntries = [];
+                    loadLabelsForMachine();
+                    if (document.getElementById('axisOrderToPendingBtn').disabled) return;
+                    document.getElementById('axisOrder').value = Array.isArray(item.axisOrder) ? item.axisOrder.join(' ') : '';
+                    axisOrderInvalidText = null;
+                    setAxisOrderStatus('保留中の軸順設定。変更後は保留リストへ戻してください。');
                     return;
                 }
                 currentEditId = item.id;
@@ -912,12 +1069,17 @@ function getHtmlContent(machineDirs, styleMap) {
                 if (pendingItems.length === 0) return;
                 const labelsItem = pendingItems.find(i => i.dictType === '__labels__');
                 pendingSaveLabels = labelsItem ? { machineName: machineName, labels: labelsItem.labels } : null;
+                const axisOrderItem = pendingItems.find(i => i.dictType === '__axisOrder__');
+                pendingSaveAxisOrder = axisOrderItem ? { machineName: machineName, axisOrder: axisOrderItem.axisOrder } : null;
                 vscode.postMessage({ command: 'saveDictionary', machineName: machineName, items: pendingItems });
             }
 
             function clearList() {
                 if (pendingItems.some(i => i.dictType === '__labels__')) {
-                    setLabelsStatus('保留リストのラベル設定も消えました（アコーディオンの入力は残っています）。');
+                    setLabelsStatus('保留中のラベル設定を削除。入力は保持。');
+                }
+                if (pendingItems.some(i => i.dictType === '__axisOrder__')) {
+                    setAxisOrderStatus('保留中の軸順設定を削除。入力は保持。');
                 }
                 pendingItems = [];
                 vscode.postMessage({ command: 'updatePending', items: pendingItems });
@@ -934,8 +1096,16 @@ function getHtmlContent(machineDirs, styleMap) {
                         break;
                     case 'saveComplete':
                         if (pendingSaveLabels) {
-                            labelsByDir[normalizeDirName(pendingSaveLabels.machineName)] = { labels: pendingSaveLabels.labels };
+                            const dir = normalizeDirName(pendingSaveLabels.machineName);
+                            labelsByDir[dir] = Object.assign({}, labelsByDir[dir], { labels: pendingSaveLabels.labels });
                             pendingSaveLabels = null;
+                        }
+                        if (pendingSaveAxisOrder) {
+                            const dir = normalizeDirName(pendingSaveAxisOrder.machineName);
+                            labelsByDir[dir] = Object.assign({}, labelsByDir[dir]);
+                            if (pendingSaveAxisOrder.axisOrder === null) { delete labelsByDir[dir].axisOrder; }
+                            else { labelsByDir[dir].axisOrder = pendingSaveAxisOrder.axisOrder; }
+                            pendingSaveAxisOrder = null;
                         }
                         pendingItems = [];
                         renderList();
@@ -980,7 +1150,6 @@ function getHtmlContent(machineDirs, styleMap) {
                         })();
                         document.getElementById('checkSpace').checked = !!d.checkSpace;
 
-                        validateCode();
                         validateForm();
                         break;
                     }

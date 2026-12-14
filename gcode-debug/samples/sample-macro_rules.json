@@ -1,0 +1,286 @@
+{
+  "calls": {
+    "argumentSchemes": [
+      {
+        "id": "spec1",
+        "table": {
+          "A": 1,
+          "B": 2,
+          "X": 24
+        },
+        "type": "fixedTable"
+      },
+      {
+        "id": "spec2",
+        "letters": [
+          "I",
+          "J",
+          "K"
+        ],
+        "maxGroups": 10,
+        "mixing": "lastWins",
+        "selection": "autoDetect",
+        "type": "ijkRepeat",
+        "variableRange": [
+          4,
+          33
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "kind": "simple",
+        "name": "G65"
+      },
+      {
+        "cancel": "G67",
+        "kind": "modal",
+        "name": "G66"
+      },
+      {
+        "arguments": false,
+        "kind": "subprogram",
+        "localLevelChange": false,
+        "name": "M98"
+      }
+    ],
+    "endCommands": [
+      {
+        "kind": "end",
+        "name": "M02"
+      },
+      {
+        "kind": "end",
+        "name": "M30"
+      }
+    ],
+    "programAddress": "P",
+    "repeatAddress": "L",
+    "returnCommands": [
+      {
+        "kind": "return",
+        "name": "M99"
+      }
+    ]
+  },
+  "controlFlow": {
+    "goto": {
+      "range": [
+        1,
+        99999
+      ],
+      "targetForms": [
+        "number",
+        "variable",
+        "expression"
+      ]
+    },
+    "if": {
+      "forms": [
+        "goto",
+        "thenSingle",
+        "thenEndif",
+        "else"
+      ],
+      "maxNesting": 10
+    },
+    "label": {
+      "forms": [
+        "numericSequence"
+      ],
+      "prefix": "N"
+    },
+    "while": {
+      "form": "WHILE[cond] DOm ... ENDm",
+      "idRange": [
+        1,
+        3
+      ],
+      "maxNesting": 3,
+      "unconditionalForm": {
+        "form": "DOm ... ENDm"
+      }
+    }
+  },
+  "expressions": {
+    "arithmetic": {
+      "trigUnit": "degree"
+    },
+    "assignment": {
+      "addressAssignment": false,
+      "inExpression": false,
+      "statementForm": true
+    },
+    "brackets": {
+      "comment": [
+        "(",
+        ")"
+      ],
+      "expression": [
+        "[",
+        "]"
+      ],
+      "maxNesting": 5
+    },
+    "functionAbbreviation": {
+      "allowed": true,
+      "chars": 2,
+      "exceptions": []
+    },
+    "functions": [
+      {
+        "arity": 1,
+        "kind": "abs",
+        "name": "ABS"
+      },
+      {
+        "aliases": [
+          "RND"
+        ],
+        "arity": 1,
+        "kind": "roundContext",
+        "name": "ROUND"
+      },
+      {
+        "arity": 1,
+        "kind": "trigDeg",
+        "name": "SIN"
+      },
+      {
+        "arity": 1,
+        "kind": "sqrt",
+        "name": "SQRT"
+      }
+    ],
+    "operatorSpacing": "free",
+    "operators": [
+      {
+        "kind": "multiply",
+        "notation": "symbol",
+        "precedence": 2,
+        "symbol": "*"
+      },
+      {
+        "kind": "divide",
+        "notation": "symbol",
+        "precedence": 2,
+        "symbol": "/"
+      },
+      {
+        "kind": "add",
+        "notation": "symbol",
+        "precedence": 3,
+        "symbol": "+"
+      },
+      {
+        "kind": "subtract",
+        "notation": "symbol",
+        "precedence": 3,
+        "symbol": "-"
+      },
+      {
+        "kind": "eq",
+        "notation": "word",
+        "precedence": 4,
+        "symbol": "EQ"
+      },
+      {
+        "kind": "ne",
+        "notation": "word",
+        "precedence": 4,
+        "symbol": "NE"
+      },
+      {
+        "kind": "gt",
+        "notation": "word",
+        "precedence": 4,
+        "symbol": "GT"
+      },
+      {
+        "kind": "lt",
+        "notation": "word",
+        "precedence": 4,
+        "symbol": "LT"
+      }
+    ]
+  },
+  "io": {
+    "commands": [
+      {
+        "kind": "openOutput",
+        "name": "POPEN"
+      },
+      {
+        "kind": "print",
+        "name": "DPRNT"
+      },
+      {
+        "kind": "closeOutput",
+        "name": "PCLOS"
+      }
+    ]
+  },
+  "meta": {
+    "controller": "SAMPLE",
+    "notes": "ワード系・番号変数の例。不要な任意節（io / parameters / settingUnits 等）は削除可。他の文法は同系統の実辞書を土台にする。",
+    "schemaVersion": 2,
+    "scope": "samples"
+  },
+  "parameters": [
+    {
+      "bit": 2,
+      "default": 1,
+      "effect": "0ではIFの使用できる形式を制限する",
+      "name": "ESE",
+      "number": 11648,
+      "role": "ifFormatGate"
+    }
+  ],
+  "programs": {
+    "identification": "number",
+    "prefix": "O"
+  },
+  "settingUnits": {
+    "default": 0.001,
+    "perAddress": {
+      "F": 1
+    }
+  },
+  "variables": {
+    "indirectReference": {
+      "form": "#[expression]"
+    },
+    "systemVariables": {
+      "classification": {
+        "patterns": [
+          "^#[1-9][0-9]{3,}$"
+        ]
+      },
+      "entries": [
+        {
+          "access": "readOnly",
+          "name": "#5001",
+          "note": "現在位置（例）",
+          "source": "position",
+          "type": "number"
+        }
+      ],
+      "patterns": [
+        {
+          "access": "readWrite",
+          "note": "工具補正量（例）",
+          "pattern": "^#2[0-9]{3}$",
+          "source": "toolOffset",
+          "type": "number"
+        }
+      ]
+    },
+    "vacant": {
+      "arithmetic": "zero",
+      "comparisonEqNeDistinct": true,
+      "directSubstitution": "propagate",
+      "token": "#0",
+      "undefinedUse": "vacant"
+    }
+  }
+}

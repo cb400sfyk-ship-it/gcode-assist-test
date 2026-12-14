@@ -35,13 +35,13 @@ function getImportHtmlContent(machineDirs) {
     <body>
         
         <div class="form-group">
-            <label>1. 反映先マシンの階層</label>
+            <label>1. 反映先フォルダ</label>
             <input list="machineList" id="machineName" placeholder="例: osp/Lathe">
             <datalist id="machineList"></datalist>
         </div>
 
         <div class="form-group">
-            <label>2. 辞書データの読み込み</label>
+            <label>2. 読込</label>
             <button onclick="document.getElementById('fileInput').click()" style="width: 100%;">📁 Excelファイルを選択</button>
             <input type="file" id="fileInput" accept=".xlsx,.json" style="display: none;" />
         </div>
@@ -156,11 +156,11 @@ function getImportHtmlContent(machineDirs) {
             function saveData() {
                 const machineName = document.getElementById('machineName').value.trim();
                 if (!machineName) {
-                    vscode.postMessage({ command: 'showError', message: '反映先マシンの階層を入力または選択してください。' });
+                    vscode.postMessage({ command: 'showError', message: '反映先フォルダを選択してください。' });
                     return;
                 }
                 if (pendingItems.length === 0) {
-                    vscode.postMessage({ command: 'showError', message: '反映するデータがありません。' });
+                    vscode.postMessage({ command: 'showError', message: 'データがありません。' });
                     return;
                 }
                 vscode.postMessage({ command: 'saveDictionary', machineName: machineName, items: pendingItems });

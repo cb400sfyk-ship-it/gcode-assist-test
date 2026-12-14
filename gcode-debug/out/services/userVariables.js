@@ -106,18 +106,18 @@ function assertUsageNotesShape(userVariables) {
         return;
     }
     if (!Array.isArray(raw)) {
-        throw new Error('user_variables.json の usageNotes は配列でなければならないため保存を中止しました');
+        throw new Error('usageNotesは配列必須。保存中止。');
     }
     const seen = new Set();
     for (const e of raw) {
         if (!e || typeof e !== 'object' || Array.isArray(e) || typeof e.code !== 'string' || e.code.trim() === ''
             || (e.title !== undefined && typeof e.title !== 'string')
             || (e.desc !== undefined && typeof e.desc !== 'string')) {
-            throw new Error('user_variables.json の usageNotes に不正な要素があるため保存を中止しました (各要素は { code, title, desc } です)');
+            throw new Error('usageNotes不正。保存中止（{ code, title, desc }）。');
         }
         const upper = e.code.toUpperCase();
         if (seen.has(upper)) {
-            throw new Error(`user_variables.json の usageNotes に ${e.code} が重複しているため保存を中止しました`);
+            throw new Error(`usageNotesに${e.code}が重複。保存中止。`);
         }
         seen.add(upper);
     }
@@ -540,7 +540,7 @@ function isUserVariableCode(userVariables, code, entries) {
 // 検証・対応付けは全項目分を先に済ませ、エラー時は1件も書き換えない。
 function applyUserVariableEdits(userVariables, items) {
     if (!userVariables || typeof userVariables !== 'object') {
-        throw new Error('user_variables.json が無いためユーザ変数の説明を保存できません (新規作成はこの保存経路では行いません)');
+        throw new Error('user_variables.jsonがありません。新規作成しません。');
     }
     assertUsageNotesShape(userVariables);
     const entries = collectUserVariableEditableEntries(userVariables);
@@ -553,18 +553,18 @@ function applyUserVariableEdits(userVariables, items) {
     for (const item of items) {
         const code = typeof item?.code === 'string' ? item.code.trim() : '';
         if (!code) {
-            throw new Error('コード名が無いユーザ変数項目があるため保存を中止しました');
+            throw new Error('コード名なし。保存中止。');
         }
         const filled = extraFields.filter(f => {
             const v = item[f];
             return v !== undefined && v !== null && v !== '' && v !== false;
         });
         if (filled.length > 0) {
-            throw new Error(`ユーザ変数 ${code} には対応項目が無い欄 (${filled.join(', ')}) に値があるため保存を中止しました (保存できるのはタイトルと説明だけです)`);
+            throw new Error(`${code}: 対応外の欄 (${filled.join(', ')})。保存中止（タイトル・説明のみ）。`);
         }
         const kind = item.userVariableKind;
         if (kind !== undefined && kind !== '' && kind !== 'usageNote' && kind !== 'definition') {
-            throw new Error(`ユーザ変数 ${code} の区分 (${kind}) が不正なため保存を中止しました (使い方メモ / カテゴリ定義のいずれかを明示してください)`);
+            throw new Error(`${code}の区分 (${kind}) が不正。保存中止。`);
         }
         const upper = code.toUpperCase();
         if (kind === 'usageNote') {
@@ -576,7 +576,7 @@ function applyUserVariableEdits(userVariables, items) {
                 resolved.push({ item, newUsageNoteCode: code });
             }
             else {
-                throw new Error(`使い方メモの対象 ${code} はこの制御盤のローカル/コモン変数として定義されていないため保存を中止しました`);
+                throw new Error(`${code}はローカル／コモン変数にありません。保存中止。`);
             }
             continue;
         }
@@ -595,7 +595,7 @@ function applyUserVariableEdits(userVariables, items) {
                 resolved.push({ item, newUsageNoteCode: code });
                 continue;
             }
-            throw new Error(`ユーザ変数 ${code} に対応する定義が user_variables.json に無いため保存を中止しました (定義の新規追加はこの保存経路では行いません。個別変数の使い方は使い方メモとして保存できます)`);
+            throw new Error(`${code}の定義がありません。保存中止（新規定義不可。使い方メモは可）。`);
         }
         if (candidates.length > 1) {
             const title = typeof item.title === 'string' ? item.title.trim() : '';
@@ -612,7 +612,7 @@ function applyUserVariableEdits(userVariables, items) {
                 candidates = [candidates[0]];
             }
             else {
-                throw new Error(`ユーザ変数 ${code} は複数の項目 (${candidates.map(e => e.path).join(', ')}) に一致し、タイトル/説明でも絞れないため保存を中止しました (区分欄で使い方メモ / カテゴリ定義を明示してください)`);
+                throw new Error(`${code}が複数一致 (${candidates.map(e => e.path).join(', ')})。保存中止（区分を指定）。`);
             }
         }
         resolved.push({ item, entry: candidates[0] });

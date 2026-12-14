@@ -1,0 +1,119 @@
+{
+  "addressArguments": {
+    "entries": [
+      {
+        "letter": "A",
+        "variable": 1
+      },
+      {
+        "letter": "B",
+        "variable": 2
+      },
+      {
+        "letter": "X",
+        "variable": 24
+      }
+    ],
+    "scheme": "spec1"
+  },
+  "commons": [
+    {
+      "access": "readWrite",
+      "id": "commonVolatile",
+      "initialValue": "vacant",
+      "patterns": [
+        "^#1[0-9][0-9]$"
+      ],
+      "persistence": "volatile",
+      "range": [
+        100,
+        199
+      ],
+      "scope": "global",
+      "valueRangeRef": "valueRange"
+    },
+    {
+      "access": "readWrite",
+      "id": "commonRetained",
+      "initialValue": "vacant",
+      "patterns": [
+        "^#[5-9][0-9][0-9]$"
+      ],
+      "persistence": "retained",
+      "range": [
+        500,
+        999
+      ],
+      "scope": "global",
+      "valueRangeRef": "valueRange"
+    }
+  ],
+  "installedCounts": {
+    "default": "standard",
+    "options": {
+      "standard": {
+        "retainedRange": [
+          500,
+          999
+        ],
+        "total": 600,
+        "volatileRange": [
+          100,
+          199
+        ]
+      }
+    },
+    "setting": "commonType"
+  },
+  "locals": {
+    "access": "readWrite",
+    "count": 33,
+    "id": "local",
+    "initialValue": "vacant",
+    "patterns": [
+      "^#([1-9]|[12][0-9]|3[0-3])$"
+    ],
+    "persistence": "volatile",
+    "range": [
+      1,
+      33
+    ],
+    "saveRestoreOnCall": true,
+    "scope": "callLevel",
+    "valueRangeRef": "valueRange"
+  },
+  "meta": {
+    "controller": "SAMPLE",
+    "notes": "番号変数の例。名前変数は categories / addressAssignments / reservedWords 形（同系統の実辞書参照）。",
+    "schemaVersion": 2,
+    "scope": "samples"
+  },
+  "special": [
+    {
+      "access": "readOnly",
+      "id": "vacant",
+      "name": "#0",
+      "note": "常に空"
+    }
+  ],
+  "usageNotes": [
+    {
+      "code": "#500",
+      "desc": "自分の使い方を書く。動作には影響しない。",
+      "title": "使い方メモの例"
+    }
+  ],
+  "valueRange": {
+    "appliesTo": [
+      "locals",
+      "commons"
+    ],
+    "settings": [
+      {
+        "maximum": "約±10^308",
+        "minimum": "約±10^-308",
+        "parameterValue": 0
+      }
+    ]
+  }
+}

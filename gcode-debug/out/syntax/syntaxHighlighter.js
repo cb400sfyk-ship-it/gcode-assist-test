@@ -275,7 +275,7 @@ function updateDecorations(editor, context, visibleRanges) {
     // and ranges outside it are dropped instead of merged back in.
     // Clearing here also drops ranges retained before the mode was
     // switched on, whichever document they belong to.
-    const memorySavingMode = pkgHighlight.get('memorySavingMode', false);
+    const memorySavingMode = pkgHighlight.get('memorySavingMode', true);
     if (memorySavingMode) {
         decorationRangeCache.clear();
     }

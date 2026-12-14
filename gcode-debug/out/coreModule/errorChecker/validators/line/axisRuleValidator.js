@@ -76,7 +76,7 @@ class AxisRuleValidator {
                 const idx = text.toUpperCase().indexOf(axisStr.toUpperCase());
                 if (idx !== -1) {
                     const range = new vscode.Range(lineIndex, idx, lineIndex, idx + axisStr.length);
-                    diagnostics.push(new vscode.Diagnostic(range, `[未定義軸エラー] アドレス ${letter} は settings.json の axisRules に定義されていません。`, vscode.DiagnosticSeverity.Warning));
+                    diagnostics.push(new vscode.Diagnostic(range, `[未定義軸] ${letter}はaxisRulesにありません。`, vscode.DiagnosticSeverity.Warning));
                 }
                 return;
             }
@@ -85,7 +85,7 @@ class AxisRuleValidator {
                 const idx = text.toUpperCase().indexOf(axisStr.toUpperCase());
                 if (idx !== -1) {
                     const range = new vscode.Range(lineIndex, idx, lineIndex, idx + axisStr.length);
-                    diagnostics.push(new vscode.Diagnostic(range, `[小数点エラー] アドレス ${letter} には小数点が推奨されます。（※マクロ引数の場合は辞書に登録してください）`, vscode.DiagnosticSeverity.Warning));
+                    diagnostics.push(new vscode.Diagnostic(range, `[小数点] ${letter}に小数点がありません。`, vscode.DiagnosticSeverity.Warning));
                 }
             }
         });

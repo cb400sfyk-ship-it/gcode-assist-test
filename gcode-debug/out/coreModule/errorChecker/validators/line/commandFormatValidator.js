@@ -25,20 +25,13 @@ class CommandFormatValidator {
         const globalConfig = vscode.workspace.getConfiguration('gcode.validators');
         this.warnUnknown = globalConfig.get('warnUnknownCommands', false);
         // ラベル形式は settings.json の labels（複数可）、飛び先キーワードは
-        // ヘルプ辞書エントリの macroArgs の使い方。どちらか一方だけの
-        // 宣言は不完全として表面化する（両方無ければチェック自体を行わない）。
+        // ヘルプ辞書エントリの macroArgs の使い方。
         const parsedLabels = (0, labelCheck_1.parseSettingsLabels)(settings);
         this.labelSpecs = parsedLabels.specs;
         this.gotoArgSpecs = (0, labelCheck_1.parseGotoArgSpecs)(dict, this.labelSpecs);
         this.labelConfigIssue = null;
         if (parsedLabels.rawCount > this.labelSpecs.length) {
-            this.labelConfigIssue = '[ラベル設定エラー] settings.json の labels に不正な要素があります（prefix と charset: alnum/number または文字集合記法 例 "0-9A-Z_" が必要です。positionCharsets は同じ記法の空でない配列にしてください）。';
-        }
-        else if (this.labelSpecs.length > 0 && !this.gotoArgSpecs.some(g => g.forms.includes('label'))) {
-            this.labelConfigIssue = '[ラベル設定エラー] settings.json に labels がありますが、辞書に macroArgs で飛び先ラベル引数を宣言したキーワード（GOTO等）がありません。どちらか一方だけでは判定できません。';
-        }
-        else if (this.labelSpecs.length === 0 && this.gotoArgSpecs.some(g => g.forms.includes('label'))) {
-            this.labelConfigIssue = '[ラベル設定エラー] 辞書に macroArgs の飛び先ラベル引数宣言がありますが、settings.json に labels（ラベル形式）がありません。どちらか一方だけでは判定できません。';
+            this.labelConfigIssue = '[ラベル設定エラー] labelsが不正（prefix・charset必須。positionCharsets／charsetSequenceは空でない配列・併用不可。minValueは0以上の整数、trailingSpaceOrTabRequiredは真偽値、reservedBodyPrefixesは空白なし文字列の配列）。';
         }
         this.sequenceSpecs = (0, labelCheck_1.parseSequenceSpecs)(macroRules, this.labelSpecs);
     }
@@ -62,8 +55,8 @@ class CommandFormatValidator {
                 [...req, ...opt, ...Object.keys(mac.allowedValues || {})].forEach(l => lineAllowedArgs.add(l.toUpperCase()));
             }
         });
-        // 許可引数の照合。"A-Z" は文字列形式トークンなので英字で始まる英数字列に当てる
-        const isAllowedArgText = (textFromWord) => Array.from(lineAllowedArgs).some(allowed => allowed === 'A-Z'
+        // 許可引数の照合。"A-Z" は文字列形式、"<>" は裸式形式。式の中身は判定しないため、未知コマンド警告では英字で始まるワードに当てる
+        const isAllowedArgText = (textFromWord) => Array.from(lineAllowedArgs).some(allowed => allowed === 'A-Z' || allowed === labelCheck_1.BARE_EXPRESSION_TOKEN
             ? /^[A-Z][A-Z0-9]*/.test(textFromWord)
             : new RegExp('^' + this.escapeRegex(allowed)).test(textFromWord));
         // 💡 CORE-7: 同一コマンドが複数回出現する場合の位置追跡用マップ
@@ -104,7 +97,7 @@ class CommandFormatValidator {
                         }
                     }
                     // 未知のコマンドとして警告
-                    diagnostics.push(new vscode.Diagnostic(range, `[未知のコマンド] ${cmd} は辞書に登録されていません。`, vscode.DiagnosticSeverity.Warning));
+                    diagnostics.push(new vscode.Diagnostic(range, `[未知] ${cmd}は辞書にありません。`, vscode.DiagnosticSeverity.Warning));
                 }
                 return;
             }
@@ -124,19 +117,19 @@ class CommandFormatValidator {
                 });
                 (0, spacingTemplate_1.splitCommaList)(fmt.preRequired).forEach(item => {
                     if (!isPresent(preText, item)) {
-                        diagnostics.push(new vscode.Diagnostic(range, `[記述順序エラー] ${cmd} の「前」に ${item} を記述してください。`, vscode.DiagnosticSeverity.Error));
+                        diagnostics.push(new vscode.Diagnostic(range, `[順序] ${item}は${cmd}の前。`, vscode.DiagnosticSeverity.Error));
                     }
                 });
                 (0, spacingTemplate_1.splitCommaList)(fmt.postRequired).forEach(item => {
                     if (!isPresent(postText, item)) {
-                        diagnostics.push(new vscode.Diagnostic(range, `[記述順序エラー] ${cmd} の「後」に ${item} を記述してください。`, vscode.DiagnosticSeverity.Error));
+                        diagnostics.push(new vscode.Diagnostic(range, `[順序] ${item}は${cmd}の後。`, vscode.DiagnosticSeverity.Error));
                     }
                 });
                 if (fmt.requireOneOf) {
                     const options = (0, spacingTemplate_1.splitCommaList)(fmt.requireOneOf);
                     const hasOne = options.some(opt => isPresent(cleanText, opt));
                     if (!hasOne) {
-                        diagnostics.push(new vscode.Diagnostic(range, `[選択必須エラー] ${cmd} は ${fmt.requireOneOf} のいずれかを含める必要があります。`, vscode.DiagnosticSeverity.Error));
+                        diagnostics.push(new vscode.Diagnostic(range, `[選択必須] ${cmd}には${fmt.requireOneOf}のいずれかが必要。`, vscode.DiagnosticSeverity.Error));
                     }
                 }
             }
@@ -165,13 +158,13 @@ class CommandFormatValidator {
                         return true;
                     });
                     if (otherWords.length > 0) {
-                        diagnostics.push(new vscode.Diagnostic(range, `[単独行エラー] ${cmd} は単独のブロック(行)で指令してください。`, vscode.DiagnosticSeverity.Error));
+                        diagnostics.push(new vscode.Diagnostic(range, `[単独行] ${cmd}は単独行のみ。`, vscode.DiagnosticSeverity.Error));
                     }
                 }
                 if (cnf.anywhere) {
                     cnf.anywhere.forEach(forbidden => {
                         if (cleanText.includes(forbidden)) {
-                            diagnostics.push(new vscode.Diagnostic(range, `[競合エラー] ${cmd} と ${forbidden} は同一ブロックに指令できません。`, vscode.DiagnosticSeverity.Error));
+                            diagnostics.push(new vscode.Diagnostic(range, `[競合] ${cmd}と${forbidden}は同行不可。`, vscode.DiagnosticSeverity.Error));
                         }
                     });
                 }
@@ -179,7 +172,7 @@ class CommandFormatValidator {
                     const preText = cleanText.substring(0, cleanText.indexOf(cmd));
                     cnf.preForbidden.forEach(forbidden => {
                         if (preText.includes(forbidden)) {
-                            diagnostics.push(new vscode.Diagnostic(range, `[記述順序エラー] ${cmd} の「前」に ${forbidden} を指令することは禁止されています。`, vscode.DiagnosticSeverity.Error));
+                            diagnostics.push(new vscode.Diagnostic(range, `[順序] ${forbidden}は${cmd}の前禁止。`, vscode.DiagnosticSeverity.Error));
                         }
                     });
                 }
@@ -187,7 +180,7 @@ class CommandFormatValidator {
                     const postText = cleanText.substring(cleanText.indexOf(cmd) + cmd.length);
                     cnf.postForbidden.forEach(forbidden => {
                         if (postText.includes(forbidden)) {
-                            diagnostics.push(new vscode.Diagnostic(range, `[記述順序エラー] ${cmd} の「後」に ${forbidden} を指令することは禁止されています。`, vscode.DiagnosticSeverity.Error));
+                            diagnostics.push(new vscode.Diagnostic(range, `[順序] ${forbidden}は${cmd}の後禁止。`, vscode.DiagnosticSeverity.Error));
                         }
                     });
                 }
@@ -240,15 +233,15 @@ class CommandFormatValidator {
                             return false;
                         });
                         if (!isValid) {
-                            diagnostics.push(new vscode.Diagnostic(argRange, `[マクロ値エラー] 引数 '${letter}' の指定値は [ ${validList.join(', ')} ] の範囲・いずれかである必要があります。`, vscode.DiagnosticSeverity.Error));
+                            diagnostics.push(new vscode.Diagnostic(argRange, `[マクロ値] '${letter}'は[ ${validList.join(', ')} ]のみ。`, vscode.DiagnosticSeverity.Error));
                         }
                     }
                 }
                 // 必須引数が書かれているかチェック（飛び先形式トークンは⑤で判定するので除く）
                 const isGotoEntry = this.gotoArgSpecs.some(g => g.keyword === cmd);
-                reqArgs.filter(req => !(isGotoEntry && (req === '0' || req === '#' || req === '[]' || req.toUpperCase() === 'A-Z' || this.labelSpecs.some(sp => sp.prefix === req)))).forEach(req => {
+                reqArgs.filter(req => !(isGotoEntry && (req === '0' || req === '#' || req === '[]' || req === labelCheck_1.BARE_EXPRESSION_TOKEN || req.toUpperCase() === 'A-Z' || this.labelSpecs.some(sp => sp.prefix === req)))).forEach(req => {
                     if (!foundArgs.has(req)) {
-                        diagnostics.push(new vscode.Diagnostic(range, `[マクロ必須エラー] ${cmd} には引数 '${req}' が必要です。`, vscode.DiagnosticSeverity.Error));
+                        diagnostics.push(new vscode.Diagnostic(range, `[マクロ必須] ${cmd}には'${req}'が必要。`, vscode.DiagnosticSeverity.Error));
                     }
                 });
             }
@@ -274,7 +267,7 @@ class CommandFormatValidator {
                         else {
                             where = side === 'pre' ? `コードの直前（${issue.prevItem} の後）` : `${issue.prevItem} の後`;
                         }
-                        diagnostics.push(new vscode.Diagnostic(range, `[${kind}] ${cmd} の ${where} のスペースは ${issue.expected.length} 個が正解です（現在 ${issue.actual.length} 個）。`, vscode.DiagnosticSeverity.Error));
+                        diagnostics.push(new vscode.Diagnostic(range, `[${kind}] ${cmd} ${where}: ${issue.expected.length}個（現在${issue.actual.length}個）。`, vscode.DiagnosticSeverity.Error));
                     };
                     [fmt.postRequired, fmt.required, fmt.optional].forEach(fstr => {
                         if (fstr) {
@@ -290,7 +283,7 @@ class CommandFormatValidator {
                         const stripped = cleanText.replace(/\s/g, '');
                         const presentItem = (0, spacingTemplate_1.splitCommaList)(fmt.requireOneOf).find(opt => stripped.includes(opt.replace(/\s/g, '')));
                         if (presentItem && presentItem.includes(' ') && !cleanText.includes(presentItem)) {
-                            diagnostics.push(new vscode.Diagnostic(range, `[スペース不一致] ${cmd} の ${presentItem} は、辞書の記述通りスペースを含めて「${presentItem}」と記述してください。`, vscode.DiagnosticSeverity.Error));
+                            diagnostics.push(new vscode.Diagnostic(range, `[スペース不一致] ${cmd}の「${presentItem}」は辞書どおりに記述。`, vscode.DiagnosticSeverity.Error));
                         }
                     }
                 }
@@ -299,7 +292,7 @@ class CommandFormatValidator {
         // ---------------------------------------------------------
         // ⑤ ラベル（シーケンス名）の形式チェック
         // ラベル形式=settings.json labels、飛び先キーワード=辞書 macroArgs の使い方。
-        // どちらも宣言が無ければチェックしない。片方だけなら構成エラーを1行目に表面化。
+        // どちらも宣言が無ければチェックしない。
         // ---------------------------------------------------------
         if (this.labelConfigIssue && lineIndex === 0) {
             diagnostics.push(new vscode.Diagnostic(new vscode.Range(lineIndex, 0, lineIndex, text.length), this.labelConfigIssue, vscode.DiagnosticSeverity.Warning));
@@ -355,7 +348,7 @@ class CommandFormatValidator {
                     else {
                         issues = (0, labelCheck_1.checkGotoTarget)(t, null, arg);
                         // 接頭辞必須の形式でどのspecの接頭辞にも一致しない場合は明示する
-                        if (arg.forms.includes('label') && !arg.forms.includes('string') && !/^[0-9]+$/.test(t.target)
+                        if (arg.forms.includes('label') && !arg.forms.includes('string') && !arg.forms.includes('bareExpression') && !/^[0-9]+$/.test(t.target)
                             && !t.target.startsWith('#') && !t.target.startsWith('[')
                             && !issues.includes('missingPrefix') && !issues.includes('form')) {
                             issues.push('missingPrefix');
@@ -365,19 +358,22 @@ class CommandFormatValidator {
                     issues.forEach(kind => {
                         let msg;
                         if (kind === 'space') {
-                            msg = `[ラベルエラー] ${arg.keyword} と飛び先ラベル「${t.target}」の間にはスペースが必要です。`;
+                            msg = `[ラベル] ${arg.keyword}と「${t.target}」の間にスペースが必要。`;
                         }
                         else if (kind === 'missingPrefix') {
-                            msg = `[ラベルエラー] ${arg.keyword} の飛び先「${t.target}」は「${arg.labelPrefixes.join('/')}」のいずれかで始まるラベルで指定してください。`;
+                            msg = `[ラベル] 「${t.target}」は${arg.labelPrefixes.join('/')}で開始。`;
                         }
                         else if (kind === 'form') {
-                            msg = `[ラベルエラー] ${arg.keyword} の飛び先形式「${t.target}」は辞書の macroArgs 宣言形式（${arg.forms.join('/')}）にありません。`;
+                            msg = `[ラベル] 「${t.target}」は宣言形式（${arg.forms.join('/')}）外。`;
                         }
                         else if (kind === 'length') {
-                            msg = `[ラベルエラー] ラベル「${t.target}」は最大 ${spec?.maxLength} 桁までです。`;
+                            msg = `[ラベル] 「${t.target}」は最大${spec?.maxLength}桁。`;
+                        }
+                        else if (kind === 'minValue') {
+                            msg = `[ラベル] 「${t.target}」は${spec?.minValue}以上。`;
                         }
                         else {
-                            msg = `[ラベルエラー] ラベル「${t.target}」には ${spec ? charsetText(spec) : ''} 使用できます。`;
+                            msg = `[ラベル] 「${t.target}」は${spec ? charsetText(spec) : ''}。`;
                         }
                         diagnostics.push(new vscode.Diagnostic(r, msg, vscode.DiagnosticSeverity.Error));
                     });
@@ -399,7 +395,14 @@ class CommandFormatValidator {
                 });
             });
             tokenCandidates.forEach(candidates => {
-                if (candidates.some(c => !(0, labelCheck_1.checkLabelBody)(c.tok.body, c.spec))) {
+                const valid = candidates.filter(c => !(0, labelCheck_1.checkLabelBody)(c.tok.body, c.spec));
+                if (valid.length > 0) {
+                    // 同接頭辞の複数宣言はどれか1つに合えば通る。合う全宣言が
+                    // 直後空白を求め、実際に別の文字が続く場合だけワード形式エラー。
+                    if (valid.every(c => (0, labelCheck_1.missingRequiredTrailingSpaceOrTab)(cleanText, c.tok, c.spec))) {
+                        const chosen = [...valid].sort((a, b) => b.spec.prefix.length - a.spec.prefix.length)[0];
+                        diagnostics.push(new vscode.Diagnostic(rangeOf(chosen.tok.token), `[ラベル] 「${chosen.tok.token}」の次にスペース／タブが必要。`, vscode.DiagnosticSeverity.Error));
+                    }
                     return;
                 }
                 const chosen = [...candidates].sort((a, b) => b.spec.prefix.length - a.spec.prefix.length)[0];
@@ -408,8 +411,10 @@ class CommandFormatValidator {
                     return;
                 }
                 const msg = kind === 'length'
-                    ? `[ラベルエラー] ラベル「${chosen.tok.token}」は最大 ${chosen.spec.maxLength} 桁までです。`
-                    : `[ラベルエラー] ラベル「${chosen.tok.token}」には ${charsetText(chosen.spec)} 使用できます。`;
+                    ? `[ラベル] 「${chosen.tok.token}」は最大${chosen.spec.maxLength}桁。`
+                    : kind === 'minValue'
+                        ? `[ラベル] 「${chosen.tok.token}」は${chosen.spec.minValue}以上。`
+                        : `[ラベル] 「${chosen.tok.token}」は${charsetText(chosen.spec)}。`;
                 diagnostics.push(new vscode.Diagnostic(rangeOf(chosen.tok.token), msg, vscode.DiagnosticSeverity.Error));
             });
         }

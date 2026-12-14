@@ -78,17 +78,30 @@ export class ConfigViewProvider implements vscode.WebviewViewProvider {
             border-radius: 2px;
         }
         .info { font-size: 0.85em; color: var(--vscode-descriptionForeground); line-height: 1.4; }
+        button {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+            background: var(--vscode-button-background);
+            color: var(--vscode-button-foreground);
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+        button:hover { background: var(--vscode-button-hoverBackground); }
     </style>
 </head>
 <body>
-    <label for="lang-select">NC機械の変更 (辞書)</label>
+    <label for="lang-select">NC機械（辞書）</label>
     <select id="lang-select">
         <option value="">読込中...</option>
     </select>
+    <button id="lang-switch" type="button">切り替え</button>
 
     <script>
         const vscode = acquireVsCodeApi();
         const select = document.getElementById('lang-select');
+        const switchButton = document.getElementById('lang-switch');
 
         window.addEventListener('message', event => {
             const message = event.data;
@@ -108,10 +121,10 @@ export class ConfigViewProvider implements vscode.WebviewViewProvider {
             }
         });
 
-        select.addEventListener('change', (e) => {
+        switchButton.addEventListener('click', () => {
             vscode.postMessage({
                 type: 'languageSelected',
-                value: e.target.value
+                value: select.value
             });
         });
     </script>

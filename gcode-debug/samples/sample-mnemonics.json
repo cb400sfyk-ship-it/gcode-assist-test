@@ -6,7 +6,7 @@
     "title": "条件分岐"
   },
   "GOTO": {
-    "desc": "指定したシーケンス名（ラベル）へジャンプします。飛び先の形式は N エントリの label 設定に従ってチェックされます。",
+    "desc": "指定したシーケンス名（ラベル）へジャンプします。飛び先の形式は settings.json の labels の設定と、このエントリの macroArgs の書き方（required の先頭スペース付き N＝ラベル形式・接頭辞必須・スペース必須）に従ってチェックされます。",
     "example": "GOTO| N100",
     "exampleStyle": "02",
     "macroArgs": {
@@ -29,16 +29,9 @@
     "title": "サブプログラム呼び出し"
   },
   "N": {
-    "desc": "ラベルの定義です。label 設定により、ラベルの形式（接頭辞・文字種・最大桁数）と GOTO 飛び先の書式をチェックします。",
+    "desc": "ラベルの定義です。ラベル自体の形式（接頭辞・文字種・最大桁数・桁位置別の文字種・文字群の順序）は settings.json の labels に書きます（sample-settings.json の labels を参照）。GOTO 等の飛び先の書式は、飛び先キーワードのエントリの macroArgs の書き方で宣言します。",
     "example": "N|100",
     "exampleStyle": "02",
-    "label": {
-      "charset": "alnum",
-      "gotoPrefix": true,
-      "maxLength": 5,
-      "prefix": "N",
-      "spaceRequired": true
-    },
     "title": "シーケンス名（ラベル）"
   },
   "SAMPLEMNEMONIC": {
@@ -55,7 +48,7 @@
         "M00"
       ]
     },
-    "desc": "入力できる項目を全部並べた記入例です。全部を同時に使う前提ではなく、項目の置き場所と書き方の例です。title / desc / example / exampleStyle / checkSpace と format / conflicts / macroArgs が全辞書ファイル共通の項目です。example は | 区切りで分割表示され、exampleStyle は区切りごとの色ID（0=自動色、1〜9・A=色指定）を区切りの数だけ並べます。format の各項目はカンマ区切りで、__ は数値のプレースホルダです。required / preRequired / postRequired / requireOneOf は有無を検査し、optional / preOptional はヒント表示と checkSpace の照合用、suffix はヒント表示のみです。checkSpace=true のとき、format の記述中のスペースがそのまま正解のスペースとして照合されます（この例では required の先頭スペース、preRequired / preOptional の末尾スペース、optional の先頭スペース）。conflicts は anywhere=行内同時記述禁止、preForbidden / postForbidden=前 / 後への記述禁止、alone=単独行のみ。macroArgs は required / optional が引数名のカンマ区切り、allowedValues は引数ごとの値制限で、列挙または 0~100 のような範囲で書きます。なお飛び先キーワード（GOTO / CALL 等）は macroArgs の書き方で宣言します。required の全トークンが飛び先形式トークン（ラベル接頭辞 / 0=数字 / #=変数 / []=式 / A-Z=文字列）のエントリが飛び先キーワードとして扱われ、先頭スペース付き（例 GOTO の  N）はスペース必須を表します。ラベル自体の形式（接頭辞・文字種・最大桁数）は settings.json の labels に書きます。N エントリの label は旧形式で現在は読まれないため、新規には書かないでください。",
+    "desc": "入力できる項目を全部並べた記入例です。全部を同時に使う前提ではなく、項目の置き場所と書き方の例です。title / desc / example / exampleStyle / checkSpace と format / conflicts / macroArgs が全辞書ファイル共通の項目です。example は | 区切りで分割表示され、exampleStyle は区切りごとの色ID（0=自動色、1〜9・A=色指定）を区切りの数だけ並べます。format の各項目はカンマ区切りで、__ は数値のプレースホルダです。required / preRequired / postRequired / requireOneOf は有無を検査し、optional / preOptional はヒント表示と checkSpace の照合用、suffix はヒント表示のみです。checkSpace=true のとき、format の記述中のスペースがそのまま正解のスペースとして照合されます（この例では required の先頭スペース、preRequired / preOptional の末尾スペース、optional の先頭スペース）。conflicts は anywhere=行内同時記述禁止、preForbidden / postForbidden=前 / 後への記述禁止、alone=単独行のみ。macroArgs は required / optional が引数名のカンマ区切り、allowedValues は引数ごとの値制限で、列挙または 0~100 のような範囲で書きます。なお飛び先キーワード（GOTO / CALL 等）は macroArgs の書き方で宣言します。required の全トークンが飛び先形式トークン（ラベル接頭辞 / 0=数字 / #=変数 / []=角括弧式 / <>=裸式（<式>、中身は本体で判定しない） / A-Z=文字列）のエントリが飛び先キーワードとして扱われ、先頭スペース付き（例 GOTO の  N）はスペース必須を表します。ラベル自体の形式（接頭辞・文字種・最大桁数）は settings.json の labels に書きます。エントリ内の label 項目は旧形式で現在は読まれないため、書かないでください。",
     "example": "G90 |SAMPLEMNEMONIC| P1000| R1.0",
     "exampleStyle": "0252",
     "format": {

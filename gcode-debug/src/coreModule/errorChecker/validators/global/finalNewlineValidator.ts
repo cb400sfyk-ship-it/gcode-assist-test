@@ -36,7 +36,7 @@ export class FinalNewlineValidator implements IGlobalValidator {
 
             const diag = new vscode.Diagnostic(
                 range,
-                "NCプログラムの最終行には改行が必要です。",
+                "最終行に改行が必要です。",
                 vscode.DiagnosticSeverity.Error
             );
             diag.source = 'gcode-global';

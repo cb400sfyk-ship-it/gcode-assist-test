@@ -1,4 +1,9 @@
 {
+  "axisOrder": [
+    "X",
+    "Y",
+    "Z"
+  ],
   "axisRules": {
     "X": {
       "requireDecimal": true
@@ -46,20 +51,19 @@
   "syntaxRules": {
     "lineFormatCheck": {
       "lineNumber": 1,
-      "format": "^O\\d{4}$",
-      "errorMessage": "1行目は O番号 (例: O1234) のみで記述してください。"
+      "format": "^O\\d{4};$",
+      "errorMessage": "1行目は O番号と行末の ; (例: O1234;) のみで記述してください。"
     },
     "requireEob": ";",
     "fileNameRules": {
-      "minLen": 1,
+      "minLen": 10,
       "maxLen": 16,
-      "allowedChars": "^[A-Z][A-Z0-9_-]+\\.(MIN|SSB|min|ssb|lib)$",
-      "errorMessage": "ファイル名は初め英文字、その後英数字とハイフン、アンダーバーのみで１６文字まで、拡張子は .MIN または .SSB である必要があります。"
+      "allowedChars": "^O\\d{4}\\(.*\\)\\.nc$",
+      "errorMessage": "ファイル名は 'O1234(任意の文字列).nc' の形式で、拡張子を含め16文字までである必要があります。"
     },
     "matchProgramName": true
   },
   "syntaxHighlight": {
-    "enabled": true,
     "gcode": {
       "enabled": true,
       "textColor": "#569CD6",
@@ -118,17 +122,31 @@
     {
       "prefix": "N",
       "charset": "alnum",
-      "maxLength": 4
+      "maxLength": 4,
+      "minValue": 1,
+      "positionCharsets": [
+        "0-9",
+        "alnum",
+        "alnum",
+        "alnum"
+      ],
+      "trailingSpaceOrTabRequired": true
     },
     {
       "prefix": "O",
       "charset": "alnum",
-      "maxLength": 16
+      "maxLength": 16,
+      "charsetSequence": [
+        "A-Za-z",
+        "0-9"
+      ],
+      "reservedBodyPrefixes": [
+        "O"
+      ]
     }
   ],
   "machineNameTargetLine": 4,
   "settingUnit": 1e-08,
-  "commonInstalledTier": "100",
   "commonType": "A",
   "commonCapacity": "standard",
   "parameter.G67": 1

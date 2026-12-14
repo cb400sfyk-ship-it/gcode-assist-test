@@ -23,8 +23,9 @@
 
     <h2>2. 各セクションの詳細</h2>
 
-    <h3>① axisRules (軸・数値ルール)</h3>
-    <p>各アドレス（X, Y, Z, Fなど）に対して、小数点検知を行うかを決定します。</p>
+    <h3>① axisOrder / axisRules (軸順・数値ルール)</h3>
+    <p><code>axisOrder</code> は実軸名を第1軸から並べた配列です（例: <code>["X", "Y", "Z", "B"]</code>）。vars の <code>{axisName}</code> だけが使い、宣言なし・範囲外は軸文字なしになります。空・重複・空白入り・文字列以外は設定エラーです。</p>
+    <p><code>axisRules</code> は各アドレス（X, Y, Z, Fなど）に対して、小数点検知を行うかを決定します。並び順は軸順ではありません。</p>
     <ul>
         <li><code>requireDecimal</code> (boolean): <code>true</code> に設定すると、数値の中に <code>.</code> が含まれていない場合（例: <code>X100</code>）に「小数点が必要です」というエラー波線を表示します（<code>X100.</code> は正常と判定）。</li>
     </ul>
@@ -38,11 +39,16 @@
                 <li><code>errorMessage</code>: 正規表現にマッチしなかった際のエラーメッセージ文。</li>
             </ul>
         </li>
-        <li><code>requireEob</code> (string): 行末に必要な終端文字（エンド・オブ・ブロック）を指定します（例: <code>";"</code>）。コメント行やO番号行を除く全ての行末にこの文字がない場合、エラーになります。空白にするとEOBチェックは無効化されます。</li>
+        <li><code>requireEob</code> (string): 行末に必要な終端文字（エンド・オブ・ブロック）を指定します（例: <code>";"</code>）。空行以外の全ての行末にこの文字がない場合、エラーになります。空白にするとEOBチェックは無効化されます。</li>
     </ul>
 
     <h3>③ syntaxHighlight (カラー定義)</h3>
-    <p>リアルタイムでエディタ内のNCコードを色塗りする設定です。各要素（<code>gcode</code>, <code>mcode</code>, <code>variable</code>, <code>comment</code>, <code>operator</code>, <code>function</code>, <code>sequence</code>）ごとに以下を設定します。</p>
+    <p>リアルタイムでエディタ内のNCコードを色塗りする設定です。各要素（<code>gcode</code>, <code>mcode</code>, <code>variable</code>, <code>comment</code>, <code>operator</code>, <code>function</code>, <code>mnemonics</code>, <code>sequence</code>）ごとに以下を設定します。</p>
+    <p>色を付けたい分類を <code>settings.json</code> の <code>syntaxHighlight</code> へ宣言し、<code>enabled</code> を <code>true</code> にします。</p>
+    <pre><code>"syntaxHighlight": {
+  "operator": { "enabled": true, "textColor": "#D4D4D4", "backgroundColor": "transparent" },
+  "sequence": { "enabled": true, "textColor": "#B5CEA8", "backgroundColor": "transparent" }
+}</code></pre>
     <table>
         <thead>
             <tr>
@@ -72,5 +78,27 @@
 
     <h3>④ theme (UIテーマカラー)</h3>
     <p>サイドバー（Webview）の背景色（<code>backgroundColor</code>）と基本文字色（<code>textColor</code>）を指定し、VS Code全体のカラーテーマと調和させます。</p>
+
+    <h3>⑤ マクロ用項目</h3>
+    <ul>
+        <li><code>controller</code> (string、必須): 制御盤名。<code>FANUC</code> / <code>OSP</code> / <code>brother</code> / <code>Haas</code> / <code>LinuxCNC</code> / <code>FAGOR</code> / <code>HEIDENHAIN</code> / <code>Siemens</code> のいずれかを正確に書きます。</li>
+        <li><code>settingUnit</code> (number): 丸めに使う設定単位。正の有限数を書きます。<code>macro_rules.json</code> の <code>settingUnits</code> より優先されますが、実行時の供給値や関数自体の単位宣言がある場合はそちらが優先されます。</li>
+        <li><code>commonType</code> (string): 番号式コモン変数の装着構成の選択。<code>user_variables.json</code> の <code>installedCounts.setting</code> がこの名前を指す辞書だけで効き、値は同宣言の <code>options</code> のキーです。無い値・未記入では宣言の <code>default</code> になります。</li>
+        <li><code>commonCapacity</code> (string): 名前式コモン変数の装着範囲の選択。<code>user_variables.json</code> の <code>capacity.setting</code> がこの名前を指す辞書だけで効き、値は同宣言の <code>options</code> のキーです。無い値・未記入では宣言の <code>default</code> になります。</li>
+        <li><code>parameter.&lt;名前&gt;</code> (0 / 1): <code>macro_rules.json</code> の <code>parameters</code> に宣言されたパラメータの値。例: <code>"parameter.G67": 1</code>。辞書の既定値より優先され、実行時の供給値がある場合はそちらが優先されます。宣言の無い名前は効きません。</li>
+    </ul>
+    <h3>⑥ labels (ラベル形式)</h3>
+    <p>ラベル形式の配列です。同接頭辞を複数書いた場合は、どれか1つに合えば通ります。</p>
+    <ul>
+        <li><code>prefix</code> (string): 接頭辞。</li>
+        <li><code>charset</code> (string): 本体の一律文字種。<code>alnum</code> / <code>number</code>、または <code>A-Z</code>、<code>0-9A-Z_</code> 等の文字集合記法。</li>
+        <li><code>maxLength</code> (number、任意): 接頭辞を除く最大桁数。</li>
+        <li><code>positionCharsets</code> (string[]、任意): 桁位置別の文字種。配列より長い桁は最後の要素を繰り返します。</li>
+        <li><code>charsetSequence</code> (string[]、任意): 文字群の順序。各群0文字以上、本体全体は1文字以上で、後の群から前へは戻れません。例: <code>["A-Za-z", "0-9"]</code>。</li>
+        <li><code>minValue</code> (number、任意): 数字本体の数値下限。0以上の整数。先行ゼロは数値として判定し、数字以外の本体には効きません。</li>
+        <li><code>trailingSpaceOrTabRequired</code> (boolean、任意): 本体形式に合う単独ワードの直後に別の文字がある場合、半角スペースまたはタブを求めます。行末、飛び先引数内、全体が有効な名前にもなる融合形は役割を推測して判定しません。</li>
+        <li><code>reservedBodyPrefixes</code> (string[]、任意): 本体がその接頭辞で始まり、さらに本体文字が続く予約名前形式の定義。接頭辞だけの単独形は対象に含めません。登録済み固定コードかユーザー定義かの役割判定なしに、禁止診断には使いません。</li>
+    </ul>
+    <p><code>positionCharsets</code> と <code>charsetSequence</code> は併用できません。どちらかがある場合はその宣言が文字種を決めます。不正な宣言は設定エラーになります。</p>
 </body>
 </html>

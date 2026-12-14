@@ -48,7 +48,7 @@ class EditViewProvider {
                     break;
                 }
                 case 'exportTemplate': {
-                    vscode.window.showInformationMessage("Excel雛形出力機能は現在準備中です。");
+                    vscode.window.showInformationMessage("Excel雛形出力は準備中。");
                     break;
                 }
             }
@@ -72,7 +72,7 @@ class EditViewProvider {
         }
     }
     async showDepartureWarning() {
-        const choice = await vscode.window.showWarningMessage("未反映の辞書データがあります。反映せずに移動すると変更は破棄されます。", { modal: true }, "破棄してクリア", "キャンセル（編集に戻る）");
+        const choice = await vscode.window.showWarningMessage("未反映データがあります。移動すると破棄されます。", { modal: true }, "破棄してクリア", "キャンセル");
         if (choice === "破棄してクリア") {
             this._pendingItems = [];
             this._view?.webview.postMessage({ command: 'saveComplete' });

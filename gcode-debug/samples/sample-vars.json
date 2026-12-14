@@ -13,7 +13,7 @@
       "title": "マクロ変数 #100"
     },
     "#9000": {
-      "desc": "entries のエントリに vars を付けるとテンプレートエントリになります。title / desc 中の波括弧で囲んだ名前が vars の計算値で置換されます（i=0 で計算）。{axisName} は vars.axis の値から「第a軸・X軸」の形に展開されます（軸文字は settings.json の axisRules のキー並び順）。生成結果からは vars が除かれ、他の項目はそのまま残ります。",
+      "desc": "entries のエントリに vars を付けるとテンプレートエントリになります。title / desc 中の波括弧で囲んだ名前が vars の計算値で置換されます（i=0 で計算）。{axisName} は vars.axis の値から「第a軸・X軸」の形に展開されます（軸文字は settings.json の axisOrder。宣言なし・範囲外は文字なし）。生成結果からは vars が除かれ、他の項目はそのまま残ります。",
       "example": "#9000|=100",
       "exampleStyle": "02",
       "title": "テンプレートエントリの例 {axisName} 補正量{v0}",

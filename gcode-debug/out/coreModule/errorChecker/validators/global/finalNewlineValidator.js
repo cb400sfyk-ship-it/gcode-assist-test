@@ -24,7 +24,7 @@ class FinalNewlineValidator {
         if (lastLine.length !== 0) {
             // エディタ上で見えやすいよう、最終行の末尾文字の位置に警告の波線を引く
             const range = new vscode.Range(lastLineIndex, 0, lastLineIndex, lastLine.length);
-            const diag = new vscode.Diagnostic(range, "NCプログラムの最終行には改行が必要です。", vscode.DiagnosticSeverity.Error);
+            const diag = new vscode.Diagnostic(range, "最終行に改行が必要です。", vscode.DiagnosticSeverity.Error);
             diag.source = 'gcode-global';
             diagnostics.push(diag);
         }

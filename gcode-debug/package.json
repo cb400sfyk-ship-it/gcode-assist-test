@@ -2,7 +2,7 @@
   "publisher": "ykid",
   "name": "gcode-debug",
   "displayName": "gcode-debug",
-  "description": "NCプログラム（Gコード）のチェックと編集を支援する拡張機能。制御盤・機械ごとの辞書を外部JSONで持ち、現場に合わせて直しながら使える汎用エディタです。",
+  "description": "NCプログラム用エディタ。制御盤・機械ごとの外部JSON辞書でチェック・編集。",
   "version": "0.3.31",
   "license": "SEE LICENSE IN LICENSE.txt",
   "engines": {
@@ -49,6 +49,7 @@
           "OSP"
         ],
         "extensions": [
+          ".sdf",
           ".min",
           ".ssb",
           ".sub",
@@ -149,73 +150,73 @@
             "Realtime",
             "Manual"
           ],
-          "description": "チェックを実行するタイミングを設定します。Manualにした場合は、サイドバーのボタンから手動で実行します。"
+          "description": "Manualではサイドバーのボタンで実行。"
         },
         "gcode.useMemoryCache": {
           "type": "boolean",
           "default": false,
           "order": 2,
-          "description": "辞書データを辞書ごとにメモリに保持し、切り替えて戻ってきたときの再読み込みを省きます。辞書ファイルの変更は自動で反映されます。無効時は切り替えのたびにキャッシュを捨ててメモリを節約します。"
+          "description": "辞書をメモリに保持し再読込を省く。ファイル変更は自動反映。無効時は切替ごとに破棄。"
         },
         "gcode.highlight.memorySavingMode": {
           "type": "boolean",
-          "default": false,
+          "default": true,
           "order": 3,
-          "description": "メモリー節約モードを有効にします。有効時はスクロール時に表示範囲の前後50行だけを色分けし、全行分の色分け範囲をメモリに保持しません。巨大ファイルでメモリ使用量を抑えられますが、表示範囲から離れた行の色はスクロールで消えます。"
+          "description": "表示範囲の前後50行だけ色分け。離れた行の色は保持しない。"
         },
         "gcode.validators.axisRuleCheck": {
           "type": "boolean",
           "default": true,
           "order": 4,
-          "description": "軸の小数点ルール（X10.など）のチェックを有効にします。"
+          "description": "軸の小数点（X10.等）をチェック。"
         },
         "gcode.validators.commandFormatCheck": {
           "type": "boolean",
           "default": true,
           "order": 5,
-          "description": "G/Mコードの引数フォーマットや禁止文字列のチェックを有効にします。"
+          "description": "G/Mコードの引数・禁止文字列をチェック。"
         },
         "gcode.validators.blockNestingCheck": {
           "type": "boolean",
           "default": true,
           "order": 6,
-          "description": "括弧 () の入れ子や閉じ忘れチェックを有効にします。"
+          "description": "括弧の入れ子・閉じ忘れをチェック。"
         },
         "gcode.validators.finalNewlineCheck": {
           "type": "boolean",
           "default": true,
           "order": 7,
-          "description": "最終行の改行のチェックを有効にします。最終行には改行が必要な場合、これを検査します。"
+          "description": "最終行の改行をチェック。"
         },
         "gcode.validators.warnUnknownCommands": {
           "type": "boolean",
           "default": false,
           "order": 8,
-          "description": "辞書に登録されていないコマンド（N番号・軸指令を除く）に対して、警告（黄色の波線）を表示します。"
+          "description": "辞書に無いコマンドを警告（N番号・軸指令を除く）。"
         },
         "gcode.validators.syntaxRulesCheck": {
           "type": "boolean",
           "default": true,
           "order": 9,
-          "description": "settings.json の syntaxRules（ファイル名規則・行形式・行末文字）のチェックを有効にします。"
+          "description": "syntaxRules（ファイル名・行形式・行末）をチェック。"
         },
         "gcode.showImportPanel": {
           "type": "boolean",
           "default": false,
           "order": 11,
-          "markdownDescription": "チェックを入れると、インポートサイドバーが表示されます。\n\n \n\n \n\n \n\n[Excel雛形を出力](command:gcode.exportTemplate)"
+          "markdownDescription": "インポートを表示。\n\n[Excel雛形を出力](command:gcode.exportTemplate)"
         },
         "gcode.showEditPanel": {
           "type": "boolean",
           "default": false,
           "order": 10,
-          "description": "チェックを入れると、辞書編集専用のサイドバーが表示されます。"
+          "description": "辞書編集を表示。"
         },
         "gcode.highlight.customStrings.enabled": {
           "type": "boolean",
           "default": true,
           "order": 12,
-          "description": "辞書に登録されていない指定文字列（X・Y・Z など）の色分けを有効にします。検索順序は辞書照合より後になります。"
+          "description": "指定文字列を色分け。辞書照合が優先。"
         },
         "gcode.highlight.customStrings.colorMap": {
           "type": "object",
@@ -228,7 +229,7 @@
             "Z": "#4fc3f7"
           },
           "order": 13,
-          "description": "文字列ごとの個別文字色（キー: 対象文字列、値: 16進数カラー）。辞書に登録済みのものは辞書側のルールが優先されます。"
+          "description": "文字列ごとの文字色（16進数）。辞書が優先。"
         },
         "gcode.highlight.customStrings.words": {
           "type": "array",
@@ -237,19 +238,19 @@
           },
           "default": [],
           "order": 14,
-          "description": "共通色でまとめて色分けする追加文字列リスト（例: A, B, C, F, S）。colorMap に個別指定がある文字列は colorMap が優先されます。"
+          "description": "共通色の文字列。colorMapが優先。"
         },
         "gcode.highlight.customStrings.textColor": {
           "type": "string",
           "default": "#9cdcfe",
           "order": 15,
-          "description": "words に指定した文字列の共通文字色（16進数カラーまたは \"transparent\"）。"
+          "description": "wordsの文字色（16進数／\"transparent\"）。"
         },
         "gcode.highlight.customStrings.backgroundColor": {
           "type": "string",
           "default": "transparent",
           "order": 16,
-          "description": "words に指定した文字列の共通背景色（16進数カラーまたは \"transparent\"）。"
+          "description": "wordsの背景色（16進数／\"transparent\"）。"
         }
       }
     },
@@ -266,7 +267,7 @@
       },
       {
         "command": "gcode.openMacroEngine",
-        "title": "マクロシミュレーターを起動して動作を確認",
+        "title": "マクロシミュレーター",
         "category": "Gコード辞書",
         "icon": "$(play-circle)"
       }

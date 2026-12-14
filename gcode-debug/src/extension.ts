@@ -114,7 +114,7 @@ export function activate(context: vscode.ExtensionContext) {
 
     context.subscriptions.push(vscode.commands.registerCommand('gcode.selectMachineLanguage', async () => {
         const selected = await vscode.window.showQuickPick(quickPickItems, {
-            placeHolder: '切り替えるNC機械の言語を選択してください'
+            placeHolder: 'NC言語を選択'
         });
         if (selected && selected.description && vscode.window.activeTextEditor) {
             const doc = vscode.window.activeTextEditor.document;
@@ -254,7 +254,7 @@ export function activate(context: vscode.ExtensionContext) {
             }, { force: true, dictionaryName: dictPath || undefined });
             updateStatusBarItem(doc);
         } else {
-            vscode.window.showInformationMessage('辞書を切り替えるには、エディタでNCファイルを開いてください。');
+            vscode.window.showInformationMessage('NCファイルを開いてください。');
         }
     });
     context.subscriptions.push(
@@ -285,7 +285,7 @@ export function activate(context: vscode.ExtensionContext) {
     const backupDictionaryAfterSave = () => {
         void saveDictionaryBackup(context).catch(error => {
             console.error('[GCode] 辞書バックアップの保存に失敗しました:', error);
-            void vscode.window.showErrorMessage(`辞書は保存しましたが、辞書バックアップの保存に失敗しました: ${error instanceof Error ? error.message : String(error)}`);
+            void vscode.window.showErrorMessage(`辞書は保存済み。バックアップ失敗: ${error instanceof Error ? error.message : String(error)}`);
         });
     };
 
@@ -426,7 +426,7 @@ export function activate(context: vscode.ExtensionContext) {
                 await vscode.commands.executeCommand('gcodeMacroEngine.openPanel');
             } catch (error) {
                 console.warn('[GCode] マクロエンジンコマンドを実行できませんでした:', error);
-                await vscode.window.showWarningMessage('マクロエンジン拡張（gcodeMacroEngine.openPanel）が見つかりません。エンジン側拡張がインストールされ、有効化されているか確認してください。');
+                await vscode.window.showWarningMessage('マクロエンジン拡張が見つかりません。');
             }
         })
     );
@@ -437,7 +437,7 @@ export function activate(context: vscode.ExtensionContext) {
     const importProvider = new ImportViewProvider(context, async (base64Data, fileName) => {
         await vscode.window.withProgress({
             location: vscode.ProgressLocation.Notification,
-            title: "Excelデータを解析中...",
+            title: "Excel読込中…",
             cancellable: false
         }, async () => {
             const parsedItems = await parseExcel(base64Data, fileName);
@@ -445,9 +445,9 @@ export function activate(context: vscode.ExtensionContext) {
             if (parsedItems.length > 0) {
                 // ⭕ 修正箇所：editViewProvider ではなく、自分自身の画面(importProvider)にデータを送る
                 importProvider.addImportedItems(parsedItems);
-                vscode.window.showInformationMessage(`Excelから ${parsedItems.length} 件のデータを読み込みました。リストを確認して反映してください。`);
+                vscode.window.showInformationMessage(`Excel ${parsedItems.length}件を読込。確認して反映してください。`);
             } else {
-                vscode.window.showWarningMessage('有効なデータが見つかりませんでした。「辞書データ入力」シートの内容およびヘッダー名を確認してください。');
+                vscode.window.showWarningMessage('有効なデータがありません。「辞書データ入力」とヘッダーを確認してください。');
             }
         });
     }, () => {
@@ -603,8 +603,8 @@ export function activate(context: vscode.ExtensionContext) {
             }, { force: true });
         }
     }).catch(error => {
-        console.error('[GCode] 辞書バックアップの確認に失敗しました:', error);
-        void vscode.window.showErrorMessage(`辞書バックアップの確認に失敗しました: ${error instanceof Error ? error.message : String(error)}`);
+        console.error('[GCode] バックアップ確認失敗:', error);
+        void vscode.window.showErrorMessage(`バックアップ確認失敗: ${error instanceof Error ? error.message : String(error)}`);
     });
 
     return publicApi; // 👈 これを外部へ公開

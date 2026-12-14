@@ -16,7 +16,8 @@
 //   pad 有り: ゼロ埋め幅。
 // - {axisName} は vars.axis の値 a に対し、axisLetters[a-1] があれば
 //   「第a軸・X軸」、無ければ「第a軸」。axisLetters は settings.json の
-//   axisRules のキー並び順 (呼び出し側が渡す)。
+//   axisOrder（実軸名を第1軸から並べた宣言。呼び出し側が渡す）。
+//   axisRules はアドレスの小数点規則であり、軸順には使わない。
 // - entries の値に vars があればテンプレートエントリ: i=0 で同じ置換を行う。
 //   生成結果からは vars を除く。他のフィールド (format 等) はそのまま残す。
 // - 不正な二層形式 (range 不正・vars 不正・未知プレースホルダ等) は
@@ -25,6 +26,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VarsDictionary = void 0;
 exports.isTwoLayerVars = isTwoLayerVars;
+exports.parseAxisOrder = parseAxisOrder;
 function isPlainObject(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
@@ -53,6 +55,23 @@ function canonicalNumericKeyValue(key) {
 }
 function invalid(where, reason) {
     return new Error(`vars二層形式が不正です (${where}): ${reason}`);
+}
+/**
+ * settings.json の axisOrder を読む。宣言なしは軸文字なし（axisRules の
+ * キー順へは戻さない）。宣言がある場合は、空白を含まない空でない文字列の、
+ * 重複のない空でない配列でなければならない。
+ */
+function parseAxisOrder(settings) {
+    const axisOrder = settings?.axisOrder;
+    if (!settings || !Object.prototype.hasOwnProperty.call(settings, 'axisOrder')) {
+        return [];
+    }
+    if (!Array.isArray(axisOrder) || axisOrder.length === 0
+        || axisOrder.some(a => typeof a !== 'string' || a === '' || /\s/.test(a))
+        || new Set(axisOrder).size !== axisOrder.length) {
+        throw new Error('axisOrder は空白を含まない空でない軸名を重複なく並べた、空でない配列でなければなりません');
+    }
+    return [...axisOrder];
 }
 // vars 宣言を検証し、外部からの変更に影響されないようコピーを返す。
 function validateVars(vars, where) {
@@ -163,8 +182,10 @@ class VarsDictionary {
     keysCache = null;
     constructor(raw, axisLetters) {
         if (axisLetters !== undefined
-            && (!Array.isArray(axisLetters) || axisLetters.some(a => typeof a !== 'string'))) {
-            throw invalid('axisLetters', '文字列の配列でなければなりません');
+            && (!Array.isArray(axisLetters)
+                || axisLetters.some(a => typeof a !== 'string' || a === '' || /\s/.test(a))
+                || new Set(axisLetters).size !== axisLetters.length)) {
+            throw invalid('axisLetters', '空白を含まない空でない軸名を重複なく並べた配列でなければなりません');
         }
         this.axisLetters = axisLetters ? [...axisLetters] : [];
         if (!isPlainObject(raw)) {

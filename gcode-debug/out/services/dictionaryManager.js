@@ -41,14 +41,14 @@ class DictionaryManager {
                         // pattern帯のコードも含めた実キー集合を返す。entries/patterns の
                         // 片方だけ・型違い等の書き損じも平らな形式とみなさず、
                         // VarsDictionary構築例外として下のparse失敗表面化に乗せる。
-                        keys[type] = new varsDictionary_1.VarsDictionary(data).keys().map(k => k.toUpperCase());
+                        keys[type] = new varsDictionary_1.VarsDictionary(data).keys();
                     }
                     else if (type === 'user_variables') {
                         // 平らなキーではなく、ユーザ変数タブに載る表示 code の集合。
                         keys[type] = [...new Set((0, userVariables_1.buildUserVariableListEntries)(data).map(e => e.code.toUpperCase()))];
                     }
                     else {
-                        keys[type] = Object.keys(data).map(k => k.toUpperCase());
+                        keys[type] = Object.keys(data);
                     }
                 }
                 catch (e) {
@@ -59,7 +59,7 @@ class DictionaryManager {
         }
         if (parseErrors.length > 0) {
             console.warn(`[GCode] 辞書ファイルのparseに失敗しています (${machineName}): ${parseErrors.join(', ')}`);
-            vscode.window.showErrorMessage(`辞書ファイルのparseに失敗しています: ${parseErrors.join(', ')}（空辞書として扱われています）`);
+            vscode.window.showErrorMessage(`辞書parse失敗: ${parseErrors.join(', ')}（空辞書扱い）`);
         }
         return keys;
     }
@@ -69,39 +69,54 @@ class DictionaryManager {
         }
         const dataDir = path.join(this._context.extensionUri.fsPath, 'data');
         const targetDir = path.join(dataDir, machineName.replace(/\\/g, '/'));
-        // ラベル設定（settings.json の labels）は編集画面の保留リストに
-        // dictType='__labels__' の項目として相乗りして届く（保存経路はこの
-        // saveDictionary のみのため）。辞書項目とは分けて先に検証し、不正なら
-        // 辞書ファイルも含めて何も書かずに中止する。
+        // settings.json の labels / axisOrder は編集画面の保留リストに
+        // 専用項目として相乗りして届く（保存経路はこの saveDictionary のみ）。
+        // 辞書項目とは分けて先に検証し、不正なら何も書かずに中止する。
         const labelItems = items.filter(item => item.dictType === '__labels__');
-        const dictItems = items.filter(item => item.dictType !== '__labels__');
-        let labelsToSave = null;
-        if (labelItems.length > 1) {
-            vscode.window.showErrorMessage('ラベル設定の保留項目が複数あるため保存を中止しました（ラベル設定は1件にまとめてください）');
+        const axisOrderItems = items.filter(item => item.dictType === '__axisOrder__');
+        const dictItems = items.filter(item => item.dictType !== '__labels__' && item.dictType !== '__axisOrder__');
+        let settingsToSave = null;
+        if (labelItems.length > 1 || axisOrderItems.length > 1) {
+            vscode.window.showErrorMessage('settings.json保留項目が重複。保存中止（各1件）。');
             return;
         }
-        if (labelItems.length === 1) {
+        if (labelItems.length === 1 || axisOrderItems.length === 1) {
+            const normalizeDir = (value) => value.replace(/\\/g, '/').replace(/\/+$/, '');
+            for (const item of [...labelItems, ...axisOrderItems]) {
+                if (typeof item.machineName !== 'string'
+                    || normalizeDir(item.machineName) !== normalizeDir(machineName)) {
+                    vscode.window.showErrorMessage(`反映先（${item.machineName ?? '未指定'}）と保存先（${machineName}）が不一致。保存中止。`);
+                    return;
+                }
+            }
             const labelItem = labelItems[0];
-            const normalizeDir = (s) => s.replace(/\\/g, '/').replace(/\/+$/, '');
-            if (typeof labelItem.machineName !== 'string'
-                || normalizeDir(labelItem.machineName) !== normalizeDir(machineName)) {
-                vscode.window.showErrorMessage(`ラベル設定の反映先（${labelItem.machineName ?? '未指定'}）と保存先（${machineName}）が違うため保存を中止しました`);
-                return;
+            if (labelItem) {
+                if (!Array.isArray(labelItem.labels)) {
+                    vscode.window.showErrorMessage('labelsは配列必須。保存中止。');
+                    return;
+                }
+                const parsed = (0, labelCheck_1.parseSettingsLabels)({ labels: labelItem.labels });
+                if (parsed.rawCount !== parsed.specs.length) {
+                    vscode.window.showErrorMessage('labelsが不正。保存中止（prefix・charset必須。positionCharsets／charsetSequenceは空でない配列・併用不可。minValueは0以上の整数、trailingSpaceOrTabRequiredは真偽値、reservedBodyPrefixesは空白なし文字列の配列）。');
+                    return;
+                }
             }
-            if (!Array.isArray(labelItem.labels)) {
-                vscode.window.showErrorMessage('ラベル設定の形式が不正なため保存を中止しました（labels は配列が必要です）');
-                return;
-            }
-            const parsed = (0, labelCheck_1.parseSettingsLabels)({ labels: labelItem.labels });
-            if (parsed.rawCount !== parsed.specs.length) {
-                vscode.window.showErrorMessage('ラベル設定に不正な要素があるため保存を中止しました（prefix と charset: alnum/number または文字集合記法 例 "0-9A-Z_" が必要です。positionCharsets は同じ記法の空でない配列にしてください）');
-                return;
+            const axisOrderItem = axisOrderItems[0];
+            let axisOrder = null;
+            if (axisOrderItem && axisOrderItem.axisOrder !== null) {
+                try {
+                    axisOrder = (0, varsDictionary_1.parseAxisOrder)({ axisOrder: axisOrderItem.axisOrder });
+                }
+                catch (e) {
+                    vscode.window.showErrorMessage(`軸順不正。保存中止: ${e?.message ?? e}`);
+                    return;
+                }
             }
             // settings.json が無いフォルダには書かない。新規作成すると祖先の
             // settings.json（axisRules 等）を丸ごと隠してしまうため。
             const settingsPath = path.join(targetDir, 'settings.json');
             if (!fs.existsSync(settingsPath)) {
-                vscode.window.showErrorMessage(`反映先フォルダに settings.json が無いためラベル設定を保存できません: ${machineName}（祖先フォルダの設定を隠さないよう新規作成はしません）`);
+                vscode.window.showErrorMessage(`${machineName}にsettings.jsonがありません。新規作成しません。`);
                 return;
             }
             let settings;
@@ -112,10 +127,22 @@ class DictionaryManager {
                 }
             }
             catch (e) {
-                vscode.window.showErrorMessage(`既存の settings.json のparseに失敗しているため保存を中止しました: ${e?.message ?? e}（ファイルを直してから保存してください）`);
+                vscode.window.showErrorMessage(`settings.json parse失敗。保存中止: ${e?.message ?? e}`);
                 return;
             }
-            labelsToSave = { settingsPath, settings, labels: labelItem.labels };
+            const updated = { ...settings };
+            if (labelItem) {
+                updated.labels = labelItem.labels;
+            }
+            if (axisOrderItem) {
+                if (axisOrder === null) {
+                    delete updated.axisOrder;
+                }
+                else {
+                    updated.axisOrder = axisOrder;
+                }
+            }
+            settingsToSave = { settingsPath, settings: updated };
         }
         if (!fs.existsSync(targetDir)) {
             fs.mkdirSync(targetDir, { recursive: true });
@@ -128,7 +155,7 @@ class DictionaryManager {
         const untyped = dictItems.filter(item => !validTypes.includes(item.dictType));
         if (untyped.length > 0) {
             const codes = untyped.map(item => item.code || '(コード名なし)').join(', ');
-            vscode.window.showErrorMessage(`辞書タイプが未指定または不正な項目があるため保存を中止しました: ${codes}（辞書タイプは gcode/mcode/vars/funcs/mnemonics/user_variables のいずれかを明示してください）`);
+            vscode.window.showErrorMessage(`辞書タイプ未指定／不正: ${codes}。保存中止。`);
             return;
         }
         // 旧ラベル設定（接頭辞・文字種・桁数）は辞書エントリではなく settings.json の labels へ移行済み。
@@ -136,7 +163,7 @@ class DictionaryManager {
         const legacyLabel = dictItems.filter(item => item.labelPrefix);
         if (legacyLabel.length > 0) {
             const codes = legacyLabel.map(item => item.code || '(コード名なし)').join(', ');
-            vscode.window.showErrorMessage(`旧ラベル設定を含む項目があるため保存を中止しました: ${codes}（ラベル形式は settings.json の labels に、飛び先は辞書エントリの macroArgs の書き方（required に接頭辞トークン等）で記述してください）`);
+            vscode.window.showErrorMessage(`旧ラベル設定: ${codes}。保存中止（labels／macroArgsへ移行）。`);
             return;
         }
         const categorized = {};
@@ -164,7 +191,7 @@ class DictionaryManager {
                     }
                 }
                 catch (e) {
-                    vscode.window.showErrorMessage(`既存の辞書ファイル ${type}.json のparseに失敗しているため保存を中止しました: ${e?.message ?? e}（ファイルを直してから保存してください）`);
+                    vscode.window.showErrorMessage(`${type}.json parse失敗。保存中止: ${e?.message ?? e}`);
                     return;
                 }
             }
@@ -173,7 +200,7 @@ class DictionaryManager {
                 // 表示項目の書き戻しは複製に対して先に全件検証する。対応付け
                 // できない項目があれば、他タイプを書き始める前に保存全体を中止する。
                 if (!existing) {
-                    vscode.window.showErrorMessage(`user_variables.json が無いためユーザ変数の説明を保存できません（新規作成はこの保存経路では行いません）`);
+                    vscode.window.showErrorMessage(`user_variables.jsonがありません。新規作成しません。`);
                     return;
                 }
                 try {
@@ -196,7 +223,7 @@ class DictionaryManager {
                     axisLetters = this.resolveAxisLetters(dataDir, machineName);
                 }
                 catch (e) {
-                    vscode.window.showErrorMessage(`${e?.message ?? e}（ファイルを直してから保存してください）`);
+                    vscode.window.showErrorMessage(`${e?.message ?? e}`);
                     return;
                 }
                 try {
@@ -204,14 +231,14 @@ class DictionaryManager {
                     const noAxis = new varsDictionary_1.VarsDictionary(existing, []);
                     // 保存対象コードの生成文が引けることも書き込み前に確かめる
                     for (const item of categorized[type]) {
-                        const code = item.code.toUpperCase();
+                        const code = item.code.trim();
                         withAxis.getGenerated(code);
                         noAxis.getGenerated(code);
                     }
                     prepared[type].varsTwoLayer = { withAxis, noAxis };
                 }
                 catch (e) {
-                    vscode.window.showErrorMessage(`既存の vars.json（二層形式）が不正なため保存を中止しました: ${e?.message ?? e}（ファイルを直してから保存してください）`);
+                    vscode.window.showErrorMessage(`vars.json不正。保存中止: ${e?.message ?? e}`);
                     return;
                 }
             }
@@ -233,9 +260,10 @@ class DictionaryManager {
                 continue;
             }
             let dict = prepared[type].existing ?? {};
+            const saveKeys = this.resolveSaveKeys(typeItems, Object.keys(dict));
             for (let i = typeItems.length - 1; i >= 0; i--) {
                 const item = typeItems[i];
-                const code = item.code.toUpperCase();
+                const code = saveKeys[i];
                 const built = this.buildNestedObject(item);
                 const existing = dict[code];
                 if (existing && typeof existing === 'object') {
@@ -253,16 +281,32 @@ class DictionaryManager {
             dict = this.sortDictionary(dict);
             fs.writeFileSync(filePath, JSON.stringify(dict, null, 4), 'utf8');
         }
-        if (labelsToSave) {
-            // labels 以外のキー（未知キー含む）とキー順は保持し、labels だけ差し替える
-            const settings = { ...labelsToSave.settings, labels: labelsToSave.labels };
-            fs.writeFileSync(labelsToSave.settingsPath, JSON.stringify(settings, null, 4), 'utf8');
+        if (settingsToSave) {
+            // 変更対象以外のキー（未知キー含む）とキー順は保持する
+            fs.writeFileSync(settingsToSave.settingsPath, JSON.stringify(settingsToSave.settings, null, 4), 'utf8');
         }
-        vscode.window.showInformationMessage(`辞書データを [${machineName}] に保存しました。`);
+        vscode.window.showInformationMessage(`[${machineName}]へ保存済み。`);
         (0, memoryCache_1.clearDictionaryCache)();
         onSaveComplete();
     }
-    // 対象フォルダの settings.json の axisRules キー並び順を軸文字列として返す。
+    // 登録名は内部空白・大小を含めそのまま使う（前後空白だけ画面と同じく除く）。
+    // 既存は完全一致を優先し、無ければ大小無視で一致する実キーへ書く。
+    // 新規の大小違い重複は先頭項目の表記へまとめる。
+    resolveSaveKeys(items, existingKeys) {
+        const assigned = [];
+        return items.map(item => {
+            const code = item.code.trim();
+            const key = existingKeys.includes(code) ? code
+                : existingKeys.find(k => k.toUpperCase() === code.toUpperCase())
+                    ?? assigned.find(k => k.toUpperCase() === code.toUpperCase())
+                    ?? code;
+            if (!assigned.includes(key)) {
+                assigned.push(key);
+            }
+            return key;
+        });
+    }
+    // 対象フォルダの settings.json の axisOrder を返す。宣言なしは空。
     // settings.json が無ければ祖先フォルダを data 直下まで遡る（読み込み側
     // memoryCache と同じ遡り方: 最初に見つかった非空settingsをそのまま使い、
     // キー単位のマージはしない。空オブジェクトのsettingsは「無い」扱いで遡る）。
@@ -280,7 +324,7 @@ class DictionaryManager {
                 settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
             }
             catch (e) {
-                throw new Error(`${relPath} のparseに失敗しているため保存を中止しました: ${e?.message ?? e}`);
+                throw new Error(`${relPath} parse失敗。保存中止: ${e?.message ?? e}`);
             }
             if (!settings || typeof settings !== 'object' || Array.isArray(settings)) {
                 throw new Error(`${relPath} のトップレベルがオブジェクトではないため保存を中止しました`);
@@ -288,14 +332,12 @@ class DictionaryManager {
             if (Object.keys(settings).length === 0) {
                 continue;
             }
-            const axisRules = settings.axisRules;
-            if (axisRules === undefined) {
-                return [];
+            try {
+                return (0, varsDictionary_1.parseAxisOrder)(settings);
             }
-            if (!axisRules || typeof axisRules !== 'object' || Array.isArray(axisRules)) {
-                throw new Error(`${relPath} の axisRules がオブジェクトではないため保存を中止しました`);
+            catch (e) {
+                throw new Error(`${relPath} の ${e?.message ?? e}ため保存を中止しました`);
             }
-            return Object.keys(axisRules);
         }
         return [];
     }
@@ -312,13 +354,13 @@ class DictionaryManager {
         // 従来の平らな保存と同じく逆順に処理し、同一コードが複数あれば
         // 先頭の項目が最終結果になるようにする。既存エントリの参照は常に
         // 保存前の originalEntries に対して行う（重複項目の途中結果に引きずられない）。
+        const saveKeys = this.resolveSaveKeys(items, Object.keys(originalEntries));
         for (let i = items.length - 1; i >= 0; i--) {
             const item = items[i];
-            const code = item.code.toUpperCase();
+            const code = saveKeys[i];
             const built = this.buildNestedObject(item);
             const existingKey = Object.prototype.hasOwnProperty.call(originalEntries, code)
-                ? code
-                : Object.keys(originalEntries).find(k => k.toUpperCase() === code);
+                ? code : undefined;
             const existing = existingKey !== undefined ? originalEntries[existingKey] : undefined;
             const isTemplateEntry = !!(existing && typeof existing === 'object' && !Array.isArray(existing)
                 && Object.prototype.hasOwnProperty.call(existing, 'vars'));

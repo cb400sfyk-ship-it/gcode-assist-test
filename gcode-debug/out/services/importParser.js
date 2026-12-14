@@ -29,7 +29,7 @@ async function parseExcel(base64Data, fileName) {
                     sourceData = new varsDictionary_1.VarsDictionary(jsonData, []).expandAll();
                 }
                 catch (e) {
-                    throw new Error(`vars二層形式が不正なため取込を中止しました: ${e?.message ?? e}`);
+                    throw new Error(`vars二層形式が不正。取込中止: ${e?.message ?? e}`);
                 }
             }
             // user_variables.json は平らな辞書ではない。トップレベルキー
@@ -107,7 +107,7 @@ async function parseExcel(base64Data, fileName) {
             if (e instanceof Error && e.message.startsWith('vars二層形式が不正')) {
                 throw e;
             }
-            throw new Error('JSONファイルのパースに失敗しました。');
+            throw new Error('JSON parse失敗。');
         }
     }
     // =========================================================================

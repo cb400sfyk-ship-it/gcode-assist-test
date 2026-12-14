@@ -50,7 +50,7 @@ export class EditViewProvider implements vscode.WebviewViewProvider {
                     break;
                 }
                 case 'exportTemplate': {
-                    vscode.window.showInformationMessage("Excel雛形出力機能は現在準備中です。");
+                    vscode.window.showInformationMessage("Excel雛形出力は準備中。");
                     break;
                 }
             }
@@ -78,9 +78,9 @@ export class EditViewProvider implements vscode.WebviewViewProvider {
 
     private async showDepartureWarning() {
         const choice = await vscode.window.showWarningMessage(
-            "未反映の辞書データがあります。反映せずに移動すると変更は破棄されます。",
+            "未反映データがあります。移動すると破棄されます。",
             { modal: true },
-            "破棄してクリア", "キャンセル（編集に戻る）"
+            "破棄してクリア", "キャンセル"
         );
 
         if (choice === "破棄してクリア") {

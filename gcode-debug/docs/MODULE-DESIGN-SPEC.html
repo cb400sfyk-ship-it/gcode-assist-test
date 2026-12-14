@@ -216,7 +216,9 @@ gcode-debug/
     │   │   │       ├── funcs.json             # マクロ関数辞書
     │   │   │       ├── mnemonics.json         # ニーモニック・制御構文辞書
     │   │   │       ├── blocks.json            # ネスト構造チェック対象（括弧など）の定義
-    │   │   │       └── theme.json             # サイドバーのテーマカラー
+    │   │   │       ├── macro_rules.json       # マクロエンジンの駆動定義
+    │   │   │       ├── user_variables.json    # ユーザ変数の定義
+    │   │   │       └── settings.json          # 設定（テーマカラーを含む）
     │   │   └── MULTI LATHE/                   # カテゴリフォルダ（例: 複合旋盤系、ライン default のみ）
     │   └── OSP500/                            # 世代フォルダ（手動割当専用。構成は OSP300 と同様、旋盤系機種フォルダを含む）
     └── FANUC/
@@ -328,7 +330,7 @@ gcode-debug/
                             <li><strong>単独行記述の検証 (conflicts.alone):</strong> 他のコマンドが同じ行に1つでも含まれていればエラーを発生。</li>
                             <li><strong>マクロ引数の検証 (macroArgs):</strong> 必須・任意引数の有無と、<code>allowedValues</code> の列挙・範囲（<code>~</code>）への適合を検証。</li>
                             <li><strong>スペースチェック (checkSpace):</strong> <code>checkSpace</code> が有効なコードでは、<code>format</code> の記述をテンプレートとしてスペースの有無・個数まで照合（不足・過剰ともエラー）。テンプレート解析は <code>spacingTemplate.ts</code> が担う。</li>
-                            <li><strong>ラベルチェック (label):</strong> 辞書に <code>label</code> 設定がある場合、ラベル形式トークンと GOTO 飛び先を接頭辞・文字種・桁数・スペース必須で判定。判定ロジックは <code>labelCheck.ts</code> が担う。</li>
+                            <li><strong>ラベルチェック (label):</strong> 辞書に <code>label</code> 設定がある場合、ラベル形式トークンと GOTO 飛び先を接頭辞・文字種・桁数・数値下限・ワード直後／引数前のスペース必須で判定し、<code>&lt;&gt;</code> 宣言の裸式は中身を判定せずワード形式として受け、予約本体接頭辞は定義として保持。判定ロジックは <code>labelCheck.ts</code> が担う。</li>
                         </ol>
                     </td></tr>
         </table>

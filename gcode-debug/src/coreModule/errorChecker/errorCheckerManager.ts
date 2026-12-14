@@ -58,7 +58,7 @@ export function updateDiagnostics(document: vscode.TextDocument, context: vscode
     }
 
     debounceTimers.set(uriStr, setTimeout(() => {
-        const { dict, settings, macroRules, parseErrorFiles } = loadDictionary(document, context);
+        const { dict, settings, macroRules, parseErrorFiles, configErrors } = loadDictionary(document, context);
         const commentSpec = parseCommentSpec(macroRules);
         const newDiagnostics: vscode.Diagnostic[] = [];
 
@@ -110,7 +110,18 @@ export function updateDiagnostics(document: vscode.TextDocument, context: vscode
             for (const p of parseErrorFiles) {
                 const d = new vscode.Diagnostic(
                     new vscode.Range(0, 0, 0, lines[0].length),
-                    `[構成エラー] 辞書ファイル ${p.file} を読めません（${p.error}）。空辞書として扱われています。`,
+                    `[構成エラー] ${p.file}を読めません（${p.error}）。空辞書扱い。`,
+                    vscode.DiagnosticSeverity.Warning);
+                d.source = 'gcode-dictionary';
+                newDiagnostics.push(d);
+            }
+        }
+
+        if (Array.isArray(configErrors) && configErrors.length > 0 && lines.length > 0) {
+            for (const error of configErrors) {
+                const d = new vscode.Diagnostic(
+                    new vscode.Range(0, 0, 0, lines[0].length),
+                    `[構成エラー] ${error}。`,
                     vscode.DiagnosticSeverity.Warning);
                 d.source = 'gcode-dictionary';
                 newDiagnostics.push(d);
