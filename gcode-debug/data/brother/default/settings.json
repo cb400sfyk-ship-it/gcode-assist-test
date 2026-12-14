@@ -5,8 +5,8 @@
   "syntaxRulesCheck": true
  },
  "theme": {
-  "backgroundColor": " #1e1e1e",
-  "textColor": " #d4d4d4"
+  "backgroundColor": "#1e1e1e",
+  "textColor": "#d4d4d4"
  },
  "axisRules": {
   "X": {
@@ -60,22 +60,22 @@
  "syntaxHighlight": {
   "gcode": {
    "enabled": true,
-   "textColor": " #5dade2",
+   "textColor": "#5dade2",
    "backgroundColor": "transparent"
   },
   "mcode": {
    "enabled": true,
-   "textColor": " #52be80",
+   "textColor": "#52be80",
    "backgroundColor": "transparent"
   },
   "variable": {
    "enabled": true,
-   "textColor": " #e59866",
+   "textColor": "#e59866",
    "backgroundColor": "transparent"
   },
   "comment": {
    "enabled": true,
-   "textColor": " #707b7c",
+   "textColor": "#707b7c",
    "backgroundColor": "transparent"
   }
  },
@@ -84,7 +84,9 @@
  "labels": [
   {
    "prefix": "N",
-   "charset": "number"
+   "charset": "number",
+   "maxLength": 6,
+   "minValue": 1
   }
  ]
 }
