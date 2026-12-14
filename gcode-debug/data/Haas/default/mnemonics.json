@@ -1,66 +1,78 @@
 {
     "DO": {
         "title": "繰り返し開始",
-        "desc": "WHILE[条件] DO n の繰り返し開始（未検証）"
+        "desc": "繰り返し開始（未検証）",
+        "example": "WHILE[条件] DO n"
     },
     "DO1": {
         "title": "繰り返し開始（1）",
-        "desc": "WHILE[条件] DO1 ... END1 の繰り返し開始。nは1〜3で、DO1とEND1が対になる（未検証）"
+        "desc": "繰り返し開始。n=1〜3、END1と対（未検証）",
+        "example": "WHILE[条件] DO1\n…\nEND1"
     },
     "DO2": {
         "title": "繰り返し開始（2）",
-        "desc": "WHILE[条件] DO2 ... END2 の繰り返し開始。nは1〜3で、DO2とEND2が対になる（未検証）"
+        "desc": "繰り返し開始。n=1〜3、END2と対（未検証）",
+        "example": "WHILE[条件] DO2\n…\nEND2"
     },
     "DO3": {
         "title": "繰り返し開始（3）",
-        "desc": "WHILE[条件] DO3 ... END3 の繰り返し開始。nは1〜3で、DO3とEND3が対になる（未検証）"
+        "desc": "繰り返し開始。n=1〜3、END3と対（未検証）",
+        "example": "WHILE[条件] DO3\n…\nEND3"
     },
     "DPRNT": {
         "title": "外部出力",
-        "desc": "書式付きデータを外部へ出力する。POPEN〜PCLOSの間で使う（未検証）"
+        "desc": "書式付きデータ外部出力。POPEN〜PCLOS間（未検証）"
     },
     "END": {
         "title": "繰り返し終了",
-        "desc": "WHILE[条件] DO n ... END n の繰り返し終了（未検証）"
+        "desc": "繰り返し終了（未検証）",
+        "example": "WHILE[条件] DO n\n…\nEND n"
     },
     "END1": {
         "title": "繰り返し終了（1）",
-        "desc": "WHILE[条件] DO1 ... END1 の繰り返し終了。条件が偽になるとEND1の次のブロックへ進む（未検証）"
+        "desc": "繰り返し終了。条件偽でEND1次ブロックへ（未検証）",
+        "example": "WHILE[条件] DO1\n…\nEND1"
     },
     "END2": {
         "title": "繰り返し終了（2）",
-        "desc": "WHILE[条件] DO2 ... END2 の繰り返し終了。条件が偽になるとEND2の次のブロックへ進む（未検証）"
+        "desc": "繰り返し終了。条件偽でEND2次ブロックへ（未検証）",
+        "example": "WHILE[条件] DO2\n…\nEND2"
     },
     "END3": {
         "title": "繰り返し終了（3）",
-        "desc": "WHILE[条件] DO3 ... END3 の繰り返し終了。条件が偽になるとEND3の次のブロックへ進む（未検証）"
+        "desc": "繰り返し終了。条件偽でEND3次ブロックへ（未検証）",
+        "example": "WHILE[条件] DO3\n…\nEND3"
     },
     "GOTO": {
         "title": "ジャンプ",
-        "desc": "指定したN番号へジャンプする（GOTO nnn）（未検証）"
+        "desc": "指定N番号へジャンプ（未検証）",
+        "example": "GOTO nnn"
     },
     "IF": {
         "title": "条件分岐",
-        "desc": "IF[条件]GOTO n または IF[条件]THEN 文 の条件分岐（未検証）"
+        "desc": "条件分岐（未検証）",
+        "example": "IF[条件]GOTO n\nIF[条件]THEN 文"
     },
     "PCLOS": {
         "title": "外部出力終了",
-        "desc": "DPRNTによる外部出力の終了（未検証）"
+        "desc": "DPRNT外部出力終了（未検証）"
     },
     "POPEN": {
         "title": "外部出力開始",
-        "desc": "DPRNTによる外部出力の開始（未検証）"
+        "desc": "DPRNT外部出力開始（未検証）"
     },
     "THEN": {
         "title": "条件成立時の実行",
-        "desc": "IF[条件]THEN 文 で、条件成立時に文を実行する（未検証）"
+        "desc": "条件成立時に文実行（未検証）",
+        "example": "IF[条件]THEN 文"
     },
     "WH": {
         "title": "WHILE短縮形",
-        "desc": "WHILEの短縮形として読まれる（未検証）"
+        "desc": "WHILE短縮形（未検証）"
     },
     "WHILE": {
         "title": "条件繰り返し",
-        "desc": "WHILE[条件] DO n ... END n の条件繰り返し（未検証）"
+        "desc": "条件繰り返し（未検証）",
+        "example": "WHILE[条件] DO n\n…\nEND n"
     }
 }

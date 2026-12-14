@@ -91,6 +91,17 @@
  },
  "categories": [
   {
+   "id": "probeShared",
+   "initialValue": "vacant",
+   "note": "プローブ校正と共有される帯域。NGC では #10550〜#10699 が対応。",
+   "patterns": [
+    "^#5[5-9][0-9]$",
+    "^#6[0-9][0-9]$"
+   ],
+   "persistence": "retained",
+   "scope": "global"
+  },
+  {
    "id": "globalRetained",
    "initialValue": "vacant",
    "note": "FANUC との最大の差異: #100〜#199 を含めグローバル変数は全て電源断でも保持される。NGC では実体は #10000〜#10999 で、3桁番号はその別名（#100 = #10100）。",
@@ -111,17 +122,6 @@
    "persistence": "volatile",
    "saveRestoreOnCall": true,
    "scope": "callLevel"
-  },
-  {
-   "id": "probeShared",
-   "initialValue": "vacant",
-   "note": "プローブ校正と共有される帯域。NGC では #10550〜#10699 が対応。",
-   "patterns": [
-    "^#5[5-9][0-9]$",
-    "^#6[0-9][0-9]$"
-   ],
-   "persistence": "retained",
-   "scope": "global"
   }
  ],
  "meta": {

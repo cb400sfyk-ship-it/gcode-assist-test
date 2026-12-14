@@ -19,7 +19,17 @@
   "V": {},
   "W": {}
  },
- "syntaxRules": {},
+ "syntaxRules": {
+  "fileNameRules": {
+   "allowedChars": "^[A-Za-z0-9._-]+\\.[HhIi]$",
+   "errorMessage": "ファイル名は英数字と . _ - のみで、拡張子は平文 .H または DIN/ISO .I である必要があります。"
+  },
+  "lineFormatCheck": {
+   "lineNumber": 1,
+   "format": "^((\\d+\\s+)?BEGIN\\s+PGM\\s+[A-Za-z0-9._-]+\\s+(MM|INCH)|%\\s*[A-Za-z0-9._-]+\\s+G7[01]\\s*\\*?)(\\s*;.*)?$",
+   "errorMessage": "1行目はプログラム開始ブロック（平文: BEGIN PGM プログラム名 MM/INCH、DIN/ISO: %プログラム名 G70/G71）である必要があります。"
+  }
+ },
  "syntaxHighlight": {
   "gcode": {
    "enabled": true,
