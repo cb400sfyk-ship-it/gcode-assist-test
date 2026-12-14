@@ -8,6 +8,12 @@
   "backgroundColor": "#1e1e1e",
   "textColor": "#f0f0f0"
  },
+ "axisOrder": [
+  "X",
+  "Y",
+  "Z",
+  "B"
+ ],
  "axisRules": {
   "X": {
    "requireDecimal": true
@@ -78,14 +84,13 @@
    "backgroundColor": "transparent"
   }
  },
- "commonInstalledTier": "100",
  "machineNameTargetLine": 4,
  "settingUnit": 1e-08,
- "commonType": "A",
  "labels": [
   {
    "prefix": "N",
-   "charset": "number"
+   "charset": "number",
+   "maxLength": 8
   }
  ]
 }

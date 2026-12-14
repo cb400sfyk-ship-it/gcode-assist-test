@@ -103,7 +103,7 @@
    },
    "id": "commonVolatile",
    "initialValue": "vacant",
-   "note": "メインプログラム・サブプログラム・マクロを通じて共通。電源切断によりクリアされ、初期値は＜空＞。装着本数はオプションにより #100〜#149 に限られる場合がある（installedCounts 参照）",
+   "note": "メインプログラム・サブプログラム・マクロを通じて共通。電源切断によりクリアされ、初期値は＜空＞",
    "patterns": [
     "^#1[0-9][0-9]$"
    ],
@@ -111,6 +111,23 @@
    "range": [
     100,
     199
+   ],
+   "scope": "global",
+   "valueRangeRef": "valueRange"
+  },
+  {
+   "access": "readWrite",
+   "availability": "option",
+   "id": "commonEmbedded",
+   "initialValue": "vacant",
+   "note": "組込みマクロ用コモン変数。揮発。装着未確定",
+   "patterns": [
+    "^#[2-4][0-9][0-9]$"
+   ],
+   "persistence": "volatile",
+   "range": [
+    200,
+    499
    ],
    "scope": "global",
    "valueRangeRef": "valueRange"
@@ -158,63 +175,11 @@
   }
  ],
  "installedCounts": {
-  "default": "A",
-  "note": "装着本数は機械タイプで決まる（FANUC 基底のオプション別構成とは異なる）。辞書側は候補（キー=機械タイプ）の宣言までを持ち、実際の選択は機械フォルダの settings.json の commonType で行う。確認した資料に『標準』の位置づけは無いため、未選択時の default は小さい構成のタイプAとした（存在しない変数を在るものとして扱わないため）。",
+  "default": "600",
+  "note": "コモン変数は実在600（#100〜#199、#500〜#999）。測定割当は vars.json の個別エントリで分ける。#200〜#499・#98000〜#98499は600外で、本機構により実行不可のまま",
   "options": {
-   "100": {
-    "note": "カスタムマクロのオプションのみで使用可",
-    "retainedRange": [
-     500,
-     549
-    ],
-    "total": 100,
-    "volatileRange": [
-     100,
-     149
-    ]
-   },
    "600": {
-    "note": "カスタムマクロおよびカスタムマクロコモン変数追加のオプションにより使用可",
-    "retainedRange": [
-     500,
-     999
-    ],
-    "total": 600,
-    "volatileRange": [
-     100,
-     199
-    ]
-   },
-   "1100": {
-    "extendedRange": [
-     98000,
-     98499
-    ],
-    "note": "カスタムマクロおよびカスタムマクロコモン変数追加1000個のオプションにより使用可",
-    "retainedRange": [
-     500,
-     999
-    ],
-    "total": 1100,
-    "volatileRange": [
-     100,
-     199
-    ]
-   },
-   "A": {
-    "machineType": "A",
-    "retainedRange": [
-     500,
-     531
-    ],
-    "total": 82,
-    "volatileRange": [
-     100,
-     149
-    ]
-   },
-   "B": {
-    "machineType": "B",
+    "note": "実在600",
     "retainedRange": [
      500,
      999
@@ -248,7 +213,7 @@
  },
  "meta": {
   "controller": "FANUC",
-  "notes": "牧野デフォルト（a61 基底）のユーザ変数定義の差分。FANUC/default の user_variables.json に対する差分のみを持ち、記載の無い項目は FANUC 基底の定義に従う。macro_rules の variables.categories と variables.note から定義データを移した（2026-12-07）（2026-12-07 追記: installedCounts を {setting, options, default, note} の選択可能構造に組み替えた。設定キーは commonType、default はタイプA。同フォルダの settings.json にも既定値を追加した）",
+  "notes": "牧野デフォルト（a61 基底）のユーザ変数定義の差分。FANUC/default の user_variables.json に対する差分のみを持ち、記載の無い項目は FANUC 基底の定義に従う。macro_rules の variables.categories と variables.note から定義データを移した（2026-12-07）（2026-12-07 追記: installedCounts を {setting, options, default, note} の選択可能構造に組み替えた。設定キーは commonType。2026-12-14に実在600単一選択肢・default 600へ変更し、settings.json の commonType を削除した）",
   "schemaVersion": 2,
   "scope": "FANUC/MAKINO/default"
  },
@@ -281,11 +246,11 @@
    }
   ]
  },
- "note": "コモン変数の装着本数は FANUC 基底のオプション別ではなく機械タイプで異なる（installedCounts）。リセットで #100〜#199 が＜空＞にクリアされるパラメータ設定を前提とする用例がある。計測オプションの文脈ではマクロ変数 #800 以上を使うことが推奨されている",
+ "note": "コモン変数は実在600（#100〜#199、#500〜#999。installedCounts）。リセットで #100〜#199 が＜空＞にクリアされるパラメータ設定を前提とする用例がある。計測オプションの文脈ではマクロ変数 #800 以上を使うことが推奨されている",
  "pcodeVariables": {
   "availability": "option",
   "id": "pcode",
-  "note": "P-CODE マクロ変数（オプション）。# 体系とは別の変数群で、範囲は P1〜P33 / P100〜P199 / P500〜P999 / P10000〜 / P20000〜 P10000〜 / P20000〜 の上限は、確認した Makino 資料のどこにも明記されていない。P-CODE 変数はマクロエグゼキュータ内で使われる変数で、画面操作は通常のマクロ変数と同様。ファイル出力時は番号の先頭に P を付ける（P10000〜 / P20000〜 の場合は省略可）（『マクロ変数画面』『マクロ変数のファイル出力機能』による）",
+  "note": "マクロエグゼキュータ内。オプション。P1〜P33／P100〜P199／P500〜P999／P10000〜／P20000〜。ファイル出力はP接頭辞、P10000〜・P20000〜は省略可",
   "patterns": [
    "^P[0-9]+$"
   ],
@@ -312,6 +277,695 @@
     null
    ]
   ],
-  "scope": "global"
+  "scope": "global",
+  "definitions": {
+   "notation": "#",
+   "bands": [
+    {
+     "id": "local",
+     "span": [
+      1,
+      33
+     ],
+     "title": "P-CODEローカル変数",
+     "desc": "マクロエグゼキュータ内。オプション"
+    },
+    {
+     "id": "commonVolatile",
+     "span": [
+      100,
+      199
+     ],
+     "title": "P-CODE揮発型コモン変数",
+     "desc": "オプション。パラメータ9000 RSC=0でNCリセット時<空>にクリアしない"
+    },
+    {
+     "id": "common100-149",
+     "span": [
+      100,
+      149
+     ],
+     "title": "P-CODEマクロ使用コモン変数",
+     "desc": "パラメータ9034 MV7〜0=0でカスタムマクロコモン変数と独立。曲面測定結果の複数点記録方法未確定",
+     "unconfirmed": true
+    },
+    {
+     "id": "commonRetained",
+     "span": [
+      500,
+      999
+     ],
+     "title": "P-CODE保持型コモン変数",
+     "desc": "オプション。プロテクト範囲パラメータ9067=0、9068=0"
+    },
+    {
+     "id": "common500-549",
+     "span": [
+      500,
+      549
+     ],
+     "title": "P-CODEマクロコモン変数",
+     "desc": "SETVN指令不可"
+    },
+    {
+     "id": "namespace",
+     "span": [
+      10000,
+      89999
+     ],
+     "title": "P-CODE変数",
+     "desc": "#8570=1でシステム変数と切替え。使用できない番号はPS0115。リアルタイムカスタムマクロ他系統読書きはR"
+    },
+    {
+     "id": "configured10000",
+     "span": [
+      10000,
+      15099
+     ],
+     "title": "P-CODE変数",
+     "desc": "曲面形状測定専有。パラメータ9051領域番号1、9053個数5100、9033 EV2=0浮動小数点。上端15099は導出。#15100表記と不整合。未確定",
+     "unconfirmed": true,
+     "statedCount": 5100,
+     "conflictingStatedEnd": 15100
+    },
+    {
+     "id": "configured20000",
+     "span": [
+      20000,
+      25099
+     ],
+     "title": "拡張P-CODE変数",
+     "desc": "パラメータ9052領域番号1、9054個数5100、9033 EVF=0浮動小数点。上端25099は導出。用途未確定",
+     "unconfirmed": true,
+     "statedCount": 5100
+    },
+    {
+     "id": "surfaceExecution",
+     "span": [
+      10000,
+      10099
+     ],
+     "title": "G121、G122実行マクロ",
+     "desc": "開始#11000表記と不整合。未確定",
+     "unconfirmed": true,
+     "statedStart": 11000
+    },
+    {
+     "id": "surfaceDialog",
+     "span": [
+      10100,
+      10199
+     ],
+     "title": "対話マクロ"
+    },
+    {
+     "id": "surfaceO",
+     "span": [
+      10200,
+      10299
+     ],
+     "title": "O番号登録領域",
+     "desc": "内部並び未確定",
+     "unconfirmed": true
+    },
+    {
+     "id": "surfaceEditKey",
+     "span": [
+      10300,
+      10399
+     ],
+     "title": "編集行キーバッファ",
+     "desc": "#10310〜#10312に心触れ量関係の別定義。他の内部並び未確定",
+     "unconfirmed": true
+    },
+    {
+     "id": "surfaceMdi",
+     "span": [
+      10400,
+      10499
+     ],
+     "title": "MDI入力バッファ",
+     "desc": "#10120標準値10300と不整合。内部並び未確定",
+     "unconfirmed": true
+    },
+    {
+     "id": "surfaceKeyEdit",
+     "span": [
+      10500,
+      10599
+     ],
+     "title": "キーバッファ編集",
+     "desc": "内部並び未確定",
+     "unconfirmed": true
+    },
+    {
+     "id": "surfaceResult",
+     "span": [
+      10600,
+      10999
+     ],
+     "title": "測定結果記憶領域",
+     "desc": "測定結果の描画・数値表示。内部記憶最大40点。内部並び未確定",
+     "unconfirmed": true
+    },
+    {
+     "id": "surfaceCalibration",
+     "span": [
+      11001,
+      15099
+     ],
+     "title": "キャリブレーション",
+     "desc": "θ、φ、キャリブレーション値の順。分割角度最小5度、90°・180°を通ること。件数・末尾未確定",
+     "unconfirmed": true,
+     "repeat": {
+      "stride": 3,
+      "fields": [
+       {
+        "offset": 0,
+        "title": "キャリブレーション θ",
+        "desc": "経度。基準子午線0°"
+       },
+       {
+        "offset": 1,
+        "title": "キャリブレーション φ",
+        "desc": "緯度。赤道面0°"
+       },
+       {
+        "offset": 2,
+        "title": "キャリブレーション値"
+       }
+      ]
+     }
+    }
+   ],
+   "entries": [
+    {
+     "number": 116,
+     "title": "TGT.X",
+     "desc": "曲面上点測定目標値 X。#10060へコピー"
+    },
+    {
+     "number": 117,
+     "title": "TGT.Y",
+     "desc": "曲面上点測定目標値 Y。#10061へコピー"
+    },
+    {
+     "number": 118,
+     "title": "TGT.Z",
+     "desc": "曲面上点測定目標値 Z。#10062へコピー"
+    },
+    {
+     "number": 119,
+     "title": "P0.X",
+     "desc": "曲面上点測定値（キャリブ補正後）X。#10063へコピー"
+    },
+    {
+     "number": 120,
+     "title": "P0.Y",
+     "desc": "曲面上点測定値（キャリブ補正後）Y。#10064へコピー"
+    },
+    {
+     "number": 121,
+     "title": "P0.Z",
+     "desc": "曲面上点測定値（キャリブ補正後）Z。#10065へコピー"
+    },
+    {
+     "number": 122,
+     "title": "DIF.SQRT",
+     "desc": "目標値に対する実測値の誤差。+肉残り、-削り過ぎ。#10066へコピー"
+    },
+    {
+     "number": 123,
+     "title": "X-Y.ANG",
+     "desc": "測定点のXY平面上での角度。#10067へコピー"
+    },
+    {
+     "number": 124,
+     "title": "X-Z.ANG",
+     "desc": "測定点のXZ平面での角度。#10068へコピー"
+    },
+    {
+     "number": 125,
+     "title": "VECT.X",
+     "desc": "測定点の法線 I。#10069へコピー"
+    },
+    {
+     "number": 126,
+     "title": "VECT.Y",
+     "desc": "測定点の法線 J。#10070へコピー"
+    },
+    {
+     "number": 127,
+     "title": "VECT.Z",
+     "desc": "測定点の法線 K。#10071へコピー"
+    },
+    {
+     "number": 128,
+     "title": "GOUSEI",
+     "desc": "合成キャリブ量。#10072へコピー"
+    },
+    {
+     "number": 129,
+     "title": "CALIB.X",
+     "desc": "キャリブ量 X成分。#10073へコピー"
+    },
+    {
+     "number": 130,
+     "title": "CALIB.Y",
+     "desc": "キャリブ量 Y成分。#10074へコピー"
+    },
+    {
+     "number": 131,
+     "title": "CALIB.Z",
+     "desc": "キャリブ量 Z成分。#10075へコピー"
+    },
+    {
+     "number": 141,
+     "title": "DIF X",
+     "desc": "各軸方向誤差 X。#10076へコピー"
+    },
+    {
+     "number": 142,
+     "title": "DIF Y",
+     "desc": "各軸方向誤差 Y。#10077へコピー"
+    },
+    {
+     "number": 143,
+     "title": "DIF Z",
+     "desc": "各軸方向誤差 Z。#10078へコピー"
+    },
+    {
+     "number": 144,
+     "title": "POC X",
+     "desc": "名称のみ。未確定。#10079へコピー",
+     "unconfirmed": true
+    },
+    {
+     "number": 145,
+     "title": "POC Y",
+     "desc": "名称のみ。未確定。#10080へコピー",
+     "unconfirmed": true
+    },
+    {
+     "number": 146,
+     "title": "POC Z",
+     "desc": "名称のみ。未確定。#10081へコピー",
+     "unconfirmed": true
+    },
+    {
+     "number": 8539,
+     "title": "対話マクロ リーダパンチャー制御 完了コード",
+     "desc": "NCリセット時、パラメータ9035 RCN=1で完了コード12として中断。名前空間未確定",
+     "unconfirmed": true
+    },
+    {
+     "number": 10014,
+     "title": "測定値プリントアウト形式",
+     "desc": "標準0.0。0.:作業者が認識出来る形式、1.0:各値が\"— —\"で区切られた形式"
+    },
+    {
+     "number": 10015,
+     "title": "測定主動作M00停止",
+     "desc": "標準0.0。0.0:M00にしない、1.0:M00にする"
+    },
+    {
+     "number": 10016,
+     "title": "ソフト版数",
+     "desc": "設定不可。曲面測定機能ソフト版数CMP01**の下線部数値を表示",
+     "access": "readOnly"
+    },
+    {
+     "number": 10017,
+     "title": "切削送速度オーバライドキャンセルON番号",
+     "desc": "標準49。番号の種類未確定",
+     "unconfirmed": true
+    },
+    {
+     "number": 10018,
+     "title": "切削送速度オーバライドキャンセルOFF番号",
+     "desc": "標準48。番号の種類未確定",
+     "unconfirmed": true
+    },
+    {
+     "number": 10019,
+     "title": "内部プログラムシングル動作",
+     "desc": "標準0.0。内部プログラムO4003,4、保守用。0.0:連続動作、1.0:シングル動作"
+    },
+    {
+     "number": 10020,
+     "title": "繰り返し回数",
+     "desc": "標準8。対象動作未確定",
+     "unconfirmed": true
+    },
+    {
+     "number": 10040,
+     "title": "画面保守 文字座標値確認",
+     "desc": "標準0。1:有効、0:無効"
+    },
+    {
+     "number": 10041,
+     "title": "画面保守 グラフィック座標値確認",
+     "desc": "標準0。1:有効、0:無効"
+    },
+    {
+     "number": 10042,
+     "title": "言語設定",
+     "desc": "標準0。0:日本語、1:英語"
+    },
+    {
+     "number": 10043,
+     "title": "NC形式選択",
+     "desc": "標準31。31:FS30/31"
+    },
+    {
+     "number": 10046,
+     "title": "測定結果コモン変数出力先",
+     "desc": "出力先カスタムマクロコモン変数番号。先頭から18個連続出力。空（#0）で出力なし。先頭2個の表記未確定",
+     "unconfirmed": true,
+     "outputLayout": [
+      {
+       "offset": 0,
+       "title": "測定年月日"
+      },
+      {
+       "offset": 1,
+       "title": "測定年月日／時刻",
+       "unconfirmed": true
+      },
+      {
+       "offset": 2,
+       "number": 116
+      },
+      {
+       "offset": 3,
+       "number": 117
+      },
+      {
+       "offset": 4,
+       "number": 118
+      },
+      {
+       "offset": 5,
+       "number": 119
+      },
+      {
+       "offset": 6,
+       "number": 120
+      },
+      {
+       "offset": 7,
+       "number": 121
+      },
+      {
+       "offset": 8,
+       "number": 122
+      },
+      {
+       "offset": 9,
+       "number": 123
+      },
+      {
+       "offset": 10,
+       "number": 124
+      },
+      {
+       "offset": 11,
+       "number": 125
+      },
+      {
+       "offset": 12,
+       "number": 126
+      },
+      {
+       "offset": 13,
+       "number": 127
+      },
+      {
+       "offset": 14,
+       "number": 128
+      },
+      {
+       "offset": 15,
+       "number": 129
+      },
+      {
+       "offset": 16,
+       "number": 130
+      },
+      {
+       "offset": 17,
+       "number": 131
+      }
+     ]
+    },
+    {
+     "number": 10047,
+     "title": "誤差量符号処理選択",
+     "desc": "標準2。0:実測値-測定目標値、法線方向誤差の符号はZ方向誤差に従う。1:IJKアプローチ方向から符号判定。2:目標点と実測点の距離から符号判定、各方向誤差の符号は法線方向誤差と同一。3:距離から判定、各方向誤差の符号は実測値-測定目標値"
+    },
+    {
+     "number": 10048,
+     "title": "誤差量符号選択",
+     "desc": "標準1。#10047=1.0時。1または2以外:凸+、凹-。2:凸-、凹+"
+    },
+    {
+     "number": 10049,
+     "title": "残軸判定閾値",
+     "desc": "標準0.0005。#10047=1.0時、1・2軸アプローチで移動しない残軸の判定閾値"
+    },
+    {
+     "number": 10060,
+     "title": "TGT.X",
+     "desc": "曲面上点測定目標値 X。#116のコピー（保持型）"
+    },
+    {
+     "number": 10061,
+     "title": "TGT.Y",
+     "desc": "曲面上点測定目標値 Y。#117のコピー（保持型）"
+    },
+    {
+     "number": 10062,
+     "title": "TGT.Z",
+     "desc": "曲面上点測定目標値 Z。#118のコピー（保持型）"
+    },
+    {
+     "number": 10063,
+     "title": "P0.X",
+     "desc": "曲面上点測定値（キャリブ補正後）X。#119のコピー（保持型）"
+    },
+    {
+     "number": 10064,
+     "title": "P0.Y",
+     "desc": "曲面上点測定値（キャリブ補正後）Y。#120のコピー（保持型）"
+    },
+    {
+     "number": 10065,
+     "title": "P0.Z",
+     "desc": "曲面上点測定値（キャリブ補正後）Z。#121のコピー（保持型）"
+    },
+    {
+     "number": 10066,
+     "title": "DIF.SQRT",
+     "desc": "目標値に対する実測値の誤差。+肉残り、-削り過ぎ。#122のコピー（保持型）"
+    },
+    {
+     "number": 10067,
+     "title": "X-Y.ANG",
+     "desc": "測定点のXY平面上での角度。#123のコピー（保持型）"
+    },
+    {
+     "number": 10068,
+     "title": "X-Z.ANG",
+     "desc": "測定点のXZ平面での角度。#124のコピー（保持型）"
+    },
+    {
+     "number": 10069,
+     "title": "VECT.X",
+     "desc": "測定点の法線 I。#125のコピー（保持型）"
+    },
+    {
+     "number": 10070,
+     "title": "VECT.Y",
+     "desc": "測定点の法線 J。#126のコピー（保持型）"
+    },
+    {
+     "number": 10071,
+     "title": "VECT.Z",
+     "desc": "測定点の法線 K。#127のコピー（保持型）"
+    },
+    {
+     "number": 10072,
+     "title": "GOUSEI",
+     "desc": "合成キャリブ量。#128のコピー（保持型）"
+    },
+    {
+     "number": 10073,
+     "title": "CALIB.X",
+     "desc": "キャリブ量 X成分。#129のコピー（保持型）"
+    },
+    {
+     "number": 10074,
+     "title": "CALIB.Y",
+     "desc": "キャリブ量 Y成分。#130のコピー（保持型）"
+    },
+    {
+     "number": 10075,
+     "title": "CALIB.Z",
+     "desc": "キャリブ量 Z成分。#131のコピー（保持型）"
+    },
+    {
+     "number": 10076,
+     "title": "DIF X",
+     "desc": "各軸方向誤差 X。#141のコピー（保持型）"
+    },
+    {
+     "number": 10077,
+     "title": "DIF Y",
+     "desc": "各軸方向誤差 Y。#142のコピー（保持型）"
+    },
+    {
+     "number": 10078,
+     "title": "DIF Z",
+     "desc": "各軸方向誤差 Z。#143のコピー（保持型）"
+    },
+    {
+     "number": 10079,
+     "title": "POC X",
+     "desc": "名称のみ。未確定。#144のコピー（保持型）",
+     "unconfirmed": true
+    },
+    {
+     "number": 10080,
+     "title": "POC Y",
+     "desc": "名称のみ。未確定。#145のコピー（保持型）",
+     "unconfirmed": true
+    },
+    {
+     "number": 10081,
+     "title": "POC Z",
+     "desc": "名称のみ。未確定。#146のコピー（保持型）",
+     "unconfirmed": true
+    },
+    {
+     "number": 10101,
+     "title": "スタイラス球中心 測定目標値 X"
+    },
+    {
+     "number": 10102,
+     "title": "スタイラス球中心 測定目標値 Y"
+    },
+    {
+     "number": 10103,
+     "title": "スタイラス球中心 測定目標値 Z"
+    },
+    {
+     "number": 10104,
+     "title": "スタイラス球中心 測定値（キャリブ補正後）X"
+    },
+    {
+     "number": 10105,
+     "title": "スタイラス球中心測定値Y／画面番号",
+     "desc": "未確定。測定値（キャリブ補正後）Yと、画面番号（標準0、0.0:編集、1.0:数値結果、2.0:グラフ結果、3.0:保守、インストール直後0.0、以後自動更新）の二定義",
+     "unconfirmed": true
+    },
+    {
+     "number": 10106,
+     "title": "スタイラス球中心 測定値（キャリブ補正後）Z"
+    },
+    {
+     "number": 10107,
+     "title": "スタイラス球中心 誤差X（#10104-#10101）"
+    },
+    {
+     "number": 10108,
+     "title": "スタイラス球中心 誤差Y（#10105-#10102）"
+    },
+    {
+     "number": 10109,
+     "title": "スタイラス球中心 誤差Z（#10106-#10103）"
+    },
+    {
+     "number": 10110,
+     "title": "スタイラス球中心 法線方向誤差"
+    },
+    {
+     "number": 10115,
+     "title": "編集用バッファ開始番地",
+     "desc": "標準10500"
+    },
+    {
+     "number": 10120,
+     "title": "MDI入力バッファ開始番地",
+     "desc": "標準10300。帯地図のMDI入力バッファ#10400〜#10499と不整合",
+     "unconfirmed": true
+    },
+    {
+     "number": 10191,
+     "title": "用途未確定",
+     "desc": "標準0.0。インストール直後0.0。用途未確定",
+     "unconfirmed": true
+    },
+    {
+     "number": 10310,
+     "title": "キャリブレーション時スタイラス心触れ量の扱い",
+     "desc": "標準0.0。1:事前外円測定から心触れ量算出。2:心触れ量を考慮しない。1,2以外:ワーク自動測定機能のキャリブレーション量から算出"
+    },
+    {
+     "number": 10311,
+     "title": "X方向スタイラス心触れ量",
+     "desc": "キャリブレーション終了後に保持"
+    },
+    {
+     "number": 10312,
+     "title": "Y方向スタイラス心触れ量",
+     "desc": "キャリブレーション終了後に保持"
+    },
+    {
+     "number": 11000,
+     "title": "未確定",
+     "desc": "帯地図先頭に#11000と印字（下端#10099）。較正帯は#11001開始で#11000の割当記載なし",
+     "unconfirmed": true
+    },
+    {
+     "number": 11001,
+     "title": "キャリブレーション θ",
+     "desc": "先頭レコードのθ（経度、基準子午線0°）"
+    },
+    {
+     "number": 11002,
+     "title": "キャリブレーション φ",
+     "desc": "先頭レコードのφ（緯度、赤道面0°）"
+    },
+    {
+     "number": 11003,
+     "title": "キャリブレーション値",
+     "desc": "先頭レコードのキャリブレーション値"
+    },
+    {
+     "number": 14993,
+     "title": "キャリブレーション θ（地図末尾表記）",
+     "desc": "未確定。3個連続レコードの位相・末尾と不整合",
+     "unconfirmed": true
+    },
+    {
+     "number": 14994,
+     "title": "キャリブレーション φ（地図末尾表記）",
+     "desc": "未確定。3個連続レコードの位相・末尾と不整合",
+     "unconfirmed": true
+    },
+    {
+     "number": 15099,
+     "title": "キャリブデータ（地図末尾表記）",
+     "desc": "未確定。3個連続レコードの位相・末尾と不整合",
+     "unconfirmed": true
+    },
+    {
+     "number": 15100,
+     "title": "未確定",
+     "desc": "USB入出力範囲#10000〜#15100の上端表記のみ。5100個・地図末尾#15099と不整合",
+     "unconfirmed": true
+    }
+   ]
+  }
  }
 }
