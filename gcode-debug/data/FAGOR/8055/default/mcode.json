@@ -37,7 +37,8 @@
     },
     "M19": {
         "title": "主軸オリエンテーション",
-        "desc": "Spindle orientation。主軸を閉ループで位置決めする（8055系はM19 S±角度）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Spindle orientation。主軸を閉ループで位置決め。S=±角度",
+        "example": "M19 S_"
     },
     "M30": {
         "title": "プログラム終了",
@@ -45,22 +46,23 @@
     },
     "M41": {
         "title": "主軸ギア1選択",
-        "desc": "【8060/8065系】Selects gear 1。Spindle gear change（M41〜M44の1段目）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Spindle gear change。gear 1（M41〜M44）"
     },
     "M42": {
         "title": "主軸ギア2選択",
-        "desc": "【8060/8065系】Selects gear 2。Spindle gear change（M41〜M44の2段目）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Spindle gear change。gear 2（M41〜M44）"
     },
     "M43": {
         "title": "主軸ギア3選択",
-        "desc": "【8060/8065系】Selects gear 3。Spindle gear change（M41〜M44の3段目）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Spindle gear change。gear 3（M41〜M44）"
     },
     "M44": {
         "title": "主軸ギア4選択",
-        "desc": "【8060/8065系】Selects gear 4。Spindle gear change（M41〜M44の4段目）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Spindle gear change。gear 4（M41〜M44）"
     },
     "M45": {
         "title": "補助主軸／回転工具",
-        "desc": "【8055系M/T】Auxiliary spindle / Live tool。M45 S±回転数で起動、M45（S0）で停止。8060/8065系の一覧には無い（出典: Fagor公式 CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8055系M/T】Auxiliary spindle / Live tool。S=±回転数で起動、S0で停止",
+        "example": "M45 S_\nM45 S0"
     }
 }

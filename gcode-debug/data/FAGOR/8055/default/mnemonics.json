@@ -1,142 +1,177 @@
 {
     "CALL": {
         "title": "Call subroutine",
-        "desc": "【8055系】CALL <number> [.<回数>]。サブルーチン呼出（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】サブルーチン呼出",
+        "example": "(CALL <number> [.<回数>])"
     },
     "DFHOLD": {
         "title": "Disable feed hold",
-        "desc": "【8055系】フィードホールド（送り停止）キーを無効化する（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】フィードホールドキー無効化",
+        "example": "(DFHOLD)"
     },
     "DGWZ": {
         "title": "Disable work zones",
-        "desc": "【8055系】ワークゾーンを無効化する（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】ワークゾーン無効化",
+        "example": "(DGWZ)"
     },
     "DSBLK": {
         "title": "Disable single block",
-        "desc": "【8055系】シングルブロックモードを無効化する（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】シングルブロックモード無効化",
+        "example": "(DSBLK)"
     },
     "DSTOP": {
         "title": "Disable stop",
-        "desc": "【8055系】STOPキーを無効化する（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】STOPキー無効化",
+        "example": "(DSTOP)"
     },
     "DW": {
         "title": "Dialog window",
-        "desc": "【8055系】画面カスタマイズ用ダイアログ（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】画面カスタマイズ用ダイアログ",
+        "example": "(DW …)"
     },
     "EFHOLD": {
         "title": "Enable feed hold",
-        "desc": "【8055系】フィードホールド（送り停止）キーを有効化する（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】フィードホールドキー有効化",
+        "example": "(EFHOLD)"
     },
     "ELSE": {
         "title": "Conditional else",
-        "desc": "【8055系】IF <condition> <命令> ELSE <命令>。IFの条件不成立時の命令（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】IFの条件不成立時の命令",
+        "example": "(IF <condition> <命令> ELSE <命令>)"
     },
     "ERROR": {
         "title": "Error message",
-        "desc": "【8055系】ERROR <error number>。指定番号のエラーを表示し実行を停止する（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】指定番号のエラー表示・実行停止",
+        "example": "(ERROR <error number>)"
     },
     "ESBLK": {
         "title": "Enable single block",
-        "desc": "【8055系】シングルブロックモードを有効化する（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】シングルブロックモード有効化",
+        "example": "(ESBLK)"
     },
     "ESTOP": {
         "title": "Enable stop",
-        "desc": "【8055系】STOPキーを有効化する（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】STOPキー有効化",
+        "example": "(ESTOP)"
     },
     "EXEC": {
         "title": "Execute program",
-        "desc": "【8055系】EXEC P<program number>。別プログラムの実行（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】別プログラムの実行",
+        "example": "(EXEC P<program number>)"
     },
     "GOTO": {
         "title": "Jump to label",
-        "desc": "【8055系】GOTO N<label>。同一プログラム内のNラベルへジャンプする（条件付き可）（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】同一プログラム内のNラベルへジャンプ。条件付き可",
+        "example": "(GOTO N<label>)"
     },
     "IB": {
         "title": "Input buffer assignment",
-        "desc": "【8055系】IB<n>=<value>。入力バッファ変数IBnへの代入形式（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】入力バッファ変数IBnへの代入",
+        "example": "(IB<n>=<value>)"
     },
     "IF": {
         "title": "Conditional jump",
-        "desc": "【8055系】IF <condition> GOTO N<label> / IF <condition> <命令>。条件付きジャンプ・命令実行（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】条件付きジャンプ・命令実行",
+        "example": "(IF <condition> GOTO N<label>)\n(IF <condition> <命令>)"
     },
     "INIPAR": {
         "title": "Activate machine parameters",
-        "desc": "【8055系】INIPAR P<...>。機械パラメータの有効化（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】機械パラメータの有効化",
+        "example": "(INIPAR P<...>)"
     },
     "MCALL": {
         "title": "Modal subroutine call",
-        "desc": "【8055系】MCALL <number>,<parameter>=<value>,…。モーダルサブルーチン呼出（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】モーダルサブルーチン呼出",
+        "example": "(MCALL <number>,<parameter>=<value>,…)"
     },
     "MDOFF": {
         "title": "Cancel modal subroutine",
-        "desc": "【8055系】モーダルサブルーチンのキャンセル（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】モーダルサブルーチンのキャンセル",
+        "example": "(MDOFF)"
     },
     "MEXEC": {
         "title": "Modal program execution",
-        "desc": "【8055系】MEXEC P<program number>。プログラムのモーダル実行（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】プログラムのモーダル実行",
+        "example": "(MEXEC P<program number>)"
     },
     "MSG": {
         "title": "Message",
-        "desc": "【8055系】MSG \"<text>\"。画面にメッセージを表示する（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】画面へメッセージ表示",
+        "example": "(MSG \"<text>\")"
     },
     "ODW": {
         "title": "Operator dialog window",
-        "desc": "【8055系】画面カスタマイズ用ダイアログウィンドウ（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】画面カスタマイズ用ダイアログウィンドウ",
+        "example": "(ODW …)"
     },
     "OPEN": {
         "title": "Open program for editing",
-        "desc": "【8055系】OPEN P<program number>。プログラム編集の開始（OPEN P0は全プログラム削除）（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】プログラム編集の開始。P0=全プログラム削除",
+        "example": "(OPEN P<program number>)"
     },
     "PAGE": {
         "title": "Screen page (customization)",
-        "desc": "【8055系】画面カスタマイズ用ページ定義（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】画面カスタマイズ用ページ定義",
+        "example": "(PAGE …)"
     },
     "PCALL": {
         "title": "Call subroutine with parameters",
-        "desc": "【8055系】PCALL <number> [.<回数>],<parameter>=<value>,…。最大26個のローカルパラメータを初期化して呼出（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】ローカルパラメータ最大26個を初期化して呼出",
+        "example": "(PCALL <number> [.<回数>],<parameter>=<value>,…)"
     },
     "PROBE": {
         "title": "Probing cycle",
-        "desc": "【8055系】PROBE <cycle>,<parameter>=<value>,…。プロービングサイクル実行（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】プロービングサイクル実行",
+        "example": "(PROBE <cycle>,<parameter>=<value>,…)"
     },
     "REPOS": {
         "title": "Repositioning",
-        "desc": "【8055系】割込みサブルーチン内での再位置決め（repositioning）（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】割込みサブルーチン内での再位置決め",
+        "example": "(REPOS)"
     },
     "RET": {
         "title": "Return from subroutine",
-        "desc": "【8055系】サブルーチン終了・呼出元へ戻る。8060/8065系ではM17/M29または#RET（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】サブルーチン終了・呼出元へ戻る",
+        "example": "(RET)"
     },
     "RPT": {
         "title": "Repeat block section",
-        "desc": "【8055系】RPT N<label1>,N<label2> [,<回数>]。指定区間を繰り返す（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】指定区間の繰返し",
+        "example": "(RPT N<label1>,N<label2> [,<回数>])"
     },
     "SK": {
         "title": "Softkey (customization)",
-        "desc": "【8055系】画面カスタマイズ用ソフトキー定義（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】画面カスタマイズ用ソフトキー定義",
+        "example": "(SK …)"
     },
     "SUB": {
         "title": "Subroutine definition",
-        "desc": "【8055系】SUB <number> … (RET)。サブルーチン定義の開始（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】サブルーチン定義の開始",
+        "example": "(SUB <number>)\n…\n(RET)"
     },
     "SYMBOL": {
         "title": "Screen symbol (customization)",
-        "desc": "【8055系】画面カスタマイズ用シンボル定義（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】画面カスタマイズ用シンボル定義",
+        "example": "(SYMBOL …)"
     },
     "SYSTEM": {
         "title": "System instruction",
-        "desc": "【8055系】システム命令（画面カスタマイズ用）（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】システム命令（画面カスタマイズ用）",
+        "example": "(SYSTEM …)"
     },
     "WBUF": {
         "title": "Write buffer",
-        "desc": "【8055系】バッファ書込み（画面カスタマイズ用）（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】バッファ書込み（画面カスタマイズ用）",
+        "example": "(WBUF …)"
     },
     "WKEY": {
         "title": "Wait for key",
-        "desc": "【8055系】キー入力待ち（画面カスタマイズ用）（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】キー入力待ち（画面カスタマイズ用）",
+        "example": "(WKEY …)"
     },
     "WRITE": {
         "title": "Write block to program",
-        "desc": "【8055系】WRITE <block>。編集中プログラムへブロックを追加する（出典: Fagor公式 CNC 8055M Programming manual Ref.1711 付録B（8055系は全体を括弧()で囲む形式））"
+        "desc": "【8055系】編集中プログラムへブロック追加",
+        "example": "(WRITE <block>)"
     }
 }

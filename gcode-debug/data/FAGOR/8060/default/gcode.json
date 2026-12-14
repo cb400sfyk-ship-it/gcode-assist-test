@@ -21,91 +21,91 @@
     },
     "G05": {
         "title": "制御コーナー丸め",
-        "desc": "【8060/8065系】Controlled corner rounding（モーダル）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Controlled corner rounding（モーダル）（未確定）"
     },
     "G06": {
         "title": "円弧中心絶対座標",
-        "desc": "【8060/8065系】Arc center in absolute coordinates（非モーダル。モーダル版はG261）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Arc center in absolute coordinates（非モーダル）（未確定）"
     },
     "G07": {
         "title": "角コーナー",
-        "desc": "【8060/8065系】Square corner（モーダル。非モーダル版はG60）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Square corner（モーダル）（未確定）"
     },
     "G08": {
         "title": "接線円弧",
-        "desc": "Arc tangent to previous path。前経路に接する円弧（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Arc tangent to previous path（未確定）"
     },
     "G09": {
         "title": "3点円弧",
-        "desc": "Arc defined by three points。3点で定義する円弧（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Arc defined by three points（未確定）"
     },
     "G10": {
         "title": "ミラーキャンセル",
-        "desc": "Mirror image cancellation。ミラーイメージのキャンセル（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Mirror image cancellation（未確定）"
     },
     "G11": {
         "title": "X軸ミラー",
-        "desc": "Mirror image on X（8055系はX axis）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Mirror image on X（未確定）"
     },
     "G12": {
         "title": "Y軸ミラー",
-        "desc": "Mirror image on Y（8055系はY axis）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Mirror image on Y（未確定）"
     },
     "G13": {
         "title": "Z軸ミラー",
-        "desc": "Mirror image on Z（8055系はZ axis）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Mirror image on Z（未確定）"
     },
     "G14": {
         "title": "指令方向ミラー",
-        "desc": "Mirror image in the programmed directions。指令した方向へのミラー（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Mirror image in the programmed directions（未確定）"
     },
     "G17": {
         "title": "XY主平面",
-        "desc": "Main plane X-Y, longitudinal axis Z（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Main plane X-Y, longitudinal axis Z（未確定）"
     },
     "G18": {
         "title": "ZX主平面",
-        "desc": "Main plane Z-X, longitudinal axis Y（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Main plane Z-X, longitudinal axis Y（未確定）"
     },
     "G19": {
         "title": "YZ主平面",
-        "desc": "Main plane Y-Z, longitudinal axis X（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Main plane Y-Z, longitudinal axis X（未確定）"
     },
     "G20": {
         "title": "主平面指定",
-        "desc": "【8060/8065系】Main plane by two directions and longitudinal axis（主平面を2方向と縦軸で指定）。世代で意味が異なる（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Main plane by two directions and longitudinal axis（未確定）"
     },
     "G30": {
         "title": "極原点プリセット",
-        "desc": "【8060/8065系】Polar origin preset（極原点プリセット）。世代で意味が異なる（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Polar origin preset（未確定）"
     },
     "G31": {
         "title": "極原点一時移動",
-        "desc": "【8060/8065系】【8060/8065系】Temporary polar origin shift to the center of arc。極原点を円弧中心へ一時移動（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Temporary polar origin shift to the center of arc"
     },
     "G33": {
         "title": "電子ねじ切り",
-        "desc": "【8060/8065系】Electronic threading with constant pitch（定ピッチ）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Electronic threading with constant pitch（未確定）"
     },
     "G34": {
         "title": "可変ピッチねじ切り",
-        "desc": "Electronic threading with variable pitch / Variable-pitch threading（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Electronic threading with variable pitch / Variable-pitch threading（未確定）"
     },
     "G36": {
         "title": "自動半径ブレンド",
-        "desc": "【8060/8065系】Automatic radius blend（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Automatic radius blend（未確定）"
     },
     "G37": {
         "title": "接線進入",
-        "desc": "Tangential entry。加工開始時の接線進入（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Tangential entry（未確定）"
     },
     "G38": {
         "title": "接線退出",
-        "desc": "Tangential exit。加工終了時の接線退出（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Tangential exit（未確定）"
     },
     "G39": {
         "title": "自動面取り",
-        "desc": "【8060/8065系】Automatic chamfer blend（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Automatic chamfer blend（未確定）"
     },
     "G40": {
         "title": "工具径補正キャンセル",
@@ -121,15 +121,15 @@
     },
     "G45": {
         "title": "接線制御ON/OFF",
-        "desc": "【8060/8065系】Turn tangential control on and off（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Turn tangential control on and off（未確定）"
     },
     "G50": {
         "title": "半丸コーナー",
-        "desc": "【8060/8065系】Semi-rounded corner（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Semi-rounded corner（未確定）"
     },
     "G53": {
         "title": "原点オフセットキャンセル",
-        "desc": "【8060/8065系】Zero offset cancellation（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Zero offset cancellation（未確定）"
     },
     "G54": {
         "title": "ワーク座標系1",
@@ -137,47 +137,47 @@
     },
     "G55": {
         "title": "絶対原点オフセット2",
-        "desc": "Absolute zero offset 2（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Absolute zero offset 2（未確定）"
     },
     "G56": {
         "title": "絶対原点オフセット3",
-        "desc": "Absolute zero offset 3（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Absolute zero offset 3（未確定）"
     },
     "G57": {
         "title": "絶対原点オフセット4",
-        "desc": "Absolute zero offset 4（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Absolute zero offset 4（未確定）"
     },
     "G58": {
         "title": "絶対原点5",
-        "desc": "【8060/8065系】Absolute zero offset 5。世代で意味が異なる（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Absolute zero offset 5（未確定）"
     },
     "G59": {
         "title": "絶対原点6",
-        "desc": "【8060/8065系】Absolute zero offset 6。世代で意味が異なる（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Absolute zero offset 6（未確定）"
     },
     "G60": {
         "title": "角コーナー",
-        "desc": "【8060/8065系】Square corner（非モーダル）。世代・モデルで意味が異なる（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Square corner（非モーダル）（未確定）"
     },
     "G61": {
         "title": "制御丸め",
-        "desc": "【8060/8065系】Controlled corner rounding（非モーダル）。世代・モデルで意味が異なる（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Controlled corner rounding（非モーダル）（未確定）"
     },
     "G63": {
         "title": "リジッドタップ",
-        "desc": "【8060/8065系】Rigid tapping。世代・モデルで意味が異なる（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Rigid tapping（未確定）"
     },
     "G66": {
         "title": "パターン繰返し",
-        "desc": "【8055T・8060/8065系T】Pattern repeat canned cycle。モデルで意味が異なる（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系T】Pattern repeat canned cycle（未確定）"
     },
     "G68": {
         "title": "X軸荒加工",
-        "desc": "【8055T・8060/8065系T】Stock removal cycle along X axis。モデルで意味が異なる（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系T】Stock removal cycle along X axis（未確定）"
     },
     "G69": {
         "title": "Z軸荒加工",
-        "desc": "【8055T・8060/8065系T】Stock removal canned cycle along Z axis。モデルで意味が異なる（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系T】Stock removal canned cycle along Z axis（未確定）"
     },
     "G70": {
         "title": "インチ入力",
@@ -189,55 +189,55 @@
     },
     "G72": {
         "title": "スケーリング",
-        "desc": "【8060/8065系】Scaling factor（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Scaling factor（未確定）"
     },
     "G73": {
         "title": "座標系回転",
-        "desc": "Rotation of the coordinate system（8055Mはパターン回転を含む）。8055Tの一覧には無い（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711）"
+        "desc": "Rotation of the coordinate system（未確定）"
     },
     "G74": {
         "title": "原点復帰",
-        "desc": "Machine reference zero (home) search（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Machine reference zero (home) search（未確定）"
     },
     "G80": {
         "title": "固定サイクルキャンセル",
-        "desc": "【Mモデル】Canned cycle cancellation。Tモデルの一覧には無い（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711）"
+        "desc": "【Mモデル】Canned cycle cancellation。Tは未確定"
     },
     "G81": {
         "title": "穴あけ／直線旋削サイクル",
-        "desc": "【M】Drilling canned cycle。【T】Turning canned cycle for straight sections（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【M】Drilling canned cycle。【T】Turning canned cycle for straight sections（未確定）"
     },
     "G82": {
         "title": "穴あけ／直線端面サイクル",
-        "desc": "【8060/8065系M】Drilling canned cycle with a variable peck。【T】Facing canned cycle for straight sections（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系M】Drilling canned cycle with a variable peck。【T】Facing canned cycle for straight sections（未確定）"
     },
     "G83": {
         "title": "深穴あけ／穴あけ・タップ",
-        "desc": "【M】Deep-hole drilling canned cycle with constant peck。【8060/8065系T】Drilling/tapping canned cycle（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【M】Deep-hole drilling canned cycle with constant peck。【8060/8065系T】Drilling/tapping canned cycle（未確定）"
     },
     "G84": {
         "title": "タップ／円弧旋削サイクル",
-        "desc": "【M】Tapping canned cycle。【T】Turning canned cycle for curved sections（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【M】Tapping canned cycle。【T】Turning canned cycle for curved sections（未確定）"
     },
     "G85": {
         "title": "リーマ／円弧端面サイクル",
-        "desc": "【M】Reaming canned cycle。【T】Facing canned cycle for curved sections（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【M】Reaming canned cycle。【T】Facing canned cycle for curved sections（未確定）"
     },
     "G86": {
         "title": "ボーリング／縦ねじ切りサイクル",
-        "desc": "【M】Boring canned cycle（8055MはG00で戻る）。【T】Longitudinal threading canned cycle（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【M】Boring canned cycle。【T】Longitudinal threading canned cycle（未確定）"
     },
     "G87": {
         "title": "矩形ポケット／端面ねじ切り",
-        "desc": "【M】Rectangular pocket canned cycle。【T】Face threading canned cycle（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【M】Rectangular pocket canned cycle。【T】Face threading canned cycle（未確定）"
     },
     "G88": {
         "title": "円形ポケット／X軸溝入れ",
-        "desc": "【M】Circular pocket canned cycle。【T】Grooving canned cycle along the X axis（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【M】Circular pocket canned cycle。【T】Grooving canned cycle along the X axis（未確定）"
     },
     "G89": {
         "title": "ボーリング(G01戻り)／Z軸溝入れ",
-        "desc": "【T】Grooving canned cycle along the Z axis。8060/8065系Mの一覧には無い（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【T】Grooving canned cycle along the Z axis。Mは未確定"
     },
     "G90": {
         "title": "アブソリュート指令",
@@ -249,778 +249,778 @@
     },
     "G92": {
         "title": "座標プリセット",
-        "desc": "【8060/8065系】Coordinate preset（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Coordinate preset（未確定）"
     },
     "G93": {
         "title": "加工時間秒",
-        "desc": "【8060/8065系】Setting machining time in seconds（加工時間を秒で指令）。世代で意味が異なる（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Setting machining time in seconds（未確定）"
     },
     "G94": {
         "title": "分送り",
-        "desc": "Feedrate in millimeters/minute (inches/minute)（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Feedrate in millimeters/minute (inches/minute)（未確定）"
     },
     "G95": {
         "title": "回転送り",
-        "desc": "Feedrate in millimeters/revolution (inches/revolution)（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "Feedrate in millimeters/revolution (inches/revolution)（未確定）"
     },
     "G96": {
         "title": "周速一定",
-        "desc": "【8060/8065系・8055T】Constant surface speed（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Constant surface speed（未確定）"
     },
     "G97": {
         "title": "定回転",
-        "desc": "【8060/8065系】Constant turning speed（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Constant turning speed（未確定）"
     },
     "G98": {
         "title": "初期平面戻り",
-        "desc": "【Mモデル】Withdrawal to the starting plane at the end of the canned cycle（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711）"
+        "desc": "【Mモデル】Withdrawal to the starting plane at the end of the canned cycle（未確定）"
     },
     "G99": {
         "title": "R平面戻り",
-        "desc": "【Mモデル】Withdrawal to the reference plane at the end of the canned cycle（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711）"
+        "desc": "【Mモデル】Withdrawal to the reference plane at the end of the canned cycle（未確定）"
     },
     "G100": {
         "title": "プロービング（接触まで）",
-        "desc": "【8060/8065系】Probing until making contact。8055系ではG75（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Probing until making contact"
     },
     "G101": {
         "title": "プローブオフセット含む",
-        "desc": "【8060/8065系】Include probe offset（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Include probe offset"
     },
     "G102": {
         "title": "プローブオフセット除外",
-        "desc": "【8060/8065系】Exclude probe offset（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Exclude probe offset"
     },
     "G103": {
         "title": "プロービング（接触しなくなるまで）",
-        "desc": "【8060/8065系】Probing until not making contact（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Probing until not making contact"
     },
     "G104": {
         "title": "プローブ指令位置移動",
-        "desc": "【8060/8065系】Probe movement up to the programmed position（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Probe movement up to the programmed position"
     },
     "G108": {
         "title": "送りブレンド（ブロック始端）",
-        "desc": "【8060/8065系】Feedrate blending at the beginning of the block（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Feedrate blending at the beginning of the block"
     },
     "G109": {
         "title": "送りブレンド（ブロック終端）",
-        "desc": "【8060/8065系】Feedrate blending at the end of the block（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Feedrate blending at the end of the block"
     },
     "G112": {
         "title": "軸パラメータ範囲切替",
-        "desc": "【8060/8065系】Changing of parameter range of an axis（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Changing of parameter range of an axis"
     },
     "G120": {
         "title": "ワークゾーン下限（直線）",
-        "desc": "【8060/8065系】Set lower linear limits of the work zone。8055系ではG20（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Set lower linear limits of the work zone"
     },
     "G121": {
         "title": "ワークゾーン上限（直線）",
-        "desc": "【8060/8065系】Set upper linear limits of the work zone。8055系ではG21（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Set upper linear limits of the work zone"
     },
     "G122": {
         "title": "ワークゾーン有効／無効",
-        "desc": "【8060/8065系】Enable/disable the work zones。8055系ではG22（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Enable/disable the work zones"
     },
     "G123": {
         "title": "ワークゾーン円形制限",
-        "desc": "【8060/8065系】Set circular limits of the work zone（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Set circular limits of the work zone"
     },
     "G130": {
         "title": "加速度%（軸・主軸別）",
-        "desc": "【8060/8065系】Percentage of acceleration to be applied per axis or spindle（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Percentage of acceleration to be applied per axis or spindle"
     },
     "G131": {
         "title": "加速度%（全体）",
-        "desc": "【8060/8065系】Percentage of acceleration to be applied, global（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Percentage of acceleration to be applied, global"
     },
     "G132": {
         "title": "ジャーク%（軸・主軸別）",
-        "desc": "【8060/8065系】Percentage of jerk to be applied per axis or spindle（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Percentage of jerk to be applied per axis or spindle"
     },
     "G133": {
         "title": "ジャーク%（全体）",
-        "desc": "【8060/8065系】Percentage of jerk to be applied, global（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Percentage of jerk to be applied, global"
     },
     "G134": {
         "title": "フィードフォワード%",
-        "desc": "【8060/8065系】Percentage of Feed-Forward to be applied（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Percentage of Feed-Forward to be applied"
     },
     "G135": {
         "title": "ACフォワード%",
-        "desc": "【8060/8065系】Percentage of AC-Forward to be applied（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Percentage of AC-Forward to be applied"
     },
     "G136": {
         "title": "円弧遷移",
-        "desc": "【8060/8065系】Circular transition between blocks（工具補正時）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Circular transition between blocks（工具補正時）"
     },
     "G137": {
         "title": "直線遷移",
-        "desc": "【8060/8065系】Linear transition between blocks（工具補正時）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Linear transition between blocks（工具補正時）"
     },
     "G138": {
         "title": "工具補正直接ON/OFF",
-        "desc": "【8060/8065系】Direct activation/cancellation of tool compensation（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Direct activation/cancellation of tool compensation"
     },
     "G139": {
         "title": "工具補正間接ON/OFF",
-        "desc": "【8060/8065系】Indirect activation/cancellation of tool compensation（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Indirect activation/cancellation of tool compensation"
     },
     "G145": {
         "title": "接線制御凍結／一時キャンセル",
-        "desc": "【8060/8065系】Freeze tangential control（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Freeze tangential control（未確定）"
     },
     "G151": {
         "title": "直径指令",
-        "desc": "Programming in diameters（8055TはX axis in diameter）。8055Mの一覧には無い（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055T Ref.1310）"
+        "desc": "Programming in diameters（未確定）"
     },
     "G152": {
         "title": "半径指令",
-        "desc": "Programming in radius（8055TはX axis in radius）。8055Mの一覧には無い（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055T Ref.1310）"
+        "desc": "Programming in radius（未確定）"
     },
     "G157": {
         "title": "原点オフセット軸除外",
-        "desc": "【8060/8065系】Excluding axes in the zero offset（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Excluding axes in the zero offset"
     },
     "G158": {
         "title": "増分原点オフセット",
-        "desc": "【8060/8065系】Incremental zero offset（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Incremental zero offset"
     },
     "G159": {
         "title": "追加絶対原点オフセット",
-        "desc": "【8060/8065系】Additional absolute zero offsets（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "【8060/8065系】Additional absolute zero offsets（未確定）"
     },
     "G160": {
         "title": "多点直線／端面穴あけ・タップ",
-        "desc": "【8060/8065系】【8060/8065系M】Multiple machining in a straight line。【8060/8065系T】Drilling/tapping canned cycle on the face of the part。8055系ではG60（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系M】Multiple machining in a straight line。【8060/8065系T】Drilling/tapping canned cycle on the face of the part"
     },
     "G161": {
         "title": "多点矩形／側面穴あけ・タップ",
-        "desc": "【8060/8065系】【8060/8065系M】Multiple machining in rectangular pattern。【8060/8065系T】Drilling/tapping canned cycle on the side of the part。8055系ではG61（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系M】Multiple machining in rectangular pattern。【8060/8065系T】Drilling/tapping canned cycle on the side of the part"
     },
     "G162": {
         "title": "多点格子／側面溝フライス",
-        "desc": "【8060/8065系】【8060/8065系M】Multiple machining in a grid pattern。【8060/8065系T】Slot milling canned cycle along the side of the part。8055系ではG62（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系M】Multiple machining in a grid pattern。【8060/8065系T】Slot milling canned cycle along the side of the part"
     },
     "G163": {
         "title": "多点全円／端面溝フライス",
-        "desc": "【8060/8065系】【8060/8065系M】Multiple machining in a circular pattern。【8060/8065系T】Slot milling canned cycle along the face of the part。8055系ではG63（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系M】Multiple machining in a circular pattern。【8060/8065系T】Slot milling canned cycle along the face of the part"
     },
     "G164": {
         "title": "多点円弧加工",
-        "desc": "【8060/8065系】【8060/8065系M】Multiple machining in an arc。8055MではG64（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系M】Multiple machining in an arc"
     },
     "G165": {
         "title": "円弧弦加工",
-        "desc": "【8060/8065系】【8060/8065系M】Machining programmed with an arc-chord。8055MではG65（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系M】Machining programmed with an arc-chord"
     },
     "G170": {
         "title": "ハース軸OFF",
-        "desc": "【8060/8065系】Hirth axes OFF（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Hirth axes OFF"
     },
     "G171": {
         "title": "ハース軸ON",
-        "desc": "【8060/8065系】Hirth axes ON（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Hirth axes ON"
     },
     "G174": {
         "title": "機械座標設定",
-        "desc": "【8060/8065系】Set the machine coordinate（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Set the machine coordinate"
     },
     "G180": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G180〜G189の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（180番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G180〜G189。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G181": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G180〜G189の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（181番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G180〜G189。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G182": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G180〜G189の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（182番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G180〜G189。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G183": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G180〜G189の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（183番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G180〜G189。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G184": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G180〜G189の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（184番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G180〜G189。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G185": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G180〜G189の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（185番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G180〜G189。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G186": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G180〜G189の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（186番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G180〜G189。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G187": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G180〜G189の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（187番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G180〜G189。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G188": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G180〜G189の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（188番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G180〜G189。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G189": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G180〜G189の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（189番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G180〜G189。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G192": {
         "title": "回転速度制限",
-        "desc": "【8060/8065系】Turning speed limitation（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Turning speed limitation"
     },
     "G193": {
         "title": "送り補間",
-        "desc": "【8060/8065系】Interpolating the feedrate（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Interpolating the feedrate"
     },
     "G196": {
         "title": "切削点送り一定",
-        "desc": "【8060/8065系】Constant surface speed (feedrate at the cutting point)（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Constant surface speed (feedrate at the cutting point)"
     },
     "G197": {
         "title": "工具中心送り一定",
-        "desc": "【8060/8065系】Constant feedrate of the tool center（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Constant feedrate of the tool center"
     },
     "G198": {
         "title": "ソフトリミット下限設定",
-        "desc": "【8060/8065系】Setting of lower software travel limits（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Setting of lower software travel limits"
     },
     "G199": {
         "title": "ソフトリミット上限設定",
-        "desc": "【8060/8065系】Setting of upper software travel limits（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Setting of upper software travel limits"
     },
     "G200": {
         "title": "手動介入（排他）",
-        "desc": "【8060/8065系】Exclusive manual intervention（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Exclusive manual intervention"
     },
     "G201": {
         "title": "加算手動介入有効",
-        "desc": "【8060/8065系】Activate additive manual intervention（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Activate additive manual intervention"
     },
     "G202": {
         "title": "加算手動介入キャンセル",
-        "desc": "【8060/8065系】Cancel additive manual intervention（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Cancel additive manual intervention"
     },
     "G210": {
         "title": "ボアフライスサイクル",
-        "desc": "【Mモデル】Bore milling canned cycle（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711）"
+        "desc": "【Mモデル】Bore milling canned cycle（未確定）"
     },
     "G211": {
         "title": "内ねじフライスサイクル",
-        "desc": "【Mモデル】Inside thread milling cycle（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711）"
+        "desc": "【Mモデル】Inside thread milling cycle（未確定）"
     },
     "G212": {
         "title": "外ねじフライスサイクル",
-        "desc": "【Mモデル】Outside thread milling cycle（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711）"
+        "desc": "【Mモデル】Outside thread milling cycle（未確定）"
     },
     "G233": {
         "title": "ねじ切り中断時軸退避",
-        "desc": "Withdraw the axes after interrupting an electronic threading（8055T: Withdrawal of axes when interrupting a threading operation）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055T Ref.1310）"
+        "desc": "Withdraw the axes after interrupting an electronic threading（未確定）"
     },
     "G261": {
         "title": "円弧中心絶対座標（モーダル）",
-        "desc": "【8060/8065系】Arc center in absolute coordinates (modal)。非モーダル版はG06（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Arc center in absolute coordinates (modal)"
     },
     "G262": {
         "title": "円弧中心始点基準",
-        "desc": "【8060/8065系】Arc center referred to starting point（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Arc center referred to starting point"
     },
     "G263": {
         "title": "円弧半径指令",
-        "desc": "【8060/8065系】Arc radius programming（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Arc radius programming"
     },
     "G264": {
         "title": "円弧中心補正キャンセル",
-        "desc": "【8060/8065系】Cancel arc center correction（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Cancel arc center correction"
     },
     "G265": {
         "title": "円弧中心補正有効",
-        "desc": "【8060/8065系】Activate arc center correction（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Activate arc center correction"
     },
     "G266": {
         "title": "送りオーバーライド100%",
-        "desc": "【8060/8065系】Feedrate override at 100%（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】Feedrate override at 100%"
     },
     "G380": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（380番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G381": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（381番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G382": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（382番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G383": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（383番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G384": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（384番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G385": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（385番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G386": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（386番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G387": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（387番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G388": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（388番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G389": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（389番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G390": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（390番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G391": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（391番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G392": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（392番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G393": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（393番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G394": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（394番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G395": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（395番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G396": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（396番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G397": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（397番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G398": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（398番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G399": {
         "title": "OEMサブルーチン実行",
-        "desc": "OEM subroutine execution。G380〜G399の範囲で、対応付けられたOEM（8055系はOEM/ユーザ）グローバルサブルーチンを実行する（399番）（出典: Fagor公式 CNC 8058/8060/8065 Ref.2102 / CNC 8055M Ref.1711 / 8055T Ref.1310）"
+        "desc": "G380〜G399。対応付けられたOEMグローバルサブルーチン実行（未確定）"
     },
     "G500": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（500番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G501": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（501番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G502": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（502番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G503": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（503番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G504": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（504番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G505": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（505番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G506": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（506番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G507": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（507番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G508": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（508番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G509": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（509番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G510": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（510番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G511": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（511番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G512": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（512番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G513": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（513番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G514": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（514番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G515": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（515番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G516": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（516番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G517": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（517番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G518": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（518番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G519": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（519番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G520": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（520番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G521": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（521番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G522": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（522番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G523": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（523番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G524": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（524番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G525": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（525番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G526": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（526番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G527": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（527番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G528": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（528番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G529": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（529番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G530": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（530番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G531": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（531番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G532": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（532番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G533": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（533番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G534": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（534番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G535": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（535番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G536": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（536番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G537": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（537番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G538": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（538番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G539": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（539番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G540": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（540番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G541": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（541番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G542": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（542番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G543": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（543番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G544": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（544番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G545": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（545番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G546": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（546番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G547": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（547番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G548": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（548番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G549": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（549番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G550": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（550番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G551": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（551番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G552": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（552番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G553": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（553番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G554": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（554番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G555": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（555番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G556": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（556番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G557": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（557番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G558": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（558番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G559": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（559番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G560": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（560番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G561": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（561番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G562": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（562番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G563": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（563番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G564": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（564番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G565": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（565番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G566": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（566番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G567": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（567番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G568": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（568番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G569": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（569番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G570": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（570番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G571": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（571番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G572": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（572番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G573": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（573番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G574": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（574番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G575": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（575番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G576": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（576番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G577": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（577番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G578": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（578番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G579": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（579番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G580": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（580番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G581": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（581番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G582": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（582番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G583": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（583番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G584": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（584番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G585": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（585番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G586": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（586番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G587": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（587番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G588": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（588番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G589": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（589番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G590": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（590番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G591": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（591番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G592": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（592番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G593": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（593番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G594": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（594番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G595": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（595番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G596": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（596番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G597": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（597番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G598": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（598番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     },
     "G599": {
         "title": "ユーザサブルーチン実行",
-        "desc": "【8060/8065系】Generic user subroutines。G500〜G599の範囲の汎用ユーザサブルーチン（599番）（出典: Fagor公式 CNC 8058/8060/8065 Programming manual Ref.2102）"
+        "desc": "【8060/8065系】G500〜G599の汎用ユーザサブルーチン"
     }
 }

@@ -7,3 +7,6 @@ src/**
 **/*.ts
 package-lock.json
 **/*.vsix
+samples/test1.min
+samples/test2.nc
+samples/test3.NC
