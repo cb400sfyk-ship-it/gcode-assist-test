@@ -4,19 +4,28 @@
             "start": "[",
             "end": "]",
             "checkNesting": true,
-            "errorMessage": "角括弧 [ ] のペア"
+            "allowNesting": true,
+            "highlightWholeLine": true,
+            "errorMessage": "角括弧 [ ] のペア",
+            "nestingErrorMessage": "演算用の括弧 [ ] の入れ子があります。"
         },
         {
             "start": "(",
             "end": ")",
             "checkNesting": true,
-            "errorMessage": "丸括弧 ( ) のペア"
+            "allowNesting": false,
+            "highlightWholeLine": true,
+            "errorMessage": "丸括弧 ( ) のペア",
+            "nestingErrorMessage": "コメントに括弧の入れ子があります。"
         },
         {
             "start": "MSG",
             "end": "NMSG",
             "checkNesting": true,
-            "errorMessage": "MSG/NMSG のペア"
+            "allowNesting": false,
+            "highlightWholeLine": false,
+            "errorMessage": "MSG/NMSG のペア",
+            "nestingErrorMessage": "MSG/NMSG の入れ子があります。"
         }
     ]
 }

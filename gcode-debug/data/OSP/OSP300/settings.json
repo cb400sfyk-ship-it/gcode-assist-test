@@ -52,8 +52,8 @@
         "fileNameRules": {
             "minLen": 1,
             "maxLen": 16,
-            "allowedChars": "^[A-Z][A-Z0-9_-]+\\.(MIN|SSB|min|ssb|lib)$",
-            "errorMessage": "ファイル名は初め英文字、その後英数字とハイフン、アンダーバーのみで１６文字まで、拡張子は .MIN または .SSB である必要があります。"
+            "allowedChars": "^[A-Z][A-Z0-9-]+\\.[^.]+$",
+            "errorMessage": "主名2文字以上、英字始まり、英数字・ハイフン。ファイル名は16文字まで。"
         }
     },
     "syntaxHighlight": {
