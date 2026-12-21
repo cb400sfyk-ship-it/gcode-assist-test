@@ -3,18 +3,21 @@
         {
             "start": ";",
             "end": "\n",
+            "role": "comment",
             "checkNesting": false,
             "errorMessage": ""
         },
         {
             "start": "(",
             "end": ")",
+            "role": "comment",
             "checkNesting": true,
             "errorMessage": "コメント () が閉じられていません。"
         },
         {
             "start": "[",
             "end": "]",
+            "role": "expression",
             "checkNesting": true,
             "errorMessage": "演算用 [] が閉じられていません。"
         }

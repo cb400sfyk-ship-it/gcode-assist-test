@@ -91,6 +91,7 @@
  },
  "categories": [
   {
+   "access": "readWrite",
    "id": "probeShared",
    "initialValue": "vacant",
    "note": "プローブ校正と共有される帯域。NGC では #10550〜#10699 が対応。",
@@ -113,6 +114,7 @@
    "scope": "global"
   },
   {
+   "access": "readWrite",
    "id": "local",
    "initialValue": "vacant",
    "note": "G65 呼び出しの前後で退避・復元され、呼び出しごとに新しい組が作られる。",

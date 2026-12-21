@@ -460,77 +460,65 @@
    },
    "entries": [
     {
-     "access": "readOnly",
      "name": "#<_absolute>",
      "note": "絶対／相対指令（G90/G91）の状態（未検証）。",
      "source": "modal",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_abs_x>",
      "note": "絶対位置系 #<_abs_x>〜 の代表。",
      "source": "position",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_coord_system>",
      "source": "modal",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_current_tool>",
      "source": "tool",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_feed>",
      "source": "modal",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_imperial>",
      "note": "インチ／ミリ指令（G20/G21）の状態（未検証）。",
      "source": "modal",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_line>",
      "source": "program",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_motion_mode>",
      "source": "modal",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_plane>",
      "source": "modal",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_rpm>",
      "source": "modal",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_value>",
      "note": "新版では戻り値とされるが v2.4 では戻り値なしと明言されており、バージョン差として未確認。",
      "source": "returnValue",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_x>",
      "note": "相対位置系 #<_x>〜 の代表。",
      "source": "position",
@@ -540,7 +528,6 @@
    "note": "#5181〜#5189 は G30 ホーム位置であり現在位置ではない（誤認しやすい点として明記）。現在位置は #5420〜#5428。定義済み名前付きグローバルは全て読専。",
    "patterns": [
     {
-     "access": "readOnly",
      "name": "#5070",
      "note": "プローブ成否。",
      "pattern": "^#5070$",
@@ -548,7 +535,6 @@
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#5220",
      "note": "現在の座標系番号。",
      "pattern": "^#5220$",
@@ -556,7 +542,6 @@
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#5399",
      "note": "M66 の結果。",
      "pattern": "^#5399$",
@@ -564,7 +549,6 @@
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#5400",
      "note": "現在の工具番号。",
      "pattern": "^#5400$",
@@ -572,7 +556,6 @@
      "type": "number"
     },
     {
-     "access": "readWrite",
      "name": "#5599",
      "note": "DEBUG フラグ。",
      "pattern": "^#5599$",
@@ -580,56 +563,48 @@
      "type": "number"
     },
     {
-     "access": "readWrite",
      "note": "座標系1〜9のオフセット #5221〜#5390。",
      "pattern": "^#5(2[2-9][1-9]|[23][0-9]{2})$",
      "source": "workOffset",
      "type": "number"
     },
     {
-     "access": "readWrite",
      "note": "工具オフセット #5401〜#5413。",
      "pattern": "^#54(0[1-9]|1[0-3])$",
      "source": "toolOffset",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "note": "プローブ結果座標 #5061〜#5069。",
      "pattern": "^#506[1-9]$",
      "source": "probe",
      "type": "number"
     },
     {
-     "access": "readWrite",
      "note": "G28 ホーム位置 #5161〜#5169。",
      "pattern": "^#516[1-9]$",
      "source": "homePosition",
      "type": "number"
     },
     {
-     "access": "readWrite",
      "note": "G30 ホーム位置 #5181〜#5189（現在位置ではない）。",
      "pattern": "^#518[1-9]$",
      "source": "homePosition",
      "type": "number"
     },
     {
-     "access": "readWrite",
      "note": "G52/G92 オフセット #5210〜#5219。",
      "pattern": "^#521[0-9]$",
      "source": "workOffset",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "note": "現在位置 #5420〜#5428。",
      "pattern": "^#542[0-8]$",
      "source": "position",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_hal[...]>",
      "note": "HAL ピン等の読取り。バージョン不詳（未検証）。",
      "pattern": "^#<_hal\\[.+\\]>$",
@@ -637,7 +612,6 @@
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#<_ini[...]>",
      "note": "INI 設定値の読取り。#<_ini[section]name> 形式も含む。バージョン不詳（未検証）。",
      "pattern": "^#<_ini\\[.+\\][a-z0-9_]*>$",
@@ -650,5 +624,94 @@
    "note": "vacant の概念はなく、未初期化の扱いは変数の形式で異なる（番号付き=式中で 0、名前付き=エラー）。"
   },
   "valueType": "float"
- }
+ },
+  "retention":   {
+    "note": "操作行アドレス値の保持 (段階5 R-08)。どの指令がどの読み名の値を決めるかの対応表。根拠は各制御盤のマニュアル定義文と辞書の発生源で、確認できた分だけ入れてある。",
+    "rules": [
+      {
+        "kind": "modal",
+        "letter": "G",
+        "codes": [
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          59.1,
+          59.2,
+          59.3
+        ],
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "target": "#<_coord_system>"
+      },
+      {
+        "kind": "modal",
+        "letter": "G",
+        "codes": [
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          59.1,
+          59.2,
+          59.3
+        ],
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "target": "#5220"
+      },
+      {
+        "kind": "word",
+        "word": "T",
+        "target": "#<_current_tool>",
+        "trigger": {
+          "letter": "M",
+          "code": 6
+        }
+      },
+      {
+        "kind": "workOffset",
+        "letter": "G",
+        "code": 10,
+        "lWord": "L",
+        "lValue": 2,
+        "pWord": "P",
+        "pFirst": 1,
+        "pLast": 6,
+        "targetPrefix": "#",
+        "targetBase": 5221,
+        "systemStep": 20,
+        "incrementalAdds": false,
+        "absoluteCodes": [
+          90
+        ],
+        "incrementalCodes": [
+          91
+        ],
+        "codeLetter": "G"
+      }
+    ]
+  }
 }

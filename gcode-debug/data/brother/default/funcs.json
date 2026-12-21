@@ -1,24 +1,4 @@
 {
- "*": {
-  "title": "乗算",
-  "desc": "積。MODなし",
-  "example": "#i=#j*#k"
- },
- "+": {
-  "title": "加算",
-  "desc": "和",
-  "example": "#i=#j+#k"
- },
- "-": {
-  "title": "減算",
-  "desc": "差",
-  "example": "#i=#j-#k"
- },
- "/": {
-  "title": "除算",
-  "desc": "除算。MODなし",
-  "example": "#i=#j/#k"
- },
  "ABS": {
   "title": "絶対値関数",
   "desc": "絶対値",

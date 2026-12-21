@@ -8,7 +8,8 @@
     "^R\\[[^\\]]+\\]$"
    ],
    "persistence": "na",
-   "scope": "channel"
+   "scope": "channel",
+   "access": "readWrite"
   },
   {
    "id": "rParameterGlobal",
@@ -17,13 +18,14 @@
     "^RG[0-9]+$"
    ],
    "persistence": "na",
-   "scope": "global"
+   "scope": "global",
+   "access": "readWrite"
   },
   {
    "id": "userGlobal",
    "note": "GUD: 定義ファイルで宣言（DEF NCK / DEF CHAN）。電源断でも保持。",
    "patterns": [
-    "^[A-Za-z_][A-Za-z0-9_]*$"
+    "^([A-Za-z_][A-Za-z_][A-Za-z0-9_]*|[A-Za-z_])$"
    ],
    "persistence": "retained",
    "scope": "global"
@@ -32,40 +34,26 @@
    "id": "userLocal",
    "note": "DEF で型宣言されたユーザー変数（LUD: サブプログラム内ローカル）。型は INT/REAL/BOOL/CHAR/STRING/AXIS/FRAME。名前形式は一般形であり、システム変数・予約語との切り分けは前端側で行う。",
    "patterns": [
-    "^[A-Za-z_][A-Za-z0-9_]*$"
+    "^([A-Za-z_][A-Za-z_][A-Za-z0-9_]*|[A-Za-z_])$"
    ],
    "persistence": "volatile",
-   "scope": "subprogram"
+   "scope": "subprogram",
+   "access": "readWrite"
   },
   {
    "id": "userProgram",
    "note": "PUD: メインプログラム全体で有効。可視性は MD11120 で変動する。",
    "patterns": [
-    "^[A-Za-z_][A-Za-z0-9_]*$"
+    "^([A-Za-z_][A-Za-z_][A-Za-z0-9_]*|[A-Za-z_])$"
    ],
    "persistence": "volatile",
-   "scope": "mainProgram"
+   "scope": "mainProgram",
+   "access": "readWrite"
   }
  ],
  "declaration": {
-  "command": "DEF",
-  "note": "全ユーザー変数は使用前に DEF で型宣言する。FRAME 型は合成演算子 : を持つ。",
-  "required": true,
-  "scopes": [
-   "LUD",
-   "PUD",
-   "GUD"
-  ],
-  "stringMaxLength": 200,
-  "types": [
-   "INT",
-   "REAL",
-   "BOOL",
-   "CHAR",
-   "STRING",
-   "AXIS",
-   "FRAME"
-  ]
+  "note": "型付き宣言と型変換は macro_rules.json の variables.declaration が正",
+  "reference": "macro_rules.json"
  },
  "meta": {
   "controller": "Siemens SINUMERIK",

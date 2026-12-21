@@ -222,7 +222,7 @@
     "name": "TAN"
    }
   ],
-  "note": "FUP / LN / EXP / BIN / BCD / ADP / BPRNT は存在しない（の NOT INCLUDED 節による）。NGC の完全な関数表は未取得（未確認）。",
+  "note": "FUP / LN / EXP / BIN / BCD / ADP / BPRNT は存在しない（の NOT INCLUDED 節による）。NGC の完全な関数表は未取得（未確認）。演算子の優先順位は調べた NGC マニュアルに段位表が無く、現行値は未確認。Classic・現行版の差も未確認。",
   "operatorSpacing": "free",
   "operatorSpacingNote": "辞書内に明記なし。FANUC系と同じワード演算子形式のため free を選択（未確認・要実機確認）",
   "operators": [
@@ -381,7 +381,6 @@
    },
    "entries": [
     {
-     "access": "writeOnly",
      "name": "#3000",
      "note": "1〜999 の割当でアラーム 1000〜1999 が発生し、コメントがアラーム文になる。",
      "source": "alarm",
@@ -389,21 +388,18 @@
      "writeEffect": "alarm"
     },
     {
-     "access": "readWrite",
      "name": "#3001",
      "note": "ミリ秒タイマ。",
      "source": "clock",
      "type": "number"
     },
     {
-     "access": "readWrite",
      "name": "#3002",
      "note": "時間タイマ。",
      "source": "clock",
      "type": "number"
     },
     {
-     "access": "readWrite",
      "name": "#3003",
      "note": "単一ブロック抑制。",
      "source": "operationControl",
@@ -411,7 +407,6 @@
      "writeEffect": "operationControl"
     },
     {
-     "access": "readWrite",
      "name": "#3004",
      "note": "オーバライド制御（ビット構成）。",
      "source": "operationControl",
@@ -419,7 +414,6 @@
      "writeEffect": "operationControl"
     },
     {
-     "access": "writeOnly",
      "name": "#3006",
      "note": "プログラム可能停止。",
      "source": "message",
@@ -427,14 +421,12 @@
      "writeEffect": "messageStop"
     },
     {
-     "access": "readOnly",
      "name": "#3030",
      "note": "世代差あり: Classic では事前に G103 P1 が必要。",
      "source": "operationControl",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#6198",
      "note": "NGC 識別子（値 1000000）。使用例では世代分岐に使う。NGC のみ。",
      "source": "identification",
@@ -444,7 +436,6 @@
    "note": "NGC では帯域が5桁に拡張される（設定値 #20000〜#20999、パラメータ直接アクセス #30000〜#39999、出力 #12000〜#12255 等。入力帯の正確な範囲は原文未確認）。Classic のパラメータアクセスは #6996〜#6999 経由の間接のみ。工具補正変数はラインで大きく異なる: Classic 旋盤は X/Z ジオメトリ・ノーズR・ノーズ方向の独自体系（#2001〜#2950、50工具）、Classic ミルは H/D 体系（#2001〜#2799）。patterns は代表に留める。",
    "patterns": [
     {
-     "access": "readOnly",
      "name": "#5021",
      "note": "機械座標（代表。軸ごとの番号体系は patterns 側未整備）。",
      "pattern": "^#5021$",
@@ -452,7 +443,6 @@
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "#5041",
      "note": "ワーク座標（代表）。",
      "pattern": "^#5041$",
@@ -460,7 +450,6 @@
      "type": "number"
     },
     {
-     "access": "readWrite",
      "name": "#5081",
      "note": "工具長補正（代表）。",
      "pattern": "^#5081$",
@@ -468,28 +457,24 @@
      "type": "number"
     },
     {
-     "access": "readOnly",
      "note": "モーダル G コード情報 #4001〜#4021。",
      "pattern": "^#40[0-2][0-9]$",
      "source": "modal",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "note": "モーダルアドレスデータ #4101〜#4126。",
      "pattern": "^#41[0-2][0-9]$",
      "source": "modal",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "note": "前ブロック目標位置 #5001〜#5006。軸順はラインで異なる（NGC 旋盤は X,Z,Y,A,B,C）。",
      "pattern": "^#500[1-6]$",
      "source": "position",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "note": "スキップ信号位置 #5061〜#5069。",
      "pattern": "^#506[1-9]$",
      "source": "position",
@@ -503,6 +488,67 @@
    "note": "#0 は未定義値。FANUC の ＜空＞ と同じ扱いかどうかの細部は未確認。 演算時0扱い・EQ/NE区別は明記が無く FANUC系に合わせた仮置き（未確認）。 undefinedUse は現Haas前端の意味論 (未初期化読みは vacant) の宣言化。",
    "token": "#0",
    "undefinedUse": "vacant"
+  },
+  "accessConditions": [
+   {
+    "kind": "band",
+    "target": "#12000-#12255",
+    "condition": "一部は制御側予約。予約番号未確定"
+   }
+  ]
+ },
+  "retention":   {
+    "note": "操作行アドレス値の保持 (段階5 R-08)。どの指令がどの読み名の値を決めるかの対応表。根拠は各制御盤のマニュアル定義文と辞書の発生源で、確認できた分だけ入れてある。",
+    "rules": [
+      {
+        "kind": "modal",
+        "letter": "G",
+        "codes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target": "#4001"
+      },
+      {
+        "kind": "modal",
+        "letter": "G",
+        "codes": [
+          90,
+          91
+        ],
+        "target": "#4003"
+      },
+      {
+        "kind": "word",
+        "word": "T",
+        "target": "#4120"
+      },
+      {
+        "kind": "position",
+        "targetPrefix": "#",
+        "targetBase": 5001,
+        "motionCodes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "absoluteCodes": [
+          90
+        ],
+        "incrementalCodes": [
+          91
+        ],
+        "codeLetter": "G",
+        "modeTarget": "#4003",
+        "selectionTarget": "#4014",
+        "resetCodes": [
+          52,
+          92
+        ]
+      }
+    ]
   }
- }
 }

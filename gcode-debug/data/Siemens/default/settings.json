@@ -1,4 +1,6 @@
 {
+ "caseSensitive": true,
+ "operators": ["+", "-", "*", "/", ">", "<", "**", "<<", "<=", "<>", "==", ">=", "="],
  "controller": "Siemens",
  "validators": {
   "finalNewlineCheck": true,
@@ -13,11 +15,33 @@
  "syntaxHighlight": {
   "gcode": {
    "enabled": true,
-   "textColor": "#5dade2"
+   "textColor": "#000000",
+   "backgroundColor": "#5dade2"
   },
   "mcode": {
    "enabled": true,
-   "textColor": "#52be80"
+   "textColor": "#000000",
+   "backgroundColor": "#52be80"
+  },
+  "variable": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#e59866"
+  },
+  "userVariable": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#4ecdc4"
+  },
+  "function": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#c4bc54"
+  },
+  "comment": {
+   "enabled": true,
+   "textColor": "#707b7c",
+   "backgroundColor": "transparent"
   }
  },
  "labels": [
@@ -25,5 +49,10 @@
    "prefix": "N",
    "charset": "number"
   }
- ]
+ ],
+ "programName": {
+  "namePattern": "^[A-Za-z_][A-Za-z_][A-Za-z0-9_]*$",
+  "title": "サブプログラム呼出し指令",
+  "note": "プログラム名をそのまま書く呼出し指令。許可されるサブプログラム名は最初の2文字が英字または _ で、英数字と _ が続く形。引数は名前(引数) 形式で PROC 宣言の仮引数へ位置で渡る。"
+ }
 }

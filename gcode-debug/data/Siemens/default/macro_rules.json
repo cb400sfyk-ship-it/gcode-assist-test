@@ -144,8 +144,8 @@
    "argumentScheme": "procParams",
    "kind": "subprogram",
    "localNesting": true,
-   "namePattern": "^[A-Za-z_][A-Za-z0-9_]*$",
-   "note": "プログラム名をそのまま書く呼出し指令。許可されるサブプログラム名は英字または _ で始まり、英数字と _ が続く形。引数は名前(引数) 形式で PROC 宣言の仮引数へ位置で渡る。開いている／解決できるプログラムに同名があればその実体を実行し、無ければ外部呼出しとして未解決に列挙する（未検証）",
+   "namePattern": "^[A-Za-z_][A-Za-z_][A-Za-z0-9_]*$",
+   "note": "プログラム名をそのまま書く呼出し指令。許可されるサブプログラム名は最初の2文字が英字または _ で、英数字と _ が続く形。引数は名前(引数) 形式で PROC 宣言の仮引数へ位置で渡る。開いている／解決できるプログラムに同名があればその実体を実行し、無ければ外部呼出しとして未解決に列挙する（未検証）",
    "target": "program",
    "title": "サブプログラム呼出し指令"
   },
@@ -556,10 +556,220 @@
    "note": "ユーザ変数のカテゴリ定義データは user_variables.json へ移行した（2026-12-07）。本ファイルでは二重持ちをやめ、user_variables.json を正とする",
    "reference": "user_variables.json"
   },
+  "declaration": {
+   "array": {
+    "indexBase": 0,
+    "maxSize": 65535
+   },
+   "command": "DEF",
+   "note": "代入時変換のみ。不可・変換超過は明示停止、未記載境界は注意＋暫定規則。AXIS/FRAMEは値モデルが無く未解決",
+   "required": true,
+   "scopes": [
+    {
+     "id": "LUD",
+     "markers": [],
+     "retention": "program"
+    },
+    {
+     "distinguished": false,
+     "id": "PUD",
+     "markers": [],
+     "note": "無印宣言と未区別。プログラム限り",
+     "retention": "program"
+    },
+    {
+     "id": "GUD",
+     "markers": [
+      "NCK",
+      "CHAN"
+     ],
+     "note": "セッション全体。定義ファイル先行読込なし",
+     "retention": "session"
+    }
+   ],
+   "types": [
+    {
+     "belowRange": "cautionKeep",
+     "initial": 0,
+     "kind": "integer",
+     "maxDimensions": 3,
+     "name": "INT",
+     "onAssign": {
+      "fromTypes": {
+       "AXIS": "forbidden",
+       "BOOL": "asIs",
+       "CHAR": {
+        "caution": "always",
+        "kind": "characterCode"
+       },
+       "FRAME": "forbidden",
+       "INT": "asIs",
+       "REAL": {
+        "caution": "negativeFraction",
+        "kind": "roundHalf"
+       },
+       "STRING": "forbidden"
+      },
+      "number": {
+       "caution": "negativeFraction",
+       "kind": "roundHalf"
+      },
+      "string": "forbidden"
+     },
+     "range": [
+      -2147483648,
+      2147483647
+     ]
+    },
+    {
+     "belowRange": "cautionKeep",
+     "initial": 0,
+     "kind": "real",
+     "maxDimensions": 3,
+     "name": "REAL",
+     "note": "値域は概数",
+     "onAssign": {
+      "fromTypes": {
+       "AXIS": "forbidden",
+       "BOOL": "asIs",
+       "CHAR": {
+        "caution": "always",
+        "kind": "characterCode"
+       },
+       "FRAME": "forbidden",
+       "INT": "asIs",
+       "REAL": "asIs",
+       "STRING": "forbidden"
+      },
+      "number": "asIs",
+      "string": "forbidden"
+     },
+     "range": [
+      -1.7976931348623157e+308,
+      1.7976931348623157e+308
+     ]
+    },
+    {
+     "initial": 0,
+     "initialUnconfirmed": true,
+     "kind": "boolean",
+     "maxDimensions": 3,
+     "name": "BOOL",
+     "onAssign": {
+      "fromTypes": {
+       "AXIS": "forbidden",
+       "BOOL": "asIs",
+       "CHAR": "nonzero",
+       "FRAME": "forbidden",
+       "INT": "nonzero",
+       "REAL": "nonzero",
+       "STRING": "nonEmpty"
+      },
+      "number": "nonzero",
+      "string": "nonEmpty"
+     }
+    },
+    {
+     "belowRange": "cautionClamp",
+     "initial": 0,
+     "kind": "character",
+     "maxDimensions": 3,
+     "name": "CHAR",
+     "onAssign": {
+      "fromTypes": {
+       "AXIS": "forbidden",
+       "BOOL": {
+        "caution": "always",
+        "kind": "codeCharacter"
+       },
+       "CHAR": "asIs",
+       "FRAME": "forbidden",
+       "INT": "codeCharacter",
+       "REAL": {
+        "caution": "fraction",
+        "kind": "codeCharacter"
+       },
+       "STRING": "singleCharacter"
+      },
+      "number": {
+       "caution": "fraction",
+       "kind": "codeCharacter"
+      },
+      "string": "singleCharacter"
+     },
+     "range": [
+      0,
+      255
+     ]
+    },
+    {
+     "initial": "",
+     "initialUnconfirmed": true,
+     "kind": "string",
+     "lengthParameter": true,
+     "maxDimensions": 2,
+     "maxLength": 200,
+     "name": "STRING",
+     "onAssign": {
+      "fromTypes": {
+       "AXIS": "forbidden",
+       "BOOL": {
+        "caution": "always",
+        "kind": "booleanString"
+       },
+       "CHAR": "asIs",
+       "FRAME": "forbidden",
+       "INT": "forbidden",
+       "REAL": "forbidden",
+       "STRING": "asIs"
+      },
+      "number": "forbidden",
+      "string": "asIs"
+     }
+    },
+    {
+     "kind": "axisIdentifier",
+     "maxDimensions": 3,
+     "name": "AXIS",
+     "onAssign": {
+      "fromTypes": {
+       "AXIS": "unresolved",
+       "BOOL": "forbidden",
+       "CHAR": "forbidden",
+       "FRAME": "forbidden",
+       "INT": "forbidden",
+       "REAL": "forbidden",
+       "STRING": "forbidden"
+      },
+      "number": "unresolved",
+      "string": "unresolved"
+     },
+     "valueModel": "unresolved"
+    },
+    {
+     "kind": "frame",
+     "maxDimensions": 3,
+     "name": "FRAME",
+     "onAssign": {
+      "fromTypes": {
+       "AXIS": "forbidden",
+       "BOOL": "forbidden",
+       "CHAR": "forbidden",
+       "FRAME": "unresolved",
+       "INT": "forbidden",
+       "REAL": "forbidden",
+       "STRING": "forbidden"
+      },
+      "number": "unresolved",
+      "string": "unresolved"
+     },
+     "valueModel": "unresolved"
+    }
+   ]
+  },
   "systemVariables": {
    "entries": [
     {
-     "access": "readOnly",
      "indexForm": "axis",
      "name": "$AA_IM",
      "note": "$AA_IM[軸名] 形式。現在値系。",
@@ -567,7 +777,6 @@
      "type": "number"
     },
     {
-     "access": "readOnly",
      "indexForm": "axis",
      "name": "$AA_IW",
      "note": "$AA_IW[軸名] 形式。",
@@ -575,19 +784,16 @@
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "$P_ACTFRAME",
      "source": "workOffset",
      "type": "frame"
     },
     {
-     "access": "readOnly",
      "name": "$P_TOOLNO",
      "source": "tool",
      "type": "number"
     },
     {
-     "access": "readWrite",
      "indexForm": "single",
      "name": "$P_UIFR",
      "note": "$P_UIFR[n] 形式。FRAME 型。",
@@ -608,6 +814,500 @@
   },
   "vacant": {
    "note": "型付き言語のため vacant（空）の概念はない。未確認として残す: ゼロ値と未初期化の区別の扱いは調査範囲では確認していない。"
+  },
+  "namePatternAnnotations": [
+   {
+    "form": "$AC_FIFO{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_DPCE{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_DPCS{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_DPC{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_DP{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_ECP{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_MAPCS{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_MAPC{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_MOPCS{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_MOPC{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_MOP{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_MPPCS{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_MPPC{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_MTPCS{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_MTPC{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_MTPPCS{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_MTPPC{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_SCP{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_TPCS{x}",
+    "state": "unresolved"
+   },
+   {
+    "form": "$TC_TPC{x}",
+    "state": "unresolved"
+   }
+  ],
+  "accessConditions": [
+   {
+    "kind": "name",
+    "target": "$AN_AUXFU_LIST_CHANNO",
+    "condition": "書込み保護レベル3。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$AN_AUXFU_LIST_GROUPINDEX",
+    "condition": "書込み保護レベル3。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$AN_PERSDIAG",
+    "condition": "書込み保護レベル2。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$AN_VMODEL_STATUS",
+    "condition": "書込み保護レベル3。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$A_CMDSI",
+    "condition": "書込みはSPL（SAFE.SPF）からのみ"
+   },
+   {
+    "kind": "name",
+    "target": "$A_MARKERSI",
+    "condition": "書込みはSPL（SAFE.SPF）からのみ"
+   },
+   {
+    "kind": "name",
+    "target": "$A_MARKERSID",
+    "condition": "書込みはSPL（SAFE.SPF）からのみ"
+   },
+   {
+    "kind": "name",
+    "target": "$A_OUTSE",
+    "condition": "書込みはSPL（SAFE.SPF）からのみ"
+   },
+   {
+    "kind": "name",
+    "target": "$A_OUTSED",
+    "condition": "書込みはSPL（SAFE.SPF）からのみ"
+   },
+   {
+    "kind": "name",
+    "target": "$A_OUTSI",
+    "condition": "書込みはSPL（SAFE.SPF）からのみ"
+   },
+   {
+    "kind": "name",
+    "target": "$A_OUTSID",
+    "condition": "書込みはSPL（SAFE.SPF）からのみ"
+   },
+   {
+    "kind": "name",
+    "target": "$A_PLCSIOUT",
+    "condition": "書込みはSPL（SAFE.SPF）からのみ"
+   },
+   {
+    "kind": "name",
+    "target": "$NK_AXIS",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NK_A_OFF",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NK_NAME",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NK_NEXT",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NK_OFF_DIR",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NK_PARALLEL",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NK_SWITCH_INDEX",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NK_SWITCH_POS",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NK_TYPE",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_1ST_PROT",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_ADD",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_ANG",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_BIT_NO",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_CHAIN_ELEM",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_COLL_PAIR",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_COLOR",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_DIR",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_D_LEVEL",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_FILENAME",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_INDEX",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_INIT_STAT",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_NAME",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_NEXT",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_NEXTP",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_OFF",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_PARA",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_PROT_COLOR",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_PROT_D_LEVEL",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_PROT_NAME",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_PROT_TYPE",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_SAFETY_DIST",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_TYPE",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NP_USAGE",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_AUX_POS",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_BASE_ORIENT",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_BASE_ORIENT_NORMAL",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_BASE_TOOL",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_BASE_TOOL_COMP",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_CLOSE_CHAIN_P",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_CLOSE_CHAIN_T",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_CNTRL",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_CORR_ELEM_P",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_CORR_ELEM_T",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_GEO_AX_NAME",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_HIRTH_INC",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_HIRTH_OFF",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_IDENT",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_IGNORE_TOOL_ORIENT",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_NAME",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_POLE_LIMIT",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_POLE_SIDE_FIX",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_POLE_TOL",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_P_CHAIN_FIRST_ELEM",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_P_CHAIN_LAST_ELEM",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_ROT_AX_CNT",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_ROT_AX_MAX",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_ROT_AX_MIN",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_ROT_AX_NAME",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_ROT_AX_POS",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_ROT_OFFSET_FROM_FRAME",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_TRAFO_INCLUDES_TOOL",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_TRAFO_INDEX",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_TRAFO_TYPE",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_T_CHAIN_FIRST_ELEM",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_T_CHAIN_LAST_ELEM",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$NT_T_REF_ELEM",
+    "condition": "書込み保護レベル1。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$TC_TP_MAX_ACC",
+    "condition": "書込み保護レベル4。現在状態未確定"
+   },
+   {
+    "kind": "name",
+    "target": "$TC_TP_MAX_VELO",
+    "condition": "書込み保護レベル4。現在状態未確定"
+   }
+  ]
+ },
+  "retention":   {
+    "note": "操作行アドレス値の保持 (段階5 R-08)。どの指令がどの読み名の値を決めるかの対応表。根拠は各制御盤のマニュアル定義文と辞書の発生源で、確認できた分だけ入れてある。",
+    "rules": [
+      {
+        "kind": "word",
+        "word": "T",
+        "target": "$P_TOOLNO"
+      }
+    ]
   }
- }
 }
