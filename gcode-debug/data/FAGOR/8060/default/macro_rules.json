@@ -214,7 +214,7 @@
      "name": "TAN"
     }
    ],
-   "note": "角度は度単位。",
+   "note": "角度は度単位。演算子の優先順位はマニュアルに段位表がある。現行の実効値は *・+・^ の段位が表と未整合で、MOD の段位が無い。",
    "operators": [
     {
      "kind": "ne",
@@ -296,27 +296,23 @@
    "systemVariables": {
     "entries": [
      {
-      "access": "readOnly",
       "name": "V.A.PPOS.X",
       "note": "指令座標。軸サフィックス付きの代表例。",
       "source": "position",
       "type": "number"
      },
      {
-      "access": "readOnly",
       "name": "V.C.PCALLP_A",
       "note": "PCALL で渡されたパラメータの有無を示す系。",
       "source": "callState",
       "type": "number"
      },
      {
-      "access": "readOnly",
       "name": "V.G.FIX",
       "source": "misc",
       "type": "number"
      },
      {
-      "access": "readOnly",
       "name": "V.TM.TOOL",
       "source": "tool",
       "type": "number"
@@ -334,6 +330,4800 @@
      }
     ]
    }
-  }
+  },
+  "namePatternAnnotations": [
+   {
+    "form": "V.DRV.{name}.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.ENABLE{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.DIR{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.REFPOIN{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.DRSTAF{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.DRSTAS{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.INPOS{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.LUBR{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.HIRTHON{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.MATCH{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.PARK{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.UNPARK{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.ACTFBACK{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.TANGACT{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.LOPEN{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.MAXDIFF{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.IBUSY{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.IFREE{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.IFHOUT{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.IEND{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.ISYNC{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.LIMITPOS{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.LIMITNEG{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.DECEL{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.INHIBIT{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.AXISPOS{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.AXISNEG{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.SERVO{xn}ON",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.DRO{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.SPENA{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.DRENA{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.PARKED{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.LUBRENA{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.LUBROK{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.DIFFCOMP{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.FBACKSEL{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.DEAD{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.SWITCH{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.TANDEMOFF{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.LIM{xn}OFF",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC._IXFERINH{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.IRESET{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.PLC.IABORT{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.TM.TOFLT[{tl}][{ofd}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.TM.TOFLWT[{tl}][{ofd}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.AXISEXCH.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.AXISEXCH.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.AXISTYPE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.AXISTYPE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DRIVETYPE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DRIVETYPE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.POSUNITS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.POSUNITS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DRIVEID.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DRIVEID.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.OPMODEP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.OPMODEP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FBACKSRC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FBACKSRC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FBACKDIFF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FBACKDIFF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FBMIXTIME.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FBMIXTIME.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.HIRTH.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.HIRTH.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.HPITCH.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.HPITCH.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FACEAXIS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FACEAXIS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.LONGAXIS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.LONGAXIS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.AXISMODE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.AXISMODE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.UNIDIR.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.UNIDIR.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SHORTESTWAY.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SHORTESTWAY.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MODCOMP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MODCOMP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.CAXIS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.CAXIS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.CAXSET.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.CAXSET.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.PERCAX.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.PERCAX.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SYNCSET.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SYNCSET.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DSYNCVELW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DSYNCVELW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DSYNCPOSW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DSYNCPOSW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.POSLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.POSLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.NEGLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.NEGLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SWLIMITTOL.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SWLIMITTOL.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.TENDENCY.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.TENDENCY.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.TENDTIME.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.TENDTIME.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.PLCOINC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.PLCOINC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DWELL.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DWELL.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DIAMPROG.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DIAMPROG.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.REFDIREC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.REFDIREC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DECINPUT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DECINPUT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.PROBEAXIS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.PROBEAXIS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.PROBERANGE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.PROBERANGE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.PROBEFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.PROBEFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.PROBEDELAY.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.PROBEDELAY.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.PROBEDELAY2.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.PROBEDELAY2.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.REPOSFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.REPOSFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.POSFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.POSFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.JOGFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.JOGFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.JOGRAPFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.JOGRAPFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MAXMANFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MAXMANFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MAXMANACC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MAXMANACC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.INCJOGDIST[{pos}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.INCJOGDIST[{pos}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.INCJOGFEED[{pos}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.INCJOGFEED[{pos}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MPGRESOL[{pos}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MPGRESOL[{pos}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MPGFILTER[{pos}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MPGFILTER[{pos}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MANPOSSW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MANPOSSW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MANNEGSW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MANNEGSW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MANFEEDP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MANFEEDP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.IPOFEEDP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.IPOFEEDP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MANACCP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MANACCP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.IPOACCP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.IPOACCP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.LSCRWCOMP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.LSCRWCOMP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.NPOINTS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.NPOINTS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.TYPLSCRW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.TYPLSCRW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.BIDIR.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.BIDIR.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.REFNEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.REFNEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.POSITION[{pt}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.POSITION[{pt}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.POSERROR[{pt}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.POSERROR[{pt}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.NEGERROR[{pt}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.NEGERROR[{pt}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ORDER[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ORDER[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.TYPE[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.TYPE[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FREQUENCY[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FREQUENCY[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.NORBWIDTH[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.NORBWIDTH[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SHARE[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SHARE[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.NPARSETS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.NPARSETS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DEFAULTSET.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DEFAULTSET.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.PITCH[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.PITCH[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.INPUTREV[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.INPUTREV[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.OUTPUTREV[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.OUTPUTREV[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.NPULSES[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.NPULSES[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.PITCH2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.PITCH2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.INPUTREV2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.INPUTREV2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.OUTPUTREV2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.OUTPUTREV2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.NPULSES2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.NPULSES2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SINMAGNI[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SINMAGNI[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ABSFEEDBACK[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ABSFEEDBACK[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FBACKAL[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FBACKAL[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.LOOPCH[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.LOOPCH[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.AXISCH[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.AXISCH[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.INPOSW[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.INPOSW[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.BACKLASH[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.BACKLASH[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.BAKANOUT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.BAKANOUT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.BAKTIME[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.BAKTIME[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ACTBAKAN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ACTBAKAN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.PEAKDISP[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.PEAKDISP[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.REVEHYST[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.REVEHYST[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.G00FEED[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.G00FEED[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MAXFEED[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MAXFEED[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MAXVOLT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MAXVOLT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MAXRPM[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MAXRPM[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FRAPIDEN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FRAPIDEN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.PROGAIN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.PROGAIN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FFWTYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FFWTYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FFGAIN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FFGAIN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MANFFGAIN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MANFFGAIN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ACFWFACTOR[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ACFWFACTOR[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ACFGAIN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ACFGAIN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MANACFGAIN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MANACFGAIN[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.LACC1[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.LACC1[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.LACC2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.LACC2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.LFEED[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.LFEED[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ACCEL[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ACCEL[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DECEL[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DECEL[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ACCJERK[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ACCJERK[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DECJERK[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DECJERK[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.G0ACDCJERK[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.G0ACDCJERK[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.LACC1G0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.LACC1G0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.LACC2G0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.LACC2G0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.LFEEDG0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.LFEEDG0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ACCELG0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ACCELG0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DECELG0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DECELG0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ACCJERKG0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ACCJERKG0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DECJERKG0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DECJERKG0[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.CORNERACC[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.CORNERACC[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.CURVACC[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.CURVACC[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.CORNERJERK[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.CORNERJERK[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.CURVJERK[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.CURVJERK[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FASTACC[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FASTACC[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MAXERROR[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MAXERROR[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.CONTERROR[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.CONTERROR[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.I0TYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.I0TYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.REFVALUE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.REFVALUE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.REFSHIFT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.REFSHIFT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.REFFEED1[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.REFFEED1[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.REFFEED2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.REFFEED2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.REFPULSE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.REFPULSE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.POSINREF[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.POSINREF[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ABSOFF[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ABSOFF[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.EXTMULT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.EXTMULT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.I0CODDI1[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.I0CODDI1[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.I0CODDI2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.I0CODDI2[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FLWEMONITOR[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FLWEMONITOR[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MINFLWE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MINFLWE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MAXFLWE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MAXFLWE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FEDYNFAC[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FEDYNFAC[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ESTDELAY[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ESTDELAY[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.INPOMAX[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.INPOMAX[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.INPOTIME[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.INPOTIME[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DISTLUBRI[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DISTLUBRI[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MODUPLIM[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MODUPLIM[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MODLOWLIM[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MODLOWLIM[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MODNROT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MODNROT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MODERR[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MODERR[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SERVOOFF[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SERVOOFF[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.MINANOUT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.MINANOUT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ANAOUTTYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ANAOUTTYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.ANAOUTID[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.ANAOUTID[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.COUNTERTYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.COUNTERTYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.COUNTERID[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.COUNTERID[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.DRIVESET[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.DRIVESET[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.FEEDBACKTYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.FEEDBACKTYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SSITYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SSITYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SSICLKFREQ[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SSICLKFREQ[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SSIDATALENGTH[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SSIDATALENGTH[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SSIPACKFORMAT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SSIPACKFORMAT[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SSICRCTYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SSICRCTYPE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SSICRCBITS[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SSICRCBITS[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SSISTARTBITS[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SSISTARTBITS[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SSIALARMBITS[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SSIALARMBITS[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SSIALARMLEVEL[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SSIALARMLEVEL[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SSIDATAMODE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SSIDATAMODE[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.STARTDELAY[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.STARTDELAY[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.SSIRESOL[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.SSIRESOL[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.MPA.AXDELAY[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].MPA.AXDELAY[{set}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ACTCH.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ACTCH.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ACTIVSET.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ACTIVSET.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.POSLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.POSLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.NEGLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.NEGLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.RTPOSLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.RTPOSLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.RTNEGLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.RTNEGLIMIT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.HEADOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.HEADOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.POLARITY.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.POLARITY.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.VOLCOMP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.VOLCOMP.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.PIVOT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.PIVOT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.MSTATUS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.MSTATUS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.MSUBSTAT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.MSUBSTAT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.MALARM.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.MALARM.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.MIOMON.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.MIOMON.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.COUNTERST.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.COUNTERST.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.COUNTER.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.COUNTER.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ASINUS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ASINUS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.BSINUS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.BSINUS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FTEO.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FTEO.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.POSCMD.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.POSCMD.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TORQUE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TORQUE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.POSNC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.POSNC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.SETGE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.SETGE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.IPOPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.IPOPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FILTERIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FILTERIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FILTEROUT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FILTEROUT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.LOOPTPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.LOOPTPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.LOOPPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.LOOPPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.POSINC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.POSINC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TPOSINC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TPOSINC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.PREVPOSINC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.PREVPOSINC.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TFEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FEED.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TACCEL.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TACCEL.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ACCEL.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ACCEL.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TJERK.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TJERK.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.JERK.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.JERK.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.PLCFFGAIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.PLCFFGAIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.PLCACFGAIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.PLCACFGAIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.PLCPROGAIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.PLCPROGAIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TPIIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TPIIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TPIOUT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TPIOUT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TFILTOUT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TFILTOUT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.PRELOAD.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.PRELOAD.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.PLCOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.PLCOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ACTPLCOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ACTPLCOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ORG.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ORG.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ADDORG.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ADDORG.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ORGT[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ORGT[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.COARSEORG.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.COARSEORG.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FINEORG.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FINEORG.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.COARSEORGT[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.COARSEORGT[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FINEORGT[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FINEORGT[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FIX.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FIX.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FIXT[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FIXT[{nb}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.PPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.PPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.APOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.APOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ATPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ATPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ATIPPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ATIPPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ATIPTPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ATIPTPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.POS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.POS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TIPPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TIPPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TIPTPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TIPTPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.POSMOTOR.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.POSMOTOR.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FLWE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FLWE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FLWACT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FLWACT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FLWEST.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FLWEST.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.TM.TOFL[{ofd}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].TM.TOFL[{ofd}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.TM.TOFLW[{ofd}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].TM.TOFLW[{ofd}].{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TOFL.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TOFL.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TOFLW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TOFLW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.MANMODE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.MANMODE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.CNCMMODE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.CNCMMODE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.PLCMMODE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.PLCMMODE.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.INPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.INPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.DIST.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.DIST.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ACCUDIST.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ACCUDIST.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.PREVACCUDIST.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.PREVACCUDIST.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.MEASOK.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.MEASOK.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.MEAS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.MEAS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ATIPMEAS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ATIPMEAS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.MEASOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.MEASOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.MEASIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.MEASIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.MANOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.MANOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ADDMANOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ADDMANOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TGCTRLST.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TGCTRLST.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.TANGAN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.TANGAN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FFGAIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FFGAIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ACFGAIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ACFGAIN.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ACTFFW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ACTFFW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ACTACF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ACTACF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.INDPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.INDPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.FRO.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.FRO.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.IPPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.IPPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.ITPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.ITPOS.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.IPRGF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.IPRGF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.IORG.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.IORG.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.SYNCTOUT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.SYNCTOUT.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.SYNCVEL.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.SYNCVEL.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.SYNCPOSW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.SYNCPOSW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.SYNCVELW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.SYNCVELW.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.SYNCPOSOFF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.SYNCPOSOFF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.SYNCVELOFF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.SYNCVELOFF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.GEARADJ.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.GEARADJ.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.SYNCERR.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.SYNCERR.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.LATCH1.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.LATCH1.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.LATCH2.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.LATCH2.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.A.VIRTAXOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "V.[{ch}].A.VIRTAXOF.{xn}",
+    "slots": {
+     "xn": {
+      "role": "axis"
+     }
+    }
+   }
+  ]
  }
 }

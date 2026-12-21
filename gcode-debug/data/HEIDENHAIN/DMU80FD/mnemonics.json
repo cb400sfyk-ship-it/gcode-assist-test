@@ -1,11 +1,23 @@
 {
     "BEGIN PGM": {
         "title": "プログラム開始",
-        "desc": "プログラムの最初のブロック。プログラム名と有効な単位（MM/INCH）を併記。"
+        "desc": "プログラムの最初のブロック。プログラム名と有効な単位（MM/INCH）を併記。",
+        "format": {
+            "requireOneOf": "MM,INCH"
+        },
+        "macroArgs": {
+            "optional": "A-Z"
+        }
     },
     "END PGM": {
         "title": "プログラム終了",
-        "desc": "プログラムの最後のブロック。プログラム名と有効な単位を併記。"
+        "desc": "プログラムの最後のブロック。プログラム名と有効な単位を併記。",
+        "format": {
+            "requireOneOf": "MM,INCH"
+        },
+        "macroArgs": {
+            "optional": "A-Z"
+        }
     },
     "BLK FORM": {
         "title": "未加工ワークピース定義",
@@ -13,11 +25,17 @@
     },
     "BLK FORM CYLINDER": {
         "title": "円筒未加工材定義",
-        "desc": "円筒形の未加工ワークピース定義。スピンドル軸、半径R、長さL、距離DIST、内側半径RIを指定。"
+        "desc": "円筒形の未加工ワークピース定義。スピンドル軸、半径R、長さL、距離DIST、内側半径RIを指定。",
+        "macroArgs": {
+            "optional": "X,Y,Z,D,R,L,DIST,DI,RI"
+        }
     },
     "BLK FORM ROTATION": {
         "title": "回転体未加工材定義",
-        "desc": "回転体の未加工ワークピース定義。スピンドル軸、解釈方法、輪郭サブプログラム番号（LBL）を指定。"
+        "desc": "回転体の未加工ワークピース定義。スピンドル軸、解釈方法、輪郭サブプログラム番号（LBL）を指定。",
+        "macroArgs": {
+            "optional": "X,Y,Z,DIM_D,DIM_R,LBL,QS"
+        }
     },
     "MM": {
         "title": "単位 mm",
@@ -45,7 +63,10 @@
     },
     "TOOL CALL": {
         "title": "工具呼出し",
-        "desc": "加工プログラムでの工具の呼出し。工具番号/名前、スピンドル軸、回転数S、送り速度F、デルタ値DL/DR/DR2を指定。"
+        "desc": "加工プログラムでの工具の呼出し。工具番号/名前、スピンドル軸、回転数S、送り速度F、デルタ値DL/DR/DR2を指定。",
+        "macroArgs": {
+            "optional": "X,Y,Z,S,VC,F,FU,FZ,DL,DR,DR2,QS"
+        }
     },
     "TOOL DEF": {
         "title": "工具事前選択",
@@ -63,10 +84,6 @@
         "title": "半径補正なし",
         "desc": "工具半径補正なしの経路動作/半径補正の解除。"
     },
-    "L": {
-        "title": "直線",
-        "desc": "経路機能「直線」（Line）。現在位置から直線終点まで直線上を移動。"
-    },
     "CHF": {
         "title": "面取り",
         "desc": "2本の直線間に面取り部分を挿入（CHamFer）。面取り長さを指定。送り速度はCHFブロックでのみ有効。"
@@ -78,10 +95,6 @@
     "CC": {
         "title": "円中心点／極",
         "desc": "円中心点（Circle Center）および極座標の極を設定。工具はその位置へ移動しない。座標なしでは最後にプログラミングした位置を取り込む。"
-    },
-    "C": {
-        "title": "円弧（中心点指定）",
-        "desc": "円中心点CCを中心とした円経路（Circle）。円終点座標と回転方向DRを指定。"
     },
     "CR": {
         "title": "円弧（半径指定）",
@@ -105,55 +118,121 @@
     },
     "APPR LT": {
         "title": "接線直線での接近",
-        "desc": "接線接続を伴う直線上での輪郭への接近。最初の輪郭点PA座標と補助点からの間隔LENを指定。"
+        "desc": "接線接続を伴う直線上での輪郭への接近。最初の輪郭点PA座標と補助点からの間隔LENを指定。",
+        "format": {
+            "postRequired": "LEN"
+        },
+        "macroArgs": {
+            "optional": "LEN,RR,RL"
+        }
     },
     "APPR LN": {
         "title": "法線直線での接近",
-        "desc": "最初の輪郭点に対して垂直な直線上での接近。PA座標と間隔LEN（正の値）を指定。R0ではエラー（iTNC530と異なる）。"
+        "desc": "最初の輪郭点に対して垂直な直線上での接近。PA座標と間隔LEN（正の値）を指定。R0ではエラー（iTNC530と異なる）。",
+        "format": {
+            "postRequired": "LEN"
+        },
+        "macroArgs": {
+            "optional": "LEN,RR,RL"
+        }
     },
     "APPR CT": {
         "title": "接線円経路での接近",
-        "desc": "接線接続を伴う円経路上での接近。PA座標、円経路半径R、中心点角度CCAを指定。"
+        "desc": "接線接続を伴う円経路上での接近。PA座標、円経路半径R、中心点角度CCAを指定。",
+        "format": {
+            "postRequired": "CCA"
+        },
+        "macroArgs": {
+            "optional": "CCA,R,RR,RL"
+        }
     },
     "APPR LCT": {
         "title": "円経路＋直線接線での接近",
-        "desc": "輪郭と直線部分への接線接続を伴う円経路上での接近。PA座標と半径R（正の値）を指定。"
+        "desc": "輪郭と直線部分への接線接続を伴う円経路上での接近。PA座標と半径R（正の値）を指定。",
+        "macroArgs": {
+            "optional": "R,RR,RL"
+        }
     },
     "APPR PLT": {
         "title": "接線直線での接近（極座標）",
-        "desc": "APPR LTの極座標版。輪郭点を極座標でプログラミングする。"
+        "desc": "APPR LTの極座標版。輪郭点を極座標でプログラミングする。",
+        "format": {
+            "postRequired": "LEN"
+        },
+        "macroArgs": {
+            "optional": "LEN,RR,RL"
+        }
     },
     "APPR PLN": {
         "title": "法線直線での接近（極座標）",
-        "desc": "APPR LNの極座標版。"
+        "desc": "APPR LNの極座標版。",
+        "format": {
+            "postRequired": "LEN"
+        },
+        "macroArgs": {
+            "optional": "LEN,RR,RL"
+        }
     },
     "APPR PCT": {
         "title": "接線円経路での接近（極座標）",
-        "desc": "APPR CTの極座標版。"
+        "desc": "APPR CTの極座標版。",
+        "format": {
+            "postRequired": "CCA"
+        },
+        "macroArgs": {
+            "optional": "CCA,R,RR,RL"
+        }
     },
     "APPR PLCT": {
         "title": "円経路＋直線接線での接近（極座標）",
-        "desc": "APPR LCTの極座標版。"
+        "desc": "APPR LCTの極座標版。",
+        "macroArgs": {
+            "optional": "R,RR,RL"
+        }
     },
     "DEP LT": {
         "title": "接線直線での退去",
-        "desc": "接線接続を伴う直線上での輪郭からの退去。最後の輪郭点PEからの間隔LENを指定。半径補正は自動解除。"
+        "desc": "接線接続を伴う直線上での輪郭からの退去。最後の輪郭点PEからの間隔LENを指定。半径補正は自動解除。",
+        "format": {
+            "postRequired": "LEN"
+        },
+        "macroArgs": {
+            "optional": "LEN"
+        }
     },
     "DEP LN": {
         "title": "法線直線での退去",
-        "desc": "最後の輪郭点に対して垂直な直線上での退去。間隔LEN（正の値）を指定。"
+        "desc": "最後の輪郭点に対して垂直な直線上での退去。間隔LEN（正の値）を指定。",
+        "format": {
+            "postRequired": "LEN"
+        },
+        "macroArgs": {
+            "optional": "LEN"
+        }
     },
     "DEP CT": {
         "title": "接線円経路での退去",
-        "desc": "接線接続を伴う円経路上での退去。中心点角度CCAと半径Rを指定。"
+        "desc": "接線接続を伴う円経路上での退去。中心点角度CCAと半径Rを指定。",
+        "format": {
+            "postRequired": "CCA"
+        },
+        "macroArgs": {
+            "optional": "CCA,R"
+        }
     },
     "DEP LCT": {
         "title": "円経路＋直線接線での退去",
-        "desc": "輪郭と直線部分への接線接続を伴う円経路上での退去。終点PN座標と半径R（正の値）を指定。"
+        "desc": "輪郭と直線部分への接線接続を伴う円経路上での退去。終点PN座標と半径R（正の値）を指定。",
+        "macroArgs": {
+            "optional": "R"
+        }
     },
     "DEP PLCT": {
         "title": "円経路＋直線接線での退去（極座標）",
-        "desc": "DEP LCTの極座標版。dialog 6.3で極座標版が明記されるDEP機能はこれのみ。"
+        "desc": "DEP LCTの極座標版。dialog 6.3で極座標版が明記されるDEP機能はこれのみ。",
+        "macroArgs": {
+            "optional": "R"
+        }
     },
     "FL": {
         "title": "FK直線（接線接続なし）",
@@ -193,15 +272,24 @@
     },
     "LEN": {
         "title": "長さ／間隔",
-        "desc": "接近・退去での補助点との間隔、FKでの直線の長さ・円弧の弦の長さ。"
+        "desc": "接近・退去での補助点との間隔、FKでの直線の長さ・円弧の弦の長さ。FN 8形式では二乗数の和の平方根を表す語。",
+        "example": "（接近） APPR LT X+20 Y+20 Z-10 LEN15\n（FN 8形式） FN 8: Q10 = +5 LEN +4"
     },
     "LBL": {
         "title": "ラベル",
-        "desc": "サブプログラム／プログラムセクション反復の開始ラベル（LABELの略）。LBL 0はサブプログラム終了。"
+        "desc": "サブプログラム／プログラムセクション反復の開始ラベル（LABELの略）。"
+    },
+    "LBL 0": {
+        "title": "サブプログラム終了",
+        "desc": "サブプログラムの終了。任意の頻度で使用可。CALL LBL 0は使用不可。",
+        "example": "LBL 0"
     },
     "CALL LBL": {
         "title": "ラベル呼出し",
-        "desc": "サブプログラムの呼出し/REP併記でプログラムセクションの反復。"
+        "desc": "サブプログラムの呼出し/REP併記でプログラムセクションの反復。",
+        "macroArgs": {
+            "optional": "REP,QS"
+        }
     },
     "REP": {
         "title": "反復回数",
@@ -249,7 +337,10 @@
     },
     "FUNCTION AFC CUT BEGIN": {
         "title": "AFC切削シーケンス開始",
-        "desc": "アクティブなAFCでカットシーケンスを開始（ティーチインカット）。"
+        "desc": "アクティブなAFCでカットシーケンスを開始（ティーチインカット）。",
+        "macroArgs": {
+            "optional": "TIME,DIST,LOAD"
+        }
     },
     "FUNCTION AFC CUT END": {
         "title": "AFC切削シーケンス終了",
@@ -257,20 +348,32 @@
     },
     "FUNCTION PARAXCOMP DISPLAY": {
         "title": "平行軸表示補正",
-        "desc": "平行軸U/V/Wの動作表示機能をオンにする。"
+        "desc": "平行軸U/V/Wの動作表示機能をオンにする。",
+        "macroArgs": {
+            "optional": "X,Y,Z,U,V,W"
+        }
     },
     "FUNCTION PARAXCOMP MOVE": {
         "title": "平行軸位置決め",
-        "desc": "直線ブロックとの組合せで平行軸を位置決めする。"
+        "desc": "直線ブロックとの組合せで平行軸を位置決めする。",
+        "macroArgs": {
+            "optional": "X,Y,Z,U,V,W"
+        }
     },
     "FUNCTION PARAXCOMP OFF": {
         "title": "平行軸補正オフ",
-        "desc": "平行軸機能PARAXCOMP（DISPLAY/MOVE）をオフにする。"
+        "desc": "平行軸機能PARAXCOMP（DISPLAY/MOVE）をオフにする。",
+        "macroArgs": {
+            "optional": "X,Y,Z,U,V,W"
+        }
     },
     "FUNCTION PARAXMODE": {
         "title": "加工軸の定義",
         "desc": "加工に使用する3軸を定義する。",
-        "example": "FUNCTION PARAXMODE X Y W"
+        "example": "FUNCTION PARAXMODE X Y W",
+        "macroArgs": {
+            "optional": "X,Y,Z,U,V,W"
+        }
     },
     "FUNCTION PARAXMODE OFF": {
         "title": "平行軸モードオフ",
@@ -290,31 +393,31 @@
     },
     "TRANS DATUMAXIS": {
         "title": "ゼロ点シフト（軸値指定）",
-        "desc": "各軸の値を入力してゼロ点シフトを定義。1ブロックで最大9座標、インクリメンタル入力可能。見出し表記はTRANS DATUM AXIS、NCブロック表記はTRANS DATUMAXIS。"
+        "desc": "各軸の値を入力してゼロ点シフトを定義。1ブロックで最大9座標、インクリメンタル入力可能。見出し表記はTRANS DATUM AXIS、NCブロック表記はTRANS DATUMAXIS。",
+        "macroArgs": {
+            "optional": "X,Y,Z,A,B,C,U,V,W"
+        }
     },
     "TRANS DATUMTABLE": {
         "title": "ゼロ点シフト（ゼロ点表）",
-        "desc": "ゼロ点表の行番号を選択してゼロ点シフトを定義。見出し表記はTRANS DATUM TABLE、NCブロック表記はTRANS DATUMTABLE。"
+        "desc": "ゼロ点表の行番号を選択してゼロ点シフトを定義。見出し表記はTRANS DATUM TABLE、NCブロック表記はTRANS DATUMTABLE。",
+        "macroArgs": {
+            "optional": "TABLINE"
+        }
     },
     "TRANS DATUM RESET": {
         "title": "ゼロ点シフトリセット",
         "desc": "ゼロ点シフトをリセットする。定義方法によらず有効。"
     },
-    "TABOPEN": {
-        "title": "自由定義表を開く",
-        "desc": "FN 26: TABOPEN。自由に定義可能な表を開く。開ける表は常に1つだけ。"
-    },
-    "TABWRITE": {
-        "title": "自由定義表への書込み",
-        "desc": "FN 27: TABWRITE。TABOPENで開いた表に書き込む。数字フィールドのみ書込み可能。"
-    },
-    "TABREAD": {
-        "title": "自由定義表の読取り",
-        "desc": "FN 28: TABREAD。TABOPENで開いた表から読み取る。数字フィールドのみ読取り可能。"
-    },
     "FUNCTION S-PULSE": {
         "title": "片振り回転数",
-        "desc": "回転数を正弦波状に変化させる。周期P-TIMEと変化率SCALEを指定。機械によって異なる機能。"
+        "desc": "回転数を正弦波状に変化させる。周期P-TIMEと変化率SCALEを指定。機械によって異なる機能。",
+        "format": {
+            "postRequired": "P-TIME,SCALE"
+        },
+        "macroArgs": {
+            "optional": "P-TIME,SCALE"
+        }
     },
     "FUNCTION S-PULSE RESET": {
         "title": "片振り回転数リセット",
@@ -322,7 +425,13 @@
     },
     "FUNCTION FEED DWELL": {
         "title": "反復滞留時間",
-        "desc": "反復する滞留時間を秒でプログラミングしチップ破砕を強制する。滞留間隔D-TIMEと切削間隔F-TIMEを指定。ねじ製作には使用不可。"
+        "desc": "反復する滞留時間を秒でプログラミングしチップ破砕を強制する。滞留間隔D-TIMEと切削間隔F-TIMEを指定。ねじ製作には使用不可。",
+        "format": {
+            "postRequired": "D-TIME,F-TIME"
+        },
+        "macroArgs": {
+            "optional": "D-TIME,F-TIME"
+        }
     },
     "FUNCTION FEED DWELL RESET": {
         "title": "反復滞留時間リセット",
@@ -330,7 +439,13 @@
     },
     "FUNCTION DWELL": {
         "title": "滞留時間",
-        "desc": "滞留時間を秒（TIME）または回転数（REV）でプログラミングする。"
+        "desc": "滞留時間を秒（TIME）または回転数（REV）でプログラミングする。",
+        "format": {
+            "requireOneOf": "TIME,REV"
+        },
+        "macroArgs": {
+            "optional": "TIME,REV"
+        }
     },
     "FUNCTION MODE MILL": {
         "title": "フライス加工モード",
@@ -342,15 +457,24 @@
     },
     "FUNCTION TURNDATA SPIN": {
         "title": "旋削回転数設定",
-        "desc": "一定切削速度（VCONST:ON）／一定回転数（VCONST:OFF）の設定、最大回転数SMAXの制限。SMAX0でリセット。"
+        "desc": "一定切削速度（VCONST:ON）／一定回転数（VCONST:OFF）の設定、最大回転数SMAXの制限。SMAX0でリセット。",
+        "macroArgs": {
+            "optional": "VCONST,VC,S,SMAX,GEARRANGE"
+        }
     },
     "FUNCTION TURNDATA CORR-TCS": {
         "title": "旋削工具補正（工具座標系）",
-        "desc": "有効な旋削工具に追加補正値を設定。補正は工具座標系で作用。"
+        "desc": "有効な旋削工具に追加補正値を設定。補正は工具座標系で作用。",
+        "macroArgs": {
+            "optional": "DXL,DZL,DCW"
+        }
     },
     "FUNCTION TURNDATA CORR-WPL": {
         "title": "旋削工具補正（ワーク座標系）",
-        "desc": "有効な旋削工具に追加補正値を設定。補正はワーク座標系で作用。"
+        "desc": "有効な旋削工具に追加補正値を設定。補正はワーク座標系で作用。",
+        "macroArgs": {
+            "optional": "DXL,DZL"
+        }
     },
     "FUNCTION TURNDATA BLANK": {
         "title": "原材料トラッキング",
@@ -466,7 +590,10 @@
     "DECLARE CONTOUR": {
         "title": "輪郭プログラムの宣言",
         "desc": "複雑な輪郭式（SLサイクル）で使う輪郭プログラムを宣言する。",
-        "example": "DECLARE CONTOUR QC1 = \"TASCHE_A.H\""
+        "example": "DECLARE CONTOUR QC1 = \"TASCHE_A.H\"",
+        "macroArgs": {
+            "required": "QC"
+        }
     },
     "CONTOUR DEF": {
         "title": "輪郭式の定義",
@@ -1370,21 +1497,6 @@
         "title": "相対的基準 円中心点極座標角度",
         "desc": "FK相対的基準。ブロックNを基準とした円中心点の極座標角度。"
     },
-    "IF": {
-        "title": "条件（If/then決定）",
-        "desc": "FN 9〜12の条件ジャンプの条件部。",
-        "example": "FN 9: IF +Q1 EQU +Q3 GOTO LBL 1"
-    },
-    "GOTO": {
-        "title": "ジャンプ先指定",
-        "desc": "FN 9〜12でジャンプ先ラベルを指定する。",
-        "example": "GOTO LBL 1"
-    },
-    "IS": {
-        "title": "未定義／定義済み判定",
-        "desc": "FN 9のIS UNDEFINED／IS DEFINED形式。",
-        "example": "FN 9: IF Q4 IS UNDEFINED GOTO LBL 2"
-    },
     "SET": {
         "title": "未定義状態へのリセット",
         "desc": "FN 0: Q5 SET UNDEFINEDでQパラメータを未定義状態にする。"
@@ -1392,7 +1504,10 @@
     "DECLARE STRING": {
         "title": "ストリングパラメータの割当て",
         "desc": "ストリングパラメータを使用前に割り当てる。",
-        "example": "DECLARE STRING QS10 = \"ワークピース\""
+        "example": "DECLARE STRING QS10 = \"ワークピース\"",
+        "macroArgs": {
+            "required": "QS"
+        }
     },
     "FOR": {
         "title": "SQL FOR UPDATE",
@@ -1580,41 +1695,68 @@
     "PLANE SPATIAL": {
         "title": "空間角による加工面定義",
         "desc": "空間角SPA／SPB／SPCで加工面を定義する。",
-        "example": "PLANE SPATIAL SPA+27 SPB+0 SPC+0 MOVE"
+        "example": "PLANE SPATIAL SPA+27 SPB+0 SPC+0 MOVE",
+        "format": {
+            "postRequired": "SPA,SPB,SPC"
+        },
+        "macroArgs": {
+            "optional": "SPA,SPB,SPC,MOVE,TURN,STAY,DIST,F,FMAX,FAUTO,MB,SEQ,COORD ROT,TABLE ROT"
+        }
     },
     "PLANE PROJECTED": {
         "title": "投影角による加工面定義",
         "desc": "投影角PROPR／PROMINと回転角ROTで加工面を定義する。",
-        "example": "PLANE PROJECTED PROPR+24 PROMIN+24 ROT+30"
+        "example": "PLANE PROJECTED PROPR+24 PROMIN+24 ROT+30",
+        "macroArgs": {
+            "optional": "PROPR,PROMIN,ROT,MOVE,TURN,STAY,DIST,F,FMAX,FAUTO,MB,SEQ,COORD ROT,TABLE ROT"
+        }
     },
     "PLANE EULER": {
         "title": "オイラー角による加工面定義",
         "desc": "オイラー角EULPR／EULNU／EULROTで加工面を定義する。",
-        "example": "PLANE EULER EULPR45 EULNU20 EULROT22"
+        "example": "PLANE EULER EULPR45 EULNU20 EULROT22",
+        "macroArgs": {
+            "optional": "EULPR,EULNU,EULROT,MOVE,TURN,STAY,DIST,F,FMAX,FAUTO,MB,SEQ,COORD ROT,TABLE ROT"
+        }
     },
     "PLANE VECTOR": {
         "title": "ベクトルによる加工面定義",
-        "desc": "基準ベクトルBX／BY／BZと法線ベクトルNX／NY／NZで加工面を定義する。"
+        "desc": "基準ベクトルBX／BY／BZと法線ベクトルNX／NY／NZで加工面を定義する。",
+        "macroArgs": {
+            "optional": "BX,BY,BZ,NX,NY,NZ,MOVE,TURN,STAY,DIST,F,FMAX,FAUTO,MB,SEQ,COORD ROT,TABLE ROT"
+        }
     },
     "PLANE POINTS": {
         "title": "3点による加工面定義",
         "desc": "3点P1／P2／P3の座標で加工面を定義する。",
-        "example": "PLANE POINTS P1X+0 P1Y+0 P1Z+20"
+        "example": "PLANE POINTS P1X+0 P1Y+0 P1Z+20",
+        "macroArgs": {
+            "optional": "P1X,P1Y,P1Z,P2X,P2Y,P2Z,P3X,P3Y,P3Z,MOVE,TURN,STAY,DIST,F,FMAX,FAUTO,MB,SEQ,COORD ROT,TABLE ROT"
+        }
     },
     "PLANE RELATIV": {
         "title": "インクリメンタル空間角による加工面定義",
         "desc": "個別のインクリメンタルな空間角で加工面を定義する。",
-        "example": "PLANE RELATIV SPB-45"
+        "example": "PLANE RELATIV SPB-45",
+        "macroArgs": {
+            "optional": "SPA,SPB,SPC,MOVE,TURN,STAY,DIST,F,FMAX,FAUTO,MB,SEQ,COORD ROT,TABLE ROT"
+        }
     },
     "PLANE AXIAL": {
         "title": "軸角度による加工面定義",
         "desc": "回転軸の軸角度で加工面を定義する。",
-        "example": "PLANE AXIAL B-45"
+        "example": "PLANE AXIAL B-45",
+        "macroArgs": {
+            "optional": "A,B,C,MOVE,TURN,STAY,DIST,F,FMAX,FAUTO,MB"
+        }
     },
     "PLANE RESET": {
         "title": "加工面傾斜のリセット",
         "desc": "アクティブなPLANE機能をリセットする。",
-        "example": "PLANE RESET MOVE DIST50"
+        "example": "PLANE RESET MOVE DIST50",
+        "macroArgs": {
+            "optional": "MOVE,TURN,STAY,DIST,F,FMAX,FAUTO,MB"
+        }
     },
     "SPA": {
         "title": "空間角A",
@@ -1708,7 +1850,10 @@
     "FUNCTION TCPM": {
         "title": "工具先端点管理",
         "desc": "回転軸位置決め時の工具先端点（TCP）管理。",
-        "example": "FUNCTION TCPM F TCP AXIS SPAT PATHCTRL AXIS"
+        "example": "FUNCTION TCPM F TCP AXIS SPAT PATHCTRL AXIS",
+        "macroArgs": {
+            "optional": "F TCP,F CONT,AXIS POS,AXIS SPAT,PATHCTRL AXIS,PATHCTRL VECTOR"
+        }
     },
     "FUNCTION RESET TCPM": {
         "title": "工具先端点管理のリセット",
@@ -1744,7 +1889,8 @@
     },
     "LN": {
         "title": "法線ベクトル付き直線",
-        "desc": "3D工具補正用の法線ベクトルTX／TY／TZを伴う直線ブロック。funcsのLN（自然対数）とは別語。"
+        "desc": "3D工具補正用の法線ベクトルTX／TY／TZを伴う直線ブロック。数式内では自然対数（基数2.7183）。",
+        "example": "（直線ブロック） LN X+48 Y+102 Z-1.5 NX-0.046 NY0.000 NZ0.885\n（自然対数） Q15 = LN Q11"
     },
     "TX": {
         "title": "法線ベクトルX成分",
@@ -1789,41 +1935,83 @@
     "GRV RADIAL": {
         "title": "溝切り（周囲）",
         "desc": "旋削輪郭要素。旋削加工部品の周囲の溝切り。",
-        "example": "GRV RADIAL CENTER-15 DEPTH-5 BREADTH10"
+        "example": "GRV RADIAL CENTER-15 DEPTH-5 BREADTH10",
+        "format": {
+            "postRequired": "CENTER,BREADTH",
+            "requireOneOf": "DEPTH,DIAM"
+        },
+        "macroArgs": {
+            "optional": "CENTER,DEPTH,DIAM,BREADTH,R,ANGLE,ANG_WIDTH,RND,CHF,FAR_RND,FAR_CHF"
+        }
     },
     "GRV AXIAL": {
         "title": "溝切り（端部）",
-        "desc": "旋削輪郭要素。旋削加工部品の端部の溝切り。"
+        "desc": "旋削輪郭要素。旋削加工部品の端部の溝切り。",
+        "format": {
+            "postRequired": "CENTER,BREADTH",
+            "requireOneOf": "DEPTH,DIAM"
+        },
+        "macroArgs": {
+            "optional": "CENTER,DEPTH,DIAM,BREADTH,R,ANGLE,ANG_WIDTH,RND,CHF,FAR_RND,FAR_CHF"
+        }
     },
     "UDC TYPE_E": {
         "title": "アンダーカット DIN 509 E",
         "desc": "継続的に加工する円筒形表面のアンダーカット。",
-        "example": "UDC TYPE_E R1 DEPTH2 BREADTH15"
+        "example": "UDC TYPE_E R1 DEPTH2 BREADTH15",
+        "macroArgs": {
+            "optional": "R,DEPTH,BREADTH,ANGLE"
+        }
     },
     "UDC TYPE_F": {
         "title": "アンダーカット DIN 509 F",
         "desc": "さらに加工すべき平面および円筒形表面のアンダーカット。",
-        "example": "UDC TYPE_F R1 DEPTH2 BREADTH15 FACEDEPTH1"
+        "example": "UDC TYPE_F R1 DEPTH2 BREADTH15 FACEDEPTH1",
+        "macroArgs": {
+            "optional": "R,DEPTH,BREADTH,ANGLE,FACEDEPTH,FACEANGLE"
+        }
     },
     "UDC TYPE_H": {
         "title": "アンダーカット DIN 509 H",
         "desc": "激しく湾曲した移行部のアンダーカット。",
-        "example": "UDC TYPE_H R1 BREADTH10 ANGLE10"
+        "example": "UDC TYPE_H R1 BREADTH10 ANGLE10",
+        "format": {
+            "postRequired": "BREADTH,ANGLE"
+        },
+        "macroArgs": {
+            "optional": "R,BREADTH,ANGLE"
+        }
     },
     "UDC TYPE_K": {
         "title": "アンダーカット K",
         "desc": "平面および円筒形表面のアンダーカット。",
-        "example": "UDC TYPE_K R1 DEPTH3 ANG_WIDTH30"
+        "example": "UDC TYPE_K R1 DEPTH3 ANG_WIDTH30",
+        "format": {
+            "postRequired": "DEPTH,ANG_WIDTH"
+        },
+        "macroArgs": {
+            "optional": "R,DEPTH,ANG_WIDTH,ROT"
+        }
     },
     "UDC TYPE_U": {
         "title": "アンダーカット U",
         "desc": "円筒形表面のアンダーカット。",
-        "example": "UDC TYPE_U R1 DEPTH3 BREADTH8 RND1"
+        "example": "UDC TYPE_U R1 DEPTH3 BREADTH8 RND1",
+        "format": {
+            "postRequired": "DEPTH,BREADTH",
+            "requireOneOf": "RND,CHF"
+        },
+        "macroArgs": {
+            "optional": "R,DEPTH,BREADTH,RND,CHF"
+        }
     },
     "UDC THREAD": {
         "title": "ねじアンダーカット DIN 76",
         "desc": "DIN 76に基づくねじアンダーカット。",
-        "example": "UDC THREAD PITCH2"
+        "example": "UDC THREAD PITCH2",
+        "macroArgs": {
+            "optional": "PITCH,R,DEPTH,BREADTH,ANGLE"
+        }
     },
     "CENTER": {
         "title": "溝切りの中心点",

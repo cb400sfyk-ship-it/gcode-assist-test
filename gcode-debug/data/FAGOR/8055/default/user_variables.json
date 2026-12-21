@@ -116,7 +116,8 @@
      "^P(1[0-9][0-9]|2[0-9][0-9])$"
     ],
     "persistence": "na",
-    "scope": "global"
+    "scope": "global",
+    "access": "readWrite"
    },
    {
     "id": "local",
@@ -125,7 +126,8 @@
      "^P([0-9]|1[0-9]|2[0-5])$"
     ],
     "persistence": "volatile",
-    "scope": "callLevel"
+    "scope": "callLevel",
+    "access": "readWrite"
    },
    {
     "availability": "laterAddition",
@@ -145,7 +147,8 @@
      "^P1[0-2][0-9][0-9]$"
     ],
     "persistence": "na",
-    "scope": "global"
+    "scope": "global",
+    "access": "readWrite"
    }
   ],
   "note": "読専保護は機械パラメータ範囲 ROPARMIN / ROPARMAX で設定される。"

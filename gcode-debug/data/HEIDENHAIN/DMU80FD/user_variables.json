@@ -1,6 +1,7 @@
 {
  "categories": [
   {
+   "access": "readWrite",
    "band": [
     0,
     99
@@ -66,6 +67,7 @@
    "scope": "global"
   },
   {
+   "access": "readWrite",
    "band": [
     1600,
     1999
@@ -79,6 +81,7 @@
    "scope": "global"
   },
   {
+   "access": "readWrite",
    "band": [
     0,
     499
@@ -92,6 +95,7 @@
    "scope": "program"
   },
   {
+   "access": "readWrite",
    "band": [
     0,
     499
@@ -105,6 +109,7 @@
    "scope": "global"
   },
   {
+   "access": "readWrite",
    "band": [
     0,
     99
@@ -170,6 +175,7 @@
    "scope": "global"
   },
   {
+   "access": "readWrite",
    "band": [
     1600,
     1999

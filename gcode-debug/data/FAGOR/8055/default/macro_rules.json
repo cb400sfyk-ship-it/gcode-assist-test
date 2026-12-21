@@ -201,7 +201,7 @@
      "name": "TAN"
     }
    ],
-   "note": "関数は括弧なしで引数が後続する（P3 = SQRT 16）。角度は度単位。",
+   "note": "関数は括弧なしで引数が後続する（P3 = SQRT 16）。角度は度単位。演算子の優先順位はマニュアルに段位表がある。現行の実効値は NOT・MOD・XOR の段位が表と未整合。",
    "operators": [
     {
      "kind": "logicAnd",
@@ -303,21 +303,18 @@
    "systemVariables": {
     "entries": [
      {
-      "access": "readOnly",
       "name": "POSS",
       "note": "実位置。",
       "source": "position",
       "type": "number"
      },
      {
-      "access": "readOnly",
       "name": "SSREAL",
       "note": "実主軸速度。",
       "source": "spindle",
       "type": "number"
      },
      {
-      "access": "readOnly",
       "name": "TOOL",
       "note": "現在の工具番号。",
       "source": "tool",
@@ -327,6 +324,98 @@
     "note": "V. 接頭辞はなく、ニーモニック名自体が変数。変数ごとに CNC/PLC/DNC それぞれの R / R-W がで定義される。工具表変数 TORn/TOLn/TOIn/TOKn の名前は M/T で異なり、旋盤では TOXn/TOZn/TOFn/NOSEAn 等を使う。原点系は ORGX54 のような形式で、書込み例として (ORGX54 = P103) がある。PLC 変数として PLCI/PLCO がある。本節の個別エントリは代表例のみで、全体は未整備。",
     "patterns": []
    }
+  },
+  "namePatternAnnotations": [
+   {
+    "form": "GUP{n}",
+    "state": "unavailable"
+   },
+   {
+    "form": "LUP({a},{b})",
+    "state": "unavailable"
+   },
+   {
+    "form": "GPOS{axis} N{n} P{p}",
+    "state": "unresolved",
+    "slots": {
+     "axis": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "MP{axis} {n}",
+    "state": "unresolved",
+    "slots": {
+     "axis": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "ORG{axis} {n}",
+    "state": "unresolved",
+    "slots": {
+     "axis": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "SSVARS {id}",
+    "state": "unresolved"
+   },
+   {
+    "form": "SVAR{axis} {id}",
+    "state": "unresolved",
+    "slots": {
+     "axis": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "SVARS {id}",
+    "state": "unresolved"
+   },
+   {
+    "form": "TSSVAR {id}",
+    "state": "unresolved"
+   },
+   {
+    "form": "TSVAR{axis} {id}",
+    "state": "unresolved",
+    "slots": {
+     "axis": {
+      "role": "axis"
+     }
+    }
+   },
+   {
+    "form": "TSVARS {id}",
+    "state": "unresolved"
+   }
+  ],
+  "accessConditions": [
+   {
+    "kind": "name",
+    "target": "KEY",
+    "condition": "CNC書込みはユーザチャンネル（カスタマイズプログラム）内のみ"
+   }
+  ]
+ },
+  "retention":   {
+    "note": "操作行アドレス値の保持 (段階5 R-08)。どの指令がどの読み名の値を決めるかの対応表。根拠は各制御盤のマニュアル定義文と辞書の発生源で、確認できた分だけ入れてある。",
+    "rules": [
+      {
+        "kind": "word",
+        "word": "T",
+        "target": "TOOL",
+        "trigger": {
+          "letter": "M",
+          "code": 6
+        }
+      }
+    ]
   }
- }
 }

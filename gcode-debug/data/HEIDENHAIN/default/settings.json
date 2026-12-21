@@ -1,4 +1,6 @@
 {
+ "caseSensitive": true,
+ "operators": ["+", "-", "*", "/", "^", "%", "||", "="],
  "controller": "HEIDENHAIN",
  "validators": {
   "finalNewlineCheck": true,
@@ -33,11 +35,33 @@
  "syntaxHighlight": {
   "gcode": {
    "enabled": true,
-   "textColor": "#5dade2"
+   "textColor": "#000000",
+   "backgroundColor": "#5dade2"
   },
   "mcode": {
    "enabled": true,
-   "textColor": "#52be80"
+   "textColor": "#000000",
+   "backgroundColor": "#52be80"
+  },
+  "variable": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#e59866"
+  },
+  "userVariable": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#4ecdc4"
+  },
+  "function": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#c4bc54"
+  },
+  "comment": {
+   "enabled": true,
+   "textColor": "#707b7c",
+   "backgroundColor": "transparent"
   }
  },
  "labels": []

@@ -117,7 +117,8 @@
      "^P1[0-9]{4}$"
     ],
     "persistence": "na",
-    "scope": "global"
+    "scope": "global",
+    "access": "readWrite"
    },
    {
     "id": "global",
@@ -126,7 +127,8 @@
      "^P[0-9]{3,4}$"
     ],
     "persistence": "na",
-    "scope": "global"
+    "scope": "global",
+    "access": "readWrite"
    },
    {
     "id": "local",
@@ -134,7 +136,8 @@
      "^P[0-9]{1,2}$"
     ],
     "persistence": "volatile",
-    "scope": "callLevel"
+    "scope": "callLevel",
+    "access": "readWrite"
    },
    {
     "id": "namedGlobal",
@@ -143,7 +146,9 @@
      "^V\\.S\\.[A-Za-z_][A-Za-z0-9_]*$"
     ],
     "persistence": "na",
-    "scope": "global"
+    "scope": "global",
+    "access": "readWrite",
+    "namePatternForm": "V.S.{name}"
    },
    {
     "id": "namedLocal",
@@ -152,7 +157,9 @@
      "^V\\.P\\.[A-Za-z_][A-Za-z0-9_]*$"
     ],
     "persistence": "volatile",
-    "scope": "callLevel"
+    "scope": "callLevel",
+    "access": "readWrite",
+    "namePatternForm": "V.P.{name}"
    }
   ],
   "note": "範囲の境界は機械パラメータで可変であり、境界自体も変数（V.MPG.MAXLOCP 等）で読める。チャンネル当たりパラメータレベルは7。"

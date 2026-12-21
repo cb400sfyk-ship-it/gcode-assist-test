@@ -3,12 +3,14 @@
         {
             "start": "(",
             "end": ")",
+            "role": "comment",
             "checkNesting": true,
             "errorMessage": "コメントの括弧 () が閉じられていません。"
         },
         {
             "start": "[",
             "end": "]",
+            "role": "expression",
             "checkNesting": true,
             "errorMessage": "演算用の括弧 [] が閉じられていません。"
         }

@@ -764,17 +764,59 @@
       {
         "kind": "print",
         "name": "FN 16",
-        "note": "F-PRINT。書式ファイル/プロトコルファイル指定、画面ポップアップ出力も可 (9.8)。"
+        "note": "F-PRINT。書式ファイル/プロトコルファイル指定、画面ポップアップ出力も可 (9.8)。",
+        "word": "F-PRINT"
       },
       {
+        "arguments": [
+          {
+            "kind": "unsignedInteger",
+            "prefix": "ID"
+          },
+          {
+            "kind": "unsignedInteger",
+            "prefix": "NR"
+          },
+          {
+            "kind": "unsignedInteger",
+            "optional": true,
+            "prefix": "IDX"
+          }
+        ],
         "kind": "sysWrite",
         "name": "FN 17",
-        "note": "SYSWRITE。FN 17: SYSWRITE ID<数> NR<数> [IDX<数>] = <値>。両世代利用可 (19.5) で、640冊子内に使用箇所がある (サイクル3のタッチプローブ入力指定 ID990 NR6、サイクル冊子17.2)。定義節は640平文冊子に無く、ID/NR/IDX表はiTNC530資料のみで640へ流用できないため、指定先の意味論は宣言せず、形式照合のうえ動作行として記録のみ (システム状態への書込みはシミュレーション対象外。FN 19/27等の外部書込みと同扱い)。"
+        "note": "SYSWRITE。FN 17: SYSWRITE ID<数> NR<数> [IDX<数>] = <値>。両世代利用可 (19.5) で、640冊子内に使用箇所がある (サイクル3のタッチプローブ入力指定 ID990 NR6、サイクル冊子17.2)。定義節は640平文冊子に無く、ID/NR/IDX表はiTNC530資料のみで640へ流用できないため、指定先の意味論は宣言せず、形式 (word/arguments 宣言) 照合のうえ動作行として記録のみ (システム状態への書込みはシミュレーション対象外。FN 19/27等の外部書込みと同扱い)。",
+        "word": "SYSWRITE"
       },
       {
+        "arguments": [
+          {
+            "kind": "unsignedInteger",
+            "prefix": "ID"
+          },
+          {
+            "kind": "unsignedInteger",
+            "prefix": "NR"
+          },
+          {
+            "kind": "unsignedInteger",
+            "optional": true,
+            "prefix": "IDX"
+          }
+        ],
         "kind": "sysRead",
         "name": "FN 18",
-        "note": "SYSREAD。FN 18: SYSREAD Q25 = ID210 NR4 IDX3。読取値は単位設定によらず常にメートル系 (9.8)。ID表は9.8の一覧が正。"
+        "note": "SYSREAD。FN 18: SYSREAD Q25 = ID210 NR4 IDX3。読取値は単位設定によらず常にメートル系 (9.8)。形式だけ照合し、ID/NR/IDX表との照合は未宣言。引数は符号なし整数の直書きだけ。",
+        "targetCategories": [
+          "qUserLow",
+          "qHeidenhainCycle",
+          "qMakerCycleReturn",
+          "qMakerCycleInput",
+          "qUserHigh",
+          "localNumeric",
+          "retainedNumeric"
+        ],
+        "word": "SYSREAD"
       },
       {
         "kind": "plcPass",
@@ -784,22 +826,35 @@
       {
         "kind": "waitSync",
         "name": "FN 20",
-        "note": "WAIT FOR SYNC。NCとPLCの同期化、先読み (内部前計算) の停止 (9.8)。"
+        "note": "WAIT FOR SYNC。NCとPLCの同期化、先読み (内部前計算) の停止 (9.8)。",
+        "word": "WAIT FOR"
       },
       {
         "kind": "tableOpen",
         "name": "FN 26",
-        "note": "TABOPEN。自由に定義可能な表を開く (9.8/11.10)。"
+        "note": "TABOPEN。自由に定義可能な表を開く (9.8/11.10)。",
+        "word": "TABOPEN"
       },
       {
         "kind": "tableWrite",
         "name": "FN 27",
-        "note": "TABWRITE。表へ書き込む (9.8/11.10)。"
+        "note": "TABWRITE。表へ書き込む (9.8/11.10)。形式 (word 宣言) を照合し、表への書込みはシミュレーション対象外のため動作行として記録のみ。",
+        "word": "TABWRITE"
       },
       {
         "kind": "tableRead",
         "name": "FN 28",
-        "note": "TABREAD。表から読み取る (9.8/11.10)。"
+        "note": "TABREAD。表から読み取る (9.8/11.10)。形式は <代入先> = <行番号>/「列名,列名...」で、代入先は targetCategories 宣言で照合する。値は外部の表のため、列の数だけ代入先と後続の連続パラメータへ unknown を入れる。",
+        "targetCategories": [
+          "qUserLow",
+          "qHeidenhainCycle",
+          "qMakerCycleReturn",
+          "qMakerCycleInput",
+          "qUserHigh",
+          "localNumeric",
+          "retainedNumeric"
+        ],
+        "word": "TABREAD"
       },
       {
         "kind": "plcPass",
@@ -814,7 +869,8 @@
       {
         "kind": "send",
         "name": "FN 38",
-        "note": "SEND。NCプログラムからテキスト/Qパラメータ値を送信 (9.8)。iTNC530にもある (19.5。旧noteの「新世代で追加」は誤り)。"
+        "note": "SEND。NCプログラムからテキスト/Qパラメータ値を送信 (9.8)。iTNC530にもある (19.5。旧noteの「新世代で追加」は誤り)。",
+        "word": "SEND"
       }
     ],
     "note": "TNC640平文冊子9.8の追加機能は FN 14/16/18/19/20/26/27/28/29/37/38。FN 15 PRINT・FN 25 PRESET・FN 31 RANGE SELECT・FN 32 PLC PRESET は iTNC530のみ (19.5) のため宣言しない (DIN/ISO形式はD31/D32。640ではインポート時にERRORブロックにならないがシミュレーション/処理時に中断+エラーメッセージ、平文2016 p.17。定義は全冊子捜索しても未記載)。FN 17 SYSWRITE は両世代利用可 (19.5) で640冊子内に使用箇所 (ID990 NR6) があるため宣言するが、定義節が640平文冊子に無くID表は530資料のみ (640へ流用不可) のため指定先の意味論は未宣言で動作行記録のみ。SQL文 (9.9: SQL BIND/SELECT/FETCH/UPDATE/INSERT/COMMIT/ROLLBACK) は FN番号を持たない別形式。"
@@ -827,7 +883,7 @@
     "scope": "HEIDENHAIN/DMU80FD"
   },
   "operationLines": {
-    "note": "会話形式の動作行の行形式宣言。先頭ワード (経路機能等) + アドレスワード列。ワード一覧は平文冊子5・6・8〜12・14章とサイクル冊子 (サイクル名・CYCL DEF/CALL・TCH PROBE・GLOBAL DEF・PATTERN DEF)・測定冊子の定義に基づく。サイクル定義 (CYCL DEF n) のパラメータ行 (Q200=2 形式) は代入行として解釈する。照合はトークンの袋照合で組合せ検証はしない (現行エンジン仕様): 宣言語・mnemonicsキー・アドレス・G/Mコード表・tokenFormsのいずれかに一致しないトークンは明示エラーになる。ヘルプ表示用の語彙は mnemonics.json が正で、本節は実行可否の行形式宣言。Q200=PREDEF (GLOBAL DEF参照、サイクル冊子2.2) とストリング関数 (SUBSTR等、平文9.11) の代入式内形式は expressions.predefinedValue / stringFunctions 宣言で解釈する。未対応として明示エラーが残る形式: SQLコマンドテキスト内の列名等の自由語。",
+    "note": "会話形式の動作行の行形式宣言。先頭ワード (経路機能等) + アドレスワード列。ワード一覧は平文冊子5・6・8〜12・14章とサイクル冊子 (サイクル名・CYCL DEF/CALL・TCH PROBE・GLOBAL DEF・PATTERN DEF)・測定冊子の定義に基づく。サイクル定義 (CYCL DEF n) のパラメータ行 (Q200=2 形式) は代入行として解釈する。照合は入口語の順序照合: 行頭トークンが mnemonics の複数語キー (全トークン英字のもの) の先頭語である行は、そのキーを最長一致で順序どおりに一致させなければならず、一致しない並びや入口語の入替は明示エラー。CYCL DEF の直後のトークンはサイクル番号として照合し、gcode.json の G<番号> (小数形は整数部) に無ければ明示エラー、番号でないトークンも明示エラー。それ以外のトークンは宣言語・mnemonicsキー・アドレス・G/Mコード表・tokenFormsのいずれかに一致しなければ明示エラーになる。ヘルプ表示用の語彙は mnemonics.json が正で、本節は実行可否の行形式宣言。Q200=PREDEF (GLOBAL DEF参照、サイクル冊子2.2) とストリング関数 (SUBSTR等、平文9.11) の代入式内形式は expressions.predefinedValue / stringFunctions 宣言で解釈する。未対応として明示エラーが残る形式: SQLコマンドテキスト内の列名等の自由語。",
     "tokenForms": [
       {
         "note": "インクリメンタル軸ワード IX+20 (3.1)。",
@@ -2308,18 +2364,6 @@
         "note": "mnemonics「RCCPA」の構成語。"
       },
       {
-        "name": "IF",
-        "note": "mnemonics「IF」の構成語。"
-      },
-      {
-        "name": "GOTO",
-        "note": "mnemonics「GOTO」の構成語。"
-      },
-      {
-        "name": "IS",
-        "note": "mnemonics「IS」の構成語。"
-      },
-      {
         "name": "FOR",
         "note": "mnemonics「FOR」の構成語。"
       },
@@ -2770,84 +2814,72 @@
     "systemVariables": {
       "entries": [
         {
-          "access": "readOnly",
           "name": "Q108",
           "note": "現在の工具半径 (工具表/TOOL DEF の R+デルタ値 DR)。電源遮断後も保存。",
           "source": "tool",
           "type": "number"
         },
         {
-          "access": "readOnly",
           "name": "Q109",
           "note": "工具軸。-1=未定義、0=X、1=Y、2=Z、6=U、7=V、8=W。",
           "source": "tool",
           "type": "number"
         },
         {
-          "access": "readOnly",
           "name": "Q110",
           "note": "主軸状態。-1=未定義、0=M3、1=M4、2=M3後M5、3=M4後M5。",
           "source": "spindle",
           "type": "number"
         },
         {
-          "access": "readOnly",
           "name": "Q111",
           "note": "クーラント供給。1=M8オン、0=M9オフ。",
           "source": "coolant",
           "type": "number"
         },
         {
-          "access": "readOnly",
           "name": "Q112",
           "note": "ポケットミリング時のオーバーラップ率。",
           "source": "cycle",
           "type": "number"
         },
         {
-          "access": "readOnly",
           "name": "Q113",
           "note": "メインプログラムの寸法指定。0=メートル法(mm)、1=インチ法(inch)。",
           "source": "program",
           "type": "number"
         },
         {
-          "access": "readOnly",
           "name": "Q114",
           "note": "現在の工具長さ。電源遮断後も保存。",
           "source": "tool",
           "type": "number"
         },
         {
-          "access": "readOnly",
           "name": "Q115",
           "note": "プロービング後のスピンドル位置座標 (主軸)。",
           "source": "probe",
           "type": "number"
         },
         {
-          "access": "readOnly",
           "name": "Q116",
           "note": "プロービング後の座標。",
           "source": "probe",
           "type": "number"
         },
         {
-          "access": "readOnly",
           "name": "Q117",
           "note": "プロービング後の座標。",
           "source": "probe",
           "type": "number"
         },
         {
-          "access": "readOnly",
           "name": "Q118",
           "note": "プロービング後の座標。",
           "source": "probe",
           "type": "number"
         },
         {
-          "access": "readOnly",
           "name": "Q119",
           "note": "プロービング後の座標。",
           "source": "probe",
@@ -2862,5 +2894,61 @@
       "state": "undefined",
       "token": "UNDEFINED"
     }
+  },
+  "retention":   {
+    "note": "操作行アドレス値の保持 (段階5 R-08)。どの指令がどの読み名の値を決めるかの対応表。根拠は各制御盤のマニュアル定義文と辞書の発生源で、確認できた分だけ入れてある。",
+    "rules": [
+      {
+        "kind": "modal",
+        "letter": "M",
+        "codes": [
+          3,
+          4
+        ],
+        "values": [
+          0,
+          1
+        ],
+        "transitions": [
+          {
+            "code": 5,
+            "from": 0,
+            "to": 2
+          },
+          {
+            "code": 5,
+            "from": 1,
+            "to": 3
+          }
+        ],
+        "target": "Q110"
+      },
+      {
+        "kind": "modal",
+        "letter": "M",
+        "codes": [
+          8,
+          9
+        ],
+        "values": [
+          1,
+          0
+        ],
+        "target": "Q111"
+      },
+      {
+        "kind": "axisSelect",
+        "linePattern": "^TOOL CALL",
+        "values": {
+          "X": 0,
+          "Y": 1,
+          "Z": 2,
+          "U": 6,
+          "V": 7,
+          "W": 8
+        },
+        "target": "Q109"
+      }
+    ]
   }
 }

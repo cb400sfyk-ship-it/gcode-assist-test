@@ -1,175 +1,72 @@
 {
-    "F": {
-        "title": "送り",
-        "desc": "送り速度"
-    },
-    "X": {
-        "title": "X軸",
-        "desc": "X軸座標"
-    },
-    "Y": {
-        "title": "Y軸",
-        "desc": "Y軸座標"
-    },
-    "Z": {
-        "title": "Z軸",
-        "desc": "Z軸座標"
-    },
-    "A": {
-        "title": "A軸",
-        "desc": "回転軸A。数字サフィックス1〜9可（A1〜A9）。=必須",
-        "example": "A1=_"
-    },
-    "B": {
-        "title": "B軸",
-        "desc": "回転軸B。数字サフィックス1〜9可（B1〜B9）。=必須",
-        "example": "B1=_"
-    },
-    "C": {
-        "title": "C軸",
-        "desc": "回転軸C。数字サフィックス1〜9可（C1〜C9）。=必須",
-        "example": "C1=_"
-    },
-    "U": {
-        "title": "U軸",
-        "desc": "補助軸U。数字サフィックス1〜9可（U1〜U9）。=必須",
-        "example": "U1=_"
-    },
-    "V": {
-        "title": "V軸",
-        "desc": "補助軸V。数字サフィックス1〜9可（V1〜V9）。=必須",
-        "example": "V1=_"
-    },
-    "W": {
-        "title": "W軸",
-        "desc": "補助軸W。数字サフィックス1〜9可（W1〜W9）。=必須",
-        "example": "W1=_"
-    },
-    "E": {
-        "title": "E軸",
-        "desc": "押出軸E。数字サフィックス1〜9可（E1〜E9）。=必須",
-        "example": "E1=_"
-    },
-    "S": {
-        "title": "主軸速度",
-        "desc": "主軸速度指令。S1〜S9で複数主軸指定可"
-    },
-    "T": {
-        "title": "工具番号",
-        "desc": "工具番号指令"
-    },
-    "D": {
-        "title": "工具オフセット番号",
-        "desc": "工具オフセット番号指令"
-    },
-    "N": {
-        "title": "ブロックラベル",
-        "desc": "ブロック番号ラベル。0〜4294967295。ジャンプ先は番号の後に:",
-        "example": "N_:"
-    },
-    "G": {
-        "title": "準備機能",
-        "desc": "Gコード"
-    },
-    "M": {
-        "title": "補助機能",
-        "desc": "Mコード。0〜65535"
-    },
-    "H": {
-        "title": "補助機能",
-        "desc": "Hコード。0〜65535"
-    },
     "NR": {
         "title": "ブロック繰返し回数",
         "desc": "ブロック繰返し回数"
     },
-    "I": {
-        "title": "Iパラメータ",
-        "desc": "円弧中心・極座標・固定サイクル等のパラメータ",
-        "example": "G81 I67\nG93 I35 J30"
-    },
-    "J": {
-        "title": "Jパラメータ",
-        "desc": "円弧中心・極座標・固定サイクル等のパラメータ"
-    },
-    "K": {
-        "title": "Kパラメータ",
-        "desc": "ドウェル時間・固定サイクル等のパラメータ",
-        "example": "G04 K_"
-    },
-    "Q": {
-        "title": "極角度",
-        "desc": "極座標の角度",
-        "example": "G01 R25 Q0"
-    },
-    "R": {
-        "title": "極半径",
-        "desc": "極座標の半径",
-        "example": "G01 R25 Q0"
-    },
-    "P": {
-        "title": "パラメータ",
-        "desc": "ローカルP0〜P25／グローバルP100〜P299"
-    },
     "ADDORG(X-C)": {
         "title": "Value of the active incremental zero offset of the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ADIOF(X-C)": {
         "title": "Value for the selected axis of the zero offset with additive handwheel",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
-    },
-    "ANAIn": {
-        "title": "Voltage (in volts) of the indicated analog input (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
-    },
-    "ANAOn": {
-        "title": "Voltage (in volts) to apply to the indicated output (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "APOS(X-C)": {
         "title": "Part coordinates. Real coordinates of the tool base",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ASIN(X-C)": {
         "title": "A signal of the sinusoidal feedback for the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ASINS": {
         "title": "A signal of the sinusoidal feedback for the spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ASPROG": {
         "title": "Speed programmed in M45 S (live tool, within the associated subroutine)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R -",
+        "access": "readOnly"
     },
     "ATPOS(X-C)": {
         "title": "Part coordinates. Theoretical coordinates of the tool base",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "AXICOM": {
         "title": "Pairs of axes switched with function G28",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "BLKN": {
         "title": "Label number of the last executed block",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "BSIN(X-C)": {
         "title": "B signal of the sinusoidal feedback for the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "BSINS": {
         "title": "B signal of the sinusoidal feedback for the spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "CALLP": {
         "title": "Which local parameters have been defined by PCALL/MCALL",
-        "desc": "【8055系M】CNC/PLC/DNC=R - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R - -",
+        "access": "readOnly"
     },
     "CLOCK": {
         "title": "System clock in seconds",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "CNCERR": {
         "title": "Active CNC error number",
@@ -177,63 +74,78 @@
     },
     "CNCFRO": {
         "title": "Feedrate override (%) selected from the front panel knob",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "CNCSSO": {
         "title": "Spindle override (%) selected from front panel",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "CYCCHORDERR": {
         "title": "Defines the chordal error of the canned cycles",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W - -",
+        "access": "readWrite"
     },
     "CYCEDI": {
         "title": "Conversational model: cycle or screen number being displayed",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "CYCLEV": {
         "title": "Conversational model: tab number being displayed",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "CYTIME": {
         "title": "Time to execute a part in hundredths of a second",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "DATE": {
         "title": "Date in year-month-day format",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R/W",
+        "access": "readOnly"
     },
     "DATEDI": {
         "title": "WINDRAW55: number of element (item) being executed",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "DEFLEX": {
         "title": "Probe deflection along X axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "DEFLEY": {
         "title": "Probe deflection along Y axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "DEFLEZ": {
         "title": "Probe deflection along Z axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "DIAM": {
         "title": "Changes X axis programming mode between radius and diameter",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R",
+        "access": "readWrite"
     },
     "DISABMOD": {
         "title": "Disables some actions or modes",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "DISBLO": {
         "title": "Total programmed distance in blocks with lookahead",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "DIST(X-C)": {
         "title": "Distance traveled by the indicated axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R",
+        "access": "readWrite"
     },
     "DNCERR": {
         "title": "Number of the error generated during DNC communications",
@@ -241,27 +153,33 @@
     },
     "DNCF": {
         "title": "Feedrate selected via DNC (G94)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R/W",
+        "access": "readOnly"
     },
     "DNCFPR": {
         "title": "Feedrate selected via DNC (G95)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R/W",
+        "access": "readOnly"
     },
     "DNCFRO": {
         "title": "Feedrate override (%) selected via DNC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R/W",
+        "access": "readOnly"
     },
     "DNCS": {
         "title": "Spindle speed selected via DNC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R/W",
+        "access": "readOnly"
     },
     "DNCSL": {
         "title": "Spindle speed limit selected via DNC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R/W",
+        "access": "readOnly"
     },
     "DNCSSO": {
         "title": "Spindle override (%) selected via DNC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R/W",
+        "access": "readOnly"
     },
     "DNCSTA": {
         "title": "DNC transmission status",
@@ -269,107 +187,133 @@
     },
     "DPLY(X-C)": {
         "title": "Coordinate of the selected axis displayed on the screen",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "DPOS(X-C)": {
         "title": "Theoretical position of the probe when the probe touched the part",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "DRPO(X-C)": {
         "title": "Position indicated by the Sercos drive of the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "DRPOS": {
         "title": "Position indicated by the Sercos drive (main spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "EXTORG": {
         "title": "Value of the active absolute zero offset",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FBDIF(X-C)": {
         "title": "Difference between first and second feedback coordinates (oscilloscope monitoring)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FEED": {
         "title": "Active feedrate at the CNC in mm/min or inch/min (G94)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FIRST": {
         "title": "First time a program is executed",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FIZLO(X-C)": {
         "title": "Work zone 5 lower limit along the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "FIZONE": {
         "title": "Status of work zone 5",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "FIZUP(X-C)": {
         "title": "Work zone 5 upper limit along the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "FLWAC(X..C)": {
         "title": "Real error considering the second feedback",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FLWE(X-C)": {
         "title": "Following error of the indicated axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FLWES": {
         "title": "Spindle following error (main spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FOZLO(X-C)": {
         "title": "Work zone 4 lower limit along the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "FOZONE": {
         "title": "Status of work zone 4",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "FOZUP(X-C)": {
         "title": "Work zone 4 upper limit along the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "FPREV": {
         "title": "Active feedrate at CNC, in m/rev or inch/rev (G95)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FREAL": {
         "title": "Real feedrate of the CNC in mm/min or inch/min",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FREAL(X-C)": {
         "title": "Actual (real) CNC feedrate of the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FRO": {
         "title": "Feedrate override (%) active at the CNC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FTEO(X-C)": {
         "title": "Theoretical CNC feedrate of the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FTEOS": {
         "title": "Theoretical spindle speed (main spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "FZLO(X-C)": {
         "title": "Work zone 1 lower limit along the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "FZONE": {
         "title": "Status of work zone 1",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "FZUP(X-C)": {
         "title": "Work zone 1 upper limit along the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "GGSA": {
         "title": "Status of functions G00 thru G24",
@@ -443,297 +387,305 @@
         "title": "Status of M functions M(0..6, 8, 9, 19, 30, 41..44)",
         "desc": "【8055系M】CNC/PLC/DNC=- - R"
     },
-    "GPOS(X-C)n p": {
-        "title": "Coordinate of the selected axis programmed in the (n) block of program (p)",
-        "desc": "【8055系M】CNC/PLC/DNC=R - -"
-    },
-    "GSn": {
-        "title": "Status of the indicated G function (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R - -"
-    },
     "GTRATY": {
         "title": "Type of G49 programmed",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
-    },
-    "GUPn": {
-        "title": "Global parameter (P100-P299) (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=- R/W -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "HANDSE": {
         "title": "Handwheel selector button pressed or not",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R -",
+        "access": "readOnly"
     },
     "HANFCT": {
         "title": "Multiplying factor of each handwheel",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "HANPF": {
         "title": "Pulses received from 1st handwheel since the CNC was turned on",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R -",
+        "access": "readOnly"
     },
     "HANPFO": {
         "title": "Pulses received from 4th handwheel since the CNC was turned on",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R -",
+        "access": "readOnly"
     },
     "HANPS": {
         "title": "Pulses received from 2nd handwheel since the CNC was turned on",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R -",
+        "access": "readOnly"
     },
     "HANPT": {
         "title": "Pulses received from 3rd handwheel since the CNC was turned on",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R -",
+        "access": "readOnly"
     },
     "HARCOA": {
         "title": "CNC hardware configuration (bits)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "HARCON": {
         "title": "CNC hardware configuration (bits)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "HARSWA": {
         "title": "Hardware configuration (telediagnosis)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "HARSWB": {
         "title": "Hardware configuration (telediagnosis)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "HARTST": {
         "title": "Hardware test (telediagnosis)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "HBEVAR": {
         "title": "HBE handwheel: reading enabled, axis being jogged and multiplying factor (x1, x10, x100)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "HDMEGA": {
         "title": "Hard disk size (in megabytes)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "HTOR": {
         "title": "Tool radius being used by the CNC to do the calculations",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R R",
+        "access": "readWrite"
     },
     "IDHARH": {
         "title": "Hardware identifier (8 least significant bits)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "IDHARL": {
         "title": "Hardware identifier (4 most significant bits)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "IONODE": {
         "title": "Position of the ADDRESS switch of the I/O CAN bus",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "IOSLOC": {
         "title": "Number of local I/O available",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "IOSREM": {
         "title": "Number of remote I/O available",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "KEY": {
         "title": "Keystroke code (CNC write only via user channel)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W",
+        "access": "readOnly"
     },
     "KEYIDE": {
         "title": "Keyboard code (auto-identification)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "KEYSRC": {
         "title": "Source of the keys",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W",
+        "access": "readWrite"
     },
     "LIMMI(X-C)": {
         "title": "Second lower travel limit",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R",
+        "access": "readWrite"
     },
     "LIMPL(X-C)": {
         "title": "Second upper travel limit",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R",
+        "access": "readWrite"
     },
     "LONGAX": {
         "title": "Axis affected by the tool length compensation (G15)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
-    },
-    "LUP(a,b)": {
-        "title": "Local parameter (P0-P25) (b) of nesting level (a)",
-        "desc": "【8055系M】CNC/PLC/DNC=- R/W -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "MASCFI": {
         "title": "Arc center coordinates for Path handwheel / Path jog mode",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W",
+        "access": "readWrite"
     },
     "MASCSE": {
         "title": "Arc center coordinates for Path handwheel / Path jog mode",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W",
+        "access": "readWrite"
     },
     "MASLAN": {
         "title": "Linear path angle for Path handwheel / Path Jog mode",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W",
+        "access": "readWrite"
     },
     "MDISL": {
         "title": "Maximum machining spindle speed",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "MEMTST": {
         "title": "Memory test (telediagnosis)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "MIRROR": {
         "title": "Active mirror images",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "MIXPO(X..C)": {
         "title": "Axis position with the combined feedback",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "MODEL": {
         "title": "Identifies the CNC model, mill or lathe",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
-    },
-    "MP(X-C)n": {
-        "title": "Value assigned to (X-C) axis machine parameter (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
-    },
-    "MPASn": {
-        "title": "Value assigned to machine parameter (n) of the auxiliary spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
-    },
-    "MPGn": {
-        "title": "Value assigned to general machine parameter (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
-    },
-    "MPLCn": {
-        "title": "Value assigned to machine parameter (n) of the PLC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
-    },
-    "MPSSn": {
-        "title": "Value assigned to machine parameter (n) of the second spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
-    },
-    "MPSn": {
-        "title": "Value assigned to machine parameter (n) of the main spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
-    },
-    "MSn": {
-        "title": "Status of the indicated M function (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "NBTOOL": {
         "title": "Number of the tool being managed (only within tool change subroutine)",
-        "desc": "【8055系M】CNC/PLC/DNC=R - R"
+        "desc": "【8055系M】CNC/PLC/DNC=R - R",
+        "access": "readOnly"
     },
     "NODE": {
         "title": "Node number in the Sercos ring",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "NXTOD": {
         "title": "Number of the next tool's offset",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "NXTOOL": {
         "title": "Number of the next requested tool waiting for M06",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "OPMODA": {
         "title": "Operating mode when working in the main channel",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "OPMODB": {
         "title": "Type of simulation",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "OPMODC": {
         "title": "Axes selected by handwheel",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "OPMODE": {
         "title": "Operation mode",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORG(X-C)": {
         "title": "Active zero offset on the selected axis (PLC additive offset not included)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
-    },
-    "ORG(X-C)n": {
-        "title": "Zero offset (n) value of the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R -",
+        "access": "readOnly"
     },
     "ORGROA": {
         "title": "Value assigned to parameter A (G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORGROB": {
         "title": "Value assigned to parameter B (G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORGROC": {
         "title": "Value assigned to parameter C (G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORGROI": {
         "title": "Value assigned to parameter I (G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORGROJ": {
         "title": "Value assigned to parameter J (G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORGROK": {
         "title": "Value assigned to parameter K (G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORGROQ": {
         "title": "Value assigned to parameter Q (G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORGROR": {
         "title": "Value assigned to parameter R (G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORGROS": {
         "title": "Value assigned to parameter S (G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORGROT": {
         "title": "Rotation angle (G73) of the coordinate system",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORGROX": {
         "title": "X coordinate of the new part zero with respect to home (G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORGROY": {
         "title": "Y coordinate of the new part zero with respect to home (G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "ORGROZ": {
         "title": "Z coordinate of the new part zero with respect to home (G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "PANEDI": {
         "title": "WINDRAW55: number of screen being executed",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "PARTC": {
         "title": "Parts counter of the CNC",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W",
+        "access": "readWrite"
     },
     "PLANE": {
         "title": "Abscissa and ordinate axes of the active plane",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "PLCCFR": {
         "title": "Override (%) of the PLC execution channel",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
-    },
-    "PLCCn": {
-        "title": "Indicated (n) PLC counter's count",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "PLCERR": {
         "title": "Active PLC error number",
@@ -741,131 +693,133 @@
     },
     "PLCF": {
         "title": "Feedrate selected via PLC (G94)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "PLCFPR": {
         "title": "Feedrate selected via PLC (G95)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "PLCFRO": {
         "title": "Feedrate override (%) selected via PLC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
-    },
-    "PLCIn": {
-        "title": "32 PLC inputs starting from (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W - -"
-    },
-    "PLCMMn": {
-        "title": "Modifies the (n) mark of the PLC",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "PLCMSG": {
         "title": "Number of the active PLC message with the highest priority",
-        "desc": "【8055系M】CNC/PLC/DNC=R - R"
-    },
-    "PLCMn": {
-        "title": "32 PLC marks starting from (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R - R",
+        "access": "readOnly"
     },
     "PLCOF(X-C)": {
         "title": "Value of the additive zero offset activated via PLC",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R"
-    },
-    "PLCOn": {
-        "title": "32 PLC outputs starting from (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W - -"
-    },
-    "PLCRn": {
-        "title": "(n) PLC register",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R",
+        "access": "readWrite"
     },
     "PLCS": {
         "title": "Spindle speed selected via PLC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "PLCSL": {
         "title": "Spindle speed limit selected via PLC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "PLCSSO": {
         "title": "Spindle override (%) selected via PLC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
-    },
-    "PLCTn": {
-        "title": "Indicated (n) PLC timer's count",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "PNXTOOL": {
         "title": "Magazine position to pick up the next tool",
-        "desc": "【8055系M】CNC/PLC/DNC=R - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R - -",
+        "access": "readOnly"
     },
     "PORGF": {
         "title": "Abscissa coordinate value of polar origin",
-        "desc": "【8055系M】CNC/PLC/DNC=R - R"
+        "desc": "【8055系M】CNC/PLC/DNC=R - R",
+        "access": "readOnly"
     },
     "PORGS": {
         "title": "Ordinate coordinate value of polar origin",
-        "desc": "【8055系M】CNC/PLC/DNC=R - R"
+        "desc": "【8055系M】CNC/PLC/DNC=R - R",
+        "access": "readOnly"
     },
     "POS(X-C)": {
         "title": "Machine coordinates. Real coordinates of the tool base",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "POSS": {
         "title": "Real spindle position (PLC: ten-thousandths of degree, CNC: degrees)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "PPOS(X-C)": {
         "title": "Programmed theoretical position value (coordinate)",
-        "desc": "【8055系M】CNC/PLC/DNC=R - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R - -",
+        "access": "readOnly"
     },
     "PRBMOD": {
         "title": "Indicates whether a probing error must be displayed or not",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R",
+        "access": "readWrite"
     },
     "PRBST": {
         "title": "Returns probe status",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "PRGF": {
         "title": "Feedrate selected by program (G94)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "PRGFIN": {
         "title": "Feedrate selected by program, in 1/min (G93)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "PRGFPR": {
         "title": "Feedrate selected by program (G95)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "PRGFRO": {
         "title": "Feedrate override (%) selected by program",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R R",
+        "access": "readWrite"
     },
     "PRGN": {
         "title": "Number of the program in execution",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "PRGS": {
         "title": "Spindle speed selected by program",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "PRGSL": {
         "title": "Spindle speed limit selected by program",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "PRGSP": {
         "title": "Position programmed in M19 for the main spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "PRGSSO": {
         "title": "Spindle override (%) selected by program",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R R",
+        "access": "readWrite"
     },
     "PTOOL": {
         "title": "Magazine position to leave the current tool",
-        "desc": "【8055系M】CNC/PLC/DNC=R - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R - -",
+        "access": "readOnly"
     },
     "RIP": {
         "title": "Linear theoretical feedrate resulting from the next loop (mm/min)",
@@ -873,310 +827,827 @@
     },
     "ROTPF": {
         "title": "Abscissa of rotation center",
-        "desc": "【8055系M】CNC/PLC/DNC=R - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R - -",
+        "access": "readOnly"
     },
     "ROTPS": {
         "title": "Ordinate of rotation center",
-        "desc": "【8055系M】CNC/PLC/DNC=R - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R - -",
+        "access": "readOnly"
     },
     "RPOSS": {
         "title": "Real spindle position (PLC: -3600000..3600000, CNC: -360..360 degrees)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "RTPOSS": {
         "title": "Theoretical spindle position (0..360 degrees)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SASINS": {
         "title": "A signal of the sinusoidal feedback for the second spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SBSINS": {
         "title": "B signal of the sinusoidal feedback for the second spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SCALE": {
         "title": "General scaling factor applied (PLC reading in ten-thousandths)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SCALE(X-C)": {
         "title": "Scaling factor applied only to the indicated axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SCNCSO": {
         "title": "Spindle override (%) selected from front panel (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SDNCS": {
         "title": "Spindle speed selected via DNC (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R/W",
+        "access": "readOnly"
     },
     "SDNCSL": {
         "title": "Spindle speed limit selected via DNC (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R/W",
+        "access": "readOnly"
     },
     "SDNCSO": {
         "title": "Spindle override (%) selected via DNC (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R/W",
+        "access": "readOnly"
     },
     "SDRPOS": {
         "title": "Position indicated by the Sercos drive (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SELPRO": {
         "title": "Selects the active probe input (when having two)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R",
+        "access": "readWrite"
     },
     "SETGE(X-C)": {
         "title": "Gear ratio and parameter set of the (X-C) axis drive (Sercos)",
-        "desc": "【8055系M】CNC/PLC/DNC=W W -"
+        "desc": "【8055系M】CNC/PLC/DNC=W W -",
+        "access": "writeOnly"
     },
     "SETGES": {
         "title": "Gear ratio and parameter set of the main spindle (Sercos)",
-        "desc": "【8055系M】CNC/PLC/DNC=W W -"
+        "desc": "【8055系M】CNC/PLC/DNC=W W -",
+        "access": "writeOnly"
     },
     "SFLWES": {
         "title": "Spindle following error (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SFTEOS": {
         "title": "Theoretical spindle speed (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SLIMIT": {
         "title": "Spindle speed limit active at the CNC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SOFCON": {
         "title": "Software version of the CNC (bits 15-0) and HD (bits 31-16)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SPEED": {
         "title": "Active spindle speed at the CNC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SPLCS": {
         "title": "Spindle speed selected via PLC (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "SPLCSL": {
         "title": "Spindle speed limit selected via PLC (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "SPLCSO": {
         "title": "Spindle override (%) selected via PLC (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "SPOSS": {
         "title": "Real spindle position (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SPRGS": {
         "title": "Spindle speed selected by program (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SPRGSL": {
         "title": "Spindle speed limit selected by program (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SPRGSO": {
         "title": "Spindle override (%) selected by program (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R R",
+        "access": "readWrite"
     },
     "SPRGSP": {
         "title": "Position programmed in M19 for the second spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SREAL": {
         "title": "Real spindle speed (main spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SRPOSS": {
         "title": "Real spindle position (second spindle, -360..360 degrees)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SRTPOS": {
         "title": "Theoretical spindle position (second spindle, 0..360 degrees)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SSETGS": {
         "title": "Gear ratio and parameter set of the second spindle (Sercos)",
-        "desc": "【8055系M】CNC/PLC/DNC=W W -"
+        "desc": "【8055系M】CNC/PLC/DNC=W W -",
+        "access": "writeOnly"
     },
     "SSLIMI": {
         "title": "Spindle speed limit active at the CNC (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SSO": {
         "title": "Spindle speed override (%) active at the CNC",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SSPEED": {
         "title": "Active spindle speed at the CNC (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SSREAL": {
         "title": "Real spindle speed (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SSSO": {
         "title": "Spindle speed override (%) active at the CNC (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
-    },
-    "SSVARS id": {
-        "title": "Sercos variable \"id\" for the second spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "STPOSS": {
         "title": "Theoretical spindle position (second spindle)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
-    },
-    "SVAR(X-C) id": {
-        "title": "Sercos variable \"id\" for the (X-C) axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W - -"
-    },
-    "SVARS id": {
-        "title": "Sercos variable \"id\" for the main spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SYNCER": {
         "title": "Error of second spindle following the main spindle (synchronized)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "SZLO(X-C)": {
         "title": "Work zone 2 lower limit along the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "SZONE": {
         "title": "Status of work zone 2",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "SZUP(X-C)": {
         "title": "Work zone 2 upper limit along the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "TANGAN": {
         "title": "Angular position with respect to the path (G45)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
-    },
-    "TEMPIn": {
-        "title": "Temperature in tenths of a degree detected by the PT100 (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "TIME": {
         "title": "Time in hours-minutes-seconds format",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R/W",
+        "access": "readOnly"
     },
     "TIMEG": {
         "title": "Remaining time to finish the dwell block (hundredths of a second)",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "TIMER": {
         "title": "Clock activated by PLC, in seconds",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W",
+        "access": "readWrite"
     },
     "TIPDIG": {
         "title": "DIGIT cycle being executed",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "TIPPRB": {
         "title": "PROBE cycle being executed",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
-    },
-    "TLFDn": {
-        "title": "(n) tool's offset number",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -"
-    },
-    "TLFFn": {
-        "title": "(n) tool's family code",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -"
-    },
-    "TLFNn": {
-        "title": "Nominal life assigned to tool (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -"
-    },
-    "TLFRn": {
-        "title": "Real life value of tool (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -"
-    },
-    "TMZPn": {
-        "title": "(n) tool's position in the tool magazine",
-        "desc": "【8055系M】CNC/PLC/DNC=R R -"
-    },
-    "TMZTn": {
-        "title": "Contents of tool magazine position (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "TOD": {
         "title": "Number of active tool offset",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
-    },
-    "TOIn": {
-        "title": "Tool radius wear of offset (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -"
-    },
-    "TOKn": {
-        "title": "Tool length wear of offset (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -"
-    },
-    "TOLn": {
-        "title": "Tool length value of offset (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "TOOL": {
         "title": "Number of the active tool",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "TOOROF": {
         "title": "Position to be occupied by the spindle's main rotary axis (after G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W",
+        "access": "readWrite"
     },
     "TOOROS": {
         "title": "Position to be occupied by the spindle's 2nd rotary axis (after G49)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W"
-    },
-    "TORn": {
-        "title": "Tool radius value of offset (n)",
-        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -"
+        "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W",
+        "access": "readWrite"
     },
     "TPIOUT(X-C)": {
         "title": "Output of the PI of the tandem master axis in rpm",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "TPOS(X-C)": {
         "title": "Machine coordinates. Theoretical coordinates of the tool base",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "TPOSS": {
         "title": "Theoretical spindle position",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
-    },
-    "TSSVAR id": {
-        "title": "Third attribute of the Sercos variable \"id\" for the second spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R - -"
-    },
-    "TSVAR(X-C) id": {
-        "title": "Third attribute of the Sercos variable \"id\" for the (X-C) axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R - -"
-    },
-    "TSVARS id": {
-        "title": "Third attribute of the Sercos variable \"id\" for the main spindle",
-        "desc": "【8055系M】CNC/PLC/DNC=R - -"
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
     },
     "TZLO(X-C)": {
         "title": "Work zone 3 lower limit along the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "TZONE": {
         "title": "Status of work zone 3",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "TZUP(X-C)": {
         "title": "Work zone 3 upper limit along the selected axis",
-        "desc": "【8055系M】CNC/PLC/DNC=R R/W R"
+        "desc": "【8055系M】CNC/PLC/DNC=R R/W R",
+        "access": "readOnly"
     },
     "VCHECK": {
         "title": "Software version checksum",
-        "desc": "【8055系M】CNC/PLC/DNC=R R R"
-    }
+        "desc": "【8055系M】CNC/PLC/DNC=R R R",
+        "access": "readOnly"
+    },
+    "namePatterns": [
+        {
+            "form": "ANAI{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Voltage (in volts) of the indicated analog input (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R R R",
+            "example": "ANAI{n}",
+            "access": "readOnly"
+        },
+        {
+            "form": "ANAO{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Voltage (in volts) to apply to the indicated output (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R/W",
+            "example": "ANAO{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "GS{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Status of the indicated G function (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R - -",
+            "example": "GS{n}",
+            "access": "readOnly"
+        },
+        {
+            "form": "GUP{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Global parameter (P100-P299) (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=- R/W -",
+            "example": "GUP{n}"
+        },
+        {
+            "form": "LUP({a},{b})",
+            "slots": {
+                "a": {
+                    "kind": "number"
+                },
+                "b": {
+                    "kind": "number",
+                    "min": 0,
+                    "max": 25
+                }
+            },
+            "title": "Local parameter (P0-P25) (b) of nesting level (a)",
+            "desc": "【8055系M】CNC/PLC/DNC=- R/W -",
+            "example": "LUP({a},{b})"
+        },
+        {
+            "form": "MPAS{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Value assigned to machine parameter (n) of the auxiliary spindle",
+            "desc": "【8055系M】CNC/PLC/DNC=R R -",
+            "example": "MPAS{n}",
+            "access": "readOnly"
+        },
+        {
+            "form": "MPG{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Value assigned to general machine parameter (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R R -",
+            "example": "MPG{n}",
+            "access": "readOnly"
+        },
+        {
+            "form": "MPLC{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Value assigned to machine parameter (n) of the PLC",
+            "desc": "【8055系M】CNC/PLC/DNC=R R -",
+            "example": "MPLC{n}",
+            "access": "readOnly"
+        },
+        {
+            "form": "MPSS{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Value assigned to machine parameter (n) of the second spindle",
+            "desc": "【8055系M】CNC/PLC/DNC=R R -",
+            "example": "MPSS{n}",
+            "access": "readOnly"
+        },
+        {
+            "form": "MPS{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Value assigned to machine parameter (n) of the main spindle",
+            "desc": "【8055系M】CNC/PLC/DNC=R R -",
+            "example": "MPS{n}",
+            "access": "readOnly"
+        },
+        {
+            "form": "MS{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Status of the indicated M function (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R - -",
+            "example": "MS{n}",
+            "access": "readOnly"
+        },
+        {
+            "form": "PLCC{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Indicated (n) PLC counter's count",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W - -",
+            "example": "PLCC{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "PLCI{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "32 PLC inputs starting from (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W - -",
+            "example": "PLCI{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "PLCMM{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Modifies the (n) mark of the PLC",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W - -",
+            "example": "PLCMM{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "PLCM{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "32 PLC marks starting from (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W - -",
+            "example": "PLCM{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "PLCO{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "32 PLC outputs starting from (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W - -",
+            "example": "PLCO{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "PLCR{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "(n) PLC register",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W - -",
+            "example": "PLCR{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "PLCT{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Indicated (n) PLC timer's count",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W - -",
+            "example": "PLCT{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "TEMPI{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Temperature in tenths of a degree detected by the PT100 (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R R R",
+            "example": "TEMPI{n}",
+            "access": "readOnly"
+        },
+        {
+            "form": "TLFD{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "(n) tool's offset number",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -",
+            "example": "TLFD{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "TLFF{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "(n) tool's family code",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -",
+            "example": "TLFF{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "TLFN{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Nominal life assigned to tool (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -",
+            "example": "TLFN{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "TLFR{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Real life value of tool (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -",
+            "example": "TLFR{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "TMZP{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "(n) tool's position in the tool magazine",
+            "desc": "【8055系M】CNC/PLC/DNC=R R -",
+            "example": "TMZP{n}",
+            "access": "readOnly"
+        },
+        {
+            "form": "TMZT{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Contents of tool magazine position (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -",
+            "example": "TMZT{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "TOI{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Tool radius wear of offset (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -",
+            "example": "TOI{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "TOK{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Tool length wear of offset (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -",
+            "example": "TOK{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "TOL{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Tool length value of offset (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -",
+            "example": "TOL{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "TOR{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Tool radius value of offset (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W R/W -",
+            "example": "TOR{n}",
+            "access": "readWrite"
+        },
+        {
+            "form": "GPOS{axis} N{n} P{p}",
+            "slots": {
+                "axis": {
+                    "kind": "choice",
+                    "values": [
+                        "X",
+                        "Y",
+                        "Z",
+                        "U",
+                        "V",
+                        "W",
+                        "A",
+                        "B",
+                        "C"
+                    ]
+                },
+                "n": {
+                    "kind": "number"
+                },
+                "p": {
+                    "kind": "number"
+                }
+            },
+            "title": "Coordinate of the selected axis programmed in the (n) block of program (p)",
+            "desc": "【8055系M】CNC/PLC/DNC=R - -",
+            "example": "GPOS{axis} N{n} P{p}"
+        },
+        {
+            "form": "MP{axis} {n}",
+            "slots": {
+                "axis": {
+                    "kind": "choice",
+                    "values": [
+                        "X",
+                        "Y",
+                        "Z",
+                        "U",
+                        "V",
+                        "W",
+                        "A",
+                        "B",
+                        "C"
+                    ]
+                },
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Value assigned to (X-C) axis machine parameter (n)",
+            "desc": "【8055系M】CNC/PLC/DNC=R R -",
+            "example": "MP{axis} {n}"
+        },
+        {
+            "form": "ORG{axis} {n}",
+            "slots": {
+                "axis": {
+                    "kind": "choice",
+                    "values": [
+                        "X",
+                        "Y",
+                        "Z",
+                        "U",
+                        "V",
+                        "W",
+                        "A",
+                        "B",
+                        "C"
+                    ]
+                },
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "Zero offset (n) value of the selected axis",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W R/W R",
+            "example": "ORG{axis} {n}"
+        },
+        {
+            "form": "SSVARS {id}",
+            "slots": {
+                "id": {
+                    "kind": "number"
+                }
+            },
+            "title": "Sercos variable \"id\" for the second spindle",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W - -",
+            "example": "SSVARS {id}"
+        },
+        {
+            "form": "SVAR{axis} {id}",
+            "slots": {
+                "axis": {
+                    "kind": "choice",
+                    "values": [
+                        "X",
+                        "Y",
+                        "Z",
+                        "U",
+                        "V",
+                        "W",
+                        "A",
+                        "B",
+                        "C"
+                    ]
+                },
+                "id": {
+                    "kind": "number"
+                }
+            },
+            "title": "Sercos variable \"id\" for the (X-C) axis",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W - -",
+            "example": "SVAR{axis} {id}"
+        },
+        {
+            "form": "SVARS {id}",
+            "slots": {
+                "id": {
+                    "kind": "number"
+                }
+            },
+            "title": "Sercos variable \"id\" for the main spindle",
+            "desc": "【8055系M】CNC/PLC/DNC=R/W - -",
+            "example": "SVARS {id}"
+        },
+        {
+            "form": "TSSVAR {id}",
+            "slots": {
+                "id": {
+                    "kind": "number"
+                }
+            },
+            "title": "Third attribute of the Sercos variable \"id\" for the second spindle",
+            "desc": "【8055系M】CNC/PLC/DNC=R - -",
+            "example": "TSSVAR {id}"
+        },
+        {
+            "form": "TSVAR{axis} {id}",
+            "slots": {
+                "axis": {
+                    "kind": "choice",
+                    "values": [
+                        "X",
+                        "Y",
+                        "Z",
+                        "U",
+                        "V",
+                        "W",
+                        "A",
+                        "B",
+                        "C"
+                    ]
+                },
+                "id": {
+                    "kind": "number"
+                }
+            },
+            "title": "Third attribute of the Sercos variable \"id\" for the (X-C) axis",
+            "desc": "【8055系M】CNC/PLC/DNC=R - -",
+            "example": "TSVAR{axis} {id}"
+        },
+        {
+            "form": "TSVARS {id}",
+            "slots": {
+                "id": {
+                    "kind": "number"
+                }
+            },
+            "title": "Third attribute of the Sercos variable \"id\" for the main spindle",
+            "desc": "【8055系M】CNC/PLC/DNC=R - -",
+            "example": "TSVARS {id}"
+        }
+    ]
 }

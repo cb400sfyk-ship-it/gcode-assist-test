@@ -3,12 +3,14 @@
         {
             "start": ";",
             "end": "\n",
+            "role": "comment",
             "checkNesting": false,
             "errorMessage": ""
         },
         {
             "start": "(",
             "end": ")",
+            "role": "expression",
             "checkNesting": true,
             "errorMessage": "コメント () が閉じられていません。"
         }

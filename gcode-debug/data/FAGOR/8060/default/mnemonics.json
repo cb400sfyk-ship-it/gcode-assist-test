@@ -567,7 +567,7 @@
     "$FOR": {
         "title": "Block repetition (for)",
         "desc": "【8060/8065系】ブロック繰返し",
-        "example": "$FOR <var>=<initial>,<final>[,<step>]\n…\n$ENDFOR"
+        "example": "$FOR <var>=<initial>,<final>,<step>\n…\n$ENDFOR"
     },
     "$GOTO": {
         "title": "Block skip / jump",
@@ -588,11 +588,6 @@
         "title": "Conditional repetition (while)",
         "desc": "【8060/8065系】条件成立中の繰返し",
         "example": "$WHILE <condition>\n…\n$ENDWHILE"
-    },
-    "L": {
-        "title": "Call global subroutine",
-        "desc": "【8060/8065系】グローバルサブルーチン呼出",
-        "example": "L <subroutine>"
     },
     "LL": {
         "title": "Call local subroutine",
