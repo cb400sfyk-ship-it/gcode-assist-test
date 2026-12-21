@@ -109,8 +109,8 @@
    ],
    "persistence": "volatile",
    "range": [
-    100,
-    199
+    "#100",
+    "#199"
    ],
    "scope": "global",
    "valueRangeRef": "valueRange"
@@ -126,8 +126,8 @@
    ],
    "persistence": "volatile",
    "range": [
-    200,
-    499
+    "#200",
+    "#499"
    ],
    "scope": "global",
    "valueRangeRef": "valueRange"
@@ -151,8 +151,8 @@
    ],
    "persistence": "retained",
    "range": [
-    500,
-    999
+    "#500",
+    "#999"
    ],
    "scope": "global",
    "valueRangeRef": "valueRange"
@@ -167,11 +167,12 @@
    ],
    "persistence": "retained",
    "range": [
-    98000,
-    98499
+    "#98000",
+    "#98499"
    ],
    "scope": "global",
-   "valueRangeRef": "valueRange"
+   "valueRangeRef": "valueRange",
+   "access": "readWrite"
   }
  ],
  "installedCounts": {
@@ -204,8 +205,8 @@
   ],
   "persistence": "volatile",
   "range": [
-   1,
-   33
+   "#1",
+   "#33"
   ],
   "saveRestoreOnCall": true,
   "scope": "callLevel",
@@ -257,23 +258,23 @@
   "persistence": "na",
   "ranges": [
    [
-    1,
-    33
+    "#1",
+    "#33"
    ],
    [
-    100,
-    199
+    "#100",
+    "#199"
    ],
    [
-    500,
-    999
+    "#500",
+    "#999"
    ],
    [
-    10000,
+    "#10000",
     null
    ],
    [
-    20000,
+    "#20000",
     null
    ]
   ],
@@ -581,12 +582,14 @@
     {
      "number": 10014,
      "title": "測定値プリントアウト形式",
-     "desc": "標準0.0。0.:作業者が認識出来る形式、1.0:各値が\"— —\"で区切られた形式"
+     "desc": "標準0.0。0.:作業者が認識出来る形式、1.0:各値が\"— —\"で区切られた形式",
+     "access": "readWrite"
     },
     {
      "number": 10015,
      "title": "測定主動作M00停止",
-     "desc": "標準0.0。0.0:M00にしない、1.0:M00にする"
+     "desc": "標準0.0。0.0:M00にしない、1.0:M00にする",
+     "access": "readWrite"
     },
     {
      "number": 10016,
@@ -609,7 +612,8 @@
     {
      "number": 10019,
      "title": "内部プログラムシングル動作",
-     "desc": "標準0.0。内部プログラムO4003,4、保守用。0.0:連続動作、1.0:シングル動作"
+     "desc": "標準0.0。内部プログラムO4003,4、保守用。0.0:連続動作、1.0:シングル動作",
+     "access": "readWrite"
     },
     {
      "number": 10020,
@@ -620,22 +624,26 @@
     {
      "number": 10040,
      "title": "画面保守 文字座標値確認",
-     "desc": "標準0。1:有効、0:無効"
+     "desc": "標準0。1:有効、0:無効",
+     "access": "readWrite"
     },
     {
      "number": 10041,
      "title": "画面保守 グラフィック座標値確認",
-     "desc": "標準0。1:有効、0:無効"
+     "desc": "標準0。1:有効、0:無効",
+     "access": "readWrite"
     },
     {
      "number": 10042,
      "title": "言語設定",
-     "desc": "標準0。0:日本語、1:英語"
+     "desc": "標準0。0:日本語、1:英語",
+     "access": "readWrite"
     },
     {
      "number": 10043,
      "title": "NC形式選択",
-     "desc": "標準31。31:FS30/31"
+     "desc": "標準31。31:FS30/31",
+     "access": "readWrite"
     },
     {
      "number": 10046,
@@ -721,112 +729,134 @@
     {
      "number": 10047,
      "title": "誤差量符号処理選択",
-     "desc": "標準2。0:実測値-測定目標値、法線方向誤差の符号はZ方向誤差に従う。1:IJKアプローチ方向から符号判定。2:目標点と実測点の距離から符号判定、各方向誤差の符号は法線方向誤差と同一。3:距離から判定、各方向誤差の符号は実測値-測定目標値"
+     "desc": "標準2。0:実測値-測定目標値、法線方向誤差の符号はZ方向誤差に従う。1:IJKアプローチ方向から符号判定。2:目標点と実測点の距離から符号判定、各方向誤差の符号は法線方向誤差と同一。3:距離から判定、各方向誤差の符号は実測値-測定目標値",
+     "access": "readWrite"
     },
     {
      "number": 10048,
      "title": "誤差量符号選択",
-     "desc": "標準1。#10047=1.0時。1または2以外:凸+、凹-。2:凸-、凹+"
+     "desc": "標準1。#10047=1.0時。1または2以外:凸+、凹-。2:凸-、凹+",
+     "access": "readWrite"
     },
     {
      "number": 10049,
      "title": "残軸判定閾値",
-     "desc": "標準0.0005。#10047=1.0時、1・2軸アプローチで移動しない残軸の判定閾値"
+     "desc": "標準0.0005。#10047=1.0時、1・2軸アプローチで移動しない残軸の判定閾値",
+     "access": "readWrite"
     },
     {
      "number": 10060,
      "title": "TGT.X",
-     "desc": "曲面上点測定目標値 X。#116のコピー（保持型）"
+     "desc": "曲面上点測定目標値 X。#116のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10061,
      "title": "TGT.Y",
-     "desc": "曲面上点測定目標値 Y。#117のコピー（保持型）"
+     "desc": "曲面上点測定目標値 Y。#117のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10062,
      "title": "TGT.Z",
-     "desc": "曲面上点測定目標値 Z。#118のコピー（保持型）"
+     "desc": "曲面上点測定目標値 Z。#118のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10063,
      "title": "P0.X",
-     "desc": "曲面上点測定値（キャリブ補正後）X。#119のコピー（保持型）"
+     "desc": "曲面上点測定値（キャリブ補正後）X。#119のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10064,
      "title": "P0.Y",
-     "desc": "曲面上点測定値（キャリブ補正後）Y。#120のコピー（保持型）"
+     "desc": "曲面上点測定値（キャリブ補正後）Y。#120のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10065,
      "title": "P0.Z",
-     "desc": "曲面上点測定値（キャリブ補正後）Z。#121のコピー（保持型）"
+     "desc": "曲面上点測定値（キャリブ補正後）Z。#121のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10066,
      "title": "DIF.SQRT",
-     "desc": "目標値に対する実測値の誤差。+肉残り、-削り過ぎ。#122のコピー（保持型）"
+     "desc": "目標値に対する実測値の誤差。+肉残り、-削り過ぎ。#122のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10067,
      "title": "X-Y.ANG",
-     "desc": "測定点のXY平面上での角度。#123のコピー（保持型）"
+     "desc": "測定点のXY平面上での角度。#123のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10068,
      "title": "X-Z.ANG",
-     "desc": "測定点のXZ平面での角度。#124のコピー（保持型）"
+     "desc": "測定点のXZ平面での角度。#124のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10069,
      "title": "VECT.X",
-     "desc": "測定点の法線 I。#125のコピー（保持型）"
+     "desc": "測定点の法線 I。#125のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10070,
      "title": "VECT.Y",
-     "desc": "測定点の法線 J。#126のコピー（保持型）"
+     "desc": "測定点の法線 J。#126のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10071,
      "title": "VECT.Z",
-     "desc": "測定点の法線 K。#127のコピー（保持型）"
+     "desc": "測定点の法線 K。#127のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10072,
      "title": "GOUSEI",
-     "desc": "合成キャリブ量。#128のコピー（保持型）"
+     "desc": "合成キャリブ量。#128のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10073,
      "title": "CALIB.X",
-     "desc": "キャリブ量 X成分。#129のコピー（保持型）"
+     "desc": "キャリブ量 X成分。#129のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10074,
      "title": "CALIB.Y",
-     "desc": "キャリブ量 Y成分。#130のコピー（保持型）"
+     "desc": "キャリブ量 Y成分。#130のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10075,
      "title": "CALIB.Z",
-     "desc": "キャリブ量 Z成分。#131のコピー（保持型）"
+     "desc": "キャリブ量 Z成分。#131のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10076,
      "title": "DIF X",
-     "desc": "各軸方向誤差 X。#141のコピー（保持型）"
+     "desc": "各軸方向誤差 X。#141のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10077,
      "title": "DIF Y",
-     "desc": "各軸方向誤差 Y。#142のコピー（保持型）"
+     "desc": "各軸方向誤差 Y。#142のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10078,
      "title": "DIF Z",
-     "desc": "各軸方向誤差 Z。#143のコピー（保持型）"
+     "desc": "各軸方向誤差 Z。#143のコピー（保持型）",
+     "access": "readWrite"
     },
     {
      "number": 10079,
@@ -848,19 +878,23 @@
     },
     {
      "number": 10101,
-     "title": "スタイラス球中心 測定目標値 X"
+     "title": "スタイラス球中心 測定目標値 X",
+     "access": "readWrite"
     },
     {
      "number": 10102,
-     "title": "スタイラス球中心 測定目標値 Y"
+     "title": "スタイラス球中心 測定目標値 Y",
+     "access": "readWrite"
     },
     {
      "number": 10103,
-     "title": "スタイラス球中心 測定目標値 Z"
+     "title": "スタイラス球中心 測定目標値 Z",
+     "access": "readWrite"
     },
     {
      "number": 10104,
-     "title": "スタイラス球中心 測定値（キャリブ補正後）X"
+     "title": "スタイラス球中心 測定値（キャリブ補正後）X",
+     "access": "readWrite"
     },
     {
      "number": 10105,
@@ -870,28 +904,34 @@
     },
     {
      "number": 10106,
-     "title": "スタイラス球中心 測定値（キャリブ補正後）Z"
+     "title": "スタイラス球中心 測定値（キャリブ補正後）Z",
+     "access": "readWrite"
     },
     {
      "number": 10107,
-     "title": "スタイラス球中心 誤差X（#10104-#10101）"
+     "title": "スタイラス球中心 誤差X（#10104-#10101）",
+     "access": "readWrite"
     },
     {
      "number": 10108,
-     "title": "スタイラス球中心 誤差Y（#10105-#10102）"
+     "title": "スタイラス球中心 誤差Y（#10105-#10102）",
+     "access": "readWrite"
     },
     {
      "number": 10109,
-     "title": "スタイラス球中心 誤差Z（#10106-#10103）"
+     "title": "スタイラス球中心 誤差Z（#10106-#10103）",
+     "access": "readWrite"
     },
     {
      "number": 10110,
-     "title": "スタイラス球中心 法線方向誤差"
+     "title": "スタイラス球中心 法線方向誤差",
+     "access": "readWrite"
     },
     {
      "number": 10115,
      "title": "編集用バッファ開始番地",
-     "desc": "標準10500"
+     "desc": "標準10500",
+     "access": "readWrite"
     },
     {
      "number": 10120,
@@ -908,17 +948,20 @@
     {
      "number": 10310,
      "title": "キャリブレーション時スタイラス心触れ量の扱い",
-     "desc": "標準0.0。1:事前外円測定から心触れ量算出。2:心触れ量を考慮しない。1,2以外:ワーク自動測定機能のキャリブレーション量から算出"
+     "desc": "標準0.0。1:事前外円測定から心触れ量算出。2:心触れ量を考慮しない。1,2以外:ワーク自動測定機能のキャリブレーション量から算出",
+     "access": "readWrite"
     },
     {
      "number": 10311,
      "title": "X方向スタイラス心触れ量",
-     "desc": "キャリブレーション終了後に保持"
+     "desc": "キャリブレーション終了後に保持",
+     "access": "readWrite"
     },
     {
      "number": 10312,
      "title": "Y方向スタイラス心触れ量",
-     "desc": "キャリブレーション終了後に保持"
+     "desc": "キャリブレーション終了後に保持",
+     "access": "readWrite"
     },
     {
      "number": 11000,
@@ -929,17 +972,20 @@
     {
      "number": 11001,
      "title": "キャリブレーション θ",
-     "desc": "先頭レコードのθ（経度、基準子午線0°）"
+     "desc": "先頭レコードのθ（経度、基準子午線0°）",
+     "access": "readWrite"
     },
     {
      "number": 11002,
      "title": "キャリブレーション φ",
-     "desc": "先頭レコードのφ（緯度、赤道面0°）"
+     "desc": "先頭レコードのφ（緯度、赤道面0°）",
+     "access": "readWrite"
     },
     {
      "number": 11003,
      "title": "キャリブレーション値",
-     "desc": "先頭レコードのキャリブレーション値"
+     "desc": "先頭レコードのキャリブレーション値",
+     "access": "readWrite"
     },
     {
      "number": 14993,

@@ -1,96 +1,97 @@
 {
- "controller": "FANUC",
- "validators": {
-  "finalNewlineCheck": true,
-  "syntaxRulesCheck": true
- },
- "theme": {
-  "backgroundColor": "#1e1e1e",
-  "textColor": "#f0f0f0"
- },
- "axisOrder": [
-  "X",
-  "Y",
-  "Z",
-  "B"
- ],
- "axisRules": {
-  "X": {
-   "requireDecimal": true
+ "caseSensitive": true,
+ "operators": ["+", "-", "*", "/", "="],
+  "controller": "FANUC",
+  "validators": {
+    "finalNewlineCheck": true,
+    "syntaxRulesCheck": true
   },
-  "Y": {
-   "requireDecimal": true
+  "theme": {
+    "backgroundColor": "#1e1e1e",
+    "textColor": "#f0f0f0"
   },
-  "Z": {
-   "requireDecimal": true
+  "axisOrder": [
+    "X",
+    "Y",
+    "Z",
+    "A",
+    "B",
+    "C"
+  ],
+  "axisRules": {
+    "X": {
+      "requireDecimal": true
+    },
+    "Y": {
+      "requireDecimal": true
+    },
+    "Z": {
+      "requireDecimal": true
+    },
+    "B": {
+      "requireDecimal": true
+    },
+    "C": {
+      "requireDecimal": true
+    },
+    "I": {
+      "requireDecimal": true
+    },
+    "J": {
+      "requireDecimal": true
+    },
+    "K": {
+      "requireDecimal": true
+    },
+    "R": {
+      "requireDecimal": false
+    }
   },
-  "A": {
-   "requireDecimal": true
+  "syntaxRules": {
+    "fileNameRules": {
+      "allowedChars": "^O\\d{4}\\(.*\\)\\.nc$",
+      "errorMessage": "ファイル名は 'O1234(任意の文字列).nc' の形式である必要があります。"
+    }
   },
-  "B": {
-   "requireDecimal": true
+  "syntaxHighlight": {
+    "gcode": {
+      "enabled": true,
+      "textColor": "#000000",
+      "backgroundColor": "#5dade2"
+    },
+    "mcode": {
+      "enabled": true,
+      "textColor": "#000000",
+      "backgroundColor": "#52be80"
+    },
+    "variable": {
+      "enabled": true,
+      "textColor": "#000000",
+      "backgroundColor": "#e59866"
+    },
+    "userVariable": {
+      "enabled": true,
+      "textColor": "#000000",
+      "backgroundColor": "#4ecdc4"
+    },
+    "function": {
+      "enabled": true,
+      "textColor": "#000000",
+      "backgroundColor": "#c4bc54"
+    },
+    "comment": {
+      "enabled": true,
+      "textColor": "#707b7c",
+      "backgroundColor": "transparent"
+    }
   },
-  "C": {
-   "requireDecimal": true
-  },
-  "I": {
-   "requireDecimal": true
-  },
-  "J": {
-   "requireDecimal": true
-  },
-  "K": {
-   "requireDecimal": true
-  },
-  "U": {
-   "requireDecimal": true
-  },
-  "V": {
-   "requireDecimal": true
-  },
-  "W": {
-   "requireDecimal": true
-  },
-  "R": {
-   "requireDecimal": false
-  }
- },
- "syntaxRules": {
-  "fileNameRules": {
-   "allowedChars": "^O\\d{4}\\(.*\\)\\.nc$",
-   "errorMessage": "ファイル名は 'O1234(任意の文字列).nc' の形式である必要があります。"
-  },
-  "matchProgramName": true
- },
- "syntaxHighlight": {
-  "gcode": {
-   "enabled": true,
-   "textColor": "#5dade2",
-   "backgroundColor": "transparent"
-  },
-  "mcode": {
-   "enabled": true,
-   "textColor": "#52be80",
-   "backgroundColor": "transparent"
-  },
-  "variable": {
-   "enabled": true,
-   "textColor": "#e59866",
-   "backgroundColor": "transparent"
-  },
-  "comment": {
-   "enabled": true,
-   "textColor": "#707b7c",
-   "backgroundColor": "transparent"
-  }
- },
- "machineNameTargetLine": 4,
- "settingUnit": 1e-08,
- "labels": [
-  {
-   "prefix": "N",
-   "charset": "number",
-   "maxLength": 8
-  }
- ]
+  "machineNameTargetLine": 4,
+  "settingUnit": 1.0E-8,
+  "labels": [
+    {
+      "prefix": "N",
+      "charset": "number",
+      "maxLength": 8
+    }
+  ]
 }

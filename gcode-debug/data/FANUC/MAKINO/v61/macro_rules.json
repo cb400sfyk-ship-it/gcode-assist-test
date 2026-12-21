@@ -1,0 +1,745 @@
+{
+    "meta": {
+        "controller": "FANUC",
+        "schemaVersion": 2,
+        "scope": "FANUC/MAKINO/v61",
+        "notes": "0i-F材料。Plus未確認。材料に無い項目は宣言しない"
+    },
+    "variables": {
+        "categories": {
+            "reference": "user_variables.json"
+        },
+        "indirectReference": {
+            "form": "#[expression]",
+            "namingCommand": "SETVN"
+        },
+        "vacant": {
+            "token": "#0",
+            "arithmetic": "zero",
+            "comparisonEqNeDistinct": true,
+            "directSubstitution": "propagate",
+            "undefinedUse": "vacant"
+        },
+        "systemVariables": {
+            "classification": {
+                "id": "system",
+                "patterns": [
+                    "^#[1-9][0-9]{3,}$"
+                ],
+                "persistence": "na",
+                "scope": "global"
+            },
+            "entries": [
+                {
+                    "name": "#3000",
+                    "type": "number",
+                    "note": "マクロアラーム"
+                },
+                {
+                    "name": "#3003",
+                    "type": "number",
+                    "note": "シングルブロック制御"
+                },
+                {
+                    "name": "#3004",
+                    "type": "number",
+                    "note": "送り保持等制御"
+                },
+                {
+                    "name": "#3006",
+                    "type": "number",
+                    "note": "メッセージ付き停止"
+                },
+                {
+                    "name": "#100959",
+                    "type": "number",
+                    "note": "主軸最高回転数クランプ値"
+                },
+                {
+                    "name": "#1000",
+                    "type": "number",
+                    "note": "MSDI1 ワーク測定入力1"
+                },
+                {
+                    "name": "#1001",
+                    "type": "number",
+                    "note": "MSDI2 ワーク測定入力2"
+                },
+                {
+                    "name": "#1002",
+                    "type": "number",
+                    "note": "MSDI3 工具測定入力1"
+                },
+                {
+                    "name": "#1003",
+                    "type": "number",
+                    "note": "MSDI4 工具測定入力2"
+                },
+                {
+                    "name": "#1031",
+                    "type": "number",
+                    "note": "高速SKIP"
+                },
+                {
+                    "name": "#1100",
+                    "type": "number",
+                    "note": "MSDO1 ワーク測定出力1"
+                },
+                {
+                    "name": "#1101",
+                    "type": "number",
+                    "note": "MSDO2 ワーク測定出力2"
+                },
+                {
+                    "name": "#1102",
+                    "type": "number",
+                    "note": "MSDO3 工具測定出力1"
+                },
+                {
+                    "name": "#1103",
+                    "type": "number",
+                    "note": "MSDO4 工具測定出力2"
+                },
+                {
+                    "name": "#1104",
+                    "type": "number",
+                    "note": "MSDO5 工具測定出力3"
+                },
+                {
+                    "name": "#1105",
+                    "type": "number",
+                    "note": "MSDO6 工具測定出力4"
+                },
+                {
+                    "name": "#1106",
+                    "type": "number",
+                    "note": "MSDO7 工具測定出力5"
+                },
+                {
+                    "name": "#1107",
+                    "type": "number",
+                    "note": "MSDO8 工具測定出力6"
+                },
+                {
+                    "name": "#1132",
+                    "type": "number",
+                    "note": "測定DOクリア"
+                }
+            ],
+            "patterns": [
+                {
+                    "pattern": "^#(?:10(?:0[0-9]|1[0-9]|2[0-9]|30|31))$",
+                    "type": "number",
+                    "note": "インタフェース入力信号",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:103(?:2|3|4|5))$",
+                    "type": "number",
+                    "note": "インタフェース入力信号（集合）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:10(?:36|37|38|39|4[0-9]|5[0-9]|60|61|62|63|64|65|66|67))$",
+                    "type": "number",
+                    "note": "インタフェース入力信号（Rアドレス）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:10(?:68|69|70|71))$",
+                    "type": "number",
+                    "note": "インタフェース入力信号（Rアドレス集合）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:11(?:0[0-9]|1[0-9]|2[0-9]|30|31))$",
+                    "type": "number",
+                    "note": "インタフェース出力信号",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:113(?:2|3|4|5))$",
+                    "type": "number",
+                    "note": "インタフェース出力信号（集合）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:11(?:36|37|38|39|4[0-9]|5[0-9]|60|61|62|63|64|65|66|67))$",
+                    "type": "number",
+                    "note": "インタフェース出力信号（Rアドレス）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:11(?:68|69|70|71))$",
+                    "type": "number",
+                    "note": "インタフェース出力信号（Rアドレス集合）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:50(?:01|02|03|04|05|06|07|08|09|1[0-9]|20))$",
+                    "type": "number",
+                    "note": "前ブロック終点位置（ワーク座標）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:1000(?:01|02|03|04|05|06|07|08|09|1[0-9]|2[0-9]|3[0-9]|4[0-9]|50))$",
+                    "type": "number",
+                    "note": "前ブロック終点位置（ワーク座標）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:50(?:21|22|23|24|25|26|27|28|29|3[0-9]|40))$",
+                    "type": "number",
+                    "note": "現在位置（機械座標）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:100(?:051|052|053|054|055|056|057|058|059|06[0-9]|07[0-9]|08[0-9]|09[0-9]|100))$",
+                    "type": "number",
+                    "note": "現在位置（機械座標）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:50(?:41|42|43|44|45|46|47|48|49|5[0-9]|60))$",
+                    "type": "number",
+                    "note": "現在位置（ワーク座標）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:1001(?:01|02|03|04|05|06|07|08|09|1[0-9]|2[0-9]|3[0-9]|4[0-9]|50))$",
+                    "type": "number",
+                    "note": "現在位置（ワーク座標）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:50(?:61|62|63|64|65|66|67|68|69|7[0-9]|80))$",
+                    "type": "number",
+                    "note": "スキップ位置（ワーク座標）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:100(?:151|152|153|154|155|156|157|158|159|16[0-9]|17[0-9]|18[0-9]|19[0-9]|200))$",
+                    "type": "number",
+                    "note": "スキップ位置（ワーク座標）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:5(?:081|082|083|084|085|086|087|088|089|09[0-9]|100))$",
+                    "type": "number",
+                    "note": "工具長補正量",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:1002(?:01|02|03|04|05|06|07|08|09|1[0-9]|2[0-9]|3[0-9]|4[0-9]|50))$",
+                    "type": "number",
+                    "note": "工具長補正量",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:51(?:01|02|03|04|05|06|07|08|09|1[0-9]|20))$",
+                    "type": "number",
+                    "note": "サーボ位置偏差",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:100(?:251|252|253|254|255|256|257|258|259|26[0-9]|27[0-9]|28[0-9]|29[0-9]|300))$",
+                    "type": "number",
+                    "note": "サーボ位置偏差",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:51(?:21|22|23|24|25|26|27|28|29|3[0-9]|40))$",
+                    "type": "number",
+                    "note": "手動ハンドル割込み量",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:100(?:651|652|653|654|655|656|657|658|659|66[0-9]|67[0-9]|68[0-9]|69[0-9]|700))$",
+                    "type": "number",
+                    "note": "手動ハンドル割込み量",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:5(?:181|182|183|184|185|186|187|188|189|19[0-9]|200))$",
+                    "type": "number",
+                    "note": "残移動量",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:1008(?:01|02|03|04|05|06|07|08|09|1[0-9]|2[0-9]|3[0-9]|4[0-9]|50))$",
+                    "type": "number",
+                    "note": "残移動量",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:5(?:201|202|203|204|205|206|207|208|209|21[0-9]|22[0-9]|23[0-9]|24[0-9]|25[0-9]|26[0-9]|27[0-9]|28[0-9]|29[0-9]|30[0-9]|31[0-9]|32[0-9]|33[0-9]|340))$",
+                    "type": "number",
+                    "note": "ワーク原点オフセット量",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:100(?:301|302|303|304|305|306|307|308|309|31[0-9]|32[0-9]|33[0-9]|34[0-9]|35[0-9]|36[0-9]|37[0-9]|38[0-9]|39[0-9]|4[0-9]{2}|5[0-9]{2}|60[0-9]|61[0-9]|62[0-9]|63[0-9]|64[0-9]|650))$",
+                    "type": "number",
+                    "note": "ワーク原点オフセット量",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:7(?:001|002|003|004|005|006|007|008|009|01[0-9]|02[0-9]|03[0-9]|04[0-9]|05[0-9]|06[0-9]|07[0-9]|08[0-9]|09[0-9]|1[0-9]{2}|2[0-9]{2}|3[0-9]{2}|4[0-9]{2}|5[0-9]{2}|6[0-9]{2}|7[0-9]{2}|8[0-9]{2}|90[0-9]|91[0-9]|92[0-9]|93[0-9]|94[0-9]|95[0-9]|960))$",
+                    "type": "number",
+                    "note": "拡張ワーク原点オフセット量",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:(?:14001|14002|14003|14004|14005|14006|14007|14008|14009|1401[0-9]|1402[0-9]|1403[0-9]|1404[0-9]|1405[0-9]|1406[0-9]|1407[0-9]|1408[0-9]|1409[0-9]|141[0-9]{2}|142[0-9]{2}|143[0-9]{2}|144[0-9]{2}|145[0-9]{2}|146[0-9]{2}|147[0-9]{2}|148[0-9]{2}|149[0-9]{2}|15[0-9]{3}|16[0-9]{3}|17[0-9]{3}|18[0-9]{3}|19[0-9]{3}|20000))$",
+                    "type": "number",
+                    "note": "拡張ワーク原点オフセット量",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:1(?:01001|01002|01003|01004|01005|01006|01007|01008|01009|0101[0-9]|0102[0-9]|0103[0-9]|0104[0-9]|0105[0-9]|0106[0-9]|0107[0-9]|0108[0-9]|0109[0-9]|011[0-9]{2}|012[0-9]{2}|013[0-9]{2}|014[0-9]{2}|015[0-9]{2}|016[0-9]{2}|017[0-9]{2}|018[0-9]{2}|019[0-9]{2}|02[0-9]{3}|03[0-9]{3}|04[0-9]{3}|05[0-9]{3}|06[0-9]{3}|07[0-9]{3}|08[0-9]{3}|09[0-9]{3}|10[0-9]{3}|11[0-9]{3}|12[0-9]{3}|13[0-9]{3}|14[0-9]{3}|15[0-9]{3}|16000))$",
+                    "type": "number",
+                    "note": "拡張ワーク原点オフセット量",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:54(?:21|22|23|24|25|26|27|28|29|3[0-9]|40))$",
+                    "type": "number",
+                    "note": "スキップ位置（検出単位）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:1007(?:01|02|03|04|05|06|07|08|09|1[0-9]|2[0-9]|3[0-9]|4[0-9]|50))$",
+                    "type": "number",
+                    "note": "スキップ位置（検出単位）",
+                    "source": "0iF"
+                },
+                {
+                    "pattern": "^#(?:100(?:851|852|853|854|855|856|857|858|859|86[0-9]|87[0-9]|88[0-9]|89[0-9]|900))$",
+                    "type": "number",
+                    "note": "早送り重なり送り速度低減率",
+                    "source": "0iF"
+                }
+            ]
+        }
+    },
+    "expressions": {
+        "arithmetic": {
+            "trigUnit": "degree"
+        },
+        "assignment": {
+            "statementForm": true,
+            "inExpression": false,
+            "addressAssignment": false
+        },
+        "brackets": {
+            "expression": [
+                "[",
+                "]"
+            ],
+            "comment": [
+                "(",
+                ")"
+            ],
+            "maxNesting": 5
+        },
+        "functionAbbreviation": {
+            "allowed": false
+        },
+        "functions": [
+            {
+                "name": "ABS",
+                "kind": "abs",
+                "arity": 1
+            },
+            {
+                "name": "ACOS",
+                "kind": "inverseTrigDeg",
+                "arity": 1
+            },
+            {
+                "name": "ADP",
+                "kind": "adp",
+                "arity": 1
+            },
+            {
+                "name": "ASIN",
+                "kind": "inverseTrigDeg",
+                "arity": 1
+            },
+            {
+                "name": "ATAN",
+                "kind": "atanTwoForm",
+                "arity": "twoForm"
+            },
+            {
+                "name": "AXNUM",
+                "kind": "axnum",
+                "arity": 1
+            },
+            {
+                "name": "BCD",
+                "kind": "binToBcd",
+                "arity": 1
+            },
+            {
+                "name": "BIN",
+                "kind": "bcdToBin",
+                "arity": 1
+            },
+            {
+                "name": "COS",
+                "kind": "trigDeg",
+                "arity": 1
+            },
+            {
+                "name": "EXP",
+                "kind": "exp",
+                "arity": 1
+            },
+            {
+                "name": "FIX",
+                "kind": "truncAbs",
+                "arity": 1
+            },
+            {
+                "name": "FUP",
+                "kind": "ceilAbs",
+                "arity": 1
+            },
+            {
+                "name": "LN",
+                "kind": "ln",
+                "arity": 1
+            },
+            {
+                "name": "POW",
+                "kind": "power",
+                "arity": 2
+            },
+            {
+                "name": "PRM",
+                "kind": "prm",
+                "arity": 1
+            },
+            {
+                "name": "ROUND",
+                "kind": "roundContext",
+                "arity": 1
+            },
+            {
+                "name": "SIN",
+                "kind": "trigDeg",
+                "arity": 1
+            },
+            {
+                "name": "SQRT",
+                "kind": "sqrt",
+                "arity": 1
+            },
+            {
+                "name": "TAN",
+                "kind": "trigDeg",
+                "arity": 1
+            }
+        ],
+        "operatorSpacing": "free",
+        "operators": [
+            {
+                "symbol": "*",
+                "kind": "multiply",
+                "notation": "symbol",
+                "precedence": 2
+            },
+            {
+                "symbol": "/",
+                "kind": "divide",
+                "notation": "symbol",
+                "precedence": 2
+            },
+            {
+                "symbol": "AND",
+                "kind": "bitAnd",
+                "notation": "word",
+                "precedence": 2
+            },
+            {
+                "symbol": "+",
+                "kind": "add",
+                "notation": "symbol",
+                "precedence": 3
+            },
+            {
+                "symbol": "-",
+                "kind": "subtract",
+                "notation": "symbol",
+                "precedence": 3
+            },
+            {
+                "symbol": "OR",
+                "kind": "bitOr",
+                "notation": "word",
+                "precedence": 3
+            },
+            {
+                "symbol": "XOR",
+                "kind": "bitXor",
+                "notation": "word",
+                "precedence": 3
+            },
+            {
+                "symbol": "EQ",
+                "kind": "eq",
+                "notation": "word",
+                "precedence": 4
+            },
+            {
+                "symbol": "NE",
+                "kind": "ne",
+                "notation": "word",
+                "precedence": 4
+            },
+            {
+                "symbol": "GT",
+                "kind": "gt",
+                "notation": "word",
+                "precedence": 4
+            },
+            {
+                "symbol": "LT",
+                "kind": "lt",
+                "notation": "word",
+                "precedence": 4
+            },
+            {
+                "symbol": "GE",
+                "kind": "ge",
+                "notation": "word",
+                "precedence": 4
+            },
+            {
+                "symbol": "LE",
+                "kind": "le",
+                "notation": "word",
+                "precedence": 4
+            }
+        ]
+    },
+    "controlFlow": {
+        "goto": {
+            "targetForms": [
+                "number",
+                "variable",
+                "expression"
+            ]
+        },
+        "if": {
+            "forms": [
+                "goto",
+                "thenSingle"
+            ]
+        },
+        "label": {
+            "prefix": "N",
+            "forms": [
+                "numericSequence"
+            ]
+        },
+        "while": {
+            "form": "WHILE[cond] DOm ... ENDm",
+            "idRange": [
+                1,
+                3
+            ],
+            "maxNesting": 3
+        }
+    },
+    "calls": {
+        "argumentSchemes": [
+            {
+                "id": "spec1",
+                "type": "fixedTable",
+                "table": {
+                    "A": 1,
+                    "B": 2,
+                    "C": 3,
+                    "I": 4,
+                    "J": 5,
+                    "K": 6,
+                    "D": 7,
+                    "E": 8,
+                    "F": 9,
+                    "H": 11,
+                    "M": 13,
+                    "Q": 17,
+                    "R": 18,
+                    "S": 19,
+                    "T": 20,
+                    "U": 21,
+                    "V": 22,
+                    "W": 23,
+                    "X": 24,
+                    "Y": 25,
+                    "Z": 26
+                }
+            },
+            {
+                "id": "spec2",
+                "type": "ijkRepeat",
+                "letters": [
+                    "I",
+                    "J",
+                    "K"
+                ],
+                "maxGroups": 10,
+                "variableRange": [
+                    4,
+                    33
+                ],
+                "selection": "autoDetect",
+                "mixing": "lastWins"
+            }
+        ],
+        "commands": [
+            {
+                "name": "G65",
+                "kind": "simple"
+            },
+            {
+                "name": "G66",
+                "kind": "modal",
+                "cancel": "G67"
+            },
+            {
+                "name": "G66.1",
+                "kind": "modalEveryBlock",
+                "cancel": "G67"
+            },
+            {
+                "name": "M98",
+                "kind": "subprogram",
+                "arguments": false,
+                "localLevelChange": false
+            }
+        ],
+        "returnCommands": [
+            {
+                "name": "M99",
+                "kind": "return"
+            }
+        ],
+        "programAddress": "P",
+        "repeatAddress": "L",
+        "endCommands": [
+            {
+                "name": "M02",
+                "kind": "end"
+            },
+            {
+                "name": "M30",
+                "kind": "end"
+            }
+        ]
+    },
+    "io": {
+        "commands": [
+            {
+                "name": "POPEN",
+                "kind": "openOutput"
+            },
+            {
+                "name": "BPRNT",
+                "kind": "print"
+            },
+            {
+                "name": "DPRNT",
+                "kind": "print"
+            }
+        ]
+    },
+    "programs": {
+        "identification": "number",
+        "prefix": "O"
+    },
+    "addresses": {
+        "entries": [
+            {
+                "letter": "A"
+            },
+            {
+                "letter": "B"
+            },
+            {
+                "letter": "C"
+            },
+            {
+                "letter": "D"
+            },
+            {
+                "letter": "E"
+            },
+            {
+                "letter": "F"
+            },
+            {
+                "letter": "G"
+            },
+            {
+                "letter": "H"
+            },
+            {
+                "letter": "I"
+            },
+            {
+                "letter": "J"
+            },
+            {
+                "letter": "K"
+            },
+            {
+                "letter": "L"
+            },
+            {
+                "letter": "M"
+            },
+            {
+                "letter": "N"
+            },
+            {
+                "letter": "O"
+            },
+            {
+                "letter": "P"
+            },
+            {
+                "letter": "Q"
+            },
+            {
+                "letter": "R"
+            },
+            {
+                "letter": "S"
+            },
+            {
+                "letter": "T"
+            },
+            {
+                "letter": "U"
+            },
+            {
+                "letter": "V"
+            },
+            {
+                "letter": "W"
+            },
+            {
+                "letter": "X"
+            },
+            {
+                "letter": "Y"
+            },
+            {
+                "letter": "Z"
+            }
+        ]
+    }
+}

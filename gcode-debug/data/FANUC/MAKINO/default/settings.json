@@ -1,4 +1,6 @@
 {
+ "caseSensitive": true,
+ "operators": ["+", "-", "*", "/", "="],
  "controller": "FANUC",
  "validators": {
   "finalNewlineCheck": true,
@@ -59,24 +61,33 @@
   "fileNameRules": {
    "allowedChars": "^O\\d{4}\\(.*\\)\\.nc$",
    "errorMessage": "ファイル名は 'O1234(任意の文字列).nc' の形式である必要があります。"
-  },
-  "matchProgramName": true
+  }
  },
  "syntaxHighlight": {
   "gcode": {
    "enabled": true,
-   "textColor": "#5dade2",
-   "backgroundColor": "transparent"
+   "textColor": "#000000",
+   "backgroundColor": "#5dade2"
   },
   "mcode": {
    "enabled": true,
-   "textColor": "#52be80",
-   "backgroundColor": "transparent"
+   "textColor": "#000000",
+   "backgroundColor": "#52be80"
   },
   "variable": {
    "enabled": true,
-   "textColor": "#e59866",
-   "backgroundColor": "transparent"
+   "textColor": "#000000",
+   "backgroundColor": "#e59866"
+  },
+  "userVariable": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#4ecdc4"
+  },
+  "function": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#c4bc54"
   },
   "comment": {
    "enabled": true,

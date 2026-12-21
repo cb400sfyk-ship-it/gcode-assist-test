@@ -448,9 +448,11 @@
         "title": "外部出力開始（オープン指令）"
     },
     "SCROLL=ON": {
+        "commentOnly": true,
         "desc": "コメント。M198またはDNC対象プログラム先頭5行以内",
         "example": "(SCROLL=ON)",
         "exampleStyle": "0",
+        "placement": { "firstLines": 5 },
         "title": "スクロール加工有効"
     },
     "SETVN": {
@@ -460,15 +462,19 @@
         "title": "コモン変数名称の設定"
     },
     "SPCAM=ON": {
+        "commentOnly": true,
         "desc": "コメント。M198またはDNC対象プログラム先頭5行以内",
         "example": "(SPCAM=ON)",
         "exampleStyle": "0",
+        "placement": { "firstLines": 5 },
         "title": "立体カム加工有効"
     },
     "STOCK :-": {
+        "commentOnly": true,
         "desc": "コメント。O番号直後、変更はM06直後。プログラム終了でリセット",
         "example": "(STOCK :-0.01)",
         "exampleStyle": "0",
+        "placement": { "afterProgramHead": true, "afterCode": "M06" },
         "title": "GIマイナス仕上げ代"
     },
     "SWITCH": {
@@ -484,9 +490,11 @@
         "title": "条件成立時の実行"
     },
     "TIME#": {
+        "commentOnly": true,
         "desc": "コメント内、前にコンマ。秒",
         "example": "O1234 (SAMPLE,TIME#3600)",
         "exampleStyle": "0",
+        "placement": { "programHeadLine": true, "commaBefore": true },
         "title": "総加工時間"
     },
     "WHILE": {

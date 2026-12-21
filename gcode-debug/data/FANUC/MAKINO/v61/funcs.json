@@ -1,0 +1,152 @@
+{
+    "ABS": {
+        "title": "絶対値",
+        "desc": "絶対値",
+        "example": "ABS[式]",
+        "exampleStyle": "0"
+    },
+    "ACOS": {
+        "title": "逆余弦",
+        "desc": "逆余弦",
+        "example": "ACOS[式]",
+        "exampleStyle": "0"
+    },
+    "ADP": {
+        "title": "小数点有無判定",
+        "desc": "小数点有無判定",
+        "example": "ADP[式]",
+        "exampleStyle": "0"
+    },
+    "ASIN": {
+        "title": "逆正弦",
+        "desc": "逆正弦",
+        "example": "ASIN[式]",
+        "exampleStyle": "0"
+    },
+    "ATAN": {
+        "title": "逆正接",
+        "desc": "逆正接",
+        "example": "ATAN[式]",
+        "exampleStyle": "0"
+    },
+    "AXNUM": {
+        "title": "軸番号",
+        "desc": "軸番号",
+        "example": "AXNUM[軸名]",
+        "exampleStyle": "0"
+    },
+    "BCD": {
+        "title": "BINからBCDへ変換",
+        "desc": "BINからBCDへ変換",
+        "example": "BCD[式]",
+        "exampleStyle": "0"
+    },
+    "BIN": {
+        "title": "BCDからBINへ変換",
+        "desc": "BCDからBINへ変換",
+        "example": "BIN[式]",
+        "exampleStyle": "0"
+    },
+    "COS": {
+        "title": "余弦",
+        "desc": "余弦",
+        "example": "COS[式]",
+        "exampleStyle": "0"
+    },
+    "EXP": {
+        "title": "指数",
+        "desc": "指数",
+        "example": "EXP[式]",
+        "exampleStyle": "0"
+    },
+    "FIX": {
+        "title": "小数部切捨て",
+        "desc": "小数部切捨て",
+        "example": "FIX[式]",
+        "exampleStyle": "0"
+    },
+    "FUP": {
+        "title": "小数部切上げ",
+        "desc": "小数部切上げ",
+        "example": "FUP[式]",
+        "exampleStyle": "0"
+    },
+    "LN": {
+        "title": "自然対数",
+        "desc": "自然対数",
+        "example": "LN[式]",
+        "exampleStyle": "0"
+    },
+    "POW": {
+        "title": "べき乗",
+        "desc": "べき乗",
+        "example": "POW[式,式]",
+        "exampleStyle": "0"
+    },
+    "PRM": {
+        "title": "パラメータ読取り",
+        "desc": "パラメータ読取り",
+        "example": "PRM[番号]",
+        "exampleStyle": "0"
+    },
+    "ROUND": {
+        "title": "四捨五入",
+        "desc": "四捨五入",
+        "example": "ROUND[式]",
+        "exampleStyle": "0"
+    },
+    "SIN": {
+        "title": "正弦",
+        "desc": "正弦",
+        "example": "SIN[式]",
+        "exampleStyle": "0"
+    },
+    "SQRT": {
+        "title": "平方根",
+        "desc": "平方根",
+        "example": "SQRT[式]",
+        "exampleStyle": "0"
+    },
+    "TAN": {
+        "title": "正接",
+        "desc": "正接",
+        "example": "TAN[式]",
+        "exampleStyle": "0"
+    },
+    "AND": {
+        "title": "論理積",
+        "desc": "論理積"
+    },
+    "OR": {
+        "title": "論理和",
+        "desc": "論理和"
+    },
+    "XOR": {
+        "title": "排他的論理和",
+        "desc": "排他的論理和"
+    },
+    "EQ": {
+        "title": "等しい",
+        "desc": "等しい"
+    },
+    "NE": {
+        "title": "等しくない",
+        "desc": "等しくない"
+    },
+    "GT": {
+        "title": "より大きい",
+        "desc": "より大きい"
+    },
+    "LT": {
+        "title": "より小さい",
+        "desc": "より小さい"
+    },
+    "GE": {
+        "title": "以上",
+        "desc": "以上"
+    },
+    "LE": {
+        "title": "以下",
+        "desc": "以下"
+    }
+}

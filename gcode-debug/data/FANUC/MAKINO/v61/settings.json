@@ -1,0 +1,102 @@
+{
+ "caseSensitive": true,
+ "operators": ["+", "-", "*", "/", "="],
+ "controller": "FANUC",
+ "validators": {
+  "finalNewlineCheck": true,
+  "syntaxRulesCheck": true
+ },
+ "theme": {
+  "backgroundColor": "#1e1e1e",
+  "textColor": "#f0f0f0"
+ },
+ "axisOrder": [
+  "X",
+  "Y",
+  "Z"
+ ],
+ "axisRules": {
+  "X": {
+   "requireDecimal": false
+  },
+  "Y": {
+   "requireDecimal": false
+  },
+  "Z": {
+   "requireDecimal": false
+  },
+  "A": {
+   "requireDecimal": false
+  },
+  "B": {
+   "requireDecimal": false
+  },
+  "C": {
+   "requireDecimal": false
+  },
+  "I": {
+   "requireDecimal": false
+  },
+  "J": {
+   "requireDecimal": false
+  },
+  "K": {
+   "requireDecimal": false
+  },
+  "U": {
+   "requireDecimal": false
+  },
+  "V": {
+   "requireDecimal": false
+  },
+  "W": {
+   "requireDecimal": false
+  },
+  "R": {
+   "requireDecimal": false
+  }
+ },
+ "syntaxRules": {},
+ "syntaxHighlight": {
+  "gcode": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#5dade2"
+  },
+  "mcode": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#52be80"
+  },
+  "variable": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#e59866"
+  },
+  "userVariable": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#4ecdc4"
+  },
+  "function": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#c4bc54"
+  },
+  "comment": {
+   "enabled": true,
+   "textColor": "#707b7c",
+   "backgroundColor": "transparent"
+  }
+ },
+ "machineNameTargetLine": [
+  4,
+  5
+ ],
+ "labels": [
+  {
+   "prefix": "N",
+   "charset": "number"
+  }
+ ]
+}

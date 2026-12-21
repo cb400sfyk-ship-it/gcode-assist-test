@@ -1,0 +1,195 @@
+{
+    "meta": {
+        "controller": "FANUC",
+        "schemaVersion": 2,
+        "scope": "FANUC/MAKINO/v61",
+        "notes": "実機オプション・コモン実機本数未確定。#800以降使用推奨のため600本範囲（#100-199/#500-999）を既定。基本範囲は保持帯上限に#549と#599の不一致あり"
+    },
+    "locals": {
+        "access": "readWrite",
+        "count": 33,
+        "id": "local",
+        "initialValue": "vacant",
+        "patterns": [
+            "^#([1-9]|[12][0-9]|3[0-3])$"
+        ],
+        "persistence": "volatile",
+        "range": [
+            "#1",
+            "#33"
+        ],
+        "saveRestoreOnCall": true,
+        "scope": "callLevel",
+        "valueRangeRef": "valueRange"
+    },
+    "commons": [
+        {
+            "access": "readWrite",
+            "id": "commonVolatile",
+            "initialValue": "vacant",
+            "patterns": [
+                "^#1[0-9][0-9]$"
+            ],
+            "persistence": "volatile",
+            "range": [
+                "#100",
+                "#199"
+            ],
+            "scope": "global",
+            "valueRangeRef": "valueRange"
+        },
+        {
+            "access": "readWrite",
+            "id": "commonRetained",
+            "initialValue": 0,
+            "patterns": [
+                "^#[5-9][0-9][0-9]$"
+            ],
+            "persistence": "retained",
+            "range": [
+                "#500",
+                "#999"
+            ],
+            "scope": "global",
+            "valueRangeRef": "valueRange"
+        }
+    ],
+    "special": [
+        {
+            "access": "readOnly",
+            "id": "vacant",
+            "name": "#0"
+        }
+    ],
+    "addressArguments": {
+        "scheme": "spec1",
+        "entries": [
+            {
+                "letter": "A",
+                "variable": 1
+            },
+            {
+                "letter": "B",
+                "variable": 2
+            },
+            {
+                "letter": "C",
+                "variable": 3
+            },
+            {
+                "letter": "I",
+                "variable": 4
+            },
+            {
+                "letter": "J",
+                "variable": 5
+            },
+            {
+                "letter": "K",
+                "variable": 6
+            },
+            {
+                "letter": "D",
+                "variable": 7
+            },
+            {
+                "letter": "E",
+                "variable": 8
+            },
+            {
+                "letter": "F",
+                "variable": 9
+            },
+            {
+                "letter": "H",
+                "variable": 11
+            },
+            {
+                "letter": "M",
+                "variable": 13
+            },
+            {
+                "letter": "Q",
+                "variable": 17
+            },
+            {
+                "letter": "R",
+                "variable": 18
+            },
+            {
+                "letter": "S",
+                "variable": 19
+            },
+            {
+                "letter": "T",
+                "variable": 20
+            },
+            {
+                "letter": "U",
+                "variable": 21
+            },
+            {
+                "letter": "V",
+                "variable": 22
+            },
+            {
+                "letter": "W",
+                "variable": 23
+            },
+            {
+                "letter": "X",
+                "variable": 24
+            },
+            {
+                "letter": "Y",
+                "variable": 25
+            },
+            {
+                "letter": "Z",
+                "variable": 26
+            }
+        ],
+        "note": "引数指定I。0i材料でI/J/Kのみ直接確認、他文字は未確定の暫定宣言"
+    },
+    "installedCounts": {
+        "setting": "commonType",
+        "default": "600",
+        "options": {
+            "base": {
+                "total": 100,
+                "volatileRange": [
+                    100,
+                    149
+                ],
+                "retainedRange": [
+                    500,
+                    549
+                ]
+            },
+            "600": {
+                "total": 600,
+                "volatileRange": [
+                    100,
+                    199
+                ],
+                "retainedRange": [
+                    500,
+                    999
+                ]
+            }
+        },
+        "note": "実機本数未確定。#800以降使用推奨のため600本を既定。基本範囲の保持帯は#500-549と#500-599の記載不一致"
+    },
+    "valueRange": {
+        "appliesTo": [
+            "locals",
+            "commons"
+        ],
+        "settings": [
+            {
+                "minimum": "約±10^-308",
+                "maximum": "約±10^308"
+            }
+        ]
+    }
+}
