@@ -5,16 +5,49 @@
 // VS Code API に依存しないので、単体テストが可能。
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.splitCommaList = splitCommaList;
+exports.brokenMacroArgsListFields = brokenMacroArgsListFields;
+exports.readMacroArgs = readMacroArgs;
 exports.parseTemplateFragment = parseTemplateFragment;
+exports.locateInOrder = locateInOrder;
 exports.checkPrecedingGaps = checkPrecedingGaps;
 exports.checkFollowingGaps = checkFollowingGaps;
-const wordShape_1 = require("./wordShape");
 /** カンマ区切りのリスト文字列を項目配列にする（各項目の前後スペースは除去、項目内のスペースは保持） */
 function splitCommaList(str) {
     if (!str) {
         return [];
     }
     return str.split(',').map(s => s.trim()).filter(s => s.length > 0);
+}
+/**
+ * macroArgs のカンマ区切り欄で、宣言があるのに文字列でないものを返す。
+ * 対象は required／optional だけ。macroArgs 自体や allowedValues 等の
+ * 別の破損はここでは正常・異常とも決めず、従来の読み取りに残す。
+ */
+function brokenMacroArgsListFields(macroArgs) {
+    if (!macroArgs || typeof macroArgs !== 'object') {
+        return [];
+    }
+    const mac = macroArgs;
+    return ['required', 'optional'].filter(field => field in mac && mac[field] !== undefined && typeof mac[field] !== 'string');
+}
+/**
+ * macroArgs 宣言の共有の読み。宣言が無い、または欄が壊れている
+ * 宣言は使えないものとして undefined を返す。壊れていることの
+ * 通知自体は brokenMacroArgsListFields を使う側の仕事。
+ */
+function readMacroArgs(macroArgs) {
+    if (!macroArgs || typeof macroArgs !== 'object') {
+        return undefined;
+    }
+    if (brokenMacroArgsListFields(macroArgs).length > 0) {
+        return undefined;
+    }
+    const mac = macroArgs;
+    return {
+        required: splitCommaList(mac.required),
+        optional: splitCommaList(mac.optional),
+        allowedValues: mac.allowedValues || {}
+    };
 }
 /** テンプレート文字列を項目とスペース列に分解する */
 function parseTemplateFragment(str) {
@@ -38,32 +71,28 @@ function parseTemplateFragment(str) {
     gaps.push(buf);
     return { items, gaps };
 }
-function escapeRegex(str) {
-    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-/** 項目を正規表現で探すためのパターン（'__' は数値のプレースホルダとして扱う） */
-function itemPattern(item) {
-    const parts = item.split('__').map(escapeRegex);
-    return new RegExp(parts.join(wordShape_1.NUMBER_VALUE_SOURCE), 'i');
-}
-function findItem(region, item, from) {
-    const m = itemPattern(item).exec(region.substring(from));
-    if (!m || m[0].length === 0) {
-        return null;
-    }
-    return { start: from + m.index, end: from + m.index + m[0].length };
-}
 const isAllSpaces = (s) => /^ *$/.test(s);
 /**
- * 後方フラグメント用：各項目の「直前のギャップ」を照合する。
- * 項目が見つからない場合は対象外（内容の誤りは通常の精査が報告する）。
- * 間に別のトークンが挟まっている場合は隣接していないので照合しない。
+ * 項目ごとの候補範囲（領域座標）から、並び順にカーソルを進めて
+ * 各項目の位置を決める。候補は呼び出し側が宣言項目の共有範囲から渡す。
  */
-function checkPrecedingGaps(region, frag) {
+function locateInOrder(candidates) {
+    const located = [];
+    let cursor = 0;
+    for (const list of candidates) {
+        const found = list.find(h => h.start >= cursor) ?? null;
+        located.push(found);
+        if (found) {
+            cursor = found.end;
+        }
+    }
+    return located;
+}
+function checkPrecedingGaps(region, frag, located) {
     const issues = [];
     let cursor = 0;
     frag.items.forEach((item, i) => {
-        const found = findItem(region, item, cursor);
+        const found = located[i];
         if (!found) {
             return;
         }
@@ -82,31 +111,18 @@ function checkPrecedingGaps(region, frag) {
     });
     return issues;
 }
-/**
- * 前方フラグメント用：各項目の「直後のギャップ」を照合する。
- * ルールは checkPrecedingGaps と対称。
- */
-function checkFollowingGaps(region, frag) {
+function checkFollowingGaps(region, frag, located) {
     const issues = [];
-    const found = [];
-    let cursor = 0;
-    frag.items.forEach((item) => {
-        const f = findItem(region, item, cursor);
-        found.push(f);
-        if (f) {
-            cursor = f.end;
-        }
-    });
     frag.items.forEach((item, i) => {
-        const f = found[i];
+        const f = located[i];
         if (!f) {
             return;
         }
         let nextStart = region.length;
         let nextItem;
-        for (let j = i + 1; j < found.length; j++) {
-            if (found[j]) {
-                nextStart = found[j].start;
+        for (let j = i + 1; j < located.length; j++) {
+            if (located[j]) {
+                nextStart = located[j].start;
                 nextItem = frag.items[j];
                 break;
             }

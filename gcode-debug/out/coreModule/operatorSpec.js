@@ -1,78 +1,64 @@
 "use strict";
 // operatorSpec.ts
-// 演算子色分けの宣言駆動ヘルパー（純粋関数のみ・vscode 非依存）
+// 演算記号の宣言駆動ヘルパー（純粋関数のみ・vscode 非依存）
 //
-// 演算子の集合は制御盤ごとに違う（FANUC/OSP/Brother/Haas は + - * / と
-// 単語演算子、Siemens は < <= <> == > >= << : 等の記号比較、
-// HEIDENHAIN は ^ %、LinuxCNC は **、FAGOR は世代で別物）ため、
-// 本体コードに決め打ちせず、辞書の既存宣言
-// macro_rules.json の expressions.operators を読む。
-//   notation: "symbol" の symbol だけが色分け対象。
-//   notation: "word"（EQ/NE/AND/OR/MOD 等）は対象にしない。単語演算子は
-//     多くの辞書で funcs.json にも登録されており function 色で拾われる上、
-//     空白なし連結（IF[#1EQ2]）と変数名・アドレス列との境界が字形だけでは
-//     決まらないため、operator 色で重ねると誤爆する。
-// 代入記号は expressions.assignment の宣言で拾う:
-//   operator（Siemens "="）/ compoundOperators（FAGOR 8060 "+=" 等）は
-//     宣言された文字列そのもの。
-//   statementForm 宣言がある辞書では代入文の "=" も対象にする
-//     （従来 + - = を色分けしていた挙動の維持。宣言が無い辞書では出さない）。
-// FAGOR のように expressions が世代サブキー（gen8055/gen8060）配下に
-// ある辞書は、その配下の宣言を読む。辞書フォルダが世代別に分割済みで
-// ユニット内には自世代分しか無いため、世代の選択はここでは行わない。
-// 宣言が無い辞書では演算子色分けを一切しない（決め打ちに戻さない）。
+// 演算記号の集合は制御盤ごとに違うため、本体コードに決め打ちせず、
+// settings.json の operators 一覧（ユニットごとの指定）から読む。
+// 色付けと未知の判定が同じ一覧を共有する。一覧に無い記号は
+// 演算記号として扱わない（辞書のキーの形からは決めない）。
+// "=" を演算記号に入れるかどうかも、一覧への記入による指定である。
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.parseOperatorSymbols = parseOperatorSymbols;
+exports.operatorSymbolErrors = operatorSymbolErrors;
+exports.readOperatorSymbols = readOperatorSymbols;
 exports.buildOperatorRegex = buildOperatorRegex;
-/** macro_rules の演算子宣言から色分け対象の記号集合を読む。宣言なしは空配列 */
-function parseOperatorSymbols(macroRules) {
-    const expressions = macroRules?.expressions;
-    if (!expressions || typeof expressions !== 'object') {
+/**
+ * settings.json の operators 一覧から、演算記号の集合を読む。
+ * 一覧はユニット（制御盤）ごとの指定で、書かれた文字列がそのまま
+ * 演算記号になる。指定が無ければ空配列（演算記号は指定なし）。
+ */
+/**
+ * operators 宣言のうち、読み手が黙って除いている要素を列挙する。
+ * 読み込み時に構成エラーとして知らせるために使う。
+ */
+function operatorSymbolErrors(settings) {
+    const list = settings?.operators;
+    if (list === undefined) {
         return [];
     }
-    // 世代別に分かれている場合は対象の expressions 節を決める
-    let sections = [expressions];
-    if (!Array.isArray(expressions.operators) && !expressions.assignment) {
-        const genKeys = Object.keys(expressions).filter(k => expressions[k] && typeof expressions[k] === 'object'
-            && (Array.isArray(expressions[k].operators) || expressions[k].assignment));
-        if (genKeys.length > 0) {
-            sections = genKeys.map(k => expressions[k]);
+    if (!Array.isArray(list)) {
+        return ['operators が配列ではないため読まない'];
+    }
+    const errors = [];
+    for (const item of list) {
+        if (typeof item !== 'string') {
+            errors.push(`operators の要素 ${JSON.stringify(item)} は文字列ではないため除いて読む`);
         }
+        else if (item.trim().length === 0) {
+            errors.push('operators に空の要素があるため除いて読む');
+        }
+        else if (/\s/.test(item.trim())) {
+            errors.push(`operators の要素 ${JSON.stringify(item)} は空白を含むため除いて読む`);
+        }
+    }
+    return errors;
+}
+function readOperatorSymbols(settings) {
+    const list = settings?.operators;
+    if (!Array.isArray(list)) {
+        return [];
     }
     const symbols = new Set();
-    const add = (value) => {
-        if (typeof value !== 'string') {
-            return;
+    for (const item of list) {
+        if (typeof item !== 'string') {
+            continue;
         }
-        const symbol = value.trim();
+        const symbol = item.trim();
         if (symbol.length === 0 || /\s/.test(symbol)) {
-            return;
+            continue;
         }
         symbols.add(symbol);
-    };
-    for (const section of sections) {
-        if (Array.isArray(section.operators)) {
-            for (const op of section.operators) {
-                if (op && op.notation === 'symbol') {
-                    add(op.symbol);
-                }
-            }
-        }
-        const assignment = section.assignment;
-        if (assignment && typeof assignment === 'object') {
-            add(assignment.operator);
-            if (Array.isArray(assignment.compoundOperators)) {
-                for (const symbol of assignment.compoundOperators) {
-                    add(symbol);
-                }
-            }
-            if (assignment.statementForm === true) {
-                add('=');
-            }
-        }
     }
-    // 長い記号を優先する（<= を < と = に割らない、** を * 二つにしない）
-    return [...symbols].sort((a, b) => b.length - a.length || a.localeCompare(b));
+    return [...symbols];
 }
 function escapeRegex(str) {
     return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

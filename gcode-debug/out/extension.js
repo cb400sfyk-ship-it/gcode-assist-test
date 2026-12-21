@@ -1,8 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.editViewProvider = exports.diagnosticCollection = void 0;
-exports.getExtensionConfig = getExtensionConfig;
-exports.buildDisplayPath = buildDisplayPath;
 exports.activate = activate;
 exports.deactivate = deactivate;
 //extension.ts
@@ -17,37 +15,11 @@ const importParser_1 = require("./services/importParser");
 const templateExporter_1 = require("./services/templateExporter");
 const importViewProvider_1 = require("./providers/importViewProvider");
 const memoryCache_1 = require("./services/memoryCache");
+const dictionaryJson_1 = require("./services/dictionaryJson");
 const dictionaryBackup_1 = require("./services/dictionaryBackup");
 const errorCheckerManager_1 = require("./coreModule/errorChecker/errorCheckerManager");
 const hintProvider_2 = require("./providers/hintProvider");
 const syntaxHighlighter_1 = require("./syntax/syntaxHighlighter");
-function getExtensionConfig() {
-    const config = vscode.workspace.getConfiguration('gcode');
-    return {
-        checkMode: config.get('checkMode', 'Realtime'),
-        useMemoryCache: config.get('useMemoryCache', false)
-    };
-}
-// 💡 UI表示用パス生成（ベースディレクトリ名ベース）
-function buildDisplayPath(langId, baseDir, machineDir) {
-    let folderName = '';
-    try {
-        if (baseDir && fs.existsSync(baseDir)) {
-            const realPath = fs.realpathSync.native(baseDir);
-            folderName = path.basename(realPath);
-        }
-    }
-    catch (e) {
-        folderName = '';
-    }
-    const topFolder = folderName;
-    if (!machineDir) {
-        return topFolder;
-    }
-    const relativePath = path.relative(baseDir, machineDir);
-    const segments = relativePath.split(path.sep).filter((segment) => segment.length > 0);
-    return [topFolder, ...segments].join('\n');
-}
 // =========================================================================
 // 🚀 拡張機能の起動（activate）
 // =========================================================================
@@ -62,26 +34,28 @@ function activate(context) {
     // 追随させる（表示のみ。手動設定として保存はしない）。
     // 実体は configProvider 生成後に差し替える。
     let syncConfigDropdown = () => { };
-    // 💡 起動時: 定義されている言語IDリストと設定を動的に取得する
+    // 言語と有効／無効は package.json の宣言から読む。制御盤名は直書きしない。
     let targetLanguages = [];
     let quickPickItems = [];
     const languageMap = new Map();
     const packageJSON = context.extension.packageJSON;
-    if (packageJSON && packageJSON.contributes) {
-        const langs = packageJSON.contributes.languages;
-        if (Array.isArray(langs)) {
-            targetLanguages = langs.map((lang) => lang.id);
-            quickPickItems = langs.map((lang) => {
-                const alias = (lang.aliases && lang.aliases.length > 0) ? lang.aliases[0] : lang.id;
-                const encoding = (0, environmentResolver_1.getLanguageEncoding)(lang.id);
-                languageMap.set(lang.id, { alias, encoding });
-                return {
-                    label: `${alias} : ${encoding}`,
-                    description: lang.id
-                };
-            });
-        }
+    const declaredLanguages = (0, environmentResolver_1.getDeclaredLanguages)(packageJSON);
+    for (const lang of declaredLanguages) {
+        languageMap.set(lang.id, {
+            alias: lang.aliases?.[0] || lang.id,
+            encoding: (0, environmentResolver_1.getLanguageEncoding)(lang.id)
+        });
     }
+    const refreshLanguageLists = () => {
+        const enabled = (0, environmentResolver_1.getEnabledLanguages)(packageJSON);
+        targetLanguages = enabled.map(lang => lang.id);
+        quickPickItems = enabled.map(lang => {
+            const info = languageMap.get(lang.id);
+            return { label: `${info.alias} : ${info.encoding}`, description: lang.id };
+        });
+    };
+    refreshLanguageLists();
+    let refreshDictionaryDropdown = () => { };
     // 💡 NC専用のステータスバーとコマンドの登録
     const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
     statusBarItem.command = 'gcode.selectMachineLanguage';
@@ -89,6 +63,8 @@ function activate(context) {
     context.subscriptions.push(statusBarItem);
     // 💡 修正箇所：タブ切り替え時の強制上書き合戦を防ぐため、初回のみ強制するURIリスト
     const enforcedUris = new Set();
+    const pendingEnforcedDeletes = new Map();
+    const manualLanguageUris = new Set();
     const updateStatusBarItem = (document) => {
         if (document && targetLanguages.includes(document.languageId)) {
             const info = languageMap.get(document.languageId);
@@ -108,6 +84,7 @@ function activate(context) {
         if (selected && selected.description && vscode.window.activeTextEditor) {
             const doc = vscode.window.activeTextEditor.document;
             enforcedUris.add(doc.uri.toString()); // ユーザー手動選択を保護
+            manualLanguageUris.add(doc.uri.toString());
             await vscode.languages.setTextDocumentLanguage(doc, selected.description);
             updateStatusBarItem(doc);
             const editor = vscode.window.activeTextEditor;
@@ -122,8 +99,15 @@ function activate(context) {
     }));
     context.subscriptions.push(vscode.workspace.onDidOpenTextDocument((doc) => {
         const uriString = doc.uri.toString();
-        // まだこのセッションで言語の強制判定をやっていない場合のみ実行
-        if (!enforcedUris.has(uriString)) {
+        const pendingDelete = pendingEnforcedDeletes.get(uriString);
+        if (pendingDelete !== undefined) {
+            // 言語変更でも close/open が対で来る。実際の終了ではないので
+            // 判別済みを残し、手動言語をファイル名判別で上書きしない。
+            clearTimeout(pendingDelete);
+            pendingEnforcedDeletes.delete(uriString);
+        }
+        else if (!enforcedUris.has(uriString)) {
+            // まだこのセッションで言語の強制判定をやっていない場合のみ実行
             enforcedUris.add(uriString);
             (0, environmentResolver_1.enforceCorrectLanguageId)(doc);
         }
@@ -131,11 +115,48 @@ function activate(context) {
             updateStatusBarItem(doc);
         }
     }));
+    // 実際に閉じられたら判別済みだけ消し、開き直しで再判別する。
+    // 言語変更の close は直後の open で取り消される。
+    // あわせて、その文書だけの記録 (診断の状態、手動の辞書割当、
+    // プログラム名キャッシュ) も、実際に閉じたままのときだけ消す。
+    const pendingCloseCleanups = new Map();
+    context.subscriptions.push(vscode.workspace.onDidCloseTextDocument((doc) => {
+        const uriString = doc.uri.toString();
+        if (enforcedUris.has(uriString)) {
+            clearTimeout(pendingEnforcedDeletes.get(uriString));
+            pendingEnforcedDeletes.set(uriString, setTimeout(() => {
+                pendingEnforcedDeletes.delete(uriString);
+                if (!vscode.workspace.textDocuments.some(d => d.uri.toString() === uriString)) {
+                    enforcedUris.delete(uriString);
+                }
+            }, 0));
+        }
+        clearTimeout(pendingCloseCleanups.get(uriString));
+        pendingCloseCleanups.set(uriString, setTimeout(() => {
+            pendingCloseCleanups.delete(uriString);
+            if (vscode.workspace.textDocuments.some(d => d.uri.toString() === uriString)) {
+                return;
+            }
+            (0, errorCheckerManager_1.forgetDocumentDiagnostics)(doc.uri);
+            if ((0, memoryCache_1.getManualDictionaryPath)(uriString) !== undefined) {
+                (0, memoryCache_1.setManualDictionaryPath)(uriString, null);
+            }
+        }, 0));
+    }));
     // 💡 タブ切り替え時は強制上書き（enforceCorrectLanguageId）を実行しない！
     context.subscriptions.push(vscode.window.onDidChangeActiveTextEditor((editor) => {
         // UIの更新などは後続ループ等で処理されるため、ここでは何もしない
         updateStatusBarItem(editor?.document);
     }));
+    // 起動前から開いていた非アクティブ文書も初回だけ判別する。
+    // 拡張子なしは VS Code の言語登録だけでは決まらないため。
+    for (const doc of vscode.workspace.textDocuments) {
+        const uriString = doc.uri.toString();
+        if (!enforcedUris.has(uriString)) {
+            enforcedUris.add(uriString);
+            (0, environmentResolver_1.enforceCorrectLanguageId)(doc);
+        }
+    }
     // 画面に表示されているエディタを巡回
     for (const editor of vscode.window.visibleTextEditors) {
         // 動的に取得した言語リストに、現在のファイルの言語IDが含まれているか判定
@@ -205,8 +226,13 @@ function activate(context) {
     const dataDir = path.join(context.extensionPath, 'data');
     // 辞書バックアップ復旧でフォルダ構成が変わり得るため let (復旧後に再走査)
     let dictPaths = scanDictionaries(dataDir);
-    const dictsForUi = dictPaths.map(p => ({ id: p, alias: p })); // data配下の全辞書リスト
+    let visibleDictPaths = [];
     const configProvider = new configViewProvider_1.ConfigViewProvider(context.extensionUri, async (dictPath) => {
+        // 空欄は「特定できない」表示で、切り替え指示ではない。
+        // 前の機械を固定せず、手動割当も消さない。
+        if (!dictPath) {
+            return;
+        }
         if (vscode.window.activeTextEditor) {
             const doc = vscode.window.activeTextEditor.document;
             enforcedUris.add(doc.uri.toString());
@@ -240,20 +266,21 @@ function activate(context) {
     context.subscriptions.push(vscode.window.registerWebviewViewProvider('gcode.configView', configProvider, {
         webviewOptions: { retainContextWhenHidden: true }
     }));
-    configProvider.setLanguages(dictsForUi);
+    refreshDictionaryDropdown = () => {
+        visibleDictPaths = dictPaths.filter(p => targetLanguages.includes(p.split('/')[0]));
+        configProvider.setLanguages(visibleDictPaths.map(p => ({ id: p, alias: p })));
+    };
+    refreshDictionaryDropdown();
     // プルダウン表示追随の実体。解決済み辞書パス (peekDictionaryTarget の
     // name = segments の '/' 区切り。dbPath は既定辞書では言語IDのみで
     // 項目idと一致しないため使わない) が項目に在るときだけ表示を合わせる。
-    // 解決できないファイル (制御盤汎用の空解決・NC以外) では現状表示を維持。
+    // 特定できないファイル (制御盤汎用の空解決・NC以外) やアクティブ文書が
+    // 無いときは空欄にする。前の機械名を残すと、実際に使われている辞書と
+    // 食い違い、そのまま切り替えを押した時に前の機械を手動固定してしまう。
     // setManualDictionaryPath は呼ばない (表示追随のみ)。
     syncConfigDropdown = (document) => {
-        if (!document) {
-            return;
-        }
-        const resolvedPath = (0, memoryCache_1.peekDictionaryTarget)(document, context).name;
-        if (dictPaths.includes(resolvedPath)) {
-            configProvider.updateActiveLanguage(resolvedPath);
-        }
+        const resolvedPath = document ? (0, memoryCache_1.peekDictionaryTarget)(document, context).name : '';
+        configProvider.updateActiveLanguage(visibleDictPaths.includes(resolvedPath) ? resolvedPath : '');
     };
     syncConfigDropdown(vscode.window.activeTextEditor?.document);
     // 💡 辞書バックアップ (バージョンアップ対策)
@@ -285,50 +312,179 @@ function activate(context) {
         webviewOptions: { retainContextWhenHidden: true }
     }));
     // 💡 エンコーディング設定変更の監視イベント
-    context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(e => {
-        // 文字コード設定が変更されたかを検知
-        if (e.affectsConfiguration('files.encoding')) {
-            // 1. メモリキャッシュ（辞書データ）をクリア
+    context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(async (e) => {
+        // settings.json の同時編集では1回の通知に複数の設定が入る。
+        // 関係する群を先に全部拾い、キャッシュ破棄→言語再判別→
+        // 診断・色→ヒントの順で、文書ごとの更新を1回にまとめる。
+        const controllersChanged = (0, environmentResolver_1.getControllerSettingKeys)(packageJSON).some(key => e.affectsConfiguration(key));
+        const encodingChanged = e.affectsConfiguration('files.encoding');
+        const memoryCacheChanged = e.affectsConfiguration('gcode.useMemoryCache');
+        const highlightChanged = e.affectsConfiguration('gcode.highlight');
+        const validatorsChanged = e.affectsConfiguration('gcode.validators') || e.affectsConfiguration('gcode.checkMode');
+        if (!controllersChanged && !encodingChanged && !memoryCacheChanged && !highlightChanged && !validatorsChanged) {
+            return;
+        }
+        if (controllersChanged) {
+            (0, memoryCache_1.removeDisabledManualDictionaryPaths)();
+            refreshLanguageLists();
+            refreshDictionaryDropdown();
+        }
+        // キャッシュOFFへの切替では保持分を捨てる (ONは次回ロードから)。
+        if (controllersChanged || encodingChanged || memoryCacheChanged) {
             (0, memoryCache_1.clearDictionaryCache)();
-            // 2. エラーチェッカーの初回スキャン完了フラグをクリア
+        }
+        if (controllersChanged || encodingChanged) {
             (0, errorCheckerManager_1.clearAllInitialScanStates)();
-            // 3. 文字化け検査済みフラグをクリア
             (0, hintProvider_2.clearEncodingCheckCache)();
-            // 4. 現在アクティブなエディタがあれば、即座にフルスキャンと画面再描画を実行
-            if (vscode.window.activeTextEditor) {
-                const editor = vscode.window.activeTextEditor;
-                void refreshWithDictionaryLoading(editor.document, () => {
-                    // forceFullScan = true で強制的に全行再検査
-                    (0, errorCheckerManager_1.updateDiagnostics)(editor.document, context, undefined, true);
+        }
+        const targetUris = new Set();
+        if (controllersChanged) {
+            // 裏で開いている実文書も、アクティブ文書と同じ規則で
+            // 再判別する。仮想文書・Untitledは、従来どおり
+            // アクティブだった場合だけを対象にする。
+            const initialActiveUri = vscode.window.activeTextEditor?.document.uri.toString();
+            for (const doc of vscode.workspace.textDocuments) {
+                const scheme = doc.uri.scheme;
+                if (doc.uri.toString() === initialActiveUri
+                    || (!doc.isUntitled && (!scheme || scheme === 'file' || scheme === 'vscode-remote'))) {
+                    targetUris.add(doc.uri.toString());
+                }
+            }
+            if (initialActiveUri) {
+                targetUris.add(initialActiveUri);
+            }
+            for (const uri of targetUris) {
+                // 言語変更や終了で文書実体が入れ替わり得るため、
+                // 処理する時点で開いている実体を取り直す。
+                const doc = vscode.workspace.textDocuments.find(d => d.uri.toString() === uri)
+                    ?? (uri === initialActiveUri ? vscode.window.activeTextEditor?.document : undefined);
+                if (!doc) {
+                    continue;
+                }
+                enforcedUris.add(uri);
+                const manualPath = (0, memoryCache_1.getManualDictionaryPath)(uri);
+                let languageId;
+                if (manualPath) {
+                    languageId = manualPath.split(/[\\/]/)[0];
+                }
+                else if (!(manualLanguageUris.has(uri) && targetLanguages.includes(doc.languageId))) {
+                    manualLanguageUris.delete(uri);
+                    const resolved = (0, environmentResolver_1.resolveLanguageId)(doc);
+                    if (resolved) {
+                        languageId = resolved;
+                    }
+                    else if (declaredLanguages.some(lang => lang.id === doc.languageId)) {
+                        languageId = 'plaintext';
+                    }
+                }
+                if (languageId && doc.languageId !== languageId) {
+                    await vscode.languages.setTextDocumentLanguage(doc, languageId);
+                }
+            }
+        }
+        // 出し直す範囲を群ごとに足し、同じ文書・同じエディタは1回にする。
+        // 制御盤: 表示中の対象文書。文字コードと検査: 画面外・裏に古い
+        // 波線が残らないよう開いた文書全部を全文。色と文字コード:
+        // 分割相手も含む表示中全部。Manualで止まるのは文字入力時の
+        // 自動検査だけで、設定変更そのものは検査する。
+        const activeEditor = vscode.window.activeTextEditor;
+        const activeUri = activeEditor?.document.uri.toString();
+        const visibleEditors = [...vscode.window.visibleTextEditors];
+        if (activeEditor && !visibleEditors.includes(activeEditor)) {
+            visibleEditors.push(activeEditor);
+        }
+        const diagDocs = new Map();
+        const decorEditors = new Map();
+        const addDiag = (doc) => diagDocs.set(doc.uri.toString(), doc);
+        const addDecor = (editor) => {
+            const uri = editor.document.uri.toString();
+            const editors = decorEditors.get(uri) ?? [];
+            if (!editors.includes(editor)) {
+                editors.push(editor);
+            }
+            decorEditors.set(uri, editors);
+        };
+        if (controllersChanged) {
+            for (const editor of visibleEditors) {
+                if (targetUris.has(editor.document.uri.toString())) {
+                    addDiag(editor.document);
+                    addDecor(editor);
+                }
+            }
+        }
+        if (encodingChanged || validatorsChanged) {
+            for (const doc of vscode.workspace.textDocuments) {
+                addDiag(doc);
+            }
+        }
+        if (encodingChanged || highlightChanged) {
+            for (const editor of visibleEditors) {
+                addDecor(editor);
+            }
+        }
+        // 辞書ロード中表示は最新分だけが担うため、表示更新は並行させず、
+        // ヒントがアクティブ文書に残るようアクティブを最後にする。
+        const uris = [...new Set([...diagDocs.keys(), ...decorEditors.keys()])]
+            .sort((a, b) => Number(a === activeUri) - Number(b === activeUri));
+        for (const uri of uris) {
+            const editors = decorEditors.get(uri) ?? [];
+            const doc = diagDocs.get(uri) ?? editors[0].document;
+            if (editors.length === 0 && uri !== activeUri) {
+                (0, errorCheckerManager_1.updateDiagnostics)(doc, context, undefined, true);
+                continue;
+            }
+            if (controllersChanged && uri === activeUri) {
+                updateStatusBarItem(doc);
+            }
+            await refreshWithDictionaryLoading(doc, () => {
+                if (diagDocs.has(uri)) {
+                    (0, errorCheckerManager_1.updateDiagnostics)(doc, context, undefined, true);
+                }
+                for (const editor of editors) {
                     (0, syntaxHighlighter_1.updateDecorations)(editor, context);
-                    (0, hintProvider_1.updateHint)(editor, provider, context);
-                }, { force: true });
+                }
+            }, { force: true });
+            if (controllersChanged && uri === activeUri) {
+                updateStatusBarItem(doc);
             }
         }
-        else if (e.affectsConfiguration('gcode.useMemoryCache')) {
-            // OFF に切り替えたら保持分を即座に捨てる (ON への切り替えは
-            // 次回ロードから保持が始まるので何もしない)。
-            // clearDictionaryCache は OFF のときだけ実際に消す。
-            (0, memoryCache_1.clearDictionaryCache)();
+        // 手動用の再検査ボタンはヒント表示の checkMode で出る。
+        if ((controllersChanged || encodingChanged || validatorsChanged) && activeEditor) {
+            (0, hintProvider_1.updateHint)(activeEditor, provider, context);
         }
-        else if (e.affectsConfiguration('gcode.highlight')) {
-            if (vscode.window.activeTextEditor) {
-                (0, syntaxHighlighter_1.updateDecorations)(vscode.window.activeTextEditor, context);
-            }
+        // 項目の作り直し後も、現在の文書で表示を決める (アクティブが
+        // 無ければ空欄。表示更新の対象が無かった場合もここで合わせる)。
+        if (controllersChanged) {
+            syncConfigDropdown(vscode.window.activeTextEditor?.document);
         }
     }));
     // 💡 エディタ監視イベントの登録
     context.subscriptions.push(vscode.workspace.onDidChangeTextDocument(e => {
-        const { checkMode } = getExtensionConfig();
-        if (checkMode === 'Manual') {
+        // 範囲キャッシュへの反映は同期的に先に済ませる (表示外の文書や
+        // 辞書ロード待ちでも版をずらさない)。
+        (0, syntaxHighlighter_1.applyDecorationRangeEdits)(e.document, e.contentChanges);
+        const { checkMode } = (0, memoryCache_1.getExtensionConfig)();
+        const activeEditor = vscode.window.activeTextEditor;
+        const visibleRanges = activeEditor && activeEditor.document === e.document ? activeEditor.visibleRanges : undefined;
+        // 塗り直しはこの文書を表示しているエディタごとの表示範囲だけ
+        // (前後50行は色分け側の現行設定)。開いた時・辞書や設定の切替
+        // 等の初回・全体経路は従来どおり全体を塗る。
+        const editors = vscode.window.visibleTextEditors.filter(editor => editor.document === e.document);
+        if (activeEditor && activeEditor.document === e.document && !editors.includes(activeEditor)) {
+            editors.push(activeEditor);
+        }
+        // Manual は色だけ追随させる。表示が無ければ診断も読込も走らせない。
+        if (checkMode === 'Manual' && editors.length === 0) {
             return;
         }
-        const editor = vscode.window.activeTextEditor;
-        const visibleRanges = editor && editor.document === e.document ? editor.visibleRanges : undefined;
         const work = () => {
-            (0, errorCheckerManager_1.updateDiagnostics)(e.document, context, visibleRanges);
-            if (vscode.window.activeTextEditor && vscode.window.activeTextEditor.document === e.document) {
-                (0, syntaxHighlighter_1.updateDecorations)(vscode.window.activeTextEditor, context);
+            if (checkMode !== 'Manual') {
+                (0, errorCheckerManager_1.updateDiagnostics)(e.document, context, visibleRanges);
+            }
+            for (const editor of editors) {
+                if (editor.document === e.document && editor.visibleRanges.length > 0) {
+                    (0, syntaxHighlighter_1.updateDecorations)(editor, context, editor.visibleRanges);
+                }
             }
         };
         // 通常はキャッシュ済みで同期実行。未ロード時のみロード中表示を出す
@@ -355,6 +511,9 @@ function activate(context) {
                 (0, syntaxHighlighter_1.updateDecorations)(editor, context);
                 (0, hintProvider_1.updateHint)(editor, provider, context);
             });
+        }
+        else {
+            syncConfigDropdown(undefined);
         }
     }), vscode.window.onDidChangeTextEditorVisibleRanges(e => {
         const work = () => {
@@ -399,21 +558,26 @@ function activate(context) {
     // ※ importViewProviderの引数にキャッシュクリア用コールバック（3つ目の引数）も追加されています
     // 💡 インポート専用プロバイダの登録
     const importProvider = new importViewProvider_1.ImportViewProvider(context, async (base64Data, fileName) => {
-        await vscode.window.withProgress({
-            location: vscode.ProgressLocation.Notification,
-            title: "Excel読込中…",
-            cancellable: false
-        }, async () => {
-            const parsedItems = await (0, importParser_1.parseExcel)(base64Data, fileName);
-            if (parsedItems.length > 0) {
-                // ⭕ 修正箇所：editViewProvider ではなく、自分自身の画面(importProvider)にデータを送る
-                importProvider.addImportedItems(parsedItems);
-                vscode.window.showInformationMessage(`Excel ${parsedItems.length}件を読込。確認して反映してください。`);
-            }
-            else {
-                vscode.window.showWarningMessage('有効なデータがありません。「辞書データ入力」とヘッダーを確認してください。');
-            }
-        });
+        try {
+            await vscode.window.withProgress({
+                location: vscode.ProgressLocation.Notification,
+                title: "読込中…",
+                cancellable: false
+            }, async () => {
+                const parsedItems = await (0, importParser_1.parseExcel)(base64Data, fileName);
+                if (parsedItems.length > 0) {
+                    // ⭕ 修正箇所：editViewProvider ではなく、自分自身の画面(importProvider)にデータを送る
+                    importProvider.addImportedItems(parsedItems);
+                    vscode.window.showInformationMessage(`${parsedItems.length}件を読込。確認して反映してください。`);
+                }
+                else {
+                    vscode.window.showWarningMessage('有効なデータがありません。');
+                }
+            });
+        }
+        catch (e) {
+            await vscode.window.showErrorMessage(`取込失敗（${fileName || 'ファイル名なし'}）: ${e?.message ?? e}`);
+        }
     }, () => {
         // 💡 修正箇所：第3引数（保存完了時の処理）
         // TypeScriptエラーが出ないよう、現在のアクティブエディタとcontextを正しく渡す
@@ -450,6 +614,7 @@ function activate(context) {
                         const segments = dictPath.split(/[\\/]/).filter(s => s.length > 0);
                         const fullPath = path.join(context.extensionUri.fsPath, 'data', ...segments);
                         const isValid = segments.length > 0
+                            && segments[0] === newLanguageId
                             && !path.isAbsolute(dictPath)
                             && !segments.includes('..')
                             && fs.existsSync(fullPath)
@@ -467,6 +632,13 @@ function activate(context) {
                 if (validatedDictPath !== undefined) {
                     (0, memoryCache_1.setManualDictionaryPath)(document.uri.toString(), validatedDictPath);
                 }
+                // 1.6 成功した言語指定は手動選択と同じ扱いで、開いている間
+                // 保持する。辞書を固定しない指定でも、無関係な制御盤スイッチ
+                // 変更でファイル名判別へ戻さない。指定制御盤自体を切れば
+                // 手動と同じく再判別し、実際に閉じて開き直せばファイル名で
+                // 判別する。検証失敗・未登録言語はここへ来ないので残らない。
+                enforcedUris.add(document.uri.toString());
+                manualLanguageUris.add(document.uri.toString());
                 // 2. 既存のキャッシュを安全にクリア（文字コード変更時のロジックを踏襲）
                 (0, memoryCache_1.clearDictionaryCache)();
                 (0, errorCheckerManager_1.clearAllInitialScanStates)();
@@ -510,6 +682,25 @@ function activate(context) {
             return (0, memoryCache_1.getDictionaryLocation)(document, context);
         },
         /**
+         * アドオン向け: dataルート相対パスで指定したフォルダの辞書
+         * ファイル状態と、辞書フォルダからdataルートまでの
+         * settings.json 全段を返す (不正な指定は null)。成立判定・
+         * 合成はしない。data はキャッシュ実体で書き換え禁止。同じ
+         * 戻りへ validatedVars.namePatterns (宣言1件単位の検証結果と
+         * 個別登録の重なり。コピー) と settings 候補ごとの axisOrder
+         * 検証結果も付ける。access の意味判定・必須化は本体ではしない。
+         */
+        getDictionaryFiles: (relativePath) => {
+            return (0, memoryCache_1.getDictionaryFiles)(relativePath, context);
+        },
+        /**
+         * アドオン向け: プログラム本文のバイト列を、その言語の宣言
+         * 文字コードで非fatalに復号する。未知の文字コード名は例外。
+         */
+        decodeProgramText: (languageId, bytes) => {
+            return (0, dictionaryJson_1.decodeProgramText)(languageId, bytes);
+        },
+        /**
          * アドオン (マクロ側の辞書編集等) が辞書を保存した後に呼ぶ
          * 辞書バックアップ保存。保存領域は拡張ごとに分かれるため、
          * 保存処理は本体側に一元化し、ここ経由で本体の
@@ -518,6 +709,35 @@ function activate(context) {
          */
         saveDictionaryBackup: async () => {
             return (0, dictionaryBackup_1.saveDictionaryBackup)(context);
+        },
+        /**
+         * アドオンが指定した独立辞書・原文1行・桁で、ヒント詳細だけを追従させる。
+         * 呼ばれた時だけ動き、文書から辞書を再解決しない。カーソル、ファイル、
+         * 辞書割当、診断、色付け、一覧、編集画面には触れない。不正な指定は false。
+         */
+        showHintDetailForDictionaryLine: (request) => {
+            if (!request || typeof request.dictionaryPath !== 'string'
+                || typeof request.lineText !== 'string'
+                || /[\r\n]/.test(request.lineText)
+                || !Number.isInteger(request.character)
+                || request.character < 0 || request.character > request.lineText.length) {
+                return false;
+            }
+            let selectedRange;
+            if (request.selection !== undefined) {
+                const { start, end } = request.selection ?? {};
+                if (!Number.isInteger(start) || !Number.isInteger(end)
+                    || start < 0 || start >= end || end > request.lineText.length) {
+                    return false;
+                }
+                selectedRange = { start, end };
+            }
+            const loaded = (0, memoryCache_1.loadDictionaryByRelativePath)(request.dictionaryPath, context);
+            if (!loaded) {
+                return false;
+            }
+            provider.showExternalHintDetail((0, hintProvider_1.lookupExternalHintDetail)(loaded, request.lineText, request.character, selectedRange));
+            return true;
         },
         /**
          * アドオンが辞書ファイルを保存した後に呼ぶキャッシュ無効化。
@@ -544,13 +764,14 @@ function activate(context) {
         (0, hintProvider_2.clearEncodingCheckCache)();
         // 復旧でフォルダ構成が変わり得るため辞書一覧を取り直す
         dictPaths = scanDictionaries(dataDir);
-        configProvider.setLanguages(dictPaths.map(p => ({ id: p, alias: p })));
+        refreshDictionaryDropdown();
+        await exports.editViewProvider.refreshDictionaryData();
         if (vscode.window.activeTextEditor) {
             const editor = vscode.window.activeTextEditor;
             await refreshWithDictionaryLoading(editor.document, () => {
                 (0, errorCheckerManager_1.updateDiagnostics)(editor.document, context, undefined, true);
                 (0, syntaxHighlighter_1.updateDecorations)(editor, context);
-                (0, hintProvider_1.updateHint)(editor, provider, context);
+                (0, hintProvider_1.updateHint)(editor, provider, context, false); // 編集欄の入力中を上書きしない
             }, { force: true });
         }
     }).catch(error => {

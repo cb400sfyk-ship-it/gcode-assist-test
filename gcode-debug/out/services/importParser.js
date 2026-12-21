@@ -1,10 +1,528 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.STRUCTURED_JSON_IMPORT_TYPE = void 0;
+exports.validateStructuredJsonImport = validateStructuredJsonImport;
+exports.expandStructuredJsonImport = expandStructuredJsonImport;
 exports.parseExcel = parseExcel;
 //importParser.ts
 const ExcelJS = require("exceljs");
+const util_1 = require("util");
 const varsDictionary_1 = require("./varsDictionary");
 const userVariables_1 = require("./userVariables");
+const namePatterns_1 = require("./namePatterns");
+const forbiddenField_1 = require("./forbiddenField");
+const dictTypes_1 = require("./dictTypes");
+const exampleFormat_1 = require("./exampleFormat");
+// commentOnly / customColor は取込で扱う欄、vars は二層varsの生成宣言。
+// exampleStyle を含む既知キーと合わせ、未知キー保持の対象から除く。
+const JSON_HANDLED_ENTRY_KEYS = new Set([...dictTypes_1.KNOWN_ENTRY_KEYS, 'commentOnly', 'customColor', 'vars']);
+function isPlainObject(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+function jsonImportError(place, reason) {
+    return new Error(`JSON取込が不正（${place}）: ${reason}。取込中止。`);
+}
+function jsonString(value, place) {
+    if (value === undefined) {
+        return '';
+    }
+    if (typeof value !== 'string') {
+        throw jsonImportError(place, '文字列必須');
+    }
+    return value;
+}
+function jsonObject(value, place) {
+    if (value === undefined) {
+        return {};
+    }
+    if (!isPlainObject(value)) {
+        throw jsonImportError(place, 'オブジェクト必須');
+    }
+    return value;
+}
+/** JSONの禁止配列を保留リストへ。空白・カンマ入り名は引用を保つ */
+function flattenForbidden(value, place, field) {
+    if (value === undefined) {
+        return '';
+    }
+    if (!Array.isArray(value) || value.some(name => typeof name !== 'string')) {
+        throw jsonImportError(place, '文字列配列必須');
+    }
+    try {
+        return (0, forbiddenField_1.formatForbiddenNames)(value, field);
+    }
+    catch (e) {
+        throw jsonImportError(place, String(e?.message ?? e));
+    }
+}
+function jsonAllowedValues(value, place) {
+    if (value === undefined) {
+        return '';
+    }
+    if (!isPlainObject(value)) {
+        throw jsonImportError(place, 'オブジェクト必須');
+    }
+    return Object.entries(value).map(([key, values]) => {
+        if (!Array.isArray(values)
+            || values.some(v => typeof v !== 'string' && !(typeof v === 'number' && Number.isFinite(v)))) {
+            throw jsonImportError(`${place}.${key}`, '文字列または数値の配列必須');
+        }
+        return `${key}(${values.join(', ')})`;
+    }).join(', ');
+}
+/** JSONの真偽欄。文字列"false"等を真偽値へ潰さず、取込時に表面化する */
+function jsonBoolean(value, place) {
+    if (value === undefined) {
+        return undefined;
+    }
+    if (typeof value !== 'boolean') {
+        throw jsonImportError(place, '真偽値必須');
+    }
+    return value;
+}
+exports.STRUCTURED_JSON_IMPORT_TYPE = '__structuredJson__';
+let structuredImportSequence = 0;
+function buildJsonEntryItem(dictType, key, val, fileName, index) {
+    const place = `${fileName} ${key}`;
+    if (key.trim() === '') {
+        throw jsonImportError(`${fileName} ${JSON.stringify(key)}`, 'コード名が空');
+    }
+    if (!isPlainObject(val)) {
+        throw jsonImportError(place, 'エントリはオブジェクト必須');
+    }
+    const format = jsonObject(val.format, `${place} format`);
+    const conflicts = jsonObject(val.conflicts, `${place} conflicts`);
+    const macroArgs = jsonObject(val.macroArgs, `${place} macroArgs`);
+    const label = jsonObject(val.label, `${place} label`);
+    const checkSpace = jsonBoolean(val.checkSpace, `${place} checkSpace`);
+    const conflictsAlone = jsonBoolean(conflicts.alone, `${place} conflicts.alone`);
+    const commentOnly = jsonBoolean(val.commentOnly, `${place} commentOnly`);
+    // エントリ直下の未知キーは保留・再編集・保存まで運ぶ。
+    // format等の内側の未知サブキーは、ここでは扱わない。
+    const unknownEntryKeys = Object.fromEntries(Object.entries(val)
+        .filter(([name]) => !JSON_HANDLED_ENTRY_KEYS.has(name)));
+    const rawExample = jsonString(val.example, `${place} example`);
+    const rawExampleStyle = jsonString(val.exampleStyle, `${place} exampleStyle`);
+    // customColor は明示された文字列だけ運ぶ。欄の無い取込を空文字に
+    // 潰すと、明示空文字と区別できず既存の色指定まで消してしまう。
+    const customColor = Object.prototype.hasOwnProperty.call(val, 'customColor')
+        ? jsonString(val.customColor, `${place} customColor`) : undefined;
+    return {
+        id: Date.now() + index,
+        dictType,
+        code: key,
+        title: jsonString(val.title, `${place} title`),
+        desc: jsonString(val.desc, `${place} desc`),
+        // 記入例の色 (exampleStyle) は従来どおり取込で運ばない。色付き形式の区切りだけを本文へ戻し、
+        // 改行と本文中の | を落とさない。色なしは前後も含めそのまま。
+        example: rawExampleStyle ? (0, exampleFormat_1.examplePlainText)(rawExample, rawExampleStyle) : rawExample,
+        ...(customColor !== undefined ? { customColor } : {}),
+        formatRequired: jsonString(format.required, `${place} format.required`),
+        formatPreRequired: jsonString(format.preRequired, `${place} format.preRequired`),
+        formatPreOptional: jsonString(format.preOptional, `${place} format.preOptional`),
+        formatPostRequired: jsonString(format.postRequired, `${place} format.postRequired`),
+        formatOptional: jsonString(format.optional, `${place} format.optional`),
+        formatSuffix: jsonString(format.suffix, `${place} format.suffix`),
+        formatRequireOneOf: jsonString(format.requireOneOf, `${place} format.requireOneOf`),
+        conflictsAnywhere: flattenForbidden(conflicts.anywhere, `${place} conflicts.anywhere`, '行内禁止'),
+        conflictsPreForbidden: flattenForbidden(conflicts.preForbidden, `${place} conflicts.preForbidden`, '前禁止'),
+        conflictsPostForbidden: flattenForbidden(conflicts.postForbidden, `${place} conflicts.postForbidden`, '後禁止'),
+        conflictsAlone: conflictsAlone ?? false,
+        macroArgsRequired: jsonString(macroArgs.required, `${place} macroArgs.required`),
+        macroArgsOptional: jsonString(macroArgs.optional, `${place} macroArgs.optional`),
+        macroArgsAllowedValues: jsonAllowedValues(macroArgs.allowedValues, `${place} macroArgs.allowedValues`),
+        checkSpace: checkSpace ?? false,
+        // 明示された真偽値だけ運ぶ (無い項目で既存宣言を消さない)
+        ...(commentOnly !== undefined ? { commentOnly } : {}),
+        ...(Object.keys(unknownEntryKeys).length > 0 ? { unknownEntryKeys } : {}),
+        // 旧ラベル設定（settings側へ移行済み）。残っていれば保存時に表面化させるため保持する
+        labelPrefix: jsonString(label.prefix, `${place} label.prefix`),
+    };
+}
+function buildUserVariableItems(jsonData) {
+    return (0, userVariables_1.buildUserVariableListEntries)(jsonData).map((entry, i) => ({
+        id: Date.now() + i,
+        dictType: 'user_variables',
+        userVariableKind: entry.kind,
+        code: entry.code,
+        title: entry.title,
+        desc: entry.desc,
+        example: '', customColor: '',
+        formatRequired: '', formatPreRequired: '', formatPreOptional: '',
+        formatPostRequired: '', formatOptional: '', formatSuffix: '', formatRequireOneOf: '',
+        conflictsAnywhere: '', conflictsPreForbidden: '', conflictsPostForbidden: '',
+        conflictsAlone: false,
+        macroArgsRequired: '', macroArgsOptional: '', macroArgsAllowedValues: '',
+        checkSpace: false,
+        labelPrefix: '',
+    }));
+}
+/**
+ * ファイル単位で保留する構造を、取込時と保存直前の両方で検査する。
+ * 返り値は旧ラベル設定を持つvarsコード。二層の帯自体は展開しない。
+ */
+function validateStructuredJsonImport(dictType, jsonData, fileName) {
+    if (!isPlainObject(jsonData)) {
+        throw jsonImportError(fileName, 'トップレベルはオブジェクト必須');
+    }
+    for (const key of ['blocks', 'settings']) {
+        if (Object.prototype.hasOwnProperty.call(jsonData, key)) {
+            throw jsonImportError(`${fileName} ${key}`, 'JSON取込の対応外キー');
+        }
+    }
+    if (dictType === 'user_variables') {
+        try {
+            (0, userVariables_1.assertUsageNotesShape)(jsonData);
+        }
+        catch (e) {
+            throw jsonImportError(fileName, String(e?.message ?? e));
+        }
+        return [];
+    }
+    if (dictType !== 'vars') {
+        throw jsonImportError(fileName, '構造保持取込の対応外辞書タイプ');
+    }
+    if (Object.prototype.hasOwnProperty.call(jsonData, 'namePatterns')) {
+        try {
+            (0, namePatterns_1.parseNamePatterns)(jsonData.namePatterns, `${fileName} namePatterns`);
+        }
+        catch (e) {
+            throw jsonImportError(`${fileName} namePatterns`, String(e?.message ?? e));
+        }
+    }
+    try {
+        // 読込は不正項目だけ止めるが、取込は全体検証のまま。
+        new varsDictionary_1.VarsDictionary(jsonData, []).assertEntriesValid();
+    }
+    catch (e) {
+        throw jsonImportError(fileName, String(e?.message ?? e));
+    }
+    if (!(0, varsDictionary_1.isTwoLayerVars)(jsonData)) {
+        throw jsonImportError(fileName, '二層vars（entries／patterns）必須');
+    }
+    const legacyLabelCodes = [];
+    Object.keys(jsonData.entries).forEach((key, index) => {
+        const item = buildJsonEntryItem('vars', key, jsonData.entries[key], fileName, index);
+        if (item.labelPrefix) {
+            legacyLabelCodes.push(key);
+        }
+    });
+    return legacyLabelCodes;
+}
+function structuredJsonItem(dictType, jsonData, fileName) {
+    validateStructuredJsonImport(dictType, jsonData, fileName);
+    const title = dictType === 'vars'
+        ? `二層vars（entries ${Object.keys(jsonData.entries).length}件／patterns ${jsonData.patterns.length}件）`
+        : `user_variables定義構造（表示 ${(0, userVariables_1.buildUserVariableListEntries)(jsonData).length}件）`;
+    return {
+        id: `${exports.STRUCTURED_JSON_IMPORT_TYPE}:${dictType}:${Date.now()}:${structuredImportSequence++}`,
+        dictType: exports.STRUCTURED_JSON_IMPORT_TYPE,
+        structuredType: dictType,
+        sourceFile: fileName,
+        code: `(${dictType}.json)`,
+        title,
+        data: jsonData,
+    };
+}
+/** 非空の既存辞書へだけ、従来の通常取込項目へ展開する。 */
+function expandStructuredJsonImport(item) {
+    const dictType = item.structuredType;
+    const fileName = typeof item.sourceFile === 'string' && item.sourceFile
+        ? item.sourceFile : `${dictType}.json`;
+    validateStructuredJsonImport(dictType, item.data, fileName);
+    if (dictType === 'user_variables') {
+        return buildUserVariableItems(item.data);
+    }
+    const sourceData = { ...item.data };
+    delete sourceData.namePatterns;
+    const expanded = new varsDictionary_1.VarsDictionary(sourceData, []).expandAll();
+    const items = Object.keys(expanded).map((key, index) => buildJsonEntryItem('vars', key, expanded[key], fileName, index));
+    if (Object.prototype.hasOwnProperty.call(item.data, 'namePatterns')) {
+        items.push({
+            id: '__namePatterns__',
+            dictType: '__namePatterns__',
+            code: '(名前形式)',
+            title: `vars.json namePatterns（${item.data.namePatterns.length}件）`,
+            namePatterns: item.data.namePatterns,
+        });
+    }
+    return items;
+}
+function excelImportError(rowNumber, reason) {
+    return new Error(`Excel取込が不正（${rowNumber}行目）: ${reason}。取込中止。`);
+}
+function isEmptyExcelCell(value) {
+    return value === null || value === undefined || value === '';
+}
+function excelRowCells(row) {
+    const cells = [];
+    row.eachCell((cell, column) => {
+        if (!isEmptyExcelCell(cell.value)) {
+            cells.push({ column, value: cell.value });
+        }
+    });
+    return cells;
+}
+// 文字欄は前後空白・改行を保持する。数値セルだけは表記へ戻し (0を含む)、
+// 真偽値・日付・数式・リッチテキスト等は黙って文字列化しない。
+function excelTextCell(value, rowNumber, header) {
+    if (isEmptyExcelCell(value)) {
+        return undefined;
+    }
+    if (typeof value === 'string') {
+        return value;
+    }
+    if (typeof value === 'number' && Number.isFinite(value)) {
+        return String(value);
+    }
+    throw excelImportError(rowNumber, `「${header}」は文字列必須（真偽値・日付・数式・リッチテキスト等は不可）`);
+}
+function excelIntegerCell(value, rowNumber, header) {
+    if (isEmptyExcelCell(value)) {
+        return undefined;
+    }
+    const number = typeof value === 'number' ? value
+        : typeof value === 'string' && /^[+-]?\d+$/.test(value.trim()) ? Number(value.trim())
+            : NaN;
+    if (!Number.isSafeInteger(number)) {
+        throw excelImportError(rowNumber, `「${header}」は整数必須`);
+    }
+    return number === 0 ? 0 : number;
+}
+function excelBooleanCell(value, rowNumber, header) {
+    if (isEmptyExcelCell(value)) {
+        return undefined;
+    }
+    if (typeof value === 'boolean') {
+        return value;
+    }
+    if (typeof value === 'string') {
+        const normalized = value.trim().toUpperCase();
+        if (normalized === 'TRUE') {
+            return true;
+        }
+        if (normalized === 'FALSE') {
+            return false;
+        }
+    }
+    throw excelImportError(rowNumber, `「${header}」はTRUE／FALSE／空欄のいずれか必須`);
+}
+function excelChoiceValuesCell(value, rowNumber, header = '選択肢') {
+    let parsed;
+    try {
+        if (typeof value !== 'string') {
+            throw new Error('文字列ではない');
+        }
+        parsed = JSON.parse(value);
+    }
+    catch {
+        throw excelImportError(rowNumber, `「${header}」はJSON文字列配列必須`);
+    }
+    if (!Array.isArray(parsed) || parsed.some((v) => typeof v !== 'string')) {
+        throw excelImportError(rowNumber, `「${header}」はJSON文字列配列必須`);
+    }
+    return parsed;
+}
+function parseExcelNamePatterns(dataRows, headers, headerRow) {
+    // 重複した辞書タイプ列の後ろに名前形式があっても見落とさない。
+    // 重複自体は下で中止する。
+    const typeColumns = [];
+    headers.forEach((header, column) => {
+        if (header === '辞書タイプ') {
+            typeColumns.push(column);
+        }
+    });
+    const nameRows = [];
+    for (const dataRow of dataRows) {
+        for (const column of typeColumns) {
+            const value = dataRow.row.getCell(column).value;
+            if (typeof value !== 'string') {
+                continue;
+            }
+            const normalized = value.trim().toLowerCase();
+            if (normalized === 'namepatterns' || normalized === 'namepatternslot') {
+                nameRows.push({
+                    ...dataRow,
+                    type: normalized === 'namepatterns' ? 'namePatterns' : 'namePatternSlot',
+                });
+                break;
+            }
+        }
+    }
+    if (nameRows.length === 0) {
+        return null;
+    }
+    headerRow.eachCell((cell, column) => {
+        if (!isEmptyExcelCell(cell.value) && typeof cell.value === 'object') {
+            throw excelImportError(1, `${column}列目のヘッダーは文字列必須（日付・数式・リッチテキスト等は不可）`);
+        }
+    });
+    const columns = new Map();
+    headers.forEach((header, column) => {
+        if (!header) {
+            return;
+        }
+        if (columns.has(header)) {
+            throw excelImportError(1, `ヘッダー「${header}」が重複しています`);
+        }
+        columns.set(header, column);
+    });
+    const valueByHeader = (row, header) => {
+        const column = columns.get(header);
+        return column === undefined ? undefined : row.getCell(column).value;
+    };
+    const checkCells = (dataRow, allowed) => {
+        for (const cell of excelRowCells(dataRow.row)) {
+            const header = headers[cell.column] || '';
+            const label = header ? `「${header}」` : `${cell.column}列目（ヘッダーなし）`;
+            if (typeof cell.value === 'object') {
+                throw excelImportError(dataRow.rowNumber, `${label}のセルは値必須（日付・数式・リッチテキスト・ハイパーリンク等は不可）`);
+            }
+            if (!allowed.includes(header)) {
+                throw excelImportError(dataRow.rowNumber, `対象外／未知の列${label}に値があります`);
+            }
+        }
+    };
+    const itemFor = (declarations) => ({
+        id: '__namePatterns__',
+        dictType: '__namePatterns__',
+        code: '(名前形式)',
+        title: `Excel namePatterns（${declarations.length}件）`,
+        namePatterns: declarations,
+    });
+    const rowNumbers = new Set(nameRows.map(r => r.rowNumber));
+    // 他欄が全て空の namePatterns 1行だけが宣言削除。空行は数えず、
+    // 値のある他行との混在は、削除か記入漏れか決められないため中止する。
+    const emptyPatterns = nameRows.filter(r => r.type === 'namePatterns'
+        && excelRowCells(r.row).every(cell => headers[cell.column] === '辞書タイプ'));
+    if (emptyPatterns.length > 0) {
+        if (dataRows.filter(r => excelRowCells(r.row).length > 0).length !== 1) {
+            throw excelImportError(emptyPatterns[0].rowNumber, '他欄が空のnamePatterns行（宣言削除）は他行と混在できません');
+        }
+        return { item: itemFor([]), rowNumbers };
+    }
+    const declarations = [];
+    const patternRowNumbers = [];
+    const byForm = new Map();
+    for (const dataRow of nameRows.filter(r => r.type === 'namePatterns')) {
+        checkCells(dataRow, ['辞書タイプ', 'コード名', 'タイトル', '説明', '記入例', '名前形式記入例宣言',
+            '書込み可否', '書込み例外プログラム']);
+        const form = excelTextCell(valueByHeader(dataRow.row, 'コード名'), dataRow.rowNumber, 'コード名');
+        if (form === undefined) {
+            throw excelImportError(dataRow.rowNumber, 'コード名（form）必須');
+        }
+        if (byForm.has(form)) {
+            throw excelImportError(dataRow.rowNumber, `formが重複しています: ${form}`);
+        }
+        const example = excelTextCell(valueByHeader(dataRow.row, '記入例'), dataRow.rowNumber, '記入例') ?? '';
+        const exampleDeclared = excelBooleanCell(valueByHeader(dataRow.row, '名前形式記入例宣言'), dataRow.rowNumber, '名前形式記入例宣言');
+        if (exampleDeclared === false && example !== '') {
+            throw excelImportError(dataRow.rowNumber, '名前形式記入例宣言がFALSEなのに記入例があります');
+        }
+        // form・タイトル・説明・記入例は大文字化もtrimもしない。
+        // 記入例宣言の空欄は記入例の有無で決め、TRUEなら空文字も残す。
+        const declaration = {
+            form,
+            slots: {},
+            title: excelTextCell(valueByHeader(dataRow.row, 'タイトル'), dataRow.rowNumber, 'タイトル') ?? '',
+            desc: excelTextCell(valueByHeader(dataRow.row, '説明'), dataRow.rowNumber, '説明') ?? '',
+        };
+        if (exampleDeclared ?? (example !== '')) {
+            declaration.example = example;
+        }
+        // 書込み可否は全体置換で落とさないための保持欄。空欄=宣言なしで、
+        // 値の意味判定は本体ではしない。例外プログラムはJSON文字列配列。
+        const access = excelTextCell(valueByHeader(dataRow.row, '書込み可否'), dataRow.rowNumber, '書込み可否')?.trim();
+        if (access) {
+            declaration.access = access;
+        }
+        const writePrograms = valueByHeader(dataRow.row, '書込み例外プログラム');
+        if (!isEmptyExcelCell(writePrograms)) {
+            declaration.writePrograms = excelChoiceValuesCell(writePrograms, dataRow.rowNumber, '書込み例外プログラム');
+        }
+        declarations.push(declaration);
+        patternRowNumbers.push(dataRow.rowNumber);
+        byForm.set(form, declaration);
+    }
+    const slotColumns = {
+        number: ['最小', '最大', '最小桁数', '最大桁数'],
+        name: ['先頭文字', '後続文字', '最小長', '最大長'],
+        choice: ['選択肢'],
+    };
+    const slotRowNumbers = new Map();
+    for (const dataRow of nameRows.filter(r => r.type === 'namePatternSlot')) {
+        const kind = excelTextCell(valueByHeader(dataRow.row, '置換部種類'), dataRow.rowNumber, '置換部種類')?.trim().toLowerCase();
+        if (kind === undefined || !slotColumns[kind]) {
+            throw excelImportError(dataRow.rowNumber, kind === undefined ? '置換部種類必須' : `置換部種類が不正です: ${kind}`);
+        }
+        checkCells(dataRow, ['辞書タイプ', 'コード名', '置換部名', '置換部種類', ...slotColumns[kind]]);
+        const form = excelTextCell(valueByHeader(dataRow.row, 'コード名'), dataRow.rowNumber, 'コード名');
+        if (form === undefined) {
+            throw excelImportError(dataRow.rowNumber, 'コード名（対象form）必須');
+        }
+        const slotName = excelTextCell(valueByHeader(dataRow.row, '置換部名'), dataRow.rowNumber, '置換部名')?.trim();
+        if (!slotName) {
+            throw excelImportError(dataRow.rowNumber, '置換部名必須');
+        }
+        const declaration = byForm.get(form);
+        if (!declaration) {
+            throw excelImportError(dataRow.rowNumber, `対象formがありません: ${form}`);
+        }
+        if (Object.prototype.hasOwnProperty.call(declaration.slots, slotName)) {
+            throw excelImportError(dataRow.rowNumber, `置換部が重複しています: ${form} / ${slotName}`);
+        }
+        const slot = { kind };
+        const put = (field, value) => {
+            if (value !== undefined) {
+                slot[field] = value;
+            }
+        };
+        const integer = (header) => excelIntegerCell(valueByHeader(dataRow.row, header), dataRow.rowNumber, header);
+        if (kind === 'number') {
+            put('min', integer('最小'));
+            put('max', integer('最大'));
+            put('minDigits', integer('最小桁数'));
+            put('maxDigits', integer('最大桁数'));
+        }
+        else if (kind === 'name') {
+            // 文字種はtrimしない (空白自体も許容文字になりうる)。
+            put('firstCharacters', excelTextCell(valueByHeader(dataRow.row, '先頭文字'), dataRow.rowNumber, '先頭文字'));
+            put('characters', excelTextCell(valueByHeader(dataRow.row, '後続文字'), dataRow.rowNumber, '後続文字'));
+            put('minLength', integer('最小長'));
+            put('maxLength', integer('最大長'));
+        }
+        else {
+            const values = valueByHeader(dataRow.row, '選択肢');
+            if (isEmptyExcelCell(values)) {
+                throw excelImportError(dataRow.rowNumber, '選択肢必須');
+            }
+            slot.values = excelChoiceValuesCell(values, dataRow.rowNumber);
+        }
+        // __proto__ という置換部名でも実キーとして残す。行順が宣言順。
+        Object.defineProperty(declaration.slots, slotName, { value: slot, enumerable: true, writable: true, configurable: true });
+        slotRowNumbers.set(`${form}\0${slotName}`, dataRow.rowNumber);
+    }
+    // 範囲・桁数・長さ・重複・重なり等の宣言検証は現行モジュールに任せ、
+    // Excel取込エラーとして表面化する。宣言位置が分かれば行番号へ戻す。
+    try {
+        (0, namePatterns_1.parseNamePatterns)(declarations, 'namePatterns');
+    }
+    catch (e) {
+        const message = String(e?.message ?? e);
+        const match = /namePatterns\[(\d+)\](?:\.slots\.([A-Za-z_][A-Za-z0-9_]*))?/.exec(message);
+        const index = match ? Number(match[1]) : -1;
+        const rowNumber = declarations[index]
+            ? (match?.[2]
+                ? slotRowNumbers.get(`${declarations[index].form}\0${match[2]}`) ?? patternRowNumbers[index]
+                : patternRowNumbers[index])
+            : undefined;
+        if (rowNumber !== undefined) {
+            throw excelImportError(rowNumber, message);
+        }
+        throw new Error(`Excel取込が不正（名前形式）: ${message}。取込中止。`);
+    }
+    return { item: itemFor(declarations), rowNumbers };
+}
 async function parseExcel(base64Data, fileName) {
     const items = [];
     // =========================================================================
@@ -12,102 +530,80 @@ async function parseExcel(base64Data, fileName) {
     // =========================================================================
     if (fileName && fileName.toLowerCase().endsWith('.json')) {
         try {
-            const buffer = Buffer.from(base64Data, 'base64');
-            const jsonText = buffer.toString('utf8');
-            const jsonData = JSON.parse(jsonText);
-            // ファイル名から拡張子を除いた文字列を絶対的な型（dictType）とする (例: "gcode.json" -> "gcode")
-            const dictType = fileName.replace(/\.[^/.]+$/, "").toLowerCase();
-            // varsの二層形式は entries/patterns 自体を項目にせず、軸文字なし
-            // （axisLetters=[]）で全展開してから項目化する。保存側で雛形一致行が
-            // 個別例外化されないよう、展開文は軸文字なし生成文に揃える。
+            // ファイル名だけで辞書タイプを決める。gcode (1).json 等を推測せず、
+            // blocks/settings/macro_rules を含む対応外ファイルも取込時に止める。
+            const baseName = fileName.split(/[\\/]/).pop() || fileName;
+            const dictType = baseName.slice(0, -'.json'.length).toLowerCase();
+            if (!dictTypes_1.EDITABLE_DICT_TYPES.includes(dictType)) {
+                throw jsonImportError(fileName, `辞書タイプを決められません（対応: ${dictTypes_1.EDITABLE_DICT_TYPES.map(t => `${t}.json`).join(', ')}）`);
+            }
+            let jsonText;
+            try {
+                // fatal指定でShift_JIS等を置換文字へ潰さない。UTF-8 BOMは通常どおり受ける。
+                jsonText = new util_1.TextDecoder('utf-8', { fatal: true })
+                    .decode(Buffer.from(base64Data, 'base64'));
+            }
+            catch {
+                throw jsonImportError(fileName, 'UTF-8ではありません');
+            }
+            let jsonData;
+            try {
+                jsonData = JSON.parse(jsonText);
+            }
+            catch (e) {
+                throw jsonImportError(fileName, `JSON parse失敗: ${e?.message ?? e}`);
+            }
+            if (!isPlainObject(jsonData)) {
+                throw jsonImportError(fileName, 'トップレベルはオブジェクト必須');
+            }
+            for (const key of ['blocks', 'settings']) {
+                if (Object.prototype.hasOwnProperty.call(jsonData, key)) {
+                    throw jsonImportError(`${fileName} ${key}`, 'JSON取込の対応外キー');
+                }
+            }
+            // 二層varsとuser_variablesは、巨大な帯や定義構造を保留画面で
+            // 個別項目へ潰さず、ファイル単位の1件として運ぶ。保存先が
+            // 非空の既存辞書の場合だけ、保存側で通常取込項目へ展開する。
+            if (dictType === 'user_variables'
+                || (dictType === 'vars'
+                    && ((0, varsDictionary_1.isTwoLayerVars)(jsonData) || 'entries' in jsonData || 'patterns' in jsonData))) {
+                return [structuredJsonItem(dictType, jsonData, fileName)];
+            }
             let sourceData = jsonData;
-            // entries/patterns の片方だけ・型違いも二層形式の書き損じとして
-            // 明示エラーにする（entries/patterns を項目として取り込まない）。
-            if (dictType === 'vars' && jsonData && typeof jsonData === 'object'
-                && ((0, varsDictionary_1.isTwoLayerVars)(jsonData) || 'entries' in jsonData || 'patterns' in jsonData)) {
+            // vars の名前形式は登録名ではない。専用保留項目として運び、
+            // 不正宣言は黙って落とさず取込を中止する。
+            let namePatternsItem = null;
+            if (dictType === 'vars'
+                && Object.prototype.hasOwnProperty.call(jsonData, 'namePatterns')) {
                 try {
-                    sourceData = new varsDictionary_1.VarsDictionary(jsonData, []).expandAll();
+                    (0, namePatterns_1.parseNamePatterns)(jsonData.namePatterns, `${fileName} namePatterns`);
                 }
                 catch (e) {
-                    throw new Error(`vars二層形式が不正。取込中止: ${e?.message ?? e}`);
+                    throw jsonImportError(`${fileName} namePatterns`, String(e?.message ?? e));
                 }
+                namePatternsItem = {
+                    id: '__namePatterns__',
+                    dictType: '__namePatterns__',
+                    code: '(名前形式)',
+                    title: `vars.json namePatterns（${jsonData.namePatterns.length}件）`,
+                    namePatterns: jsonData.namePatterns,
+                };
+                sourceData = { ...jsonData };
+                delete sourceData.namePatterns;
             }
-            // user_variables.json は平らな辞書ではない。トップレベルキー
-            // (categories 等) を項目にせず、ユーザ変数タブと同じ表示エントリ
-            // (code / title / desc) に展開する。区分 (カテゴリ定義 / 使い方メモ)
-            // も引き継ぎ、保存時はそれぞれ元の定義ノード / usageNotes へ書き戻す。
-            if (dictType === 'user_variables') {
-                return (0, userVariables_1.buildUserVariableListEntries)(jsonData).map((entry, i) => ({
-                    id: Date.now() + i,
-                    dictType: dictType,
-                    userVariableKind: entry.kind,
-                    code: entry.code,
-                    title: entry.title,
-                    desc: entry.desc,
-                    example: '', customColor: '',
-                    formatRequired: '', formatPreRequired: '', formatPreOptional: '',
-                    formatPostRequired: '', formatOptional: '', formatSuffix: '', formatRequireOneOf: '',
-                    conflictsAnywhere: '', conflictsPreForbidden: '', conflictsPostForbidden: '',
-                    conflictsAlone: false,
-                    macroArgsRequired: '', macroArgsOptional: '', macroArgsAllowedValues: '',
-                    checkSpace: false,
-                    labelPrefix: '',
-                }));
-            }
-            let index = 0;
-            for (const key in sourceData) {
-                // システム固有の設定用キーは除外
-                if (key === 'blocks' || key === 'settings') {
-                    continue;
-                }
-                const val = sourceData[key];
-                items.push({
-                    id: Date.now() + index++,
-                    dictType: dictType, // 推測せず、ファイル名から抽出した文字を全件に確定付与
-                    code: key,
-                    title: val.title || '',
-                    desc: val.desc || '',
-                    // 💡 新規追加：記入例と色指定の読み取り（JSONインポート時）
-                    example: val.example || '',
-                    customColor: val.customColor || '',
-                    // 各種階層フォーマットを保留リスト用のフラットな項目に一時変換
-                    formatRequired: val.format?.required || '',
-                    formatPreRequired: val.format?.preRequired || '',
-                    formatPreOptional: val.format?.preOptional || '',
-                    formatPostRequired: val.format?.postRequired || '',
-                    formatOptional: val.format?.optional || '',
-                    formatSuffix: val.format?.suffix || '',
-                    formatRequireOneOf: val.format?.requireOneOf || '',
-                    // カンマ区切りの文字列に戻す
-                    conflictsAnywhere: Array.isArray(val.conflicts?.anywhere) ? val.conflicts.anywhere.join(', ') : (val.conflicts?.anywhere || ''),
-                    conflictsPreForbidden: Array.isArray(val.conflicts?.preForbidden) ? val.conflicts.preForbidden.join(', ') : (val.conflicts?.preForbidden || ''),
-                    conflictsPostForbidden: Array.isArray(val.conflicts?.postForbidden) ? val.conflicts.postForbidden.join(', ') : (val.conflicts?.postForbidden || ''),
-                    conflictsAlone: !!val.conflicts?.alone,
-                    // マクロ引数
-                    macroArgsRequired: val.macroArgs?.required || '',
-                    macroArgsOptional: val.macroArgs?.optional || '',
-                    macroArgsAllowedValues: (() => {
-                        if (!val.macroArgs?.allowedValues) {
-                            return '';
-                        }
-                        // JSONの連想配列を "A(1, 2), B(3, 4)" 形式の文字列に戻してUIへ渡す
-                        return Object.entries(val.macroArgs.allowedValues)
-                            .map(([k, v]) => `${k}(${v.join(', ')})`)
-                            .join(', ');
-                    })(),
-                    checkSpace: !!val.checkSpace,
-                    // 旧ラベル設定（settings側へ移行済み）。残っていれば保存時に表面化させるため保持する
-                    labelPrefix: val.label?.prefix || '',
-                });
+            Object.keys(sourceData).forEach((key, index) => {
+                items.push(buildJsonEntryItem(dictType, key, sourceData[key], fileName, index));
+            });
+            if (namePatternsItem) {
+                items.push(namePatternsItem);
             }
             return items;
         }
         catch (e) {
-            // 二層形式の不正は原因が分かるよう、そのまま表面化する
-            if (e instanceof Error && e.message.startsWith('vars二層形式が不正')) {
+            if (e instanceof Error && e.message.startsWith('JSON取込が不正')) {
                 throw e;
             }
-            throw new Error('JSON parse失敗。');
+            throw jsonImportError(fileName, String(e?.message ?? e));
         }
     }
     // =========================================================================
@@ -124,10 +620,19 @@ async function parseExcel(base64Data, fileName) {
     worksheet.getRow(1).eachCell((cell, colNumber) => {
         headers[colNumber] = cell.value ? cell.value.toString().trim() : '';
     });
-    let rowNumber = 2;
+    const dataRows = [];
     worksheet.eachRow((row, rowNum) => {
-        if (rowNum === 1) {
-            return;
+        if (rowNum !== 1) {
+            dataRows.push({ row, rowNumber: rowNum });
+        }
+    });
+    // 名前形式行は先に全件検証し、不正なら通常行も含め取込全体を中止する。
+    const namePatterns = parseExcelNamePatterns(dataRows, headers, worksheet.getRow(1));
+    let rowNumber = 2;
+    for (const { row, rowNumber: rowNum } of dataRows) {
+        if (namePatterns?.rowNumbers.has(rowNum)) {
+            rowNumber++;
+            continue;
         }
         const getValueByHeader = (headerName) => {
             const colIndex = headers.indexOf(headerName);
@@ -146,11 +651,24 @@ async function parseExcel(base64Data, fileName) {
             const cell = row.getCell(colIndex);
             return cell.value ? cell.value.toString().trimEnd() : '';
         };
+        // 記入例は先頭・末尾の空行も本文なので、他の欄と違って trim しない。
+        const getUntrimmedValueByHeader = (headerName) => {
+            const colIndex = headers.indexOf(headerName);
+            if (colIndex === -1) {
+                return '';
+            }
+            const value = row.getCell(colIndex).value;
+            return value === null || value === undefined ? '' : value.toString();
+        };
         const code = getValueByHeader('コード名').toUpperCase().trim();
-        const title = getValueByHeader('タイトル').trim();
+        const dictType = getValueByHeader('辞書タイプ').toLowerCase().trim();
+        // ユーザ変数のタイトルは空白も含めて名前として扱い、落とさない。
+        const title = dictType === 'user_variables'
+            ? getUntrimmedValueByHeader('タイトル')
+            : getValueByHeader('タイトル');
         if (code && title) {
             const item = {
-                dictType: getValueByHeader('辞書タイプ').toLowerCase().trim(),
+                dictType: dictType,
                 // ユーザ変数の区分。使い方メモ / カテゴリ定義 (英語表記も可)。
                 // 空欄は未指定 (保存側で既存対応付け→無ければ使い方メモ新規)。
                 // 不正値はそのまま渡し、保存時に明示エラーにする。
@@ -168,7 +686,7 @@ async function parseExcel(base64Data, fileName) {
                 title: title,
                 desc: getValueByHeader('説明').trim(),
                 // 💡 新規追加：記入例の読み取り（Excelインポート時）
-                example: getValueByHeader('記入例').trim(),
+                example: getUntrimmedValueByHeader('記入例'),
                 formatRequired: getValueByHeader('必須引数').trim(),
                 formatPreRequired: getValueByHeader('前必須').trim(),
                 formatPreOptional: getValueByHeader('前任意').trim(),
@@ -176,16 +694,21 @@ async function parseExcel(base64Data, fileName) {
                 formatOptional: getValueByHeader('後任意').trim(),
                 formatSuffix: getValueByHeader('最後尾').trim(),
                 formatRequireOneOf: getValueByHeader('最低1つ選択必須').trim(),
-                // Excel上でスペース区切りで入力された禁止コードを、カンマ区切りに自動置換
-                conflictsAnywhere: getValueByHeader('行内禁止').replace(/\s+/g, ', ').trim(),
-                conflictsPreForbidden: getValueByHeader('前禁止').replace(/\s+/g, ', ').trim(),
-                conflictsPostForbidden: getValueByHeader('後禁止').replace(/\s+/g, ', ').trim(),
+                // スペース区切りの禁止コードをカンマ区切りへ。空白入り名は二重引用符
+                conflictsAnywhere: (0, forbiddenField_1.parseExcelForbiddenField)(getValueByHeader('行内禁止'), '行内禁止'),
+                conflictsPreForbidden: (0, forbiddenField_1.parseExcelForbiddenField)(getValueByHeader('前禁止'), '前禁止'),
+                conflictsPostForbidden: (0, forbiddenField_1.parseExcelForbiddenField)(getValueByHeader('後禁止'), '後禁止'),
                 conflictsAlone: getValueByHeader('単独行のみ').toUpperCase().trim() === 'TRUE',
                 // マクロ引数
                 macroArgsRequired: getRawValueByHeader('マクロ必須'), // 先頭スペース保持（飛び先スペース必須の表現）
                 macroArgsOptional: getValueByHeader('マクロ任意').trim(),
                 macroArgsAllowedValues: getValueByHeader('マクロ値制限').trim(),
                 checkSpace: getValueByHeader('スペースチェック').toUpperCase().trim() === 'TRUE',
+                // 空欄は未指定 (既存宣言を消さない)。TRUE/FALSE の明示だけ運ぶ
+                ...(() => {
+                    const raw = getValueByHeader('コメント内のみ').toUpperCase().trim();
+                    return raw === 'TRUE' ? { commentOnly: true } : raw === 'FALSE' ? { commentOnly: false } : {};
+                })(),
                 // 旧ラベル形式列（settings側へ移行済み）。値があれば保存時に表面化させる
                 labelPrefix: getValueByHeader('ラベル接頭辞').trim()
                     || ((getValueByHeader('ラベル飛び先接頭辞') || getValueByHeader('ラベルスペース必須')).toUpperCase().trim() === 'TRUE' ? '(旧形式)' : ''),
@@ -197,7 +720,10 @@ async function parseExcel(base64Data, fileName) {
             items.push(item);
         }
         rowNumber++;
-    });
+    }
+    if (namePatterns) {
+        items.push(namePatterns.item);
+    }
     return items;
 }
 //# sourceMappingURL=importParser.js.map

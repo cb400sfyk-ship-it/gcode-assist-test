@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.exampleStyleMap = void 0;
-exports.estimatePatternSourceLength = estimatePatternSourceLength;
+exports.applyDecorationRangeEdits = applyDecorationRangeEdits;
 exports.updateDecorations = updateDecorations;
 exports.disposeDecorations = disposeDecorations;
 //syntaxHighlighter.ts
@@ -9,24 +9,192 @@ const vscode = require("vscode");
 const memoryCache_1 = require("../services/memoryCache");
 const commentSpec_1 = require("../coreModule/commentSpec");
 const operatorSpec_1 = require("../coreModule/operatorSpec");
-const labelCheck_1 = require("../coreModule/errorChecker/labelCheck");
-const dictTypes_1 = require("../services/dictTypes");
 const keyTrie_1 = require("../coreModule/keyTrie");
-let decorations = {};
-let lastSettingsStr = "";
-// スロットごとに署名->matcher を保持する。gcode.useMemoryCache ON のときは
-// 辞書切り替えで戻ってきても再構築しないよう最大4件、OFF のときは従来通り1件。
-const MAX_CACHED_MATCHERS_PER_SLOT = 4;
-const regexCache = {};
-// キー配列の同一性でも引けるようにする (結果キャッシュ命中時はキー配列も
-// 同一オブジェクトなので、40,210キーの署名文字列生成を払わずに済む)。
-// 配列をその場で書き換える使い方はしていない前提。
-const matcherByKeys = new WeakMap();
-function isMemoryCacheEnabled() {
-    return vscode.workspace.getConfiguration('gcode').get('useMemoryCache', false);
+const namePatterns_1 = require("../services/namePatterns");
+const userVariables_1 = require("../services/userVariables");
+const MAX_CACHED_DECORATION_SETS = 8;
+const decorationSets = new Map();
+// 文書URI -> 最後に適用した組のキー。可視文書の分だけ残す。
+const appliedDecorationSets = new Map();
+function trimDecorationSets(currentUri) {
+    const visibleUris = new Set([currentUri]);
+    for (const editor of vscode.window.visibleTextEditors ?? []) {
+        if (editor.document.uri) {
+            visibleUris.add(editor.document.uri.toString());
+        }
+    }
+    for (const uri of [...appliedDecorationSets.keys()]) {
+        if (!visibleUris.has(uri)) {
+            appliedDecorationSets.delete(uri);
+        }
+    }
+    const inUse = new Set(appliedDecorationSets.values());
+    while (decorationSets.size > MAX_CACHED_DECORATION_SETS) {
+        const oldest = [...decorationSets.keys()].find(key => !inUse.has(key));
+        if (oldest === undefined) {
+            break;
+        }
+        Object.values(decorationSets.get(oldest)).forEach(d => d.dispose());
+        decorationSets.delete(oldest);
+    }
+}
+const KEY_CLASS_BY_TYPE = {
+    gcode: { rangeKey: 'gcode' },
+    mcode: { rangeKey: 'mcode' },
+    vars: { rangeKey: 'variable' },
+    funcs: { rangeKey: 'function' },
+    mnemonics: { rangeKey: 'mnemonics' }
+};
+// trie の大文字小文字折り畳み (foldCaseChar) で引ける形にしたキー分類。
+// cmdTrie のオブジェクト同一性でキャッシュする (辞書が変われば別の
+// trie が返るので、分類も作り直される)。
+const keyClassByTrie = new WeakMap();
+function foldKeyText(text) {
+    let out = '';
+    for (let i = 0; i < text.length; i++) {
+        out += (0, keyTrie_1.foldCaseChar)(text[i]);
+    }
+    return out;
+}
+function keyClassMap(trie, lists) {
+    let map = keyClassByTrie.get(trie);
+    if (map) {
+        return map;
+    }
+    map = new Map();
+    for (const { type, keys } of lists) {
+        const keyClass = KEY_CLASS_BY_TYPE[type];
+        if (!keyClass) {
+            continue;
+        }
+        for (const key of keys || []) {
+            const folded = foldKeyText(key);
+            if (!map.has(folded)) {
+                map.set(folded, keyClass);
+            }
+        }
+    }
+    keyClassByTrie.set(trie, map);
+    return map;
+}
+// ユーザ変数のパターン照合で使う既知語の集合。cmdTrie の同一性で保持する。
+const knownWordsByTrie = new WeakMap();
+function knownWordsFor(trie, lists) {
+    let words = knownWordsByTrie.get(trie);
+    if (!words) {
+        words = new Set();
+        for (const keys of lists) {
+            for (const key of keys || []) {
+                words.add(key);
+            }
+        }
+        knownWordsByTrie.set(trie, words);
+    }
+    return words;
+}
+// 設定由来の小さなキー集合 (customStrings 等) 用の trie。署名で保持し、
+// 範囲キャッシュのフィンガープリントに同一性を使えるようにする。
+const smallTrieCache = new Map();
+function smallTrie(slot, keys, caseSensitive = false) {
+    const valid = (keys || []).filter(k => typeof k === 'string' && k.trim().length > 0);
+    if (valid.length === 0) {
+        return null;
+    }
+    const sig = slot + '\0' + (caseSensitive ? 'S' : 'I') + '\0' + valid.join('\0');
+    let trie = smallTrieCache.get(sig);
+    if (!trie) {
+        trie = (0, keyTrie_1.buildKeyTrie)(valid, caseSensitive);
+        smallTrieCache.set(sig, trie);
+        while (smallTrieCache.size > 8) {
+            smallTrieCache.delete(smallTrieCache.keys().next().value);
+        }
+    }
+    return trie;
+}
+// 辞書 trie と設定由来の小さな trie を統合した走査用 trie。統合結果は
+// 3つの trie の同一性で保持する (どれかが変われば作り直す)。設定の語が
+// 無ければ辞書 trie そのものが返る。
+const NULL_TRIE_KEY = { root: { children: new Map(), terminal: false }, maxKeyLength: 0, caseSensitive: false };
+const mergedTrieCache = new WeakMap();
+function mergedScanTrie(cmd, custom, customStrings) {
+    const a = custom ?? NULL_TRIE_KEY;
+    const b = customStrings ?? NULL_TRIE_KEY;
+    let byA = mergedTrieCache.get(cmd);
+    if (!byA) {
+        byA = new WeakMap();
+        mergedTrieCache.set(cmd, byA);
+    }
+    let byB = byA.get(a);
+    if (!byB) {
+        byB = new WeakMap();
+        byA.set(a, byB);
+    }
+    let merged = byB.get(b);
+    if (!merged) {
+        merged = (0, keyTrie_1.mergeKeyTries)([cmd, custom, customStrings]) ?? cmd;
+        byB.set(b, merged);
+    }
+    return merged;
 }
 const MAX_CACHED_DOCUMENTS = 8;
 const decorationRangeCache = new Map();
+function firstLineAtLeast(ranges, line, from) {
+    let lo = from;
+    let hi = ranges.length;
+    while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (ranges[mid].start.line < line) {
+            lo = mid + 1;
+        }
+        else {
+            hi = mid;
+        }
+    }
+    return lo;
+}
+// 編集を範囲キャッシュへ同期的に反映する (メモリ節約OFF用。ONは
+// キャッシュ自体を持たないので何もしない)。塗り直しより先に、表示の
+// 有無や辞書ロード待ちによらず毎編集で呼ぶこと。遅らせると、ロード中
+// に重なった編集の古い分が捨てられてキャッシュだけ古い版に残る。
+// 編集された行の色は落とし (古い色を残さない。表示範囲内は直後の
+// 塗り直しで、表示外はスクロールで表示した時に塗る)、それ以外の行は
+// 保持して、行の挿入削除では後ろの行をずれた先へ移す。変更は
+// VS Code が渡す順に適用する (各範囲はその時点の座標)。行数が文書と
+// 合わない等、追随できない時はキャッシュを捨て、既存の全体経路へ戻す。
+function applyDecorationRangeEdits(document, changes) {
+    const uriString = document.uri ? document.uri.toString() : '';
+    const entry = decorationRangeCache.get(uriString);
+    if (!entry || entry.version === document.version) {
+        return;
+    }
+    let lineCount = entry.lineCount;
+    let ranges = entry.ranges;
+    for (const change of changes) {
+        const start = change.range.start.line;
+        const end = change.range.end.line;
+        if (start < 0 || end < start || end >= lineCount) {
+            decorationRangeCache.delete(uriString);
+            return;
+        }
+        const breaks = (change.text.match(/\r\n|\r|\n/g) || []).length;
+        const delta = start + breaks - end;
+        const next = {};
+        for (const [key, list] of Object.entries(ranges)) {
+            const before = firstLineAtLeast(list, start, 0);
+            const after = list.slice(firstLineAtLeast(list, end + 1, before));
+            next[key] = list.slice(0, before).concat(delta === 0 ? after : after.map(r => new vscode.Range(r.start.line + delta, r.start.character, r.end.line + delta, r.end.character)));
+        }
+        ranges = next;
+        lineCount += delta;
+    }
+    if (lineCount !== document.lineCount) {
+        decorationRangeCache.delete(uriString);
+        return;
+    }
+    entry.ranges = ranges;
+    entry.lineCount = lineCount;
+    entry.version = document.version;
+}
 function mergePartialRanges(cached, fresh, intervals) {
     // Both range lists are sorted by line, and the fresh ranges all lie
     // inside the target intervals, so the merge is a sequence of
@@ -34,20 +202,6 @@ function mergePartialRanges(cached, fresh, intervals) {
     // ranges inside it, then the cached ranges after the last one.
     // Slice/concat keeps this linear without a per-range loop, which
     // matters when a large file holds hundreds of thousands of ranges.
-    const firstLineAtLeast = (ranges, line, from) => {
-        let lo = from;
-        let hi = ranges.length;
-        while (lo < hi) {
-            const mid = (lo + hi) >> 1;
-            if (ranges[mid].start.line < line) {
-                lo = mid + 1;
-            }
-            else {
-                hi = mid;
-            }
-        }
-        return lo;
-    };
     const merged = {};
     const keys = new Set([...Object.keys(cached), ...Object.keys(fresh)]);
     for (const key of keys) {
@@ -69,196 +223,31 @@ function mergePartialRanges(cached, fresh, intervals) {
     }
     return merged;
 }
-const MAX_REGEX_SOURCE_LENGTH = 131072;
-const escapeRegex = (str) => str.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-function compilePatternChunk(slot, patterns) {
-    try {
-        const regex = new RegExp(`(${patterns.join('|')})`, 'gi');
-        // V8 compiles lazily: force compilation now so an oversized pattern
-        // fails here, where it can still be split, not during decoration.
-        regex.exec('');
-        regex.lastIndex = 0;
-        return [regex];
-    }
-    catch (e) {
-        if (patterns.length <= 1) {
-            // A single pattern that still cannot compile (pathological key):
-            // report where it came from and skip only that key, instead of
-            // letting every decoration update throw or silently stop.
-            console.error(`gcode-debug: highlight pattern for slot "${slot}" could not be compiled and was skipped:`, e);
-            return [];
-        }
-        const mid = Math.floor(patterns.length / 2);
-        return [
-            ...compilePatternChunk(slot, patterns.slice(0, mid)),
-            ...compilePatternChunk(slot, patterns.slice(mid))
-        ];
-    }
-}
-function buildTrieMatcher(keys, mode) {
-    return { kind: 'trie', trie: (0, keyTrie_1.buildKeyTrie)(keys), mode };
-}
-// 境界条件の文字列。pattern 生成と長さ見積もりの両方がここを参照するので、
-// 見積もりと実際の pattern 長が食い違うことはない。
-function patternBoundaries(key, mode) {
-    const first = key.charCodeAt(0);
-    const last = key.charCodeAt(key.length - 1);
-    const startsWord = (first >= 48 && first <= 57) || (first >= 65 && first <= 90)
-        || (first >= 97 && first <= 122) || first === 95;
-    const endsDigit = last >= 48 && last <= 57;
-    const endsAlpha = (last >= 65 && last <= 90) || (last >= 97 && last <= 122) || last === 95;
-    let left = '';
-    let right = '';
-    if (mode === 'word') {
-        if (startsWord) {
-            left = '(?<![A-Za-z0-9_])';
-        }
-        if (endsDigit || endsAlpha) {
-            right = '(?![A-Za-z0-9_])';
-        }
-    }
-    else {
-        // Allow concatenated NC words/digits (e.g. G90G01, G01X10., VC1) while avoiding partial matches
-        if (startsWord) {
-            left = '(?<![A-Za-z_])';
-        }
-        if (endsDigit) {
-            right = mode === 'code' ? '(?!(?:\\d|\\.\\d))' : '(?![A-Za-z0-9_])';
-        }
-        else if (endsAlpha) {
-            right = '(?![A-Za-z_])';
-        }
-    }
-    return [left, right];
-}
-// escapeRegex がバックスラッシュを足す文字集合 (同関数の文字クラスと同一)。
-const ESCAPABLE_CHARS = new Set('-/\\^$*+?.()|[]{}');
-// pattern 文字列を作らずに、結合正規表現の source 長
-// (1 + Σ(pattern長+1)、重複キーは除く) と全キー ASCII かどうかを求める。
-// pattern長 = 境界条件長 + キー長 + エスケープで増える分、で厳密に一致する。
-// 上限超えの ASCII 大辞書では pattern 生成もソートもせず trie へ直行できる
-// (FANUC vars では生成して捨てる分が毎回無駄になっていた)。
-function estimatePatternSourceLength(keys, mode) {
-    let sourceLength = 1;
-    let allAscii = true;
-    for (const key of new Set(keys)) {
-        if (key.length === 0) {
-            allAscii = false;
-        }
-        let escaped = 0;
-        for (let i = 0; i < key.length; i++) {
-            const code = key.charCodeAt(i);
-            if (code < 0x20 || code > 0x7e) {
-                allAscii = false;
-            }
-            if (ESCAPABLE_CHARS.has(key[i])) {
-                escaped++;
-            }
-        }
-        const [left, right] = patternBoundaries(key, mode);
-        sourceLength += left.length + key.length + escaped + right.length + 1;
-    }
-    return { sourceLength, allAscii };
-}
-function buildCachedMatcher(slot, keys, mode) {
-    const memoryCache = isMemoryCacheEnabled();
-    if (memoryCache && keys) {
-        const byMode = matcherByKeys.get(keys);
-        if (byMode && byMode.has(slot + ':' + mode)) {
-            return byMode.get(slot + ':' + mode) ?? null;
-        }
-    }
-    const validKeys = (keys || []).filter(k => typeof k === 'string' && k.trim().length > 0);
-    const sig = validKeys.length === 0 ? '' : `${mode}:${validKeys.join('\0')}`;
-    const slotCache = regexCache[slot] ?? (regexCache[slot] = new Map());
-    const remember = (matcher) => {
-        if (!memoryCache) {
-            slotCache.clear();
-        }
-        slotCache.delete(sig);
-        slotCache.set(sig, matcher);
-        while (slotCache.size > MAX_CACHED_MATCHERS_PER_SLOT) {
-            slotCache.delete(slotCache.keys().next().value);
-        }
-        if (memoryCache && keys) {
-            let byMode = matcherByKeys.get(keys);
-            if (!byMode) {
-                byMode = new Map();
-                matcherByKeys.set(keys, byMode);
-            }
-            byMode.set(slot + ':' + mode, matcher);
-        }
-        return matcher;
-    };
-    if (slotCache.has(sig)) {
-        const matcher = slotCache.get(sig) ?? null;
-        // LRU: 直近使用を末尾へ (OFF時は1件しか無いので実質無操作)
-        slotCache.delete(sig);
-        slotCache.set(sig, matcher);
-        if (memoryCache && keys) {
-            let byMode = matcherByKeys.get(keys);
-            if (!byMode) {
-                byMode = new Map();
-                matcherByKeys.set(keys, byMode);
-            }
-            byMode.set(slot + ':' + mode, matcher);
-        }
-        return matcher;
-    }
-    if (validKeys.length === 0) {
-        return remember(null);
-    }
-    // 先に長さだけ見積もる。上限超えの ASCII 大辞書は pattern を作らず
-    // trie へ直行する (見積もりは実際の source 長と厳密に一致するので、
-    // 境界で経路が変わることはない)。
-    const estimate = estimatePatternSourceLength(validKeys, mode);
-    if (estimate.sourceLength > MAX_REGEX_SOURCE_LENGTH && estimate.allAscii) {
-        // Large ASCII dictionary: trie scan (case folding is exact for ASCII).
-        return remember(buildTrieMatcher(validKeys, mode));
-    }
-    const sorted = [...new Set(validKeys)].sort((a, b) => b.length - a.length);
-    const patterns = sorted.map(k => {
-        const [left, right] = patternBoundaries(k, mode);
-        return `${left}${escapeRegex(k)}${right}`;
-    });
-    let matcher;
-    if (estimate.sourceLength <= MAX_REGEX_SOURCE_LENGTH) {
-        matcher = { kind: 'regex', regexes: compilePatternChunk(slot, patterns) };
-    }
-    else {
-        // Large dictionary with non-ASCII keys: chunked regexes, merged in
-        // the original alternation order by addRange.
-        const regexes = [];
-        let chunk = [];
-        let chunkLength = 2; // surrounding parentheses
-        for (const pattern of patterns) {
-            const added = pattern.length + (chunk.length > 0 ? 1 : 0); // '|' separator
-            if (chunk.length > 0 && chunkLength + added > MAX_REGEX_SOURCE_LENGTH) {
-                regexes.push(...compilePatternChunk(slot, chunk));
-                chunk = [];
-                chunkLength = 2;
-            }
-            chunk.push(pattern);
-            chunkLength += pattern.length + (chunk.length > 1 ? 1 : 0);
-        }
-        if (chunk.length > 0) {
-            regexes.push(...compilePatternChunk(slot, chunk));
-        }
-        matcher = { kind: 'regex', regexes };
-    }
-    return remember(matcher);
-}
 function updateDecorations(editor, context, visibleRanges) {
     if (!editor) {
         return;
     } // 💡 波括弧を追加
     const document = editor.document;
-    const { settings, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, macroRules } = (0, memoryCache_1.loadDictionary)(document, context);
-    const commentSpec = (0, commentSpec_1.parseCommentSpec)(macroRules);
-    const commentRegex = (0, commentSpec_1.buildCommentRegex)(commentSpec);
-    const sequenceSpecs = (0, labelCheck_1.parseSequenceSpecs)(macroRules, (0, labelCheck_1.parseSettingsLabels)(settings).specs);
-    const sequenceRegex = (0, labelCheck_1.buildSequenceRegex)(sequenceSpecs);
-    const operatorSymbols = (0, operatorSpec_1.parseOperatorSymbols)(macroRules);
+    const uriString = document.uri ? document.uri.toString() : '';
+    const { dict, dbPath, settings, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, varsDictionary, cmdTrie, userVariables } = (0, memoryCache_1.loadDictionary)(document, context);
+    if (!dbPath) {
+        // どの色の組で塗られていたかによらず、このエディタ分だけ消す。
+        for (const set of decorationSets.values()) {
+            Object.values(set).forEach(d => editor.setDecorations(d, []));
+        }
+        appliedDecorationSets.delete(uriString);
+        decorationRangeCache.delete(uriString);
+        return;
+    }
+    const commentSpecs = (0, commentSpec_1.parseCommentSpecs)(dict?.blocks);
+    // コメント内特殊指令 (mnemonics の commentOnly 宣言)。通常の
+    // ニーモニック照合からは外し、コメント内側の固定部だけ色付けする。
+    const commentDirectives = (0, commentSpec_1.commentOnlyKeys)(mnemonicsKeys, dict);
+    // commentOnly のキーは通常照合から外す (コメント内の指令として
+    // 別経路で扱う)。統合 trie には含まれるため、走査の accept で落とす。
+    const directiveKeyOf = (text) => settings?.caseSensitive !== false ? text : foldKeyText(text);
+    const commentDirectiveCmp = new Set(commentDirectives.map(directiveKeyOf));
+    const operatorSymbols = (0, operatorSpec_1.readOperatorSymbols)(settings);
     const operatorRegex = (0, operatorSpec_1.buildOperatorRegex)(operatorSymbols);
     const highlightSettings = settings.syntaxHighlight || {};
     const pkgHighlight = vscode.workspace.getConfiguration('gcode.highlight');
@@ -316,11 +305,14 @@ function updateDecorations(editor, context, visibleRanges) {
     const fallbackWords = customStringsConfig.enabled
         ? (customStringsConfig.words || []).filter(w => typeof w === 'string' && w.trim().length > 0 && !upperKeyToSlot.has(w.trim().toUpperCase()))
         : [];
-    const settingsStr = JSON.stringify({ highlightSettings, customStringsConfig, commentSpec, sequenceSpecs, operatorSymbols });
-    if (settingsStr !== lastSettingsStr) {
-        Object.values(decorations).forEach(d => d.dispose());
-        decorations = {};
-        const keys = ['gcode', 'mcode', 'variable', 'comment', 'operator', 'function', 'mnemonics', 'sequence', 'customStrings'];
+    const settingsStr = JSON.stringify({ highlightSettings, customStringsConfig, commentSpecs, commentDirectives, operatorSymbols,
+        namePatterns: varsDictionary.namePatterns.patterns.map((p) => [p.form, p.slots]) });
+    // 実際に塗る色だけを先に求め、それをキーに装飾型の組を引く。
+    // settingsStr (コメント形式等を含む) は範囲キャッシュ用で、
+    // 装飾型の同一性には使わない。
+    const decorationOptions = {};
+    {
+        const keys = ['gcode', 'mcode', 'variable', 'comment', 'operator', 'function', 'mnemonics', 'sequence', 'customStrings', 'userVariable'];
         const hasPillStyle = typeof highlightSettings.gcode?.backgroundColor === 'string'
             && highlightSettings.gcode.backgroundColor.trim() !== ''
             && highlightSettings.gcode.backgroundColor.trim() !== 'transparent';
@@ -348,7 +340,11 @@ function updateDecorations(editor, context, visibleRanges) {
                 if (backgroundColor && backgroundColor !== 'transparent') {
                     renderOptions.backgroundColor = backgroundColor;
                 }
-                decorations[key] = vscode.window.createTextEditorDecorationType(renderOptions);
+                // enabled でも文字色・背景とも空/transparent なら不可視。
+                // 装飾型を作らないことが、そのまま「占有しない」判定になる。
+                if (renderOptions.color || renderOptions.backgroundColor) {
+                    decorationOptions[key] = renderOptions;
+                }
             }
         });
         for (const [slotKey, style] of customSlotStyles.entries()) {
@@ -359,51 +355,57 @@ function updateDecorations(editor, context, visibleRanges) {
             if (style.backgroundColor) {
                 renderOptions.backgroundColor = style.backgroundColor;
             }
-            decorations[slotKey] = vscode.window.createTextEditorDecorationType(renderOptions);
+            decorationOptions[slotKey] = renderOptions;
         }
-        lastSettingsStr = settingsStr;
     }
-    const ranges = { gcode: [], mcode: [], variable: [], comment: [], operator: [], function: [], mnemonics: [], sequence: [], customStrings: [] };
+    const decorationKey = JSON.stringify(Object.entries(decorationOptions).sort(([a], [b]) => a.localeCompare(b)));
+    let decorations = decorationSets.get(decorationKey);
+    if (decorations) {
+        // LRU: 直近使用を末尾へ
+        decorationSets.delete(decorationKey);
+        decorationSets.set(decorationKey, decorations);
+    }
+    else {
+        decorations = {};
+        for (const [key, options] of Object.entries(decorationOptions)) {
+            decorations[key] = vscode.window.createTextEditorDecorationType(options);
+        }
+        decorationSets.set(decorationKey, decorations);
+    }
+    appliedDecorationSets.set(uriString, decorationKey);
+    trimDecorationSets(uriString);
+    const ranges = { gcode: [], mcode: [], variable: [], comment: [], operator: [], function: [], mnemonics: [], sequence: [], customStrings: [], userVariable: [] };
     for (const slotKey of customSlotStyles.keys()) {
         ranges[slotKey] = [];
     }
-    // 辞書分類の占有順は No.009 の辞書優先順 (DICT_TYPE_PRIORITY) に合わせる。
-    // mode は分類ごとの境界条件 (code/var/word) で、表示側の都合のため
-    // ここに残す。user_variables はハイライト対象のキー集合を持たない。
-    const dictMatcherSpecs = {
-        gcode: { keys: gcodeKeys, mode: 'code', rangeKey: 'gcode' },
-        mcode: { keys: mcodeKeys, mode: 'code', rangeKey: 'mcode' },
-        vars: { keys: varsKeys, mode: 'var', rangeKey: 'variable' },
-        funcs: { keys: funcsKeys, mode: 'word', rangeKey: 'function' },
-        mnemonics: { keys: mnemonicsKeys, mode: 'word', rangeKey: 'mnemonics' },
-        user_variables: null
-    };
-    const dictMatchers = dictTypes_1.DICT_TYPE_PRIORITY
-        .map(type => {
-        const spec = dictMatcherSpecs[type];
-        return spec ? { matcher: buildCachedMatcher(type, spec.keys, spec.mode), rangeKey: spec.rangeKey } : null;
-    })
-        .filter((entry) => entry !== null);
-    const [gcodeMatcher, mcodeMatcher, varsMatcher, funcsMatcher, mnemonicsMatcher] = dictMatchers.map(entry => entry.matcher);
-    const customMapMatcher = customMapKeys.length > 0
-        ? buildCachedMatcher('customMap', customMapKeys, 'var')
-        : null;
-    const customStringsMatcher = fallbackWords.length > 0
-        ? buildCachedMatcher('customStrings', fallbackWords, 'var')
-        : null;
+    // 統合 trie のキー分類 (辞書優先順に構築。同名キーは辞書間に無い
+    // ため一意に決まる)。commentOnly のニーモニックも分類上は
+    // mnemonics で、色付けの可否はコメント占有側の処理が決める。
+    const classMap = keyClassMap(cmdTrie, [
+        { type: 'gcode', keys: gcodeKeys },
+        { type: 'mcode', keys: mcodeKeys },
+        { type: 'vars', keys: varsKeys },
+        { type: 'funcs', keys: funcsKeys },
+        { type: 'mnemonics', keys: mnemonicsKeys }
+    ]);
+    const dictCaseSensitive = settings?.caseSensitive !== false;
+    const customTrie = smallTrie('customMap', customMapKeys, dictCaseSensitive);
+    const customStringsTrie = smallTrie('customStrings', fallbackWords, dictCaseSensitive);
+    const knownWords = knownWordsFor(cmdTrie, [gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys]);
+    // 設定の語も辞書キーと同じ土俵 (最長一致) で競わせるため、走査は
+    // 統合した trie で1回だけ行う。
+    const scanTrie = mergedScanTrie(cmdTrie, customTrie, customStringsTrie);
+    const fallbackFolded = new Set(fallbackWords.map(foldKeyText));
     const lineCount = document.lineCount;
-    const matcherFingerprint = [
-        gcodeMatcher, mcodeMatcher, varsMatcher, funcsMatcher,
-        mnemonicsMatcher, customMapMatcher, customStringsMatcher
-    ];
-    const uriString = document.uri ? document.uri.toString() : '';
+    const matcherFingerprint = [scanTrie];
     const cachedEntry = decorationRangeCache.get(uriString);
-    // Scroll updates pass visibleRanges: recompute the visible window
-    // +/-50 lines and merge into the cached ranges. Without a cache
-    // entry that still matches this document state (first call is a
-    // scroll, edit changed the version, settings or dictionary
-    // changed), fall back to computing the whole document so no line
-    // is left uncoloured.
+    // Scroll and edit updates pass visibleRanges: recompute the visible
+    // window +/-50 lines and merge into the cached ranges (edits have
+    // already been applied to the cache). Without a cache entry that
+    // still matches this document state (no first paint yet, settings
+    // or dictionary changed), fall back to computing the whole document
+    // so no line is left uncoloured. Calls without visibleRanges are
+    // the initial / whole paths and always compute the whole document.
     let targetIntervals = null;
     if (visibleRanges && visibleRanges.length > 0) {
         targetIntervals = [];
@@ -445,13 +447,25 @@ function updateDecorations(editor, context, visibleRanges) {
     for (const index of lineIndices) {
         const line = document.lineAt(index).text;
         const occupied = new Array(line.length).fill(false);
-        const addRange = (matcher, key, resolveKey) => {
-            if (!matcher) {
+        // 登録変数名の範囲。変数色が無くても占有はせず (全体一致の後続色は
+        // B-16 どおり通す)、名前の内側だけの部分色を止めるためだけに持つ。
+        const variableRanges = [];
+        const addRange = (regex, key, occupyWithoutDecoration = false, partialBlockers) => {
+            if (!regex) {
                 return;
             }
-            const emit = (start, end, text) => {
-                const targetKey = resolveKey ? resolveKey(text) : key;
-                if (!targetKey) {
+            // 通常スロットに実際の装飾が無ければ照合自体を飛ばし、範囲を
+            // 占有して後続の見える色を遮らない。コメントだけは意図的な
+            // 遮断として occupyWithoutDecoration で従来どおり占有する。
+            if (!decorations[key] && !occupyWithoutDecoration) {
+                return;
+            }
+            const emit = (start, end) => {
+                if (partialBlockers?.some(([blockerStart, blockerEnd]) => start >= blockerStart && end <= blockerEnd
+                    && (start > blockerStart || end < blockerEnd))) {
+                    return;
+                }
+                if (!decorations[key] && !occupyWithoutDecoration) {
                     return;
                 }
                 let isOverlap = false;
@@ -462,63 +476,16 @@ function updateDecorations(editor, context, visibleRanges) {
                     }
                 }
                 if (!isOverlap) {
-                    ranges[targetKey].push(new vscode.Range(index, start, index, end));
+                    ranges[key].push(new vscode.Range(index, start, index, end));
                     for (let i = start; i < end; i++) {
                         occupied[i] = true;
                     }
                 }
             };
-            if (!(matcher instanceof RegExp) && matcher.kind === 'trie') {
-                const { trie, mode } = matcher;
-                const boundaryPasses = (start, end) => {
-                    if (/[A-Za-z0-9_]/.test(line[start]) && start > 0) {
-                        const prevForbidden = mode === 'word' ? /[A-Za-z0-9_]/ : /[A-Za-z_]/;
-                        if (prevForbidden.test(line[start - 1])) {
-                            return false;
-                        }
-                    }
-                    const last = line[end - 1];
-                    const next = end < line.length ? line[end] : '';
-                    if (!next) {
-                        return true;
-                    }
-                    const endsDigit = /\d/.test(last);
-                    const endsAlpha = /[A-Za-z_]/.test(last);
-                    if (mode === 'word') {
-                        return !((endsDigit || endsAlpha) && /[A-Za-z0-9_]/.test(next));
-                    }
-                    if (endsDigit) {
-                        if (mode === 'code') {
-                            return !(/\d/.test(next) || (next === '.' && end + 1 < line.length && /\d/.test(line[end + 1])));
-                        }
-                        return !/[A-Za-z0-9_]/.test(next);
-                    }
-                    if (endsAlpha) {
-                        return !/[A-Za-z_]/.test(next);
-                    }
-                    return true;
-                };
-                (0, keyTrie_1.scanKeyTrie)(trie, line, boundaryPasses, match => {
-                    emit(match.start, match.end, match.text);
-                });
-                return;
-            }
-            const regexes = matcher instanceof RegExp ? [matcher] : matcher.regexes;
-            // Merge chunk matches in the order a single combined regex
-            // would have produced them: earliest start first, ties broken
-            // by chunk order (= original alternation order). After each
-            // match the scan resumes at its end, exactly as exec() on the
-            // combined regex did, whether or not the range was used.
             let pos = 0;
             while (pos <= line.length) {
-                let m = null;
-                for (const chunkRegex of regexes) {
-                    chunkRegex.lastIndex = pos;
-                    const candidate = chunkRegex.exec(line);
-                    if (candidate && (m === null || candidate.index < m.index)) {
-                        m = candidate;
-                    }
-                }
+                regex.lastIndex = pos;
+                const m = regex.exec(line);
                 if (m === null) {
                     break;
                 }
@@ -529,20 +496,182 @@ function updateDecorations(editor, context, visibleRanges) {
                 pos = m.index + m[0].length;
                 const text = m[1] || m[0];
                 const start = m.index + m[0].indexOf(text);
-                emit(start, start + text.length, text);
+                emit(start, start + text.length);
             }
         };
-        // comment / sequence は辞書分類ではないため先頭で占有する
-        // (コメント内のコードを辞書色にしない、ラベルを変数等にしない)。
-        addRange(commentRegex, 'comment');
-        addRange(sequenceRegex, 'sequence');
-        for (const entry of dictMatchers) {
-            addRange(entry.matcher, entry.rangeKey);
+        // comment は辞書分類ではないため先頭に置く。コメントは
+        // 色の有無によらず内部を遮断する。コメント範囲は宣言から
+        // 1通りで求め、コメント内指令はその内側を共有 trie で照合して
+        // 拾う（内側であることがその登録の条件）。指令の部分を
+        // ニーモニック色、残りをコメント色にする。コメント外にある
+        // 指令は当たらないため、色を付けず占有だけする。
+        const commentRanges = (0, commentSpec_1.findCommentRanges)(line, commentSpecs);
+        const emitOccupied = (key, start, end) => {
+            if (end <= start) {
+                return;
+            }
+            ranges[key].push(new vscode.Range(index, start, index, end));
+            for (let i = start; i < end; i++) {
+                occupied[i] = true;
+            }
+        };
+        const directiveMatches = [];
+        if (commentDirectives.length > 0) {
+            for (const r of commentRanges) {
+                const innerStart = r.start + r.spec.start.length;
+                const innerEnd = r.spec.end === '' ? r.end : r.end - r.spec.end.length;
+                if (innerEnd <= innerStart) {
+                    continue;
+                }
+                const inner = line.slice(innerStart, innerEnd);
+                (0, keyTrie_1.scanKeyTrie)(cmdTrie, inner, (s, e) => commentDirectiveCmp.has(directiveKeyOf(inner.slice(s, e))), m => { directiveMatches.push({ start: innerStart + m.start, end: innerStart + m.end }); });
+            }
         }
-        addRange(operatorRegex, 'operator');
-        // 辞書・既存ルールで未照合（occupied = false）の範囲のみを対象にする
-        addRange(customMapMatcher, '', text => upperKeyToSlot.get(text.toUpperCase()));
-        addRange(customStringsMatcher, 'customStrings');
+        for (const r of commentRanges) {
+            let pos = r.start;
+            for (const m of directiveMatches) {
+                if (m.start < r.start || m.end > r.end) {
+                    continue;
+                }
+                emitOccupied('comment', pos, m.start);
+                emitOccupied('mnemonics', m.start, m.end);
+                pos = m.end;
+            }
+            emitOccupied('comment', pos, r.end);
+        }
+        if (commentDirectives.length > 0) {
+            (0, keyTrie_1.scanKeyTrie)(cmdTrie, line, (s, e) => commentDirectiveCmp.has(directiveKeyOf(line.slice(s, e)))
+                && !commentRanges.some(r => s < r.end && r.start < e), m => { for (let i = m.start; i < m.end; i++) {
+                occupied[i] = true;
+            } });
+        }
+        // 名前形式は変数色。個別登録が全体を覆う形は個別登録側で
+        // 色付けし、形式内部の短い部分一致には形式を優先するため
+        // 統合 trie 走査より先に置く。コメント・文字列内は拾わず、
+        // 同順位複数は無色で占有だけする (構成エラーは診断側)。
+        if (varsDictionary.namePatterns.patterns.length > 0) {
+            const found = (0, namePatterns_1.findNamePatternsInLine)(line, varsDictionary.namePatterns, commentSpecs, () => (0, namePatterns_1.individualKeyRanges)(line, cmdTrie, commentDirectives, varsDictionary.namePatterns.caseInsensitive !== false));
+            for (const error of found.errors) {
+                for (let i = error.start; i < error.end; i++) {
+                    occupied[i] = true;
+                }
+            }
+            // 同順位構成エラー (上) は変数色の有無によらず遮断するが、
+            // 通常一致は変数色が無ければ占有しない。内側の部分色だけは
+            // 個別登録と同じく variableRanges で止める。
+            variableRanges.push(...found.matches.map(match => [match.start, match.end]));
+            for (const match of decorations.variable ? found.matches : []) {
+                let isOverlap = false;
+                for (let i = match.start; i < match.end; i++) {
+                    if (occupied[i]) {
+                        isOverlap = true;
+                        break;
+                    }
+                }
+                if (!isOverlap) {
+                    ranges.variable.push(new vscode.Range(index, match.start, index, match.end));
+                    for (let i = match.start; i < match.end; i++) {
+                        occupied[i] = true;
+                    }
+                }
+            }
+        }
+        // 辞書キーと設定の語は、統合 trie を1回走査する。最も早い開始
+        // 位置の最長一致が残るので、登録変数名の内側のコード状の部分も、
+        // 短い先行コードが長い登録名を食う形も、順序ではなく一致の長さで
+        // 決まる。変数の一致は色の有無によらず variableRanges へ集め、
+        // 内側だけの部分色を止める (全体を覆う一致は通す)。装飾の無い
+        // 種別 (変数を除く) は accept で落とし、走査を消費しない。
+        const acceptKey = (start, end) => {
+            const text = line.slice(start, end);
+            const folded = foldKeyText(text);
+            if (commentDirectiveCmp.has(directiveKeyOf(text))) {
+                return false;
+            }
+            const info = classMap.get(folded);
+            if (info) {
+                if (info.rangeKey !== 'variable' && !decorations[info.rangeKey]) {
+                    return false;
+                }
+                return true;
+            }
+            return upperKeyToSlot.has(text.toUpperCase()) || fallbackFolded.has(folded);
+        };
+        (0, keyTrie_1.scanKeyTrie)(scanTrie, line, acceptKey, match => {
+            const info = classMap.get(foldKeyText(match.text));
+            if (!info) {
+                // 辞書キーでない一致は、設定の語としてそのスロットで塗る。
+                const slot = upperKeyToSlot.get(match.text.toUpperCase())
+                    ?? (fallbackFolded.has(foldKeyText(match.text)) ? 'customStrings' : undefined);
+                if (!slot || !decorations[slot]) {
+                    return;
+                }
+                if (variableRanges.some(([blockerStart, blockerEnd]) => match.start >= blockerStart && match.end <= blockerEnd
+                    && (match.start > blockerStart || match.end < blockerEnd))) {
+                    return;
+                }
+                let isOverlap = false;
+                for (let i = match.start; i < match.end; i++) {
+                    if (occupied[i]) {
+                        isOverlap = true;
+                        break;
+                    }
+                }
+                if (!isOverlap) {
+                    ranges[slot].push(new vscode.Range(index, match.start, index, match.end));
+                    for (let i = match.start; i < match.end; i++) {
+                        occupied[i] = true;
+                    }
+                }
+                return;
+            }
+            if (info.rangeKey === 'variable') {
+                variableRanges.push([match.start, match.end]);
+            }
+            else if (variableRanges.some(([blockerStart, blockerEnd]) => match.start >= blockerStart && match.end <= blockerEnd
+                && (match.start > blockerStart || match.end < blockerEnd))) {
+                return;
+            }
+            if (!decorations[info.rangeKey]) {
+                return;
+            }
+            let isOverlap = false;
+            for (let i = match.start; i < match.end; i++) {
+                if (occupied[i]) {
+                    isOverlap = true;
+                    break;
+                }
+            }
+            if (!isOverlap) {
+                ranges[info.rangeKey].push(new vscode.Range(index, match.start, index, match.end));
+                for (let i = match.start; i < match.end; i++) {
+                    occupied[i] = true;
+                }
+            }
+        });
+        // ユーザ変数はヒントと同じ判定 (userVariables.ts) で範囲を取り、
+        // 専用スロットで色付けする。辞書の一致が占有した範囲には付けない
+        // (辞書優先はヒントと同じ)。範囲は変数名と同じく内側の部分色を
+        // 止める側にも入れる。
+        if (decorations.userVariable && userVariables) {
+            for (const r of (0, userVariables_1.findUserVariableRangesInLine)(line, userVariables, knownWords, settings?.caseSensitive !== false)) {
+                let isOverlap = false;
+                for (let i = r.start; i < r.end; i++) {
+                    if (occupied[i]) {
+                        isOverlap = true;
+                        break;
+                    }
+                }
+                if (!isOverlap) {
+                    ranges.userVariable.push(new vscode.Range(index, r.start, index, r.end));
+                    for (let i = r.start; i < r.end; i++) {
+                        occupied[i] = true;
+                    }
+                    variableRanges.push([r.start, r.end]);
+                }
+            }
+        }
+        addRange(operatorRegex, 'operator', false, variableRanges);
     }
     const finalRanges = canMerge && cachedEntry && targetIntervals
         ? mergePartialRanges(cachedEntry.ranges, ranges, targetIntervals)
@@ -569,14 +698,23 @@ function updateDecorations(editor, context, visibleRanges) {
             decorationRangeCache.delete(oldest);
         }
     }
+    // 設定変更前の色がこのエディタに残らないよう、他の組はこのエディタ
+    // 分だけ消す (組自体は破棄しないので他エディタの色は残る)。
+    for (const set of decorationSets.values()) {
+        if (set !== decorations) {
+            Object.values(set).forEach(d => editor.setDecorations(d, []));
+        }
+    }
     Object.keys(decorations).forEach(key => {
         editor.setDecorations(decorations[key], finalRanges[key] || []);
     });
 }
 function disposeDecorations() {
-    Object.values(decorations).forEach(d => d.dispose());
-    decorations = {};
-    lastSettingsStr = "";
+    for (const set of decorationSets.values()) {
+        Object.values(set).forEach(d => d.dispose());
+    }
+    decorationSets.clear();
+    appliedDecorationSets.clear();
     decorationRangeCache.clear();
 }
 exports.exampleStyleMap = {

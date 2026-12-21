@@ -55,26 +55,6 @@ class SyntaxRulesValidator {
                 push(0, firstLine, message);
             }
         }
-        // --- matchProgramName: ファイル名の O番号とプログラム内 O番号の一致 ---
-        if (rules.matchProgramName === true && fileName) {
-            const fileMatch = fileName.match(/O(\d+)/i);
-            let progMatch = null;
-            let progLine = 0;
-            for (let i = 0; i < lines.length; i++) {
-                const m = lines[i].match(/^\s*O(\d+)\b/i);
-                if (m) {
-                    progMatch = m;
-                    progLine = i;
-                    break;
-                }
-            }
-            if (fileMatch && !progMatch) {
-                push(0, firstLine, `ファイル名のプログラム番号 O${fileMatch[1]} に対応する O番号がプログラム内にありません。`);
-            }
-            else if (fileMatch && progMatch && fileMatch[1] !== progMatch[1]) {
-                push(progLine, lines[progLine], `プログラム番号 O${progMatch[1]} がファイル名の O${fileMatch[1]} と一致しません。`);
-            }
-        }
         // --- lineFormatCheck: 指定行の形式 ---
         const lf = rules.lineFormatCheck;
         if (lf && typeof lf === 'object' && typeof lf.format === 'string' && lf.format) {
@@ -83,7 +63,9 @@ class SyntaxRulesValidator {
             const text = idx < lines.length ? lines[idx] : '';
             try {
                 if (!new RegExp(lf.format).test(text.trim())) {
-                    push(idx, text, typeof lf.errorMessage === 'string' && lf.errorMessage
+                    // 合否は指定行（範囲外は空行扱い）のまま、診断範囲だけ実在する行へ収める
+                    const diagLine = lines.length > 0 ? Math.min(idx, lines.length - 1) : 0;
+                    push(diagLine, lines[diagLine] ?? '', typeof lf.errorMessage === 'string' && lf.errorMessage
                         ? lf.errorMessage
                         : `${lineNumber}行目が形式「${lf.format}」に合いません。`);
                 }

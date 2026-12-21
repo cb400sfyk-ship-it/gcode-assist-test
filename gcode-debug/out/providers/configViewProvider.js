@@ -15,6 +15,10 @@ class ConfigViewProvider {
     }
     setLanguages(langs) {
         this._languages = langs;
+        // 項目から消えた辞書は保持しない (空欄)。
+        if (!langs.some(lang => lang.id === this._activeLangId)) {
+            this._activeLangId = '';
+        }
         this._updateWebview();
     }
     updateActiveLanguage(langId) {
@@ -42,10 +46,8 @@ class ConfigViewProvider {
     _updateWebview() {
         if (this._view) {
             this._view.webview.postMessage({ type: 'setLanguages', languages: this._languages });
-            // 項目を作り直すと選択が先頭に戻るため、解決済み辞書を再送する
-            if (this._activeLangId) {
-                this._view.webview.postMessage({ type: 'updateActive', langId: this._activeLangId });
-            }
+            // 項目を作り直すと選択が先頭に戻るため、空欄も含めて必ず再送する
+            this._view.webview.postMessage({ type: 'updateActive', langId: this._activeLangId });
         }
     }
     _getHtmlForWebview() {
@@ -104,14 +106,18 @@ class ConfigViewProvider {
                     select.appendChild(option);
                 });
             } else if (message.type === 'updateActive') {
-                // 項目に無い値では現状表示を維持する（空表示にしない）
+                // 特定できない時・項目に無い値では空欄にする。
+                // 空の項目は足さず、未選択で表示する。
                 if ([...select.options].some(o => o.value === message.langId)) {
                     select.value = message.langId;
+                } else {
+                    select.selectedIndex = -1;
                 }
             }
         });
 
         switchButton.addEventListener('click', () => {
+            if (!select.value) { return; }
             vscode.postMessage({
                 type: 'languageSelected',
                 value: select.value

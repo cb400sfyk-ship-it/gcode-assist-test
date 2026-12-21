@@ -6,36 +6,130 @@
 // 汎用的に収集し、ヒント表示のフォールバック照合と一覧表示への供給に使う。
 // user_variables.json が無い環境では呼び出し側が null を渡し、従来動作と同一になる。
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.collectUserVariableDeclarationErrors = collectUserVariableDeclarationErrors;
 exports.collectUserVariableNodes = collectUserVariableNodes;
 exports.collectUsageNotes = collectUsageNotes;
 exports.findUsageNote = findUsageNote;
-exports.collectReservedWords = collectReservedWords;
+exports.assertUsageNotesShape = assertUsageNotesShape;
 exports.findUserVariableDefinition = findUserVariableDefinition;
+exports.findUserVariableRangesInLine = findUserVariableRangesInLine;
 exports.findUserVariableHintInLine = findUserVariableHintInLine;
 exports.collectUserVariableEditableEntries = collectUserVariableEditableEntries;
 exports.buildUserVariableListEntries = buildUserVariableListEntries;
 exports.applyUserVariableEdits = applyUserVariableEdits;
+const wordShape_1 = require("../coreModule/errorChecker/wordShape");
 // 定義データとして扱わないトップレベルキー（メタ情報と予約語一覧）
 const SKIP_KEYS = new Set(['meta', 'reservedWords', 'usageNotes']);
-function isNumberPair(v) {
-    return Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' && (typeof v[1] === 'number' || v[1] === null);
+// 帯の宣言1件 ([始まりのキー, 終わりのキー]。終わりは null で上限なし) を
+// 読む。形が合わない宣言は読み飛ばす (このモジュールの従来の扱い)。
+function parseBand(raw) {
+    if (!Array.isArray(raw) || raw.length !== 2 || typeof raw[0] !== 'string') {
+        return null;
+    }
+    if (raw[1] !== null && typeof raw[1] !== 'string') {
+        return null;
+    }
+    const start = (0, wordShape_1.splitBandForm)(raw[0]);
+    if (!start) {
+        return null;
+    }
+    const from = Number(start.digits);
+    if (!Number.isSafeInteger(from)) {
+        return null;
+    }
+    let to = null;
+    if (raw[1] !== null) {
+        const end = (0, wordShape_1.splitBandForm)(raw[1]);
+        if (!end || end.head !== start.head || end.tail !== start.tail) {
+            return null;
+        }
+        to = Number(end.digits);
+        if (!Number.isSafeInteger(to) || from > to) {
+            return null;
+        }
+    }
+    return {
+        head: start.head.toUpperCase(), tail: start.tail.toUpperCase(),
+        from, to, fromText: raw[0], toText: raw[1]
+    };
 }
-function toNode(obj) {
-    const patterns = Array.isArray(obj.patterns) ? obj.patterns.filter((p) => typeof p === 'string') : [];
-    const range = isNumberPair(obj.range) ? obj.range : undefined;
-    const ranges = Array.isArray(obj.ranges) ? obj.ranges.filter(isNumberPair) : undefined;
+function toNode(obj, errors, path) {
+    const patterns = [];
+    if (Array.isArray(obj.patterns)) {
+        for (const p of obj.patterns) {
+            if (typeof p !== 'string') {
+                errors?.push(`${path} のパターン ${JSON.stringify(p)} は文字列ではないため除いて読む`);
+                continue;
+            }
+            try {
+                new RegExp(p);
+            }
+            catch {
+                errors?.push(`${path} のパターン ${JSON.stringify(p)} は正規表現として不正なため無視する`);
+                continue;
+            }
+            patterns.push(p);
+        }
+    }
+    const bands = [];
+    const single = parseBand(obj.range);
+    // 帯の宣言は配列の形のものだけ。文字列など別用途の range 欄は対象外。
+    if (Array.isArray(obj.range) && !single) {
+        errors?.push(`${path} の帯 ${JSON.stringify(obj.range)} は形が合わないため読み飛ばす`);
+    }
+    if (single) {
+        bands.push(single);
+    }
+    if (Array.isArray(obj.ranges)) {
+        for (const raw of obj.ranges) {
+            const band = parseBand(raw);
+            if (band) {
+                bands.push(band);
+            }
+            else {
+                errors?.push(`${path} の帯 ${JSON.stringify(raw)} は形が合わないため読み飛ばす`);
+            }
+        }
+    }
     const exactName = typeof obj.name === 'string' ? obj.name : (typeof obj.token === 'string' ? obj.token : undefined);
-    if (!range && (!ranges || ranges.length === 0) && patterns.length === 0 && !exactName) {
+    if (bands.length === 0 && patterns.length === 0 && !exactName) {
         return null;
     }
     const label = (typeof obj.name === 'string' && obj.name)
         || (typeof obj.id === 'string' && obj.id)
         || exactName
-        || (range ? `#${range[0]}-#${range[1] ?? ''}` : '変数定義');
+        || (bands.length > 0 ? `${bands[0].fromText}-${bands[0].toText ?? ''}` : '変数定義');
     // desc キーは表示説明の上書き (note が無いのに condition / グループ note で
     // 表示されていた説明を空にした場合など)。あれば note より優先する。
     const note = typeof obj.desc === 'string' ? obj.desc : (typeof obj.note === 'string' ? obj.note : '');
-    return { label, title: typeof obj.title === 'string' && obj.title ? obj.title : undefined, note, range, ranges, patterns, exactName };
+    return { label, title: typeof obj.title === 'string' && obj.title ? obj.title : undefined, note, bands, rangeBand: single ?? undefined, patterns, exactName };
+}
+// トークン (大文字化済み) が帯の形に合うか。合えば数値、合わなければ null。
+function bandValueOf(band, tokenUpper) {
+    return (0, wordShape_1.bandLooseValue)({ head: band.head, tail: band.tail, pad: 0 }, tokenUpper);
+}
+// 帯の一致を設定の大小区別に従って見る。区別する場合は宣言に書かれた
+// 形のまま（fromText から形を取り直す）、しない場合は大文字化して比べる
+// (従来の bandContains)。
+function bandContainsAs(band, token, caseSensitive) {
+    if (!caseSensitive) {
+        return bandContains(band, token.toUpperCase());
+    }
+    const n = writtenBandValue(band, token);
+    return n !== null && n >= band.from && (band.to === null || n <= band.to);
+}
+// 帯の形に、宣言に書かれたままの形で合うか (大小区別ありの照合用)。
+function writtenBandValue(band, token) {
+    const start = (0, wordShape_1.splitBandForm)(band.fromText);
+    if (!start) {
+        return null;
+    }
+    return (0, wordShape_1.bandLooseValue)({ head: start.head, tail: start.tail, pad: 0 }, token);
+}
+// トークンが帯の中にあるか。
+function bandContains(band, tokenUpper) {
+    const n = bandValueOf(band, tokenUpper);
+    return n !== null && n >= band.from && (band.to === null || n <= band.to);
 }
 // アドレス引数対応のグループ（entries を持ち、各要素が letter/address と variable/variables を持つ）
 function isAddressGroup(obj) {
@@ -44,16 +138,16 @@ function isAddressGroup(obj) {
             && (typeof e.letter === 'string' || typeof e.address === 'string')
             && (e.variable !== undefined || e.variables !== undefined));
 }
-function walkWithPath(value, nodes, addressGroups, isRoot, path) {
+function walkWithPath(value, nodes, addressGroups, isRoot, path, errors) {
     if (Array.isArray(value)) {
-        value.forEach((item, i) => walkWithPath(item, nodes, addressGroups, false, `${path}[${i}]`));
+        value.forEach((item, i) => walkWithPath(item, nodes, addressGroups, false, `${path}[${i}]`, errors));
         return;
     }
     if (value && typeof value === 'object') {
         if (isAddressGroup(value)) {
             addressGroups.push({ group: value, path });
         }
-        const node = toNode(value);
+        const node = toNode(value, errors, path || '(root)');
         if (node) {
             nodes.push({ node, target: value, path: path || '(root)' });
         }
@@ -61,15 +155,25 @@ function walkWithPath(value, nodes, addressGroups, isRoot, path) {
             if (isRoot && SKIP_KEYS.has(key)) {
                 continue;
             }
-            walkWithPath(value[key], nodes, addressGroups, false, path ? `${path}.${key}` : key);
+            walkWithPath(value[key], nodes, addressGroups, false, path ? `${path}.${key}` : key, errors);
         }
     }
 }
-function collectWalked(userVariables) {
+function collectWalked(userVariables, errors) {
     const nodes = [];
     const addressGroups = [];
-    walkWithPath(userVariables, nodes, addressGroups, true, '');
+    walkWithPath(userVariables, nodes, addressGroups, true, '', errors);
     return { nodes, addressGroups };
+}
+// 帯の形が合わない宣言と、正規表現として不正な (または文字列でない)
+// パターンを列挙する。読み込み時に構成エラーとして知らせるために使う。
+function collectUserVariableDeclarationErrors(userVariables) {
+    if (!userVariables || typeof userVariables !== 'object') {
+        return [];
+    }
+    const errors = [];
+    collectWalked(userVariables, errors);
+    return errors;
 }
 function collectUserVariableNodes(userVariables) {
     return collectWalked(userVariables).nodes.map(w => w.node);
@@ -100,7 +204,7 @@ function findUsageNote(userVariables, code) {
     const upper = code.toUpperCase();
     return collectUsageNotes(userVariables).find(n => n.code.toUpperCase() === upper) ?? null;
 }
-function assertUsageNotesShape(userVariables) {
+function assertUsageNotesShape(userVariables, caseSensitive = true) {
     const raw = userVariables?.usageNotes;
     if (raw === undefined) {
         return;
@@ -115,49 +219,20 @@ function assertUsageNotesShape(userVariables) {
             || (e.desc !== undefined && typeof e.desc !== 'string')) {
             throw new Error('usageNotes不正。保存中止（{ code, title, desc }）。');
         }
-        const upper = e.code.toUpperCase();
-        if (seen.has(upper)) {
+        const key = caseSensitive ? e.code : e.code.toUpperCase();
+        if (seen.has(key)) {
             throw new Error(`usageNotesに${e.code}が重複。保存中止。`);
         }
-        seen.add(upper);
+        seen.add(key);
     }
-}
-// 予約語の一覧を集める。置き場所（ルート直下・カテゴリ内・世代別など）は制御盤で
-// 異なり得るため、構造のどこにあっても全て拾い、大文字化して集合にする。
-function collectReservedWords(userVariables) {
-    const words = new Set();
-    const visit = (value) => {
-        if (Array.isArray(value)) {
-            for (const item of value) {
-                visit(item);
-            }
-            return;
-        }
-        if (value && typeof value === 'object') {
-            for (const key of Object.keys(value)) {
-                if (key === 'reservedWords' && Array.isArray(value[key])) {
-                    for (const w of value[key]) {
-                        if (typeof w === 'string') {
-                            words.add(w.toUpperCase());
-                        }
-                    }
-                }
-                else {
-                    visit(value[key]);
-                }
-            }
-        }
-    };
-    visit(userVariables);
-    return words;
 }
 function describeNode(node) {
     const parts = [];
-    if (node.range) {
-        parts.push(`変数番号 #${node.range[0]}〜#${node.range[1] ?? ''}`);
+    if (node.rangeBand) {
+        parts.push(`変数番号 ${node.rangeBand.fromText}〜${node.rangeBand.toText ?? ''}`);
     }
-    else if (node.ranges && node.ranges.length > 0) {
-        parts.push('変数番号 ' + node.ranges.map(r => `#${r[0]}〜#${r[1] ?? ''}`).join('、'));
+    else if (node.bands.length > 0) {
+        parts.push('変数番号 ' + node.bands.map(b => `${b.fromText}〜${b.toText ?? ''}`).join('、'));
     }
     if (node.note) {
         parts.push(node.note);
@@ -166,51 +241,41 @@ function describeNode(node) {
 }
 // トークンに対する定義の照合。全体の優先順位は
 // ① 本体辞書の完全一致（呼び出し側で先に判定する。ここでは knownWords として受け取り、
-//   ④の発火抑止にのみ使う）→ ② 個別エントリ完全一致（name/token）→ ③ 数値範囲 → ④ 名前パターン（最弱）。
-function findUserVariableDefinition(userVariables, token, knownWords) {
+//   ③と④の発火抑止に使う）→ ② 個別エントリ完全一致（name/token）→ ③ 数値範囲 → ④ 名前パターン（最弱）。
+function findUserVariableDefinition(userVariables, token, knownWords, caseSensitive = true) {
     if (!userVariables || !token) {
         return null;
     }
     const nodes = collectUserVariableNodes(userVariables);
-    const t = token.toUpperCase();
+    // 大小の扱いは他の照合と同じくユニットの設定 (caseSensitive) に従う。
+    // 区別する場合は書かれた形のまま、しない場合は大文字化して比べる。
+    const t = caseSensitive ? token : token.toUpperCase();
     let definition = null;
     for (const node of nodes) {
-        if (node.exactName && node.exactName.toUpperCase() === t) {
+        if (node.exactName && (caseSensitive ? node.exactName === token : node.exactName.toUpperCase() === t)) {
             definition = describeNode(node);
             break;
         }
     }
-    const numMatch = t.match(/^#(\d+)$/);
-    if (!definition && numMatch) {
-        const n = parseInt(numMatch[1], 10);
+    // ①の既知の語はユーザ変数名ではあり得ないため、帯でもパターンでも
+    // 発火させない（②の照合には影響しない）。knownWords は呼び出し側が
+    // 大文字化した辞書キーの集合で、この抑止は大小の設定によらない。
+    const blockedAsUserVariable = (knownWords !== undefined && knownWords.has(token.toUpperCase()));
+    if (!definition && !blockedAsUserVariable) {
         for (const node of nodes) {
-            if (node.range && n >= node.range[0] && (node.range[1] === null || n <= node.range[1])) {
+            if (node.bands.some(b => bandContainsAs(b, token, caseSensitive))) {
                 definition = describeNode(node);
                 break;
             }
-            if (node.ranges) {
-                for (const r of node.ranges) {
-                    if (n >= r[0] && (r[1] === null || n <= r[1])) {
-                        definition = describeNode(node);
-                        break;
-                    }
-                }
-                if (definition) {
-                    break;
-                }
-            }
         }
     }
-    // ④ 名前パターン（最弱）。①の既知の語と、その制御盤の予約語はユーザ変数名では
-    // あり得ないため、パターンでは発火させない（②③の照合には影響しない）。
+    // ④ 名前パターン（最弱）。
     if (!definition) {
-        const blockedAsUserVariable = (knownWords !== undefined && knownWords.has(t))
-            || collectReservedWords(userVariables).has(t);
         if (!blockedAsUserVariable) {
             for (const node of nodes) {
                 for (const p of node.patterns) {
                     try {
-                        if (new RegExp(p, 'i').test(t)) {
+                        if (new RegExp(p, caseSensitive ? '' : 'i').test(t)) {
                             definition = describeNode(node);
                             break;
                         }
@@ -226,7 +291,9 @@ function findUserVariableDefinition(userVariables, token, knownWords) {
     // 使い方メモがあれば、カテゴリ定義と併記する。メモはユーザが独自に
     // 決めた使い方の説明で、変数の動作・範囲そのものではないことが
     // 分かるよう【使い方メモ】を付ける。定義に当たらなくてもメモだけで出す。
-    const note = findUsageNote(userVariables, token);
+    const note = caseSensitive
+        ? collectUsageNotes(userVariables).find(n => n.code === token) ?? null
+        : findUsageNote(userVariables, token);
     if (note) {
         const memoDesc = ['【使い方メモ】' + (note.desc || note.title), definition?.desc].filter(Boolean).join(' ');
         return { title: note.title || definition?.title || note.code, desc: memoDesc };
@@ -234,7 +301,7 @@ function findUserVariableDefinition(userVariables, token, knownWords) {
     return definition;
 }
 // 行内候補の抽出は辞書定義基準（No.015）。変数形式は user_variables.json の
-// patterns / 個別エントリ名（name・token）/ 数値範囲（range・ranges = #番号）に
+// patterns / 個別エントリ名（name・token）/ 帯（range・ranges）に
 // 制御盤ごとに定義済みなので、そこから候補抽出用の正規表現を生成する。
 // 本体決め打ちの字形や1文字除外は持たない。辞書に定義が無い形式は拾わない
 // （既定字形へのフォールバックもしない）。
@@ -243,7 +310,7 @@ function escapeRegExp(s) {
 }
 function buildCandidateRegexes(nodes, usageNotes = []) {
     const sources = new Set();
-    let hasRange = false;
+    const bandForms = new Set();
     // 使い方メモのコード自体も候補形式にする (カテゴリのパターンに
     // 当たらない名前でも、メモを登録した変数はヒントに出る)。
     for (const note of usageNotes) {
@@ -253,8 +320,8 @@ function buildCandidateRegexes(nodes, usageNotes = []) {
         if (node.exactName) {
             sources.add(escapeRegExp(node.exactName));
         }
-        if (node.range || (node.ranges && node.ranges.length > 0)) {
-            hasRange = true;
+        for (const band of node.bands) {
+            bandForms.add(band.head + '\u0000' + band.tail);
         }
         for (const p of node.patterns) {
             // patterns はトークン全体への照合用に ^...$ で書かれている。
@@ -275,9 +342,10 @@ function buildCandidateRegexes(nodes, usageNotes = []) {
             }
         }
     }
-    // 数値範囲の定義は #番号 形式を意味する（照合側 findUserVariableDefinition と同じ前提）
-    if (hasRange) {
-        sources.add('#[0-9]+');
+    // 帯の候補形式は、帯の固定部 (前後) と数値の並びで作る。
+    for (const form of bandForms) {
+        const [head, tail] = form.split('\u0000');
+        sources.add(escapeRegExp(head) + '[0-9]+' + escapeRegExp(tail));
     }
     const regexes = [];
     for (const src of sources) {
@@ -321,20 +389,29 @@ function hasTokenBoundary(lineText, start, token) {
     }
     return true;
 }
-// 行内の変数候補（辞書定義に一致するもの）をカーソルに近い順に試し、
-// 定義にヒットした最初のものを返す。
-function findUserVariableHintInLine(lineText, charIdx, userVariables, knownWords) {
-    if (!userVariables) {
-        return null;
+const candidateMachineryCache = new WeakMap();
+function candidateMachinery(userVariables) {
+    let machinery = candidateMachineryCache.get(userVariables);
+    if (machinery) {
+        return machinery;
     }
     const nodes = collectUserVariableNodes(userVariables);
     const usageNotes = collectUsageNotes(userVariables);
-    const regexes = buildCandidateRegexes(nodes, usageNotes);
-    const addressLetters = collectAddressLetters(userVariables);
-    const exactNames = new Set([...nodes.filter(n => n.exactName).map(n => n.exactName.toUpperCase()),
-        ...usageNotes.map(n => n.code.toUpperCase())]);
+    machinery = {
+        regexes: buildCandidateRegexes(nodes, usageNotes),
+        addressLetters: collectAddressLetters(userVariables),
+        exactNames: new Set([...nodes.filter(n => n.exactName).map(n => n.exactName.toUpperCase()),
+            ...usageNotes.map(n => n.code.toUpperCase())])
+    };
+    candidateMachineryCache.set(userVariables, machinery);
+    return machinery;
+}
+// 行内の変数候補を走査順に全て集める。候補の抽出規則はヒントと
+// 色付けで共通（定義基準 No.015）。
+function collectUserVariableCandidates(lineText, userVariables) {
+    const { regexes, addressLetters, exactNames } = candidateMachinery(userVariables);
     if (regexes.length === 0) {
-        return null;
+        return [];
     }
     const candidates = [];
     let pos = 0;
@@ -357,17 +434,47 @@ function findUserVariableHintInLine(lineText, charIdx, userVariables, knownWords
         else if (best) {
             const start = pos;
             const end = pos + best.length;
-            const distance = (charIdx >= start && charIdx <= end) ? 0 : Math.min(Math.abs(charIdx - start), Math.abs(charIdx - end));
-            candidates.push({ token: best, distance });
+            candidates.push({ token: best, start, end });
             pos = end;
         }
         else {
             pos++;
         }
     }
-    candidates.sort((a, b) => a.distance - b.distance);
+    return candidates;
+}
+// 行内のユーザ変数範囲（定義に当たる候補だけ）。色付け用で、判定は
+// ヒントと同じ候補抽出＋定義照合を通す。
+function findUserVariableRangesInLine(lineText, userVariables, knownWords, caseSensitive = true) {
+    if (!userVariables) {
+        return [];
+    }
+    const ranges = [];
+    for (const c of collectUserVariableCandidates(lineText, userVariables)) {
+        if (findUserVariableDefinition(userVariables, c.token, knownWords, caseSensitive)) {
+            ranges.push({ start: c.start, end: c.end });
+        }
+    }
+    return ranges;
+}
+// 行内の変数候補（辞書定義に一致するもの）のうち、カーソルまたは
+// 現在行の選択範囲に実際にかかるものだけを走査順に試す。最近傍で代用しない。
+// 空カーソルは排他終端で、行末で打ち切った直後だけ終端も認める。
+function findUserVariableHintInLine(lineText, charIdx, userVariables, knownWords, selectedRange, caseSensitive = true) {
+    if (!userVariables) {
+        return null;
+    }
+    const candidates = collectUserVariableCandidates(lineText, userVariables);
     for (const c of candidates) {
-        const definition = findUserVariableDefinition(userVariables, c.token, knownWords);
+        const atCursorOrSelection = selectedRange
+            ? c.start < selectedRange.end && selectedRange.start < c.end
+            : charIdx >= c.start
+                && (charIdx < c.end
+                    || (charIdx === c.end && charIdx === lineText.length));
+        if (!atCursorOrSelection) {
+            continue;
+        }
+        const definition = findUserVariableDefinition(userVariables, c.token, knownWords, caseSensitive);
         if (definition) {
             return { token: c.token.toUpperCase(), definition };
         }
@@ -385,8 +492,8 @@ function collectUserVariableEditableEntries(userVariables) {
         if (node.exactName) {
             code = node.exactName;
         }
-        else if (node.range) {
-            code = `#${node.range[0]}-#${node.range[1] ?? ''}`;
+        else if (node.rangeBand) {
+            code = `${node.rangeBand.fromText}-${node.rangeBand.toText ?? ''}`;
         }
         else {
             code = node.label;
@@ -482,32 +589,33 @@ function buildUserVariableListEntries(userVariables) {
 // コードがその制御盤のローカル/コモン変数として定義されているか。
 // 使い方メモは実在するユーザ変数に対してだけ付けられる (G01 等の
 // 別種コードや範囲外番号へのメモは、説明の付け先として誤りなので弾く)。
-function isUserVariableCode(userVariables, code, entries) {
+function isUserVariableCode(userVariables, code, entries, caseSensitive = true) {
     const upper = code.toUpperCase();
-    if (collectReservedWords(userVariables).has(upper)) {
-        return false;
-    }
-    if (entries.some(e => e.kind !== 'usageNote' && e.code.toUpperCase() === upper)) {
+    const sameCode = (value) => caseSensitive ? value === code : value.toUpperCase() === upper;
+    if (entries.some(e => e.kind !== 'usageNote' && sameCode(e.code))) {
         return true;
     }
     const nodes = collectUserVariableNodes(userVariables);
-    const numMatch = upper.match(/^#(\d+)$/);
-    if (numMatch) {
-        const n = parseInt(numMatch[1], 10);
-        for (const node of nodes) {
-            if (node.range && n >= node.range[0] && (node.range[1] === null || n <= node.range[1])) {
-                return true;
-            }
-            if (node.ranges?.some(r => n >= r[0] && (r[1] === null || n <= r[1]))) {
-                return true;
+    // 帯の形に合うコードは、帯の中にあるかどうかだけで決まる
+    // (形に合って帯の外なら、名前パターンでは拾わない)。
+    let formMatched = false;
+    for (const node of nodes) {
+        for (const band of node.bands) {
+            if ((caseSensitive ? writtenBandValue(band, code) : bandValueOf(band, upper)) !== null) {
+                formMatched = true;
+                if (bandContainsAs(band, code, caseSensitive)) {
+                    return true;
+                }
             }
         }
+    }
+    if (formMatched) {
         return false;
     }
     for (const node of nodes) {
         for (const pattern of node.patterns) {
             try {
-                if (new RegExp(pattern, 'i').test(code)) {
+                if (new RegExp(pattern, caseSensitive ? '' : 'i').test(code)) {
                     return true;
                 }
             }
@@ -538,11 +646,11 @@ function isUserVariableCode(userVariables, code, entries) {
 // - example / format / conflicts / macroArgs 等、対応項目が無い欄に値が
 //   ある項目は明示エラー (黙って落とさない)。
 // 検証・対応付けは全項目分を先に済ませ、エラー時は1件も書き換えない。
-function applyUserVariableEdits(userVariables, items) {
+function applyUserVariableEdits(userVariables, items, caseSensitive = true) {
     if (!userVariables || typeof userVariables !== 'object') {
         throw new Error('user_variables.jsonがありません。新規作成しません。');
     }
-    assertUsageNotesShape(userVariables);
+    assertUsageNotesShape(userVariables, caseSensitive);
     const entries = collectUserVariableEditableEntries(userVariables);
     const extraFields = ['example', 'exampleStyle', 'checkSpace',
         'formatRequired', 'formatPreRequired', 'formatPreOptional', 'formatPostRequired',
@@ -567,12 +675,14 @@ function applyUserVariableEdits(userVariables, items) {
             throw new Error(`${code}の区分 (${kind}) が不正。保存中止。`);
         }
         const upper = code.toUpperCase();
+        // コード名の照合はユニットの設定 (caseSensitive) に従う。
+        const sameName = (value) => caseSensitive ? value === code : value.toUpperCase() === upper;
         if (kind === 'usageNote') {
-            const existing = entries.find(e => e.kind === 'usageNote' && e.code.toUpperCase() === upper);
+            const existing = entries.find(e => e.kind === 'usageNote' && sameName(e.code));
             if (existing) {
                 resolved.push({ item, entry: existing });
             }
-            else if (isUserVariableCode(userVariables, code, entries)) {
+            else if (isUserVariableCode(userVariables, code, entries, caseSensitive)) {
                 resolved.push({ item, newUsageNoteCode: code });
             }
             else {
@@ -580,17 +690,17 @@ function applyUserVariableEdits(userVariables, items) {
             }
             continue;
         }
-        let candidates = entries.filter(e => e.code.toUpperCase() === upper
+        let candidates = entries.filter(e => sameName(e.code)
             && (kind !== 'definition' || e.kind !== 'usageNote'));
         if (candidates.length === 0 && kind !== 'definition') {
             // label 一致はカテゴリ定義だけ (使い方メモの label は区分名)
-            candidates = entries.filter(e => e.kind !== 'usageNote' && e.label.toUpperCase() === upper);
+            candidates = entries.filter(e => e.kind !== 'usageNote' && sameName(e.label));
         }
         else if (candidates.length === 0) {
-            candidates = entries.filter(e => e.kind !== 'usageNote' && e.label.toUpperCase() === upper);
+            candidates = entries.filter(e => e.kind !== 'usageNote' && sameName(e.label));
         }
         if (candidates.length === 0) {
-            if (kind !== 'definition' && isUserVariableCode(userVariables, code, entries)) {
+            if (kind !== 'definition' && isUserVariableCode(userVariables, code, entries, caseSensitive)) {
                 // 個別変数への新規の使い方メモ
                 resolved.push({ item, newUsageNoteCode: code });
                 continue;
@@ -598,9 +708,9 @@ function applyUserVariableEdits(userVariables, items) {
             throw new Error(`${code}の定義がありません。保存中止（新規定義不可。使い方メモは可）。`);
         }
         if (candidates.length > 1) {
-            const title = typeof item.title === 'string' ? item.title.trim() : '';
+            const title = typeof item.title === 'string' ? item.title : '';
             const desc = typeof item.desc === 'string' ? item.desc : '';
-            const narrowed = candidates.filter(e => (title !== '' && (title === e.title || title === e.defaultTitle || title.toUpperCase() === e.code.toUpperCase()))
+            const narrowed = candidates.filter(e => (title !== '' && (title === e.title || title === e.defaultTitle || (caseSensitive ? title === e.code : title.toUpperCase() === e.code.toUpperCase())))
                 || desc === e.desc);
             const hasUsageNote = candidates.some(e => e.kind === 'usageNote');
             if (narrowed.length === 1) {
@@ -621,10 +731,10 @@ function applyUserVariableEdits(userVariables, items) {
     // (他の辞書タイプの保存と同じ扱い)。
     const applied = new Set();
     for (const { item, entry, newUsageNoteCode } of resolved) {
-        const title = typeof item.title === 'string' ? item.title.trim() : '';
+        const title = typeof item.title === 'string' ? item.title : '';
         const desc = typeof item.desc === 'string' ? item.desc : '';
         if (newUsageNoteCode !== undefined) {
-            const key = 'usageNote:' + newUsageNoteCode.toUpperCase();
+            const key = 'usageNote:' + (caseSensitive ? newUsageNoteCode : newUsageNoteCode.toUpperCase());
             if (applied.has(key)) {
                 continue;
             }
@@ -647,29 +757,18 @@ function applyUserVariableEdits(userVariables, items) {
             continue;
         }
         if (title === '' || title === entry.defaultTitle || title === entry.label
-            || title.toUpperCase() === entry.code.toUpperCase()) {
+            || (caseSensitive ? title === entry.code : title.toUpperCase() === entry.code.toUpperCase())) {
             delete target.title;
         }
         else {
             target.title = title;
         }
         if (desc !== entry.desc) {
-            const fallback = entry.kind === 'address'
-                && ((typeof target.condition === 'string' && target.condition !== '')
-                    || entry.desc !== (typeof target.note === 'string' ? target.note : ''));
-            if (desc === '' && fallback) {
-                // condition / グループ note 由来の表示を空にする上書き。
-                // note 自体は定義の一部なので消さない。
-                target.desc = '';
-            }
-            else if (desc === '') {
-                delete target.note;
-                delete target.desc;
-            }
-            else {
-                target.note = desc;
-                delete target.desc;
-            }
+            // 編集できるのは表示説明だけ。定義メモ (note) は定義の一部なので
+            // 上書き・削除せず、desc の上書きで表示を変える。desc が無く
+            // note / condition / グループ note を代わりに表示していた項目も
+            // 同じで、空欄は desc='' としてその表示を空にする。
+            target.desc = desc;
         }
     }
 }
