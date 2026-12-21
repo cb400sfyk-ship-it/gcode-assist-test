@@ -131,7 +131,8 @@
    "persistence": "parameterDependent",
    "scope": "global",
    "canonicalPrefix": "VC",
-   "indexableName": "VC"
+   "indexableName": "VC",
+   "access": "readWrite"
   },
   {
    "id": "local",
@@ -140,9 +141,10 @@
     "maxCount": 511,
     "maxNameLength": 8
    },
-   "note": "英字始まり任意名、8字以内、最大511個（P300 は4字・255個）。タイプ1（未定義参照 = アラーム）/ タイプ2（未定義→EMPTY生成、引数用）の区別がある。ローカル変数には添字不可。先頭文字はタイプ1では O・N・V・P を除く英文字（V 始まりのローカル変数は作れない）、タイプ2は P 始まり専用（引数用）。予約語235語はローカル変数名として使用不可（HA が重複掲載されており、ユニーク数は235）。全235語を 本ファイルの reservedWords に収録。",
+   "note": "英字2字＋英数字6字以内、2～8字、最大511個（P300 は4字・255個）。タイプ1（未定義参照 = アラーム）/ タイプ2（未定義→EMPTY生成、引数用）の区別がある。ローカル変数には添字不可。先頭文字はタイプ1では O・N・V・P を除く英文字（V 始まりのローカル変数は作れない）、タイプ2は P 始まり専用（引数用）。予約語235語はローカル変数名として使用不可（HA が重複掲載されており、ユニーク数は235）。全235語を 本ファイルの reservedWords に収録。",
    "patterns": [
-    "^[A-Z][A-Z0-9]{0,7}$"
+    "^[A-MQ-UW-Z][A-Z][A-Z0-9]{0,6}$",
+    "^P[A-Z][A-Z0-9]{0,6}$"
    ],
    "persistence": "na",
    "scope": "callLevel",
@@ -151,7 +153,8 @@
     "N",
     "V"
    ],
-   "type2Prefix": "P"
+   "type2Prefix": "P",
+   "access": "readWrite"
   }
  ],
  "meta": {

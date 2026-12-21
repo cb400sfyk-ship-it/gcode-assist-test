@@ -1,4 +1,6 @@
 {
+ "caseSensitive": true,
+ "operators": ["+", "-", "*", "/", "="],
   "controller": "OSP",
   "validators": {
     "finalNewlineCheck": true,
@@ -71,6 +73,11 @@
       "enabled": true,
       "textColor": "#000000",
       "backgroundColor": "#e59866"
+    },
+    "userVariable": {
+      "enabled": true,
+      "textColor": "#000000",
+      "backgroundColor": "#4ecdc4"
     },
     "function": {
       "enabled": true,

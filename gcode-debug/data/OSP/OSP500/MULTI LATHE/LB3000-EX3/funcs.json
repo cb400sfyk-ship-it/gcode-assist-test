@@ -1,34 +1,4 @@
 {
-    "(": {
-        "title": "コメント括弧（開く）",
-        "desc": "コメント開始"
-    },
-    ")": {
-        "title": "コメント括弧（閉じる）",
-        "desc": "コメント終了"
-    },
-    "*": {
-        "title": "乗算",
-        "desc": "積"
-    },
-    "+": {
-        "title": "加算",
-        "desc": "和。正符号可"
-    },
-    "-": {
-        "title": "減算",
-        "desc": "差。負符号可"
-    },
-    "/": {
-        "title": "除算",
-        "desc": "除算"
-    },
-    "=": {
-        "title": "代入",
-        "desc": "右辺を左辺の変数／アドレスへ代入",
-        "example": "変数 = 式",
-        "exampleStyle": "0"
-    },
     "ABS": {
         "title": "絶対値",
         "desc": "絶対値"
@@ -100,24 +70,9 @@
         "title": "≧",
         "desc": ""
     },
-    "GOTO": {
-        "title": "分岐命令  無条件ジャンプ",
-        "desc": "式はコモン・ローカル・システム変数可、四捨五入、1〜99999。N0…へは不可",
-        "example": "GOTO N…\nGOTO 式",
-        "exampleStyle": "0",
-        "macroArgs": {
-            "required": " N,<>"
-        }
-    },
     "GT": {
         "title": ">",
         "desc": ""
-    },
-    "IF": {
-        "title": "分岐命令  条件ジャンプ",
-        "desc": "比較演算子LT/LE/EQ/NE/GT/GEの両側にスペース。GOTO省略可。ローカル変数名のみは定義済み判定。THEN後は変数指令・CALL・GOTO・MODIN・MODOUT・G/Mコードマクロのみ",
-        "example": "IF [V1 EQ 10] GOTO N2000\nIF [V1 EQ 10] N2000\nIF ABC GOTO N2000\nIF ABC N2000\nIF [V1 LT 10] THEN V2=20 V3=30",
-        "exampleStyle": "0"
     },
     "LE": {
         "title": "≦",
@@ -160,13 +115,5 @@
     "TAN": {
         "title": "タンジェント",
         "desc": "正接"
-    },
-    "[": {
-        "title": "左括弧",
-        "desc": "関数引数・添字・条件式・演算優先順位の括弧。内側から計算"
-    },
-    "]": {
-        "title": "右括弧",
-        "desc": "[と対の閉じ括弧"
     }
 }

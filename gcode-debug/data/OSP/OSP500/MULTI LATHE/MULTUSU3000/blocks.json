@@ -3,6 +3,7 @@
         {
             "start": "[",
             "end": "]",
+            "role": "expression",
             "checkNesting": true,
             "allowNesting": true,
             "highlightWholeLine": true,
@@ -11,6 +12,7 @@
         {
             "start": "(",
             "end": ")",
+            "role": "comment",
             "checkNesting": true,
             "highlightWholeLine": true,
             "errorMessage": "丸括弧 ( ) のペア"

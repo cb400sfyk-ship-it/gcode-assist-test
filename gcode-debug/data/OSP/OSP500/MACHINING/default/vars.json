@@ -1,79 +1,93 @@
 {
     "VACOD": {
         "title": "現座標系番号",
-        "desc": ""
+        "desc": "",
+        "access": "readOnly"
     },
     "VACP": {
         "title": "ブロック終点位置",
         "desc": "*軸名称。選択中指令座標の現在位置。ミラーイメージ・傾斜面対応。読込みのみ",
         "example": "VACP*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VAINF": {
         "title": "回転軸構成",
         "desc": "読込みのみ、インチ/ミリ不変。添字a:指令軸番号(1～3) b:データ種類(1～4)。値データ種類によって異なる",
         "example": "VAINF[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VALA": {
         "title": "アラームAPA(軸プロセッサ)",
         "desc": "読書き可、インチ/ミリ自動変更。値0.001～30",
         "example": "VALA*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VAOF": {
         "title": "実行中アタッチメント旋回補正値",
         "desc": "読込みのみ、インチ/ミリ自動変更",
         "example": "VAOF*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VAPA": {
         "title": "現在値",
         "desc": "読込みのみ、インチ/ミリ自動変換",
         "example": "VAPA*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VATC": {
         "title": "アタッチメント旋回補正値",
         "desc": "読書き可、インチ/ミリ自動変更。添字a=181～5（未確定） b=1～8。値-99999.999～99999.999",
         "example": "VATC*[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VATDG": {
         "title": "アタッチメント角度",
         "desc": "読込みのみ、インチ/ミリ不変。添字1～20",
         "example": "VATDG[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VATDR": {
         "title": "アタッチメントデータ読込み完了",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VATF": {
         "title": "ユニバーサルAT2個仕様アタッチメント(PAC,PAB)旋回補正量",
         "desc": "読書き可、インチ/ミリ自動変更。添字a=1～2,b=1～4, c=1～2。値-99999.999～99999.999",
         "example": "VATF*[a,b,c]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VATLA": {
         "title": "現工具属性",
         "desc": "読込みのみ、インチ/ミリ不変。値0～256",
         "example": "VATLA[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VATLB": {
         "title": "現工具工具属性",
         "desc": "読込みのみ、インチ/ミリ不変。添字1～6",
         "example": "VATLB[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VATNT": {
         "title": "現アタッチメント番号",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VATOL": {
         "title": "現工具番号",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VATSC": {
         "title": "アタッチメント旋回補正データ",
@@ -85,21 +99,25 @@
         "title": "アタッチメント仕様",
         "desc": "読込みのみ、インチ/ミリ不変。添字1～20",
         "example": "VATSP[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VAXOT": {
         "title": "軸潤滑タイマー",
-        "desc": "読書き可、インチ/ミリ不変。値1～10"
+        "desc": "読書き可、インチ/ミリ不変。値1～10",
+        "access": "readWrite"
     },
     "VBLC": {
         "title": "バックラッシュ補正値",
         "desc": "読書き可、インチ/ミリ自動変換。値0～1.000",
         "example": "VBLC*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWriteCaution"
     },
     "VBLSD": {
         "title": "ワークひずみ補正量",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VC": {
         "title": "コモン変数",
@@ -111,271 +129,327 @@
         "title": "旋削用芯高補正値",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-999.999～999.999",
         "example": "VCNCM[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VDAM": {
         "title": "DAチェック値(軸プロセッサ)",
         "desc": "読書き可、インチ/ミリ不変。値0～16383",
         "example": "VDAM*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VDCOD": {
         "title": "実行中Dコード",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VDDA": {
         "title": "位置誤差係数(軸プロセッサ)",
         "desc": "読書き可、インチ/ミリ不変。値0～65535",
         "example": "VDDA*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VDFA": {
         "title": "たわみ自動調整 調整回数",
         "desc": "*軸名称。たわみ自動調整の調整回数。値1～10、軸毎。初期値10",
         "example": "VDFA*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VDFO": {
         "title": "基準ワーク原点設定時角度",
         "desc": "*軸名称A～C、式：基準ワーク原点設定時角度番号1～8。読書き可。値万分の1度仕様でない時 99999.999～-99999.999[deg]、万分の1度仕様の時 9999.9999～-9999.9999[deg]。単位系はNCオプショナルパラメータ（指令単位系）に従う",
         "example": "VDFO*[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VDIM": {
         "title": "ODIFチェック値(軸プロセッサ)",
         "desc": "読書き可、インチ/ミリ自動変更。値0.001～30",
         "example": "VDIM*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VDIN": {
         "title": "入力変数",
         "desc": "外部インターフェイス入力（ユーザータスク2）。演算の右辺のみ、左辺はアラーム。整数型",
         "example": "VDIN[n]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VDMP": {
         "title": "加減速係数(軸プロセッサ)",
         "desc": "読書き可、インチ/ミリ不変。値0～65535",
         "example": "VDMP*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VDOUT": {
         "title": "出力変数",
         "desc": "外部インターフェイス出力（ユーザータスク2）。演算の左辺のみ、右辺はアラーム。小数点以下は四捨五入、EMPTYは0。値は出力先サイズ依存（ビット0/1、バイト0〜255、ワード0〜65535）。リセットで出力状態不変、電源断→入でクリア",
         "example": "VDOUT[n]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "writeOnly"
     },
     "VDTIM": {
         "title": "稼働時間計",
         "desc": "読込みのみ、インチ/ミリ不変。添字a：1～5 b：1～2",
         "example": "VDTIM[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VDWLT": {
         "title": "切削ステップ送りドウェル値",
-        "desc": "読書き可。単位0.1sec。値0～1000"
+        "desc": "読書き可。単位0.1sec。値0～1000",
+        "access": "readWrite"
     },
     "VECWM": {
         "title": "クロス自動位置決めMコード",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VELTP": {
         "title": "主軸回転数変動周期(ミーリング軸)",
-        "desc": "読書き可、インチ/ミリ不変。値0～255"
+        "desc": "読書き可、インチ/ミリ不変。値0～255",
+        "access": "readWrite"
     },
     "VELTQ": {
         "title": "主軸回転数変動振幅(ミーリング軸)",
-        "desc": "読書き可、インチ/ミリ不変。値0～100"
+        "desc": "読書き可、インチ/ミリ不変。値0～100",
+        "access": "readWrite"
     },
     "VELTR": {
         "title": "主軸回転数変動インターバルタイマ(ミーリング軸)",
-        "desc": "読書き可、インチ/ミリ不変。値0～125"
+        "desc": "読書き可、インチ/ミリ不変。値0～125",
+        "access": "readWrite"
     },
     "VEXCC": {
         "title": "傾斜面座標変換実行中フラグ(G68実行中)",
-        "desc": "読込みのみ、インチ/ミリ不変。値0:不実行,128:実行中"
+        "desc": "読込みのみ、インチ/ミリ不変。値0:不実行,128:実行中",
+        "access": "readOnly"
     },
     "VF1FC": {
         "title": "F1桁送り組数",
-        "desc": "読込みのみ、インチ/ミリ不変。値0～9"
+        "desc": "読込みのみ、インチ/ミリ不変。値0～9",
+        "access": "readOnly"
     },
     "VFCOD": {
         "title": "実行中Fコード",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VFDMT": {
         "title": "T1時定数調定切削送り速度",
-        "desc": "読書き可、インチ/ミリ不変。値0～200000"
+        "desc": "読書き可、インチ/ミリ不変。値0～200000",
+        "access": "readWrite"
     },
     "VFDMX": {
         "title": "送り速度クランプ値（NCオプショナルパラメータロングワードNo.10）",
-        "desc": "読込みのみ、インチ/ミリ不変。値0～20000"
+        "desc": "読込みのみ、インチ/ミリ不変。値0～20000",
+        "access": "readOnly"
     },
     "VFFQ": {
         "title": "フィルター周波数",
         "desc": "*軸名称。ノッチフィルタ中心周波数。値0、50～1800。読書き可、インチ/ミリ不変。同期軸はM（マスター）・S（スレーブ）付き（VFFQAM・VFFQAS等）のみ有効、非同期軸は逆",
         "example": "VFFQ*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VFIN2": {
         "title": "I-MAP(C)加工完了",
-        "desc": "読書き可、インチ/ミリ不変。値0～9"
+        "desc": "読書き可、インチ/ミリ不変。値0～9",
+        "access": "readWrite"
     },
     "VFMT": {
         "title": "フォーマット付きプリント機能",
         "desc": "書込みのみ、インチ/ミリ不変。添字i=0～8,j=0～8",
         "example": "VFMT[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "writeOnly"
     },
     "VFSOV": {
         "title": "ソフトオーバーライド",
-        "desc": "読書き可、インチ/ミリ不変。値0～400"
+        "desc": "読書き可、インチ/ミリ不変。値0～400",
+        "access": "readWrite"
     },
     "VFST": {
         "title": "工具長・折損切換フラグ",
-        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)"
+        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)",
+        "access": "readWrite"
     },
     "VGCLR": {
         "title": "グラフィックカラー指定",
-        "desc": "読書き可、インチ/ミリ不変。値0～9"
+        "desc": "読書き可、インチ/ミリ不変。値0～9",
+        "access": "readWrite"
     },
     "VGCOD[式]": {
         "title": "実行中Gコード",
-        "desc": "読込みのみ、インチ/ミリ不変。添字1～96"
+        "desc": "読込みのみ、インチ/ミリ不変。添字1～96",
+        "access": "readOnly"
     },
     "VGRCO": {
         "title": "軌跡画グラフィックグラフィック原点オフセット番号",
-        "desc": "読書き可、インチ/ミリ不変。値0～50"
+        "desc": "読書き可、インチ/ミリ不変。値0～50",
+        "access": "readWrite"
     },
     "VGRH": {
         "title": "軌跡グラフィック三次元グラフィック視角度H",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VGRON": {
         "title": "軌跡グラフィック高速描画中フラグ",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VGRV": {
         "title": "軌跡グラフィック三次元グラフィック視角度V",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VHCOD": {
         "title": "実行中Hコード",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VHOF*": {
         "title": "実行中主軸旋回頭補正値",
-        "desc": "読込みのみ、インチ/ミリ自動変更"
+        "desc": "読込みのみ、インチ/ミリ自動変更",
+        "access": "readOnly"
     },
     "VHPB": {
         "title": "ホームポジション用インポジション2量",
         "desc": "読書き可、インチ/ミリ自動変更。値0～1.000",
         "example": "VHPB*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VHPI": {
         "title": "システムホームポジション用インポジション幅",
         "desc": "読書き可、インチ/ミリ自動変換。添字1～192。値0～1.000",
         "example": "VHPI*[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWriteCaution"
     },
     "VHPNO": {
         "title": "工具交換位置NO.",
-        "desc": "読込みのみ、インチ/ミリ不変。値0～32"
+        "desc": "読込みのみ、インチ/ミリ不変。値0～32",
+        "access": "readOnly"
     },
     "VHPP": {
         "title": "システムホームポジション位置",
         "desc": "読書き可、インチ/ミリ自動変換。添字1～192。値0～±99999.999",
         "example": "VHPP*[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWriteCaution"
     },
     "VIDT": {
         "title": "MOP監視･管理工具番号",
-        "desc": "読書き可、インチ/ミリ不変。値1～999"
+        "desc": "読書き可、インチ/ミリ不変。値1～999",
+        "access": "readWrite"
     },
     "VIMCP": {
         "title": "初期計測時の球接触パターン",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VIMSA": {
         "title": "初期計測時の傾斜角の角度",
-        "desc": "読込みのみ、インチ/ミリ自動変更"
+        "desc": "読込みのみ、インチ/ミリ自動変更",
+        "access": "readOnly"
     },
     "VINCH": {
         "title": "プログラム単位系",
-        "desc": "読込みのみ、インチ/ミリ不変。値2進8bit(1バイト)"
+        "desc": "読込みのみ、インチ/ミリ不変。値2進8bit(1バイト)",
+        "access": "readOnly"
     },
     "VINF": {
         "title": "設定単位系変更中フラグ",
-        "desc": "読書き可、インチ/ミリ不変。値0～255"
+        "desc": "読書き可、インチ/ミリ不変。値0～255",
+        "access": "readWrite"
     },
     "VINP": {
         "title": "インポジション幅",
         "desc": "読書き可、インチ/ミリ自動変換。値0～1.000",
         "example": "VINP*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWriteCaution"
     },
     "VINP*[1]": {
         "title": "インポジション幅 早送り動作間",
         "desc": "*軸名称。読書き可。値0.000～10.000[mm/°]。添字なしVINP*（0～1.000）とは別",
         "example": "VINP*[1]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VINP*[2]": {
         "title": "インポジション幅 切削開始・終了点",
         "desc": "*軸名称。読書き可。値0.000～10.000[mm/°]",
         "example": "VINP*[2]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VINP*[3]": {
         "title": "インポジション幅 G09/61/65指令中",
         "desc": "*軸名称。読書き可。値0.000～1.000[mm/°]。添字なしVINP*と同一",
         "example": "VINP*[3]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VINP*[4]": {
         "title": "インポジション幅 固定サイクル穴底到達時",
         "desc": "*軸名称。読書き可。値0.000～10.000[mm/°]",
         "example": "VINP*[4]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VINP*[5]": {
         "title": "インポジション幅 固定サイクル繰返し切込時",
         "desc": "*軸名称。読書き可。値0.000～10.000[mm/°]",
         "example": "VINP*[5]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VINP*[6]": {
         "title": "インポジション幅 固定サイクル同期タップ中",
         "desc": "*軸名称。読書き可。値0.000～10.000[mm/°]",
         "example": "VINP*[6]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VINS": {
         "title": "設定されていた単位系の退避",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VINTG": {
         "title": "プリンタコントロール",
-        "desc": "読書き可、インチ/ミリ不変。値0～±99999.999"
+        "desc": "読書き可、インチ/ミリ不変。値0～±99999.999",
+        "access": "readWrite"
     },
     "VIPB*": {
         "title": "インポジション2量",
-        "desc": "読書き可、インチ/ミリ自動変更。値0～1.000"
+        "desc": "読書き可、インチ/ミリ自動変更。値0～1.000",
+        "access": "readWrite"
     },
     "VIPDI": {
         "title": "インポジションチェック有効・無効機能状態",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VIRD": {
         "title": "I／Oデータ（入力）",
         "desc": "読込みのみ、インチ/ミリ不変。添字識別子",
         "example": "VIRD[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VLMC": {
         "title": "可変型ロストモーション補正円弧時補正量",
-        "desc": "読書き可、インチ/ミリ自動変更。値-1.0000～1.0000"
+        "desc": "読書き可、インチ/ミリ自動変更。値-1.0000～1.0000",
+        "access": "readWrite"
     },
     "VLTL": {
         "title": "最長工具長",
@@ -385,65 +459,79 @@
         "title": "指令現在位置(機械座標系)",
         "desc": "読込みのみ、インチ/ミリ自動変更",
         "example": "VMCA*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VMCD9[式]": {
         "title": "直前のブロックのMコード指令",
         "desc": "読込みのみ、インチ/ミリ不変。添字なし／[式]・添字2の両形式、未確定",
         "example": "VMCD9[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VMCLR": {
         "title": "動画グラフィック位置工具色指定",
-        "desc": "読書き可、インチ/ミリ不変。値1～7"
+        "desc": "読書き可、インチ/ミリ不変。値1～7",
+        "access": "readWrite"
     },
     "VMCOD": {
         "title": "実行中Mコード",
         "desc": "読込みのみ、インチ/ミリ不変。添字1～64",
         "example": "VMCOD[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VMEFR": {
         "title": "面取逃げ終了送り速度倍率(%)",
-        "desc": "読込みのみ、インチ/ミリ不変。値0～1000000"
+        "desc": "読込みのみ、インチ/ミリ不変。値0～1000000",
+        "access": "readOnly"
     },
     "VMLOK": {
         "title": "マシンロック",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VMOF": {
         "title": "機械座標系原点",
         "desc": "読書き可、インチ/ミリ自動変換。値0～±99999.999",
         "example": "VMOF*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWriteCaution"
     },
     "VMPC1": {
         "title": "MOPコントロール1",
-        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)"
+        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)",
+        "access": "readWrite"
     },
     "VMPC2": {
         "title": "MOPコントロール2",
-        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)"
+        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)",
+        "access": "readWrite"
     },
     "VMPC3": {
         "title": "MOPコントロール3",
-        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)"
+        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)",
+        "access": "readWrite"
     },
     "VMPC4": {
         "title": "MOPコントロール4",
-        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)"
+        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)",
+        "access": "readWrite"
     },
     "VMPC5": {
         "title": "MOPコントロール5",
-        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)"
+        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)",
+        "access": "readWrite"
     },
     "VMPT": {
         "title": "MOP工具番号",
-        "desc": "読書き可、インチ/ミリ不変。値0～9"
+        "desc": "読書き可、インチ/ミリ不変。値0～9",
+        "access": "readWrite"
     },
     "VMRI": {
         "title": "ミラーイメージ状態",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VMSBU": {
         "title": "NCオプショナルパラメータビットNo.36の設定値",
@@ -453,117 +541,139 @@
         "title": "シフト量を含む現在位置",
         "desc": "*軸名称。読込みのみ",
         "example": "VMSC*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VMSF*": {
         "title": "手動割込シフト量",
-        "desc": "読込みのみ、インチ/ミリ自動変更"
+        "desc": "読込みのみ、インチ/ミリ自動変更",
+        "access": "readOnly"
     },
     "VMSFR": {
         "title": "面取アプローチ開始送り速度倍率(%)",
-        "desc": "読込みのみ、インチ/ミリ不変。値0～1000000"
+        "desc": "読込みのみ、インチ/ミリ不変。値0～1000000",
+        "access": "readOnly"
     },
     "VMZFR": {
         "title": "面取Z方向送り速度倍率(%)",
-        "desc": "読込みのみ、インチ/ミリ不変。値0～1000000"
+        "desc": "読込みのみ、インチ/ミリ不変。値0～1000000",
+        "access": "readOnly"
     },
     "VNCOM": {
         "title": "自動化コミュニケーション用",
         "desc": "読書き可、インチ/ミリ不変。添字1～4。値2進8bit(1バイト)",
         "example": "VNCOM[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VNLDN": {
         "title": "無負荷検出パラメータ番号",
-        "desc": "読書き可、インチ/ミリ不変。値0～10"
+        "desc": "読書き可、インチ/ミリ不変。値0～10",
+        "access": "readWrite"
     },
     "VNLDT": {
         "title": "無負荷検出値",
         "desc": "読書き可、インチ/ミリ不変。添字a=1～5データ番 号 b=1～3種類。値b=1:0～200 b=2:0～200 b=3:0～2",
         "example": "VNLDT[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VNLMT": {
         "title": "ストロークリミット有効/無効判定",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VNLT": {
         "title": "有効Nストロークエンドリミット",
         "desc": "読込みのみ、インチ/ミリ自動変更",
         "example": "VNLT*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VNNTL": {
         "title": "次々工具番号(多連マガジン仕様に伴う)",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VNPL": {
         "title": "－プログラマブルストロークエンド（ユーザーパラメータ）",
         "desc": "読書き可、インチ/ミリ自動変換。値0～±99999.999",
         "example": "VNPL*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VNROF": {
         "title": "ノーズR補正",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-999.999～999.999",
         "example": "VNROF[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VNRX1": {
         "title": "旋削用ノーズR補正パターンX1",
         "desc": "読書き可、インチ/ミリ不変。添字1001～1020。値0～9",
         "example": "VNRX1[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VNRX2": {
         "title": "旋削用ノーズR補正パターンX2",
         "desc": "読書き可、インチ/ミリ不変。添字1001～1020。値0～9",
         "example": "VNRX2[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VNRY1": {
         "title": "旋削用ノーズR補正パターンY1",
         "desc": "読書き可、インチ/ミリ不変。添字1001～1020。値0～9",
         "example": "VNRY1[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VNRY2": {
         "title": "旋削用ノーズR補正パターンY2",
         "desc": "読書き可、インチ/ミリ不変。添字1001～1020。値0～9",
         "example": "VNRY2[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VNSE": {
         "title": "負ストロークエンドリミット(システムパラメータ)",
         "desc": "読込みのみ、インチ/ミリ自動変更",
         "example": "VNSE*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VNSL": {
         "title": "－ストロークエンドリミット値（ユーザーパラメータ）",
         "desc": "読書き可、インチ/ミリ自動変換。値0～±99999.999",
         "example": "VNSL*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWriteCaution"
     },
     "VNSS": {
         "title": "負第二ストロークエンドリミット値",
         "desc": "読込みのみ、インチ/ミリ自動変更",
         "example": "VNSS*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VNTOL": {
         "title": "次工具番号",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VNUM": {
         "title": "測定番号",
-        "desc": "読書き可、インチ/ミリ不変。値0～9999"
+        "desc": "読書き可、インチ/ミリ不変。値0～9999",
+        "access": "readWrite"
     },
     "VODM": {
         "title": "単位量チェック量(軸プロセッサ)",
         "desc": "読書き可、インチ/ミリ自動変更。値0.001～30",
         "example": "VODM*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VOK": {
         "title": "VOK",
@@ -571,75 +681,92 @@
     },
     "VOK1": {
         "title": "自動化仕様判定結果1",
-        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)"
+        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)",
+        "access": "readWrite"
     },
     "VOK2": {
         "title": "自動化仕様判定結果2",
-        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)"
+        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)",
+        "access": "readWrite"
     },
     "VOPN": {
         "title": "ATCドア開閉状態",
-        "desc": "読込みのみ、インチ/ミリ不変。値$80:開,$00:閉"
+        "desc": "読込みのみ、インチ/ミリ不変。値$80:開,$00:閉",
+        "access": "readOnly"
     },
     "VOPRB": {
         "title": "オプショナルパラメータビット",
-        "desc": "読書き可、インチ/ミリ不変。添字1～64。値0～255"
+        "desc": "読書き可、インチ/ミリ不変。添字1～64。値0～255",
+        "access": "readWrite"
     },
     "VORD": {
         "title": "I／Oデータ（出力）",
         "desc": "読込みのみ、インチ/ミリ不変。添字識別子",
         "example": "VORD[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VOROF": {
         "title": "自動化MSBプローブ一方向計測時の割出しオフセット量",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPAN": {
         "title": "軸名称指定状態",
         "desc": "読込みのみ、インチ/ミリ不変。値1～3 軸名称指定機能無 時は0",
         "example": "VPAN*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VPBR1": {
         "title": "プログラムブランチ1",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPBR2": {
         "title": "プログラムブランチ2",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPBR3": {
         "title": "プログラムブランチ3",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPBR4": {
         "title": "プログラムブランチ4",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPBR5": {
         "title": "プログラムブランチ5",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPBR6": {
         "title": "プログラムブランチ6",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPBR7": {
         "title": "プログラムブランチ7",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPBR8": {
         "title": "プログラムブランチ8",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPBR9": {
         "title": "プログラムブランチ9",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPCNT": {
         "title": "プリンタコントロール",
-        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)"
+        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)",
+        "access": "readWrite"
     },
     "VPF1C": {
         "title": "F1桁パラメータ加減速データ",
@@ -649,217 +776,259 @@
         "title": "F1桁パラメータ送り速度",
         "desc": "読書き可、インチ/ミリ自動変更。添字1～9。値0～4000.000",
         "example": "VPF1F[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VPF1M": {
         "title": "F1桁パラメータ最大値",
         "desc": "読書き可、インチ/ミリ不変。添字1～9。値0～4000.000",
         "example": "VPF1M[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VPHUR": {
         "title": "日付用時間カウンタ",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPINF": {
         "title": "異常パレット情報",
-        "desc": "読書き可、インチ/ミリ不変。値0～7"
+        "desc": "読書き可、インチ/ミリ不変。値0～7",
+        "access": "readWrite"
     },
     "VPLAD": {
         "title": "機械軸パラメータ",
         "desc": "読書き可、インチ/ミリ不変。添字a:制御軸番号 (1～16) b:データ種類 (1～27)。値データ種類によって異なる",
         "example": "VPLAD[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VPLDT": {
         "title": "PPCパラメータbitデータ",
         "desc": "読込みのみ、インチ/ミリ不変。添字1～12",
         "example": "VPLDT[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VPLM2": {
         "title": "マトリックスマガジンMA2軸位置決めポイント",
         "desc": "読書き可、インチ/ミリ不変。添字1～500。値-99999999～99999999",
         "example": "VPLM2[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VPLMA": {
         "title": "マトリックスマガジンMA軸位置決めポイント",
         "desc": "読書き可、インチ/ミリ不変。添字1～500。値-99999999～99999999",
         "example": "VPLMA[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VPLMB": {
         "title": "マトリックスマガジンMB軸位置決めポイント",
         "desc": "読書き可、インチ/ミリ不変。添字1～500。値-99999999～99999999",
         "example": "VPLMB[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VPLNO": {
         "title": "PPCパレット番号",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPLPO": {
         "title": "機械軸位置決めポイント",
         "desc": "読書き可、インチ/ミリ不変。添字1～128。値-99999999～99999999",
         "example": "VPLPO[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VPLT": {
         "title": "有効Pストロークエンドリミット",
         "desc": "読込みのみ、インチ/ミリ自動変更",
         "example": "VPLT*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VPLTK": {
         "title": "本機パレット種類",
-        "desc": "読込みのみ、インチ/ミリ不変。値0:無 PPC仕様では機内パレット番号 2面APC仕様では1:A(L) 2:B(R)"
+        "desc": "読込みのみ、インチ/ミリ不変。値0:無 PPC仕様では機内パレット番号 2面APC仕様では1:A(L) 2:B(R)",
+        "access": "readOnly"
     },
     "VPMNT": {
         "title": "時間用分カウンタ",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPPCP": {
         "title": "PPCパラメータ",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPPL": {
         "title": "＋プログラマブルストロークエンド（ユーザーパラメータ）",
         "desc": "読書き可、インチ/ミリ自動変換。値0～±99999.999",
         "example": "VPPL*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VPRBR": {
         "title": "タッチプローブのスタイラス半径",
-        "desc": "読書き可、インチ/ミリ自動変更。値-9999.9999～9999.9999"
+        "desc": "読書き可、インチ/ミリ自動変更。値-9999.9999～9999.9999",
+        "access": "readWrite"
     },
     "VPRG": {
         "title": "ブロック終点位置",
         "desc": "読込みのみ、インチ/ミリ自動変更。値-99999.999～99999.999",
         "example": "VPRG*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VPRGN": {
         "title": "現在のプログラム番号",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VPRT": {
         "title": "プリンタコントロール",
-        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)"
+        "desc": "読書き可、インチ/ミリ不変。値2進8bit(1バイト)",
+        "access": "readWrite"
     },
     "VPSE": {
         "title": "正ストロークエンドリミット(システムパラメータ)",
         "desc": "読込みのみ、インチ/ミリ自動変更",
         "example": "VPSE*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VPSL": {
         "title": "＋ストロークエンドリミット値（ユーザーパラメータ）",
         "desc": "読書き可、インチ/ミリ自動変換。値0～±99999.999",
         "example": "VPSL*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWriteCaution"
     },
     "VPSS": {
         "title": "正第二ストロークエンドリミット値",
         "desc": "読込みのみ、インチ/ミリ自動変更",
         "example": "VPSS*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VPTNO": {
         "title": "工具番号",
         "desc": "読込みのみ、インチ/ミリ不変。添字ポット番号1～最大ポット数",
         "example": "VPTNO[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VPVD": {
         "title": "心ズレ補正量回転軸の回転中心と直線軸機械原点距離",
         "desc": "読書き可、インチ/ミリ自動変更。値-99999.999～99999.999",
         "example": "VPVD*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VQDAT": {
         "title": "日付カウンタ",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VRBAB": {
         "title": "真球度測定測定誤差",
         "desc": "読書き可、インチ/ミリ自動変更。添字20。値-99999999～99999999",
         "example": "VRBAB[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VRBDG": {
         "title": "真球度測定測定角度",
         "desc": "読書き可、インチ/ミリ不変。添字20。値0～127",
         "example": "VRBDG[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VRBP": {
         "title": "真球度測定測定位置",
         "desc": "読書き可、インチ/ミリ自動変更。添字20。値-99999999～99999999",
         "example": "VRBP*[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VRBRD": {
         "title": "真球度測定測定半径",
         "desc": "読書き可、インチ/ミリ自動変更。添字20。値-99999999～99999999",
         "example": "VRBRD[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VRCO": {
         "title": "演算値",
         "desc": "読込みのみ、インチ/ミリ自動変換",
         "example": "VRCO*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VRCT": {
         "title": "自動MSBリトライカウンター(パラメータワードNO.56)",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VRHUR": {
         "title": "時間カウンタ",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VRKEX": {
         "title": "らくらく対話アドバンス加工工程",
-        "desc": "読書き可、インチ/ミリ不変。値0～1000"
+        "desc": "読書き可、インチ/ミリ不変。値0～1000",
+        "access": "readWrite"
     },
     "VRMNT": {
         "title": "分カウンタ",
-        "desc": "4バイトフリーランニング分カウンタ（内部クロック）。電源入/切でクリア。読込みのみ"
+        "desc": "4バイトフリーランニング分カウンタ（内部クロック）。電源入/切でクリア。読込みのみ",
+        "access": "readOnly"
     },
     "VROF": {
         "title": "主軸旋回頭補正値(システムパラメータ)",
         "desc": "読込みのみ、インチ/ミリ自動変更。添字1～4（1前,2左,3後,4右）",
         "example": "VROF*[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VRSTT": {
         "title": "シーケンス復帰中フラグ",
-        "desc": "読込みのみ、インチ/ミリ不変。値2進8bit(1バイト)"
+        "desc": "読込みのみ、インチ/ミリ不変。値2進8bit(1バイト)",
+        "access": "readOnly"
     },
     "VRTCN": {
         "title": "回転軸旋回中心位置",
         "desc": "読込みのみ、インチ/ミリ自動変更。添字a:構造軸番号 (1～3) b:旋回中心 XYZ(1～3)",
         "example": "VRTCN[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VRTIM": {
         "title": "時刻",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VRTNZ": {
         "title": "退避位置Z",
-        "desc": "読込みのみ、インチ/ミリ自動変更"
+        "desc": "読込みのみ、インチ/ミリ自動変更",
+        "access": "readOnly"
     },
     "VRTSW": {
         "title": "90°ローテーション選択スイッチ入力",
-        "desc": "読込みのみ、インチ/ミリ不変。値8:90゜選択16:ロー テーションオフ 32:-90゜選択"
+        "desc": "読込みのみ、インチ/ミリ不変。値8:90゜選択16:ロー テーションオフ 32:-90゜選択",
+        "access": "readOnly"
     },
     "VSAP": {
         "title": "センサ接触値",
         "desc": "読書き可、インチ/ミリ自動変換。値0～±99999.999",
         "example": "VSAP*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWriteCaution"
     },
     "VSCC": {
         "title": "傾斜面座標系スキップ値",
@@ -869,49 +1038,60 @@
     },
     "VSCOD": {
         "title": "実行中Sコード",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VSCTA": {
         "title": "リアル3D断面表示指定",
-        "desc": "読書き可、インチ/ミリ不変。値0～3"
+        "desc": "読書き可、インチ/ミリ不変。値0～3",
+        "access": "readWrite"
     },
     "VSCTX": {
         "title": "リアル3DX軸断面位置",
-        "desc": "読書き可、インチ/ミリ不変。値-99999999～99999999"
+        "desc": "読書き可、インチ/ミリ不変。値-99999999～99999999",
+        "access": "readWrite"
     },
     "VSCTY": {
         "title": "リアル3DY軸断面位置",
-        "desc": "読書き可、インチ/ミリ不変。値-99999999～99999999"
+        "desc": "読書き可、インチ/ミリ不変。値-99999999～99999999",
+        "access": "readWrite"
     },
     "VSCTZ": {
         "title": "リアル3DZ軸断面位置",
-        "desc": "読書き可、インチ/ミリ不変。値-99999999～99999999"
+        "desc": "読書き可、インチ/ミリ不変。値-99999999～99999999",
+        "access": "readWrite"
     },
     "VSENS": {
         "title": "センサ1接触履歴",
-        "desc": "読書き可、インチ/ミリ不変。値0～255"
+        "desc": "読書き可、インチ/ミリ不変。値0～255",
+        "access": "readWrite"
     },
     "VSEQN": {
         "title": "直前のブロックのシーケンス番号",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VSHDR": {
         "title": "主軸旋回頭/アタッチメント向き",
-        "desc": "読込みのみ、インチ/ミリ不変。値1:前,2:左,3:後, 4:右"
+        "desc": "読込みのみ、インチ/ミリ不変。値1:前,2:左,3:後, 4:右",
+        "access": "readOnly"
     },
     "VSLAB": {
         "title": "傾斜面割出PAB指令値",
-        "desc": "読込みのみ、インチ/ミリ自動変更"
+        "desc": "読込みのみ、インチ/ミリ自動変更",
+        "access": "readOnly"
     },
     "VSLAC": {
         "title": "傾斜面割出PAC指令値",
-        "desc": "読込みのみ、インチ/ミリ自動変更"
+        "desc": "読込みのみ、インチ/ミリ自動変更",
+        "access": "readOnly"
     },
     "VSLDB": {
         "title": "アタッチメント主軸過負荷監視パラメータ",
         "desc": "読込みのみ、インチ/ミリ不変。添字a=1～5 b=1～3",
         "example": "VSLDB[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VSLDT": {
         "title": "主軸過負荷監視パラメータ",
@@ -921,193 +1101,231 @@
     },
     "VSLNB": {
         "title": "アタッチメント主軸過負荷監視パラメータNO.",
-        "desc": "読書き可、インチ/ミリ不変。値1～5"
+        "desc": "読書き可、インチ/ミリ不変。値1～5",
+        "access": "readWrite"
     },
     "VSLNO": {
         "title": "主軸過負荷監視パラメータNo.",
-        "desc": "読書き可、インチ/ミリ不変。値1～5"
+        "desc": "読書き可、インチ/ミリ不変。値1～5",
+        "access": "readWrite"
     },
     "VSLRA": {
         "title": "傾斜面割出A軸指令値",
-        "desc": "読込みのみ、インチ/ミリ自動変更"
+        "desc": "読込みのみ、インチ/ミリ自動変更",
+        "access": "readOnly"
     },
     "VSLRB": {
         "title": "傾斜面割出B軸指令値",
-        "desc": "読込みのみ、インチ/ミリ自動変更"
+        "desc": "読込みのみ、インチ/ミリ自動変更",
+        "access": "readOnly"
     },
     "VSLRC": {
         "title": "傾斜面割出C軸指令値",
-        "desc": "読込みのみ、インチ/ミリ自動変更"
+        "desc": "読込みのみ、インチ/ミリ自動変更",
+        "access": "readOnly"
     },
     "VSLST": {
         "title": "傾斜面割出シフト量",
         "desc": "読込みのみ、インチ/ミリ不変。添字1～3",
         "example": "VSLST[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VSLVD": {
         "title": "スレーブ軸データ指定",
-        "desc": "読書き可、インチ/ミリ不変。値0～1"
+        "desc": "読書き可、インチ/ミリ不変。値0～1",
+        "access": "readWrite"
     },
     "VSLVX": {
         "title": "傾斜面割出X軸ベクトル",
         "desc": "読込みのみ、インチ/ミリ不変。添字1～3",
         "example": "VSLVX[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VSLVZ": {
         "title": "傾斜面割出Z軸ベクトル",
         "desc": "読込みのみ、インチ/ミリ不変。添字1～3",
         "example": "VSLVZ[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VSPAP": {
         "title": "主軸現在位置(主軸割出し原点座標)",
-        "desc": "読込みのみ、インチ/ミリ不変。値0.000～359.999"
+        "desc": "読込みのみ、インチ/ミリ不変。値0.000～359.999",
+        "access": "readOnly"
     },
     "VSPCD": {
         "title": "NC仕様コード",
         "desc": "読込みのみ、インチ/ミリ不変。添字1～32。値0～255",
         "example": "VSPCD[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VSPCO": {
         "title": "座標系、工具データ組数（NC仕様コードNo.2）",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VSPRA": {
         "title": "アタッチメント用主軸寿命カウンターリセット",
         "desc": "読書き可、インチ/ミリ不変。添字i=1～21 1:ラム,2:AT1～。値0",
         "example": "VSPRA[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VSPRT": {
         "title": "主軸回転累積時間カウント",
-        "desc": "読書き可、インチ/ミリ不変。値0～99999999"
+        "desc": "読書き可、インチ/ミリ不変。値0～99999999",
+        "access": "readWrite"
     },
     "VSPSB": {
         "title": "サブプログラム用仕様コード（NC仕様コードNo.24）",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VSPTH": {
         "title": "主軸旋回頭/アタッチメント主軸工具横向き",
-        "desc": "読込みのみ、インチ/ミリ不変。値0:立向き,128:横 向き"
+        "desc": "読込みのみ、インチ/ミリ不変。値0:立向き,128:横 向き",
+        "access": "readOnly"
     },
     "VSPTN": {
         "title": "ATC本数",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VSSOV": {
         "title": "主軸ソフトオーバーライド",
-        "desc": "読書き可、インチ/ミリ不変。値30～200"
+        "desc": "読書き可、インチ/ミリ不変。値30～200",
+        "access": "readWrite"
     },
     "VSTFD": {
         "title": "切削ステップ送りステップ値",
-        "desc": "読書き可。単位0.1mm。値0～10000"
+        "desc": "読書き可。単位0.1mm。値0～10000",
+        "access": "readWrite"
     },
     "VSTM": {
         "title": "STMロック状態",
-        "desc": "読込みのみ、インチ/ミリ不変。値0:非STMロック中 ,128:STMロック中"
+        "desc": "読込みのみ、インチ/ミリ不変。値0:非STMロック中 ,128:STMロック中",
+        "access": "readOnly"
     },
     "VSTOD": {
         "title": "システム用工具径補正データ",
         "desc": "読書き可、インチ/ミリ自動変更。添字1～50。値-999.999～999.999",
         "example": "VSTOD[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VSTOH": {
         "title": "システム用工具長補正データ",
         "desc": "読書き可、インチ/ミリ自動変更。添字1～50。値-999.999～999.999",
         "example": "VSTOH[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VSZO": {
         "title": "システム用ワーク原点",
         "desc": "読書き可、インチ/ミリ自動変更。添字1～50。値-99999.999～99999.999",
         "example": "VSZO*[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTFGD": {
         "title": "工具径形状補正量",
-        "desc": "読書き可、インチ/ミリ自動変更。添字工具径補正番号。値0～±999.999"
+        "desc": "読書き可、インチ/ミリ自動変更。添字工具径補正番号。値0～±999.999",
+        "access": "readWrite"
     },
     "VTFGH": {
         "title": "工具長形状補正量",
-        "desc": "読書き可、インチ/ミリ自動変更。添字工具長補正番号。値0～±999.999"
+        "desc": "読書き可、インチ/ミリ自動変更。添字工具長補正番号。値0～±999.999",
+        "access": "readWrite"
     },
     "VTFHZ": {
         "title": "旋削用第一工具長形状補正データ",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-999.9999～999.9999",
         "example": "VTFHZ[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTFX1": {
         "title": "旋削用第二工具長X1形状補正(X+面計測)",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-999.9999～999.9999",
         "example": "VTFX1[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTFX2": {
         "title": "旋削用第二工具長X2形状補正(X-面計測)",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-999.9999～999.9999",
         "example": "VTFX2[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTFY1": {
         "title": "旋削用第二工具長Y1形状補正(Y+面計測)",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-999.9999～999.9999",
         "example": "VTFY1[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTFY2": {
         "title": "旋削用第二工具長Y2形状補正(Y-面計測)",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-999.9999～999.9999",
         "example": "VTFY2[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTIME": {
         "title": "日付・時間",
         "desc": "読込みのみ、インチ/ミリ不変。添字1～6",
         "example": "VTIME[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VTLCN": {
         "title": "現工具番号",
-        "desc": "読書き可、インチ/ミリ不変。値0～99999999"
+        "desc": "読書き可、インチ/ミリ不変。値0～99999999",
+        "access": "readOnly"
     },
     "VTLD1[式]": {
         "title": "工具管理データ工具グループ番号",
-        "desc": "読書き可、インチ/ミリ不変。添字工具管理番号。値0～255"
+        "desc": "読書き可、インチ/ミリ不変。添字工具管理番号。値0～255",
+        "access": "readWrite"
     },
     "VTLD2": {
         "title": "工具管理データ工具寿命管理モード",
         "desc": "読書き可、インチ/ミリ不変。添字工具管理番号。値0～9",
         "example": "VTLD2[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLD3": {
         "title": "工具管理データOK／NGフラグ",
         "desc": "読書き可、インチ/ミリ不変。添字工具管理番号。値0～255",
         "example": "VTLD3[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLD4": {
         "title": "工具管理データ寿命フラグ",
         "desc": "読書き可、インチ/ミリ不変。添字工具管理番号。値0～255",
         "example": "VTLD4[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLD7": {
         "title": "工具管理データ工具寿命管理設定値",
         "desc": "読書き可、インチ/ミリ不変。添字工具管理番号。値0～32767",
         "example": "VTLD7[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLD8": {
         "title": "工具管理データ工具寿命管理積算値",
         "desc": "読書き可、インチ/ミリ不変。添字工具管理番号。値－32768～32767",
         "example": "VTLD8[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLD9": {
         "title": "工具管理データ 工具寿命管理加工数",
@@ -1119,211 +1337,250 @@
         "title": "旋削用第一工具長補正データ",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-999.999～999.999",
         "example": "VTLFH[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLIN": {
         "title": "動画グラフィック工具分類番号",
         "desc": "読書き可、インチ/ミリ不変。添字1～999 工具番号。値1～7(1～16)",
         "example": "VTLIN[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLKN": {
         "title": "動画グラフィック工具種類番号",
         "desc": "読書き可、インチ/ミリ不変。添字1～999 工具番号。値1～8",
         "example": "VTLKN[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLMN": {
         "title": "動画グラフィック工具位置案内登録番号",
         "desc": "読書き可、インチ/ミリ不変。添字1～16。値1～7(1～16)",
         "example": "VTLMN[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLNA": {
         "title": "動画グラフィック刃先角",
         "desc": "読書き可、インチ/ミリ自動変更。添字1～999 工具番号。値0.0000～180 180",
         "example": "VTLNA[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLND": {
         "title": "動画グラフィック工具先端径",
         "desc": "読書き可、インチ/ミリ不変。添字1～999 工具番号。値0.000～9999.999",
         "example": "VTLND[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLNN": {
         "title": "次工具番号",
-        "desc": "読書き可、インチ/ミリ不変。値0～99999999"
+        "desc": "読書き可、インチ/ミリ不変。値0～99999999",
+        "access": "readOnly"
     },
     "VTLST": {
         "title": "工具折損センサー接触信号",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VTLTD": {
         "title": "動画グラフィック工具径",
         "desc": "読書き可、インチ/ミリ自動変更。添字1～999 工具番号。値0.000～9999.999",
         "example": "VTLTD[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLUN": {
         "title": "動画グラフィック工具種類案内登録番号",
         "desc": "読書き可、インチ/ミリ不変。添字a=1～16 b=1～8。値1～64",
         "example": "VTLUN[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLX1": {
         "title": "旋削用第二工具長X1補正(X+面計測)",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-999.999～999.999",
         "example": "VTLX1[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLX2": {
         "title": "旋削用第二工具長X2補正(X-面計測)",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-999.999～999.999",
         "example": "VTLX2[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLY1": {
         "title": "旋削用第二工具長Y1補正(Y+面計測)",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-999.999～999.999",
         "example": "VTLY1[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTLY2": {
         "title": "旋削用第二工具長Y2補正(Y-面計測)",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-999.999～999.999",
         "example": "VTLY2[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTMCU": {
         "title": "U軸推力監視番号",
-        "desc": "読書き可、インチ/ミリ不変。値1～5"
+        "desc": "読書き可、インチ/ミリ不変。値1～5",
+        "access": "readWrite"
     },
     "VTMDB[式]": {
         "title": "アタッチメント用同期タッピングトルク監視パラメータ",
-        "desc": "読込みのみ、インチ/ミリ不変。添字1～5。値1～127"
+        "desc": "読込みのみ、インチ/ミリ不変。添字1～5。値1～127",
+        "access": "readOnly"
     },
     "VTMDT[式]": {
         "title": "同期タッピング監視パラメータ",
-        "desc": "読込みのみ、インチ/ミリ不変。添字1～5"
+        "desc": "読込みのみ、インチ/ミリ不変。添字1～5",
+        "access": "readOnly"
     },
     "VTMNB": {
         "title": "アタッチメント用同期タッピングトルク監視パラメータNo.",
-        "desc": "読書き可、インチ/ミリ不変。値1～5"
+        "desc": "読書き可、インチ/ミリ不変。値1～5",
+        "access": "readWrite"
     },
     "VTMNO": {
         "title": "同期タッピングトルク監視パラメータNo.",
-        "desc": "読書き可、インチ/ミリ不変。値1～5"
+        "desc": "読書き可、インチ/ミリ不変。値1～5",
+        "access": "readWrite"
     },
     "VTODG": {
         "title": "工具径形状補正量",
         "desc": "読書き可、インチ/ミリ自動変換。添字a:工具番号 b:工具長補正番号(10001～10003)（未確定）。値0～±999.999",
         "example": "VTODG[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTODT": {
         "title": "工具径補正量",
         "desc": "読書き可、インチ/ミリ自動変換。添字a:工具番号 b:工具長補正番号(10001～10003)（未確定）。値0～±999.999",
         "example": "VTODT[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTODW": {
         "title": "工具径摩耗量(OSP-P500工具管理用)",
         "desc": "読書き可、インチ/ミリ自動変更。添字a:1～99999999 b:10001～10003。値-99.999～99.999",
         "example": "VTODW[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTOFD[式]": {
         "title": "工具径補正量",
-        "desc": "読書き可、インチ/ミリ自動変換。添字工具径補正番号。値0～±999.999"
+        "desc": "読書き可、インチ/ミリ自動変換。添字工具径補正番号。値0～±999.999",
+        "access": "readWrite"
     },
     "VTOFH": {
         "title": "工具長補正量",
         "desc": "読書き可、インチ/ミリ自動変換。添字工具長補正番号。値0～±999.999",
         "example": "VTOFH[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTOFR": {
         "title": "工具不完全部補正補正値",
         "desc": "読書き可、インチ/ミリ自動変更。添字1～999 工具組数。値-999.999～999.999",
         "example": "VTOFR[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTOHG": {
         "title": "工具長形状補正量",
         "desc": "読書き可、インチ/ミリ自動変換。添字a:工具番号 b:工具長補正番号 (10001～10003)。値0～±999.999",
         "example": "VTOHG[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTOHR": {
         "title": "工具先端不完全部補正量",
         "desc": "読書き可、インチ/ミリ自動変更。添字a:1～99999999 b:10001～10003。値-999.999～999.999",
         "example": "VTOHR[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTOHT": {
         "title": "工具長補正量",
         "desc": "読書き可、インチ/ミリ自動変換。添字a:工具番号 b:工具長補正番号 (10001～10003)。値0～±999.999",
         "example": "VTOHT[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTOHW": {
         "title": "工具長摩耗量(OSP-P500工具管理用)",
         "desc": "読書き可、インチ/ミリ自動変更。添字a:1～99999999 b:10001～10003。値-99.999～99.999",
         "example": "VTOHW[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTPNO": {
         "title": "ポット番号／パネル出力データ",
         "desc": "読込みのみ、インチ/ミリ不変。ポット番号は添字工具番号1～99999999、パネル出力データは添字1～38・値0～255。同名2定義",
         "example": "VTPNO[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VTRQ": {
         "title": "NC軸トルク",
-        "desc": "読込みのみ、インチ/ミリ不変"
+        "desc": "読込みのみ、インチ/ミリ不変",
+        "access": "readOnly"
     },
     "VTRSM": {
         "title": "リアル3D透明モード指定",
-        "desc": "読書き可、インチ/ミリ不変。値0～1"
+        "desc": "読書き可、インチ/ミリ不変。値0～1",
+        "access": "readWrite"
     },
     "VTWHZ": {
         "title": "旋削用第一工具長摩耗補正データ",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-99.9999～99.9999",
         "example": "VTWHZ[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTWOD": {
         "title": "工具径摩耗量",
-        "desc": "読書き可、インチ/ミリ自動変更。添字工具径補正番号。値0～±999.999"
+        "desc": "読書き可、インチ/ミリ自動変更。添字工具径補正番号。値0～±999.999",
+        "access": "readWrite"
     },
     "VTWOH": {
         "title": "工具長摩耗量",
-        "desc": "読書き可、インチ/ミリ自動変更。添字工具長補正番号。値0～±999.999"
+        "desc": "読書き可、インチ/ミリ自動変更。添字工具長補正番号。値0～±999.999",
+        "access": "readWrite"
     },
     "VTWX1": {
         "title": "旋削用第二工具長X1摩耗補正(X+面計測)",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-99.9999～99.9999",
         "example": "VTWX1[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTWX2": {
         "title": "旋削用第二工具長X2摩耗補正(X-面計測)",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-99.9999～99.9999",
         "example": "VTWX2[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTWY1": {
         "title": "旋削用第二工具長Y1摩耗補正(Y+面計測)",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-99.9999～99.9999",
         "example": "VTWY1[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VTWY2": {
         "title": "旋削用第二工具長Y2摩耗補正(Y-面計測)",
         "desc": "読書き可、インチ/ミリ自動変更。添字1001～1020。値-99.9999～99.9999",
         "example": "VTWY2[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VUACM": {
         "title": "アラームメッセージ文字列",
@@ -1333,96 +1590,145 @@
     },
     "VUCLR": {
         "title": "動画グラフィック工具種類色指定",
-        "desc": "読書き可、インチ/ミリ不変。値1～7"
+        "desc": "読書き可、インチ/ミリ不変。値1～7",
+        "access": "readWrite"
     },
     "VUHPI": {
         "title": "ユーザホームポジション用インポジション幅",
         "desc": "読書き可、インチ/ミリ自動変換。添字1～64。値0～1.000",
         "example": "VUHPI*[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWriteCaution"
     },
     "VUHPP": {
         "title": "ユーザホームポジション位置",
         "desc": "読書き可、インチ/ミリ自動変換。添字1～64。値0～±99999.999",
         "example": "VUHPP*[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWriteCaution"
     },
     "VUNVB": {
         "title": "BC軸アタッチメント垂直角度",
-        "desc": "読込みのみ、インチ/ミリ不変。値0～3600"
+        "desc": "読込みのみ、インチ/ミリ不変。値0～3600",
+        "access": "readOnly"
     },
     "VUNVC": {
         "title": "BC軸アタッチメント水平角度",
-        "desc": "読込みのみ、インチ/ミリ不変。値0～3600"
+        "desc": "読込みのみ、インチ/ミリ不変。値0～3600",
+        "access": "readOnly"
     },
     "VVDA": {
         "title": "速度係数(軸プロセッサ)",
         "desc": "読書き可、インチ/ミリ不変。値0～65535",
         "example": "VVDA*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VWKA": {
         "title": "ワーク座標系位置A",
         "desc": "読込みのみ、インチ/ミリ自動変更",
         "example": "VWKA*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VWKB": {
         "title": "ワーク座標系位置B",
         "desc": "読込みのみ、インチ/ミリ自動変更",
         "example": "VWKB*",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VWKPD": {
         "title": "ワーク押し付けデータ",
         "desc": "読書き可、インチ/ミリ自動変更。添字a:1～5組番号 b:1～5データ種 類",
         "example": "VWKPD[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VWKPF": {
         "title": "ワーク押し付け動作速度",
         "desc": "読書き可、インチ/ミリ不変。添字1～3",
         "example": "VWKPF[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VWLDN": {
         "title": "工具径摩耗補正量 入力制限 下限値",
-        "desc": "工具径摩耗補正量下限値。値-99.999～99.999、-99.999≦設定値≦上限値"
+        "desc": "工具径摩耗補正量下限値。値-99.999～99.999、-99.999≦設定値≦上限値",
+        "access": "readWrite"
     },
     "VWLDP": {
         "title": "工具径摩耗補正量 入力制限 上限値",
-        "desc": "工具径摩耗補正量上限値。値-99.999～99.999、下限値≦設定値≦+99.999"
+        "desc": "工具径摩耗補正量上限値。値-99.999～99.999、下限値≦設定値≦+99.999",
+        "access": "readWrite"
     },
     "VWLHN": {
         "title": "工具長摩耗補正量 入力制限 下限値",
-        "desc": "工具長摩耗補正量下限値。値-99.999～99.999、-99.999≦設定値≦上限値"
+        "desc": "工具長摩耗補正量下限値。値-99.999～99.999、-99.999≦設定値≦上限値",
+        "access": "readWrite"
     },
     "VWLHP": {
         "title": "工具長摩耗補正量 入力制限 上限値",
-        "desc": "工具長摩耗補正量上限値。値-99.999～99.999、下限値≦設定値≦+99.999"
+        "desc": "工具長摩耗補正量上限値。値-99.999～99.999、下限値≦設定値≦+99.999",
+        "access": "readWrite"
     },
     "VWRKC": {
         "title": "ワークカウンタ",
         "desc": "読込みのみ、インチ/ミリ不変。添字a：1～4 b：1～2",
         "example": "VWRKC[a,b]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readOnly"
     },
     "VZEFR": {
         "title": "座ぐり逃げ終了送り速度倍率(%)",
-        "desc": "読込みのみ、インチ/ミリ不変。値0～1000000"
+        "desc": "読込みのみ、インチ/ミリ不変。値0～1000000",
+        "access": "readOnly"
     },
     "VZOF": {
         "title": "原点オフセット量",
         "desc": "読書き可、インチ/ミリ自動変換。添字ワーク座標系番号。値0～±99999.999",
         "example": "VZOF*[式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "access": "readWrite"
     },
     "VZSFR": {
         "title": "座ぐりアプローチ開始送り速度倍率(%)",
-        "desc": "読込みのみ、インチ/ミリ不変。値0～1000000"
+        "desc": "読込みのみ、インチ/ミリ不変。値0～1000000",
+        "access": "readOnly"
     },
     "VZZFR": {
         "title": "座ぐりZ方向送り速度倍率(%)",
-        "desc": "読込みのみ、インチ/ミリ不変。値0～1000000"
-    }
+        "desc": "読込みのみ、インチ/ミリ不変。値0～1000000",
+        "access": "readOnly"
+    },
+    "namePatterns": [
+        {
+            "form": "O{s}",
+            "slots": {
+                "s": {
+                    "kind": "name",
+                    "firstCharacters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+                    "characters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+                    "maxLength": 8
+                }
+            },
+            "title": "プログラム名",
+            "desc": "プログラム先頭の単独ブロック。Oに続く英字で始まる英数字、最大8文字（標準は4文字まで、パラメータ設定で8文字）。文字として扱い、O0123とO123は別名",
+            "example": "O{s}"
+        },
+        {
+            "form": "O{n}",
+            "slots": {
+                "n": {
+                    "kind": "name",
+                    "firstCharacters": "0123456789",
+                    "characters": "0123456789",
+                    "maxLength": 8
+                }
+            },
+            "title": "プログラム番号",
+            "desc": "プログラム先頭の単独ブロック。Oに続く数字のみ、最大8桁（標準は4桁まで、パラメータ設定で8桁）。文字として扱い、先行ゼロで別名になる",
+            "example": "O{n}"
+        }
+    ]
 }

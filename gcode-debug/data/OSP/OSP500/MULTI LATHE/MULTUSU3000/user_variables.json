@@ -14,18 +14,19 @@
    "persistence": "retained",
    "scope": "global",
    "initialValue": "vacant",
-   "canonicalPrefix": "VC"
+   "canonicalPrefix": "VC",
+   "access": "readWrite"
   },
   {
    "id": "local",
    "indexable": false,
    "limits": {
     "maxCountPerSaddle": 511,
-    "maxNameLength": 6
+    "maxNameLength": 8
    },
-   "note": "英字始まり（O・N・V で始まる名前は不可）6文字以内、A/B両サドル別に最大511個。未設定使用はアラームが原則。予約語253語はローカル変数名として使用不可。全253語を本ファイルの reservedWords に収録（実件数は253語。従来 note の233語は誤りとして訂正）。",
+   "note": "英字始まり（O・N・V で始まる名前は不可）英字2字＋英数字、2～8字、A/B両サドル別に最大511個。未設定使用はアラームが原則。予約語253語はローカル変数名として使用不可。全253語を本ファイルの reservedWords に収録（実件数は253語。従来 note の233語は誤りとして訂正）。",
    "patterns": [
-    "^[A-MP-UW-Z][A-Z0-9]{0,5}$"
+    "^[A-MP-UW-Z][A-Z][A-Z0-9]{0,6}$"
    ],
    "persistence": "na",
    "scope": "callLevel",
@@ -33,7 +34,8 @@
     "O",
     "N",
     "V"
-   ]
+   ],
+   "access": "readWrite"
   }
  ],
  "meta": {

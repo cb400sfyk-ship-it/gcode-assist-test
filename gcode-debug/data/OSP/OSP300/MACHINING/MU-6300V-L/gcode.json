@@ -7,7 +7,7 @@
         "title": "直線補間",
         "desc": "直線移動",
         "format": {
-            "optional": "X__Y__Z__A__B__C__,F__"
+            "optional": "X,Y,Z,A,B,C,F"
         }
     },
     "G02": {

@@ -104,6 +104,7 @@
     1,
     99999
    ],
+   "roundTarget": true,
    "targetForms": [
     "sequenceName",
     "expression"
@@ -367,6 +368,7 @@
  },
  "programs": {
   "identification": "programName",
+  "makerProgramPattern": "^OO[0-9]+[A-Z]?$",
   "note": "CALL O___ 形式で識別（LJ33-022）。解決規則の詳細はエンジン側プログラム解決層の実装時に確定する。",
   "prefix": "O"
  },
@@ -391,476 +393,375 @@
   "systemVariables": {
    "entries": [
     {
-     "access": "readOnly",
      "name": "VACMD"
     },
     {
-     "access": "readWrite",
      "name": "VAEHR",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VAHMX",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VAHMY",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VAHMZ",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VAHPX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VAHPY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VAHPZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VAPAB"
     },
     {
-     "access": "readOnly",
      "name": "VAPAC"
     },
     {
-     "access": "readOnly",
      "name": "VAPAS"
     },
     {
-     "access": "readOnly",
      "name": "VAPAT"
     },
     {
-     "access": "readOnly",
      "name": "VAPAW"
     },
     {
-     "access": "readOnly",
      "name": "VAPAX"
     },
     {
-     "access": "readOnly",
      "name": "VAPAZ"
     },
     {
-     "access": "readOnly",
      "name": "VAPPB"
     },
     {
-     "access": "readOnly",
      "name": "VAPPC"
     },
     {
-     "access": "readOnly",
      "name": "VAPPW"
     },
     {
-     "access": "readOnly",
      "name": "VAPPX"
     },
     {
-     "access": "readOnly",
      "name": "VAPPY"
     },
     {
-     "access": "readOnly",
      "name": "VAPPZ"
     },
     {
-     "access": "readOnly",
      "name": "VAPXD"
     },
     {
-     "access": "readOnly",
      "name": "VAPXE"
     },
     {
-     "access": "readOnly",
      "name": "VAPXF"
     },
     {
-     "access": "readOnly",
      "name": "VAPYI"
     },
     {
-     "access": "readOnly",
      "name": "VAPYS"
     },
     {
-     "access": "readOnly",
      "name": "VAPZD"
     },
     {
-     "access": "readOnly",
      "name": "VAPZE"
     },
     {
-     "access": "readOnly",
      "name": "VAPZF"
     },
     {
-     "access": "readWrite",
      "name": "VASDL",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VASDS",
      "range": "0～99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VASTP"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VATAT"
     },
     {
-     "access": "readOnly",
      "name": "VATNO"
     },
     {
-     "access": "readOnly",
      "name": "VATNT"
     },
     {
-     "access": "readOnly",
      "name": "VAUXT"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VAVEX",
      "range": "-1～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VAVEZ",
      "range": "-1～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VBCDE",
      "range": "0,128"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VBCOV",
      "range": "0～±99999999"
     },
     {
-     "access": "readOnly",
      "name": "VBFXD"
     },
     {
-     "access": "readOnly",
      "name": "VBFXE"
     },
     {
-     "access": "readOnly",
      "name": "VBFXF"
     },
     {
-     "access": "readOnly",
      "name": "VBFZD"
     },
     {
-     "access": "readOnly",
      "name": "VBFZE"
     },
     {
-     "access": "readOnly",
      "name": "VBFZF"
     },
     {
-     "access": "readOnly",
      "name": "VBINE"
     },
     {
-     "access": "readOnly",
      "name": "VBLCS"
     },
     {
-     "access": "readWrite",
      "name": "VBMEX",
      "range": "0～1"
     },
     {
-     "access": "readOnly",
      "name": "VBMOD"
     },
     {
-     "access": "readWrite",
      "name": "VBNCT",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VBRDR",
      "range": "-1～1"
     },
     {
-     "access": "readWrite",
      "name": "VBTSN",
      "range": "0～16"
     },
     {
-     "access": "readOnly",
      "name": "VBZOB"
     },
     {
-     "access": "readOnly",
      "name": "VBZOC"
     },
     {
-     "access": "readOnly",
      "name": "VBZOW"
     },
     {
-     "access": "readOnly",
      "name": "VBZOX"
     },
     {
-     "access": "readOnly",
      "name": "VBZOY"
     },
     {
-     "access": "readOnly",
      "name": "VBZOZ"
     },
     {
-     "access": "readOnly",
      "name": "VCAC1"
     },
     {
-     "access": "readOnly",
      "name": "VCAC2"
     },
     {
-     "access": "readOnly",
      "name": "VCDIR"
     },
     {
-     "access": "readWrite",
      "name": "VCHIO",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "name": "VCHKD",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "name": "VCHKL",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "name": "VCHKX",
      "range": "0～±9999.999"
     },
     {
-     "access": "readWrite",
      "name": "VCHKZ",
      "range": "0～±9999.999"
     },
     {
-     "access": "readWrite",
      "name": "VCHSW",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "name": "VCINR",
      "range": "0～2"
     },
     {
-     "access": "readWrite",
      "name": "VCKD1",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "name": "VCKD2",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "name": "VCKL1",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "name": "VCKL2",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "name": "VCKX1",
      "range": "0～±9999.999"
     },
     {
-     "access": "readWrite",
      "name": "VCKX2",
      "range": "0～±9999.999"
     },
     {
-     "access": "readWrite",
      "name": "VCKZ1",
      "range": "0～±9999.999"
     },
     {
-     "access": "readWrite",
      "name": "VCKZ2",
      "range": "0～±9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VCMPR",
      "range": "0～359.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VCMPS",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VCNGC",
      "range": "0～255"
     },
     {
-     "access": "readOnly",
      "name": "VCNZB"
     },
     {
-     "access": "readOnly",
      "name": "VCONB"
     },
     {
-     "access": "readWrite",
      "name": "VCPCK",
      "range": "0～1"
     },
     {
-     "access": "readOnly",
      "name": "VCPFI"
     },
     {
-     "access": "readWrite",
      "name": "VCPPH",
      "range": "0～±359.999"
     },
     {
-     "access": "readOnly",
      "name": "VCTFN"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VDGID"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VDGSL"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VDGTP"
     },
     {
-     "access": "readOnly",
      "name": "VDIFX"
     },
     {
-     "access": "readOnly",
      "name": "VDIFZ"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDLFG",
      "range": "0～65535"
     },
     {
-     "access": "readWrite",
      "name": "VDLNO",
      "range": "0～640"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDNRP",
      "range": "0～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDNRR",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDNRX",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDNRY",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDNRZ",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "name": "VDOFW",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VDOMS",
      "range": "0～99999.999"
     },
     {
-     "access": "writeOnly",
      "name": "VDOUT",
      "note": "VUACM の文字列設定と組み合わせる（991〜993）。添字形式 VDOUT[式]。",
      "source": "outputData",
@@ -868,1087 +769,887 @@
      "writeEffect": "alarm"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDPCW",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDPCX",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDPCY",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDPCZ",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "name": "VDRMA",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDTCA",
      "range": "0～999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDTFW",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDTFX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDTFY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDTFZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDTIM",
      "range": "0～359999999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDTNG",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDTWX",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VDTWZ",
      "range": "0～±1.000"
     },
     {
-     "access": "readOnly",
      "name": "VECWM"
     },
     {
-     "access": "readWrite",
      "name": "VEINT",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VERPS",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VETFX"
     },
     {
-     "access": "readOnly",
      "name": "VETFY"
     },
     {
-     "access": "readOnly",
      "name": "VETFZ"
     },
     {
-     "access": "readOnly",
      "name": "VETLN"
     },
     {
-     "access": "readOnly",
      "name": "VETLP"
     },
     {
-     "access": "readOnly",
      "name": "VETON"
     },
     {
-     "access": "readOnly",
      "name": "VETZB"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VEXAX",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "name": "VEXDR",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VEXFB",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VEXGF",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VEXOG",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VEXOK",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VEXPO",
      "range": "0～12"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VEXTO",
      "range": "0～32"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VEXTR",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "name": "VFDEF",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VFEED",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VFLTC",
      "range": "0～9"
     },
     {
-     "access": "readWrite",
      "name": "VFLTP",
      "range": "0～255"
     },
     {
-     "access": "readWrite",
      "name": "VFLTQ",
      "range": "0～100"
     },
     {
-     "access": "readWrite",
      "name": "VFLTR",
      "range": "0～125"
     },
     {
-     "access": "readWrite",
      "name": "VFLTW",
      "range": "0～100"
     },
     {
-     "access": "readWrite",
      "name": "VFOCM",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VFROT",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VGCNT",
      "range": "0～8"
     },
     {
-     "access": "readOnly",
      "name": "VGIDB"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRA1",
      "range": "0.000～360.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRA2",
      "range": "0～±360.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRAG",
      "range": "0～±359.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRD",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRFB",
      "range": "0～12"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRFN",
      "range": "0～12"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRIB",
      "range": "1～38"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRID",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRIN",
      "range": "1～38"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRL",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRLF",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRND",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRNR",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRPA",
      "range": "0～7"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRPB",
      "range": "0～7"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRSL",
      "range": "0～96"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRTP",
      "range": "1～4/8/12"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGRW",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VGTPN",
      "range": "1～20"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VHPIX",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VHPIY",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VHPIZ",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VHPMX",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VHPMY",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VHPMZ",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VHPPX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VHPPY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VHPPZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VIMCP",
      "range": "0～255"
     },
     {
-     "access": "readOnly",
      "name": "VIMDR"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VIMDX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VIMDY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VIMDZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VIMPB",
      "range": "0～255"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VIMPR",
      "range": "0～359.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VIMPS",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VIMSA",
      "range": "0～359.999"
     },
     {
-     "access": "readWrite",
      "name": "VIMSD",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VINPB",
      "range": "0～1.000"
     },
     {
-     "access": "readWrite",
      "name": "VINPC",
      "range": "0～1.000"
     },
     {
-     "access": "readWrite",
      "name": "VINPW",
      "range": "0～1.000"
     },
     {
-     "access": "readWrite",
      "name": "VINPX",
      "range": "0～1.000"
     },
     {
-     "access": "readWrite",
      "name": "VINPY",
      "range": "0～1.000"
     },
     {
-     "access": "readWrite",
      "name": "VINPZ",
      "range": "0～1.000"
     },
     {
-     "access": "readWrite",
      "name": "VIPXD",
      "range": "0～1.000"
     },
     {
-     "access": "readWrite",
      "name": "VIPXE",
      "range": "0～1.000"
     },
     {
-     "access": "readWrite",
      "name": "VIPXF",
      "range": "0～1.000"
     },
     {
-     "access": "readWrite",
      "name": "VIPZD",
      "range": "0～1.000"
     },
     {
-     "access": "readWrite",
      "name": "VIPZE",
      "range": "0～1.000"
     },
     {
-     "access": "readWrite",
      "name": "VIPZF",
      "range": "0～1.000"
     },
     {
-     "access": "readOnly",
      "name": "VIRD",
      "note": "読み出し専用が明記される。",
      "source": "inputData",
      "type": "number"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VITD1",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VITD2",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VITF1",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VITF2",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VITF3",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VITF4",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VITF5",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VITF6",
      "range": "0～±999.999"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VITGN"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VITOL"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VITP1",
      "range": "1～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VITP2",
      "range": "1～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VIWF1",
      "range": "0～±99.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VIWF2",
      "range": "0～±99.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VIWF3",
      "range": "0～±99.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VIWF4",
      "range": "0～±99.999"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VKND1"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VKND2"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMB1",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMB2",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMBB",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMC1",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMC2",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMCB",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "name": "VLMCX",
      "range": "1～3"
     },
     {
-     "access": "readWrite",
      "name": "VLMCY",
      "range": "1～3"
     },
     {
-     "access": "readWrite",
      "name": "VLMCZ",
      "range": "1～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMD1",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMD2",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMDB",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMM1",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMM2",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMMB",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMON",
      "range": "0～255"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMS1",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMS2",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMSB",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMT1",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMT2",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMTB",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMW1",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMW2",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMWB",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMX1",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMX2",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMXB",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMY1",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMY2",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMYB",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMZ1",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMZ2",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLMZB",
      "range": "0～200"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLRG",
      "range": "0～±32767"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLVV",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLXV",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLYV",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VLZV",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VMCBP"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VMCN",
      "range": "0～9999"
     },
     {
-     "access": "readOnly",
      "name": "VMCNO"
     },
     {
-     "access": "readOnly",
      "name": "VMCNT"
     },
     {
-     "access": "readOnly",
      "name": "VMDIR"
     },
     {
-     "access": "readWrite",
      "name": "VMDNM",
      "range": "-1～7"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VMDT",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VMENG",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "name": "VMFLP",
      "range": "0～255"
     },
     {
-     "access": "readWrite",
      "name": "VMFLQ",
      "range": "0～100"
     },
     {
-     "access": "readWrite",
      "name": "VMFLR",
      "range": "0～125"
     },
     {
-     "access": "readOnly",
      "name": "VMIRX"
     },
     {
-     "access": "readOnly",
      "name": "VMIRY"
     },
     {
-     "access": "readOnly",
      "name": "VMIRZ"
     },
     {
-     "access": "readOnly",
      "name": "VMIXD"
     },
     {
-     "access": "readOnly",
      "name": "VMIXE"
     },
     {
-     "access": "readOnly",
      "name": "VMIXF"
     },
     {
-     "access": "readOnly",
      "name": "VMIZD"
     },
     {
-     "access": "readOnly",
      "name": "VMIZE"
     },
     {
-     "access": "readOnly",
      "name": "VMIZF"
     },
     {
-     "access": "readOnly",
      "name": "VMLCK"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VMLP1",
      "range": "0～65535"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VMLP2",
      "range": "0～999999999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VMLP3",
      "range": "0～9999999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VMLP4",
      "range": "-6～-3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VMLP5",
      "range": "0～50000"
     },
     {
-     "access": "readWrite",
      "name": "VMNA1",
      "range": "0～360.000"
     },
     {
-     "access": "readWrite",
      "name": "VMNA2",
      "range": "0～±360.000"
     },
     {
-     "access": "readOnly",
      "name": "VMNTP"
     },
     {
-     "access": "readOnly",
      "name": "VMOXD"
     },
     {
-     "access": "readOnly",
      "name": "VMOXE"
     },
     {
-     "access": "readOnly",
      "name": "VMOXF"
     },
     {
-     "access": "readOnly",
      "name": "VMOZD"
     },
     {
-     "access": "readOnly",
      "name": "VMOZE"
     },
     {
-     "access": "readOnly",
      "name": "VMOZF"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VMRSD",
      "range": "0～99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VMSCH"
     },
     {
-     "access": "readWrite",
      "name": "VMSDL",
      "range": "0～2"
     },
     {
-     "access": "readWrite",
      "name": "VMSPD",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VMSPN",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VMSPS",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VMSRA",
      "range": "0"
     },
     {
-     "access": "readWrite",
      "name": "VMSRT",
      "range": "0"
     },
     {
-     "access": "readOnly",
      "name": "VMTTL"
     },
     {
-     "access": "readOnly",
      "name": "VMTTR"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VMXA1",
      "range": "0～360.000"
     },
     {
-     "access": "readWrite",
      "name": "VMXA2",
      "range": "0～±360.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VMXPH",
      "range": "0～359.999"
@@ -1958,1195 +1659,962 @@
      "name": "VNCOM"
     },
     {
-     "access": "readWrite",
      "name": "VNINR",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "name": "VNLXD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VNLXE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VNLXF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VNLZD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VNLZE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VNLZF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRPA",
      "range": "0～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRPB",
      "range": "0～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRPC",
      "range": "0～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRPD",
      "range": "0～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRPE",
      "range": "0～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRPF",
      "range": "0～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRPG",
      "range": "0～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRPH",
      "range": "0～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRPN",
      "range": "0～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRXA",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRXB",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRXC",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRXD",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRXE",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRXF",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRXG",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRXH",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRYA",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRYB",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRYC",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRYD",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRYE",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRYF",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRYG",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRYH",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRZA",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRZB",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRZC",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRZD",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRZE",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRZF",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRZG",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNRZH",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNSRX",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNSRY",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VNSRZ",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "name": "VNVLB",
      "range": "0～±359.999"
     },
     {
-     "access": "readWrite",
      "name": "VNVLW",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VNVLX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VNVLY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VNVLZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VNXTL"
     },
     {
-     "access": "readWrite",
      "name": "VOFXD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VOFXE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VOFXF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VOFZD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VOFZE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VOFZF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VOKF"
     },
     {
-     "access": "readWrite",
      "name": "VOLPR",
      "range": "0～12"
     },
     {
-     "access": "readOnly",
      "name": "VORD",
      "note": "読み出し専用が明記される。",
      "source": "outputData",
      "type": "number"
     },
     {
-     "access": "readOnly",
      "name": "VOSER"
     },
     {
-     "access": "readWrite",
      "name": "VOVST",
      "range": "0～359.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPA",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VPAI",
      "note": "定数 π。",
      "source": "constant",
      "type": "number"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPB",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPC",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPCHB",
      "range": "2.000～65.000"
     },
     {
-     "access": "readWrite",
      "name": "VPCHW",
      "range": "2.000～65.000"
     },
     {
-     "access": "readWrite",
      "name": "VPCHX",
      "range": "2.000～65.000"
     },
     {
-     "access": "readWrite",
      "name": "VPCHY",
      "range": "2.000～65.000"
     },
     {
-     "access": "readWrite",
      "name": "VPCHZ",
      "range": "2.000～65.000"
     },
     {
-     "access": "readWrite",
      "name": "VPCLB",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPD",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPE",
      "range": "0～±99.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPFVB",
      "range": "0～±0.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPFVC",
      "range": "0～±0.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPFVW",
      "range": "0～±0.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPFVX",
      "range": "0～±0.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPFVY",
      "range": "0～±0.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPFVZ",
      "range": "0～±0.999"
     },
     {
-     "access": "readWrite",
      "name": "VPLOF",
      "range": "0～359.999"
     },
     {
-     "access": "readOnly",
      "name": "VPLTK"
     },
     {
-     "access": "readWrite",
      "name": "VPLXD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPLXE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPLXF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPLZD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPLZE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPLZF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VPMRX",
      "range": "0: 一致 / $80: 不一致"
     },
     {
-     "access": "readOnly",
      "name": "VPMRY",
      "range": "0: 一致 / $80: 不一致"
     },
     {
-     "access": "readOnly",
      "name": "VPMRZ",
      "range": "0: 一致 / $80: 不一致"
     },
     {
-     "access": "readWrite",
      "name": "VPMX1",
      "range": "0～±99999"
     },
     {
-     "access": "readWrite",
      "name": "VPMX2",
      "range": "0～±99999"
     },
     {
-     "access": "readOnly",
      "name": "VPMXD",
      "range": "0: 一致 / $80: 不一致"
     },
     {
-     "access": "readOnly",
      "name": "VPMXE",
      "range": "0: 一致 / $80: 不一致"
     },
     {
-     "access": "readOnly",
      "name": "VPMXF",
      "range": "0: 一致 / $80: 不一致"
     },
     {
-     "access": "readWrite",
      "name": "VPMY1",
      "range": "0～±99999"
     },
     {
-     "access": "readWrite",
      "name": "VPMY2",
      "range": "0～±99999"
     },
     {
-     "access": "readWrite",
      "name": "VPMZ1",
      "range": "0～±99999"
     },
     {
-     "access": "readWrite",
      "name": "VPMZ2",
      "range": "0～±99999"
     },
     {
-     "access": "readOnly",
      "name": "VPMZD",
      "range": "0: 一致 / $80: 不一致"
     },
     {
-     "access": "readOnly",
      "name": "VPMZE",
      "range": "0: 一致 / $80: 不一致"
     },
     {
-     "access": "readOnly",
      "name": "VPMZF",
      "range": "0: 一致 / $80: 不一致"
     },
     {
-     "access": "readWrite",
      "name": "VPOCH",
      "range": "0～8"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPOCM",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPOCR",
      "range": "0～359.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPOMS",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VPOPX"
     },
     {
-     "access": "readOnly",
      "name": "VPOPY"
     },
     {
-     "access": "readOnly",
      "name": "VPOPZ"
     },
     {
-     "access": "readOnly",
      "name": "VPPXD"
     },
     {
-     "access": "readOnly",
      "name": "VPPXE"
     },
     {
-     "access": "readOnly",
      "name": "VPPXF"
     },
     {
-     "access": "readOnly",
      "name": "VPPZD"
     },
     {
-     "access": "readOnly",
      "name": "VPPZE"
     },
     {
-     "access": "readOnly",
      "name": "VPPZF"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPRBR",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPSHX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPSHY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPSHZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPTC1",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPTC2",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPTMP",
      "range": "-20～70"
     },
     {
-     "access": "readWrite",
      "name": "VPTSB",
      "range": "2.000～65.000"
     },
     {
-     "access": "readOnly",
      "name": "VPTSP"
     },
     {
-     "access": "readWrite",
      "name": "VPTWH",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPTWK",
      "range": "0～9"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VPVEC",
      "range": "-1～1"
     },
     {
-     "access": "readWrite",
      "name": "VPVLB",
      "range": "0～±359.999"
     },
     {
-     "access": "readWrite",
      "name": "VPVLW",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPVLX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPVLY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPVLZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPWTP",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VPXA1",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPXA2",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPXB1",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPXB2",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPXC1",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPXC2",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPYA1",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPYA2",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPYB1",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPYB2",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPYC1",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPYC2",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPZA1",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPZA2",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPZB1",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPZB2",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPZC1",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "name": "VPZC2",
      "range": "0～9999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VRCDG",
      "range": "0～359.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VRCDR",
      "range": "-1～2"
     },
     {
-     "access": "readWrite",
      "name": "VRLW",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "name": "VRLXB",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VRLZ",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "name": "VRLZA",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "name": "VRLZB",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "name": "VRLZC",
      "range": "0～99999999"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VRMTM"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VRMTS"
     },
     {
-     "access": "readWrite",
      "name": "VRNGX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VRNGZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VRSTT"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VRTCN"
     },
     {
-     "access": "readWrite",
      "name": "VRTFT",
      "range": "0.01～100"
     },
     {
-     "access": "readOnly",
      "name": "VRUND"
     },
     {
-     "access": "readWrite",
      "name": "VRZBM",
      "range": "0～99999999"
     },
     {
-     "access": "readOnly",
      "name": "VSATC"
     },
     {
-     "access": "readOnly",
      "name": "VSBSD"
     },
     {
-     "access": "readOnly",
      "name": "VSBSU"
     },
     {
-     "access": "readWrite",
      "name": "VSCTA",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "name": "VSCTX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSCTY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSCTZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VSENS"
     },
     {
-     "access": "readWrite",
      "name": "VSFXD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSFXE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSFXF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSFZD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSFZE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSFZF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VSHEA",
      "range": "-1～2"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VSHEL",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSHXD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSHXE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSHXF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSHZD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSHZE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSHZF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VSIOC"
     },
     {
-     "access": "readOnly",
      "name": "VSIOM"
     },
     {
-     "access": "readOnly",
      "name": "VSIOW"
     },
     {
-     "access": "readOnly",
      "name": "VSIOX"
     },
     {
-     "access": "readOnly",
      "name": "VSIOY"
     },
     {
-     "access": "readOnly",
      "name": "VSIOZ"
     },
     {
-     "access": "readWrite",
      "name": "VSKFA",
      "range": "1～500"
     },
     {
-     "access": "readWrite",
      "name": "VSKFB",
      "range": "1～500"
     },
     {
-     "access": "readWrite",
      "name": "VSKFC",
      "range": "1.000～5000.0000"
     },
     {
-     "access": "readWrite",
      "name": "VSKFD",
      "range": "1.000～5000.0000"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VSKPC"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VSKPM"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VSKPX"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VSKPY"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VSKPZ"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VSKXP"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VSKYP"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VSKZP"
     },
     {
-     "access": "readOnly",
      "name": "VSLMD"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VSMDR",
      "range": "0～255"
     },
     {
-     "access": "readWrite",
      "name": "VSNMX",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSNMY",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSNMZ",
      "range": "0～99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VSNTU"
     },
     {
-     "access": "readOnly",
      "name": "VSNWD"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VSNX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VSNX2",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSNYP",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VSNZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VSNZ2",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VSOXD"
     },
     {
-     "access": "readOnly",
      "name": "VSOXE"
     },
     {
-     "access": "readOnly",
      "name": "VSOXF"
     },
     {
-     "access": "readOnly",
      "name": "VSOZB"
     },
     {
-     "access": "readOnly",
      "name": "VSOZD"
     },
     {
-     "access": "readOnly",
      "name": "VSOZE"
     },
     {
-     "access": "readOnly",
      "name": "VSOZF"
     },
     {
-     "access": "readWrite",
      "name": "VSPCF",
      "range": "0～1"
     },
     {
-     "access": "readOnly",
      "name": "VSPCK"
     },
     {
-     "access": "readOnly",
      "name": "VSPMD"
     },
     {
-     "access": "readWrite",
      "name": "VSPOF",
      "range": "0～359.999"
     },
     {
-     "access": "readWrite",
      "name": "VSPPH",
      "range": "0～359.999"
     },
     {
-     "access": "readOnly",
      "name": "VSRP"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VSSNO"
     },
@@ -3154,7 +2622,6 @@
      "name": "VSSOF"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VSTOD",
      "range": "0～±99999.999"
@@ -3163,821 +2630,674 @@
      "name": "VSYOF"
     },
     {
-     "access": "readWrite",
      "name": "VSZOB",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSZOC",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSZOW",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSZOX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSZOY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSZOZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSZSB",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSZSC",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSZSW",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSZSX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSZSY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VSZSZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VTAOR",
      "range": "0～100"
     },
     {
-     "access": "readOnly",
      "name": "VTBDT"
     },
     {
-     "access": "readWrite",
      "name": "VTBNC",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "name": "VTBOR",
      "range": "0～100"
     },
     {
-     "access": "readOnly",
      "name": "VTCMD"
     },
     {
-     "access": "readWrite",
      "name": "VTCOR",
      "range": "0～100"
     },
     {
-     "access": "readWrite",
      "name": "VTCPF",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "name": "VTCPT",
      "range": "0～359.999"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VTD52"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VTDBA"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VTDBT"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VTDIN"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VTDMD"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VTDMI"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VTDSP"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFXA",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFXB",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFXC",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFXD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFXE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFXF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFXG",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFXH",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFYA",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFYB",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFYC",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFYD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFYE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFYF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFYG",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFYH",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFZA",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFZB",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFZC",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFZD",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFZE",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFZF",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFZG",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTFZH",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VTGNM"
     },
     {
-     "access": "readWrite",
      "name": "VTGSD",
      "range": "50.000～1000.000"
     },
     {
-     "access": "readWrite",
      "name": "VTHRX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VTHRZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VTIDA"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VTIME"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTIPN",
      "range": "0～2"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTIXN",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTIXP",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTIZN",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTIZP",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLA1",
      "range": "0.000～360.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLA2",
      "range": "0～±360.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLBX",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLBZ",
      "range": "0～99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLCA",
      "range": "0～999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLCN",
      "range": "0～999999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLCT",
      "range": "0～359999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLD",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLFB",
      "range": "0～12"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLFN",
      "range": "0～12"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLGN",
      "range": "0～24"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLIB",
      "range": "1～38"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLIN",
      "range": "1～38"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLL",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLLF",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLMT",
      "range": "0～80"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLND",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLNG",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLNR",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLOA",
      "range": "0～32/64/96"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLOB",
      "range": "0～32/64/96"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLOC",
      "range": "0～32/64/96"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLPA",
      "range": "0～7"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLPB",
      "range": "0～7"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLSA",
      "range": "0～999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLSL",
      "range": "0～±359.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLSN",
      "range": "0～999999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLST",
      "range": "0～359999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLUS",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTLW",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTMDT",
      "range": "0～127"
     },
     {
-     "access": "readOnly",
      "name": "VTMMG"
     },
     {
-     "access": "readWrite",
      "name": "VTMNO",
      "range": "1～5"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTNOK",
      "range": "0～3.000"
     },
     {
-     "access": "readOnly",
      "name": "VTNUM"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTOAA",
      "range": "0～96"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTOAB",
      "range": "0～96"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTOBA",
      "range": "0～96"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTOBB",
      "range": "0～96"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTOCA",
      "range": "0～96"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTOCB",
      "range": "0～96"
     },
     {
-     "access": "readWrite",
      "name": "VTOCP",
      "range": "0～255"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTOFX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTOFY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTOFZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VTOPC"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTPOK",
      "range": "0～3.000"
     },
     {
-     "access": "readWrite",
      "name": "VTRNL",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "name": "VTRPL",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "name": "VTRSM",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTSAP",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTSCH",
      "range": "0～100.000"
     },
     {
-     "access": "readWrite",
      "name": "VTSDA",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "name": "VTSDB",
      "range": "0～9999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTSHI",
      "range": "機械固有"
     },
     {
-     "access": "readWrite",
      "name": "VTSL",
      "range": "0～9999.999"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VTSLN"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTSLO",
      "range": "機械固有"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VTSPC"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTSRT",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VTSSV"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTSWP",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "indexed": true,
      "name": "VTTLN"
     },
     {
-     "access": "readOnly",
      "name": "VTUMD"
     },
     {
-     "access": "readWrite",
      "name": "VTWCL",
      "range": "0～1"
     },
     {
-     "access": "readOnly",
      "name": "VTWCP"
     },
     {
-     "access": "readWrite",
      "name": "VTWOX",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "name": "VTWOZ",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWXA",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWXB",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWXC",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWXD",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWXE",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWXF",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWXG",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWXH",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWZA",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWZB",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWZC",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWZD",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWZE",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWZF",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWZG",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VTWZH",
      "range": "0～±1.000"
     },
     {
-     "access": "readWrite",
      "name": "VUACM",
      "note": "アラーム発生は VUACM[1〜16] に文字列を書いた上で VDOUT[991〜993] へコード出力する2段構え。",
      "source": "alarm",
@@ -3985,165 +3305,136 @@
      "writeEffect": "alarm"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VUHPIX",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VUHPIY",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VUHPIZ",
      "range": "0～1"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VUHPMX",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VUHPMY",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VUHPMZ",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VUHPPX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VUHPPY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VUHPPZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VULOR",
      "range": "0～100"
     },
     {
-     "access": "readOnly",
      "name": "VUNIT"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VWKCC",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VWKCS",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "name": "VWKR",
      "range": "0～±9999.999"
     },
     {
-     "access": "readOnly",
      "name": "VWKWT"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VWMON",
      "range": "0～255"
     },
     {
-     "access": "readOnly",
      "name": "VXMAD"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMCD",
      "range": "0～±999.999"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMCO",
      "range": "0～99"
     },
     {
-     "access": "readWrite",
      "name": "VXMDR",
      "range": "0,128"
     },
     {
-     "access": "readWrite",
      "name": "VXMDS",
      "range": "0,128"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMEC",
      "range": "0～99"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMER",
      "range": "0～99"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMMC",
      "range": "0～99"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMMD",
      "range": "0,128"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMMO",
      "range": "0～99"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMNC",
      "range": "0～99"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMOG",
      "range": "0～3"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMON",
      "range": "0～32/64/96/200"
@@ -4153,130 +3444,105 @@
      "name": "VXMOP"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMPO",
      "range": "0～12"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMTG",
      "range": "0～12/24"
     },
     {
-     "access": "readWrite",
      "indexed": true,
      "name": "VXMXZ",
      "range": "0:X軸,1:Z軸"
     },
     {
-     "access": "readOnly",
      "name": "VYARP"
     },
     {
-     "access": "readOnly",
      "name": "VYMOD"
     },
     {
-     "access": "readOnly",
      "name": "VYSTP"
     },
     {
-     "access": "readWrite",
      "name": "VZARP",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "name": "VZBRP",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "name": "VZCRP",
      "range": "0～99999999"
     },
     {
-     "access": "readWrite",
      "name": "VZOFB",
      "range": "0～±359.999"
     },
     {
-     "access": "readWrite",
      "name": "VZOFC",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VZOFW",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VZOFX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VZOFY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VZOFZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VZOZB"
     },
     {
-     "access": "readWrite",
      "name": "VZSHB",
      "range": "0～±359.999"
     },
     {
-     "access": "readWrite",
      "name": "VZSHC",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VZSHW",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VZSHX",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VZSHY",
      "range": "0～±99999.999"
     },
     {
-     "access": "readWrite",
      "name": "VZSHZ",
      "range": "0～±99999.999"
     },
     {
-     "access": "readOnly",
      "name": "VZSZB"
     }
    ],
    "note": "個別エントリは現行 MULTUS vars.json からの転記（名前とタイトル）に、読書き属性・設定範囲・添字の有無を補ったもの。属性付きは全738件中734件（既存の属性付きエントリ VIRD / VORD / VUACM / VDOUT / VPAI は転記・補完の対象外で優先される）。設定範囲が空欄の変数（VNCOM、VXMOP、VSSOF、VSYOF）は access を付けていない（未確認）。 統合済み: エントリのタイトルは同フォルダの vars.json 側が所有し、本ファイルは名前をキーに意味論（access / source / writeEffect / indexed / range 等）のみを持つ。vars.json に無い VIRD / VORD / VDOUT はタイトル・note を本ファイルに保持する。 システム変数名はシステムにより規定され固定で、ユーザは変更できない。「機械仕様によっては使用できない変数があります」という注記がある。コモン変数 V/VC 1〜200 の中にユーザ使用不可の範囲は確認できなかった。",
    "patterns": [
     {
-     "access": "readOnly",
      "note": "基準原点。読み出し専用が明記される。",
      "pattern": "^VBZO[A-Z0-9]*$",
      "source": "referenceOrigin",
      "type": "number"
     },
     {
-     "access": "readWrite",
      "note": "原点シフト。例外的にリセットでクリアされるシステム変数。",
      "pattern": "^VZSH[A-Z0-9]*$",
      "source": "workOffset",
@@ -4291,7 +3557,6 @@
    "note": "ローカル変数・コモン変数の定義データ（本数・命名規則・帯域・保持性・初期状態）、引数の受渡し方式、および予約語リストは、別辞書 user_variables.json を正とする（macro_rules 側では二重持ちしない）。評価意味論（variables.vacant 等）は本ファイルに残る。"
   },
   "vacant": {
-   "addressOmission": true,
    "arithmetic": "zero",
    "comparisonEqNeDistinct": true,
    "note": "EMPTY。コモン変数には数値が設定されていない空の状態を表す EMPTY を指令できる（LJ33-022）。EMPTY の演算時0扱いと EQ/NE での 0 との区別は LJ33-021/022 に明記が無いため、従来の解決結果を変えないよう zero / 区別ありを置く（未確認・要実機確認）。アドレス・引数の省略時の EMPTY 扱いも明記なし（未確認）。",

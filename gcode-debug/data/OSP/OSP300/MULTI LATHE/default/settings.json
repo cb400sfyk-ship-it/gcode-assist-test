@@ -1,3 +1,5 @@
 {
+ "caseSensitive": true,
+ "operators": ["+", "-", "*", "/", "="],
  "controller": "OSP"
 }

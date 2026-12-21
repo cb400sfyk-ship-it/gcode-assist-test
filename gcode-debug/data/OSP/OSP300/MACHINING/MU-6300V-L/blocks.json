@@ -3,6 +3,7 @@
         {
             "start": "[",
             "end": "]",
+            "role": "expression",
             "checkNesting": true,
             "allowNesting": true,
             "highlightWholeLine": true,
@@ -12,6 +13,7 @@
         {
             "start": "(",
             "end": ")",
+            "role": "comment",
             "checkNesting": true,
             "allowNesting": false,
             "highlightWholeLine": true,
