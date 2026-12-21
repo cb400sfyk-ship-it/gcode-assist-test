@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ユーザ変数辞書 仕様書 (user_variables.json)</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 30px auto; padding: 20px; background: #fff; }
+        h1 { color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; margin-bottom: 20px; font-size: 24px; }
+        h2 { color: #2c5282; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-top: 30px; font-size: 18px; }
+        h3 { color: #4a5568; margin-top: 20px; font-size: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+        th, td { border: 1px solid #cbd5e0; padding: 10px; text-align: left; }
+        th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+        pre { overflow-x: auto; }
+    </style>
+</head>
+<body>
+<h1>📁 ユーザ変数辞書 仕様書 (<code>user_variables.json</code>)</h1>
+
+    <h2>1. 概要と境界</h2>
+    <p>辞書9ファイルの1つ。ローカル／コモン変数のカテゴリ、番号帯、名前パターン、アドレス引数の対応、予約語、使い方メモを置く。解決先フォルダの1件だけを読み、祖先とのマージはしない。遡るのは<a href="settings.json.html"><code>settings.json</code></a>だけ。</p>
+    <p>システム変数等の個別説明と名前形式は<a href="vars.json.html"><code>vars.json</code></a>。本ファイルの<code>patterns</code>は変数カテゴリの正規表現で、<code>vars.json</code>の<code>namePatterns</code>とは別物。コメント内指令の<code>commentOnly</code>もここには置かず、<code>mnemonics.json</code>のエントリに置く。</p>
+
+    <h2>2. 構造</h2>
+    <p>容器は文法ごとに異なる。代表形は、番号変数の<code>locals</code> / <code>commons</code> / <code>special</code>、カテゴリ配列の<code>categories</code>、世代サブキー配下の定義である。別マクロエンジンが文法ごとに解釈するため、他文法の容器を混ぜない。</p>
+    <table>
+        <thead><tr><th style="width: 34%;">項目</th><th>内容</th></tr></thead>
+        <tbody>
+            <tr><td><code>meta</code></td><td>辞書の範囲等。本体の定義ノード収集では除く。</td></tr>
+            <tr><td><code>locals</code> / <code>commons</code> / <code>special</code></td><td>ローカル、コモン、特殊変数の定義。</td></tr>
+            <tr><td><code>categories</code></td><td><code>id</code>、<code>scope</code>、<code>patterns</code>、通常カテゴリの書込み可否<code>access</code>、<code>vars.json</code>名前形式への完全一致リンク<code>namePatternForm</code>等で分けるカテゴリ定義。名前の上限や装着範囲を持つ文法も有る。</td></tr>
+            <tr><td><code>range</code> / <code>ranges</code></td><td><code>#</code>番号の帯。<code>[開始, 終了]</code>で、終了の<code>null</code>は上限なしとして本体表示が読む。</td></tr>
+            <tr><td><code>patterns</code></td><td>変数トークンへ当てる正規表現の配列。全体一致は<code>^</code>と<code>$</code>で宣言する。本体は大小を同一視して照合し、不正な正規表現は表示照合から外す。</td></tr>
+            <tr><td><code>name</code> / <code>token</code></td><td>個別変数の完全一致名。</td></tr>
+            <tr><td><code>id</code> / <code>title</code> / <code>note</code> / <code>desc</code></td><td>識別名と表示。説明は<code>desc</code>が有れば<code>note</code>より優先する。</td></tr>
+            <tr><td><code>addressArguments</code> / <code>addressAssignments</code> / <code>argumentAssignments</code></td><td>アドレス引数と変数の対応。要素は文法により<code>letter</code>または<code>address</code>と、<code>variable</code>または<code>variables</code>を持つ。</td></tr>
+            <tr><td><code>installedCounts</code> / <code>capacity</code></td><td>装着構成・範囲の選択肢。<code>setting</code>が<code>settings.json</code>の項目名を指し、<code>options</code>と<code>default</code>を持つ。</td></tr>
+            <tr><td><code>reservedWords</code> / <code>reservedWordValues</code></td><td>予約語と、値として読める予約語の宣言。本体は予約語を名前パターンのユーザ変数ヒントから外す。</td></tr>
+            <tr><td><code>usageNotes</code></td><td>使い方メモ。下記。</td></tr>
+        </tbody>
+    </table>
+    <p>本体表示は容器名を決め打ちせず、<code>range</code> / <code>ranges</code> / <code>patterns</code> / <code>name</code> / <code>token</code>を持つオブジェクトを定義ノードとして集める。ただし実行時の意味は容器と文法で決まるため、表示に出ることだけでは実行可能にならない。</p>
+    <pre><code>{
+  "categories": [
+    { "id": "local", "scope": "callLevel", "patterns": ["^[A-Z][A-Z0-9]{0,3}$"] },
+    { "id": "common", "scope": "global", "range": [100, 199] }
+  ],
+  "reservedWords": ["GOTO"],
+  "usageNotes": [
+    { "code": "#100", "title": "加工原点", "desc": "自分の使い方" }
+  ]
+}</code></pre>
+    <p>上は位置関係の最小例で、特定制御盤の実行用辞書ではない。</p>
+
+    <h2>3. 使い方メモ</h2>
+    <p><code>usageNotes</code>はトップレベルの<code>[{ "code", "title", "desc" }]</code>。個別変数へ利用者が決めた使い方を書く説明専用項目で、動作・範囲・実行可否は変えない。<code>code</code>は空でない文字列、大小を同一視して重複不可。保存経路では、その辞書のユーザ変数として定義されたコードだけに新規追加できる。</p>
+
+    <h2>4. 本体での使い方</h2>
+    <ul>
+        <li>ユーザ変数タブへカテゴリ定義、アドレス対応、使い方メモを出す。同じ表示コードの定義が複数有れば先頭だけを出し、使い方メモは別件として出す。</li>
+        <li>ヒントは本体辞書の完全一致と<code>vars.json</code>の名前形式を先に見る。無ければ、個別名、番号帯、名前パターンの順で本ファイルを見る。既知の辞書語と予約語には名前パターンを当てない。</li>
+        <li>使い方メモは、定義ヒントへ併記するか、メモだけでも出す。</li>
+        <li>色付け用のキー集合は持たない。未知警告の除外対象でもない。</li>
+        <li>無い、または空の場合は本体のユーザ変数表示が無い。別マクロエンジンは文法に合う定義が無ければ実行用辞書として受け付けない場合がある。</li>
+    </ul>
+
+    <h2>5. 編集・取込の限界</h2>
+    <ul>
+        <li>本体の編集画面とExcel取込で変えられるのは、既存定義の<code>title</code> / 説明と使い方メモだけ。カテゴリ、帯、パターン、アドレス対応等の構造は新規作成・変更できない。</li>
+        <li>同じ表示コードが複数有り、区分・タイトル・説明で1件に絞れない編集は中止する。表示されていない後続定義はこの経路では編集できない。</li>
+        <li><code>example</code>、<code>format</code>、<code>conflicts</code>、<code>macroArgs</code>等、対応項目の無い欄に値が有る項目は中止する。</li>
+        <li>JSON取込はファイル単位で運ぶ。保存先が非空の既存辞書なら表示項目への書き戻しになり、構造そのものの置換にはならない。新規・空の保存先では構造を保って置く。</li>
+        <li>構造を変える場合は直接編集か、別マクロエンジン側の辞書編集を使う。</li>
+    </ul>
+</body>
+</html>

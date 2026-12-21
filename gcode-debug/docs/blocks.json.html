@@ -11,75 +11,43 @@
         th, td { border: 1px solid #cbd5e0; padding: 10px; text-align: left; }
         th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
         code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+        pre { background-color: #f7fafc; border: 1px solid #e2e8f0; padding: 12px; overflow-x: auto; font-size: 13px; }
     </style>
 </head>
 <body>
-    <h1>📁 括弧・入れ子ルール仕様書 (<code>blocks.json</code>)</h1>
-    
+<h1>📁 括弧・入れ子ルール仕様書 (<code>blocks.json</code>)</h1>
+
     <h2>1. 概要</h2>
-    <p><code>blockNestingValidator.ts</code> と連動し、プログラム内のコメント括弧 <code>()</code> やマクロ演算括弧 <code>[]</code> の<strong>閉じ忘れ、閉じすぎ、および不正なネスト（入れ子）</strong>をファイル全体で走査してリアルタイムに検出します。</p>
+    <p>宣言した開き・閉じのペアについて、閉じ忘れ、対応する開きの無い閉じ、禁止した入れ子をファイル全体で検査する。ペアごとに独立に数え、ペア同士の閉じ順は判定しない。宣言が無ければ検査しない（本体に既定のペアは無い）。</p>
+    <p>各辞書は9ファイルで独立し、このファイルは解決先の辞書フォルダのものだけを読む。祖先フォルダへ遡るのは <code>settings.json</code> のみ。</p>
+    <p>検査は本文をそのまま走査する。コメントの中の括弧も同じに数える。不要なペアは宣言しないか、<code>checkNesting: false</code> にする。</p>
+    <p>全体検査は、末尾の空行1つを除いて10,000行以下なら編集中も行う。10,000行を超えると編集中は全体検査を行わず、古い全体診断はいったん消える。フルスキャンで再生成する。</p>
+    <p><code>gcode.validators.blockNestingCheck</code>、または <code>settings.json</code> の <code>validators.blockNestingCheck</code> が <code>false</code> なら検査しない。</p>
 
     <h2>2. プロパティ詳細</h2>
-    <p><code>"blocks"</code> 配列の中に、チェックしたい括弧のペアをオブジェクト形式で並べます。</p>
+    <p><code>"blocks"</code> 配列に、検査するペアをオブジェクトで並べる。</p>
     <table>
-        <thead>
-            <tr>
-                <th style="width: 25%;">プロパティ名</th>
-                <th style="width: 15%;">型</th>
-                <th style="width: 10%;">必須</th>
-                <th style="width: 50%;">説明</th>
-            </tr>
-        </thead>
+        <thead><tr><th style="width: 24%;">プロパティ名</th><th style="width: 14%;">型</th><th style="width: 8%;">必須</th><th style="width: 54%;">説明</th></tr></thead>
         <tbody>
-            <tr>
-                <td><code>start</code></td>
-                <td>string</td>
-                <td>◯</td>
-                <td>開き文字（例: <code>"("</code> や <code>"["</code>）。</td>
-            </tr>
-            <tr>
-                <td><code>end</code></td>
-                <td>string</td>
-                <td>◯</td>
-                <td>閉じ文字（例: <code>")"</code> や <code>"]"</code>）。</td>
-            </tr>
-            <tr>
-                <td><code>checkNesting</code></td>
-                <td>boolean</td>
-                <td>◯</td>
-                <td>入れ子構造と閉じ順の整合性を細かくスタック走査してチェックするかどうか。</td>
-            </tr>
-            <tr>
-                <td><code>errorMessage</code></td>
-                <td>string</td>
-                <td>-</td>
-                <td>閉じ文字が見つからずにファイルが終了、または不正に閉じられた際に、エディタ上に表示するエラーメッセージ文。</td>
-            </tr>
-            <tr>
-                <td><code>allowNesting</code></td>
-                <td>boolean</td>
-                <td>-</td>
-                <td>同じ括弧同士の入れ子を許可するかどうか。<code>false</code> の場合、入れ子が検出されると <code>nestingErrorMessage</code> を表示します。省略時は許可。</td>
-            </tr>
-            <tr>
-                <td><code>highlightWholeLine</code></td>
-                <td>boolean</td>
-                <td>-</td>
-                <td><code>true</code> の場合、対応する括弧が見つからないエラーをその行全体に表示します。省略時は文字単位。</td>
-            </tr>
-            <tr>
-                <td><code>nestingErrorMessage</code></td>
-                <td>string</td>
-                <td>-</td>
-                <td>入れ子が禁止されている括弧で入れ子が検出された際のエラーメッセージ文。未指定の場合は <code>errorMessage</code> を使用します。</td>
-            </tr>
-            <tr>
-                <td><code>unmatchedEndMessage</code></td>
-                <td>string</td>
-                <td>-</td>
-                <td>開始文字が無いのに閉じ文字が現れた際のエラーメッセージ文。未指定の場合は <code>errorMessage</code> を使用します。</td>
-            </tr>
+            <tr><td><code>start</code></td><td>string</td><td>◯</td><td>開き文字列（例: <code>"("</code>、<code>"["</code>）。無いペアは検査しない。</td></tr>
+            <tr><td><code>end</code></td><td>string</td><td>◯</td><td>閉じ文字列（例: <code>")"</code>、<code>"]"</code>）。無いペアは検査しない。</td></tr>
+            <tr><td><code>role</code></td><td>string</td><td>-</td><td>ペアの役割。<code>"comment"</code> はコメントのペアで、機種名抽出、コメント除外・マスク、色付け、名前形式の除外はこの宣言で決まる。複数宣言できる。<code>end</code> が <code>"\n"</code> または空文字なら行末までのコメント。<code>"expression"</code> は式の括弧。省略時は役割なし（入れ子検査だけ）。</td></tr>
+            <tr><td><code>checkNesting</code></td><td>boolean</td><td>-</td><td><code>false</code> のときだけ、そのペアを検査しない。省略時は検査する。</td></tr>
+            <tr><td><code>allowNesting</code></td><td>boolean</td><td>-</td><td>同じペアの入れ子の許可。<code>false</code> で入れ子をエラーにする。省略時は許可。</td></tr>
+            <tr><td><code>highlightWholeLine</code></td><td>boolean</td><td>-</td><td><code>true</code> でエラーをその行全体に表示する。省略時は該当文字列の範囲のみ。</td></tr>
+            <tr><td><code>errorMessage</code></td><td>string</td><td>-</td><td>閉じられていない開きへの文。省略時は本体の既定文。</td></tr>
+            <tr><td><code>nestingErrorMessage</code></td><td>string</td><td>-</td><td>禁止した入れ子への文。省略時は本体の既定文（<code>errorMessage</code> は使わない）。</td></tr>
+            <tr><td><code>unmatchedEndMessage</code></td><td>string</td><td>-</td><td>対応する開きの無い閉じへの文。省略時は <code>errorMessage</code>、それも無ければ本体の既定文。</td></tr>
         </tbody>
     </table>
+
+    <h2>3. 例</h2>
+    <pre>{
+  "blocks": [
+    { "start": "(", "end": ")", "role": "comment", "allowNesting": false, "highlightWholeLine": true },
+    { "start": "[", "end": "]", "role": "expression" },
+    { "start": ";", "end": "\n", "role": "comment", "checkNesting": false }
+  ]
+}</pre>
 </body>
 </html>

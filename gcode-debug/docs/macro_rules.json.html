@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>マクロ規則辞書 仕様書 (macro_rules.json)</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 30px auto; padding: 20px; background: #fff; }
+        h1 { color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; margin-bottom: 20px; font-size: 24px; }
+        h2 { color: #2c5282; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-top: 30px; font-size: 18px; }
+        h3 { color: #4a5568; margin-top: 20px; font-size: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+        th, td { border: 1px solid #cbd5e0; padding: 10px; text-align: left; }
+        th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+        pre { overflow-x: auto; }
+    </style>
+</head>
+<body>
+<h1>📁 マクロ規則辞書 仕様書 (<code>macro_rules.json</code>)</h1>
+
+    <h2>1. 概要と境界</h2>
+    <p>辞書9ファイルの1つ。制御盤・機械ごとの文法とマクロ規則の宣言を置く。解決先フォルダの1件だけを読み、祖先とのマージはしない。遡るのは<a href="settings.json.html"><code>settings.json</code></a>だけ。</p>
+    <p>本体が読むのは下記の一部だけで、式の計算、制御の流れ、呼出し、値の保持は行わない。実行時の解釈と検証は別マクロエンジンが、<code>settings.json</code>の<code>controller</code>で選んだ文法に沿って行う。したがって節の中身は文法ごとに異なり、他文法の宣言を混ぜると別エンジン側でエラーになる場合がある。</p>
+
+    <h2>2. 本体が読む宣言</h2>
+    <table>
+        <thead><tr><th style="width: 36%;">宣言</th><th>本体での使い方</th></tr></thead>
+        <tbody>
+            <tr><td><code>expressions.brackets.comment</code></td><td>本体は読まない。コメント形式は <a href="blocks.json.html"><code>blocks.json</code></a> のペアの <code>role: "comment"</code> で宣言する。こちらの宣言は別マクロエンジン側のもの。</td></tr>
+            <tr><td><code>expressions.operators</code> / <code>expressions.assignment</code></td><td>本体は読まない。演算子の色は <code>funcs.json</code> に登録された記号項目で決まる（代入は演算子ではないので <code>=</code> は対象にしない）。こちらの宣言は別マクロエンジン側のもの。</td></tr>
+            <tr><td><code>controlFlow.label</code></td><td>本体は読まない。ラベル形式の宣言は <code>settings.json</code> の <code>labels</code> にあるが、そちらも本体は読まない。実際にラベルとして働くか、飛び先が有るかは本体で判定しない。こちらの宣言は別マクロエンジン側のもの。</td></tr>
+            <tr><td><code>calls.bareNameCall</code></td><td>本体は読まない。プログラム名の形式宣言は <code>settings.json</code> の <code>programName</code> に置く。こちらの宣言は別マクロエンジン側のもの。</td></tr>
+            <tr><td><code>programs.definitionPattern</code></td><td>本体は読まない。開いているプログラムとの照合は別マクロエンジン側の仕事で、本体はプログラム名を辞書照合の対象にしない。</td></tr>
+        </tbody>
+    </table>
+    <p>ラベル形式の宣言は<code>settings.json</code>の<code>labels</code>にあるが、本体は読まない。実際にラベルとして働くか、飛び先が有るかは本体で判定しない。</p>
+    <pre><code>{
+  "meta": { "schemaVersion": 2 },
+  "expressions": {
+    "brackets": { "comment": ["(", ")"] },
+    "operators": [
+      { "kind": "add", "notation": "symbol", "precedence": 3, "symbol": "+" }
+    ],
+    "assignment": { "statementForm": true }
+  },
+  "controlFlow": {
+    "label": { "prefix": "N", "forms": ["numericSequence"] }
+  }
+}</code></pre>
+    <p>上の例の節は別マクロエンジン側の宣言で、本体は読まない。別マクロエンジンで実行できる辞書の全体でもない。</p>
+
+    <h2>3. 別マクロエンジン用の節</h2>
+    <table>
+        <thead><tr><th style="width: 28%;">節</th><th>宣言の担当</th></tr></thead>
+        <tbody>
+            <tr><td><code>meta</code></td><td><code>schemaVersion: 2</code>と辞書の範囲等。制御盤の切替えキーはここではなく<code>settings.json</code>の<code>controller</code>。</td></tr>
+            <tr><td><code>programs</code></td><td>プログラムの識別・接頭辞・定義形等。</td></tr>
+            <tr><td><code>variables</code></td><td>空値、間接参照、システム変数の分類・個別宣言・パターン、名前形式の実行注釈<code>namePatternAnnotations</code>、条件付き書込み不可の条件表示<code>accessConditions</code>等。システム変数の書込み可否<code>access</code>は置かず、<code>vars.json</code>を正とする。ローカル／コモン変数の定義は<a href="user_variables.json.html"><code>user_variables.json</code></a>。</td></tr>
+            <tr><td><code>expressions</code></td><td>括弧、演算子、関数、代入、空白、算術等の文法。</td></tr>
+            <tr><td><code>controlFlow</code></td><td>ラベル、分岐、繰返し等。</td></tr>
+            <tr><td><code>calls</code></td><td>呼出し・復帰・終了、引数方式、裸名前呼出し等。</td></tr>
+            <tr><td><code>io</code></td><td>入出力指令。文法により無い。</td></tr>
+            <tr><td><code>addresses</code> / <code>operationLines</code></td><td>アドレスや動作行の形式をこのファイルで宣言する文法だけ。</td></tr>
+            <tr><td><code>parameters</code></td><td>実機パラメータの番号・ビット・役割・既定値等 (<code>name</code> は表示用)。機械ごとの値は<code>settings.json</code>の<code>parameter.&lt;番号#ビット&gt;</code>。</td></tr>
+            <tr><td><code>settingUnits</code></td><td>設定単位の<code>default</code>、アドレス別、整数引数への適用等。機械ごとの上書きは<code>settings.json</code>の<code>settingUnit</code>。</td></tr>
+        </tbody>
+    </table>
+    <p>必須節、許可キー、各宣言の形は文法ごとに別エンジンが検証する。本体文書では実行意味を固定しない。読むコードの無いキーを追加しても機能にはならない。</p>
+
+    <h2>4. 他ファイルとの分担</h2>
+    <ul>
+        <li>コードの実表記・説明・引数形式は<code>gcode.json</code>、<code>mcode.json</code>、<code>funcs.json</code>、<code>mnemonics.json</code>。コメント内指令の<code>commentOnly: true</code>は<code>mnemonics.json</code>のエントリ。</li>
+        <li>システム変数等の個別説明、番号帯、名前形式<code>namePatterns</code>は<a href="vars.json.html"><code>vars.json</code></a>。名前形式は本体が検証し、別マクロエンジンが検証済み宣言と本ファイルの実行注釈を合わせて実行判定に使う。</li>
+        <li>本体の辞書編集・Excel／JSON取込の対象外。構造を変える場合は直接編集か、別マクロエンジン側の辞書編集を使う。</li>
+        <li>無い、または空の場合は本体宣言が無いものとして扱う。別マクロエンジンは実行用辞書として受け付けない。</li>
+    </ul>
+</body>
+</html>

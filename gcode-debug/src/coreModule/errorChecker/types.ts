@@ -1,5 +1,6 @@
 // types.ts
 import * as vscode from 'vscode';
+import { KeyTrie } from '../keyTrie';
 
 /**
  * 統一スキーマ：辞書データの構造定義
@@ -56,16 +57,18 @@ export interface IValidator {
     /**
      * 検査開始前の準備処理
      * JSONから読み込まれた辞書(dict)や設定(settings)を受け取り、正規表現などを準備します。
+     * cmdTrie は loadDictionary が作る本体共有の照合索引で、辞書判定を
+     * 検査器ごとに作り直さないために渡す。
      */
-    prepare(settings: any, dict: any, macroRules?: any): void;
+    prepare(settings: any, dict: any, cmdTrie?: KeyTrie): void;
 }
+
 
 /**
  * 【ライン群】1行ずつ高速に処理するバリデータ
  */
 export interface ILineValidator extends IValidator {
-    /** * 渡された1行のテキストを検査し、エラーがあればDiagnostic配列を返します。
-     */
+    /** * 渡された1行のテキストを検査し、エラーがあればDiagnostic配列を返します。 */
     validateLine(text: string, lineIndex: number): vscode.Diagnostic[];
 }
 

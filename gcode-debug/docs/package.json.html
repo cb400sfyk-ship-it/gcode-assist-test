@@ -13,51 +13,76 @@
         th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
         tr:nth-child(even) { background-color: #f8fafc; }
         code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+        pre { overflow-x: auto; }
     </style>
 </head>
 <body>
-    <h1>📁 拡張機能マニフェスト 仕様書 (<code>package.json</code>)</h1>
-    
+<h1>📁 拡張機能マニフェスト 仕様書 (<code>package.json</code>)</h1>
+
     <h2>1. 概要</h2>
-    <p>拡張機能の名前、バージョン、VS Code上での見え方、ユーザーが変更可能な設定画面（UI）、およびファイルの拡張子との紐付けなど、<strong>「VS Codeと拡張機能本体を繋ぐすべての窓口」</strong>を定義する中核ファイルです。</p>
+    <p>VS Codeへの登録内容と、実行・開発に使う宣言を置く。制御盤・機械ごとの辞書はここへ書かず、解決先フォルダの9ファイル（<code>gcode.json</code>、<code>mcode.json</code>、<code>vars.json</code>、<code>funcs.json</code>、<code>mnemonics.json</code>、<code>blocks.json</code>、<code>macro_rules.json</code>、<code>user_variables.json</code>、<code>settings.json</code>）で持つ。</p>
 
-    <h2>2. 主要セクションの詳細</h2>
-
-    <h3>① 基本情報</h3>
+    <h2>2. トップレベル</h2>
     <table>
-        <thead>
-            <tr>
-                <th style="width: 25%;">プロパティ名</th>
-                <th style="width: 75%;">説明</th>
-            </tr>
-        </thead>
+        <thead><tr><th style="width: 28%;">項目</th><th>現行の役割・値</th></tr></thead>
         <tbody>
-            <tr>
-                <td><code>name</code> / <code>displayName</code></td>
-                <td>システム内部の固有ID、および拡張機能一覧画面でユーザーに表示される正式名称。</td>
-            </tr>
-            <tr>
-                <td><code>engines.vscode</code></td>
-                <td>この拡張機能が動作するVS Codeの最低バージョン（例: <code>"^1.80.0"</code>）。</td>
-            </tr>
+            <tr><td><code>publisher</code> / <code>name</code> / <code>displayName</code></td><td><code>ykid</code> / <code>gcode-debug</code> / <code>gcode-debug</code>。</td></tr>
+            <tr><td><code>description</code> / <code>keywords</code> / <code>categories</code></td><td>一覧表示・検索用。<code>categories</code>は<code>Other</code>。</td></tr>
+            <tr><td><code>version</code> / <code>license</code></td><td><code>0.3.31</code> / <code>SEE LICENSE IN LICENSE.txt</code>。</td></tr>
+            <tr><td><code>engines.vscode</code></td><td><code>^1.107.0</code>。</td></tr>
+            <tr><td><code>activationEvents</code></td><td><code>onStartupFinished</code>、<code>onView:gcode.hintView</code>、下表8言語の<code>onLanguage:&lt;言語ID&gt;</code>。拡張子なしも本体で判別するため起動完了時にも開始する。</td></tr>
+            <tr><td><code>main</code></td><td><code>./out/extension.js</code>。</td></tr>
+            <tr><td><code>contributes</code></td><td><code>configurationDefaults</code>、<code>languages</code>、<code>viewsContainers</code>、<code>views</code>、<code>configuration</code>、<code>commands</code>、<code>menus</code>。</td></tr>
+            <tr><td><code>scripts</code></td><td><code>vscode:prepublish</code>、<code>compile</code>、<code>watch</code>、<code>lint</code>。</td></tr>
+            <tr><td><code>dependencies</code></td><td><code>exceljs</code>（Excel雛形・取込）、<code>iconv-lite</code>（UTF-8で読めない辞書JSONを言語の文字コードで読む）。</td></tr>
+            <tr><td><code>devDependencies</code></td><td><code>@types/node</code>、<code>@types/vscode</code>、<code>eslint</code>、<code>typescript</code>、<code>typescript-eslint</code>。</td></tr>
         </tbody>
     </table>
 
-    <h3>② 起動条件 (activationEvents)</h3>
-    <p>無関係なファイルを開いている時は拡張機能を待機（スリープ）させ、VS Codeのパフォーマンスを重くしないための制御を行います。</p>
+    <h2>3. 言語と制御盤スイッチ</h2>
+    <p><code>languages</code>の宣言順は下表の順で、各<code>aliases</code>は言語IDと同じ1件。自動判別は有効な制御盤だけを対象に、拡張子の完全一致を全件先に探し、無ければ大小無視で探す。空文字は拡張子なし。同じ拡張子が複数にあれば、この順で最初に当たった有効な制御盤になる。</p>
+    <table>
+        <thead><tr><th>言語ID</th><th>既定</th><th>拡張子</th></tr></thead>
+        <tbody>
+            <tr><td><code>OSP</code></td><td>有効</td><td><code>.sdf</code> <code>.min</code> <code>.ssb</code> <code>.sub</code> <code>.lib</code> 拡張子なし</td></tr>
+            <tr><td><code>FANUC</code></td><td>有効</td><td><code>.nc</code> <code>.txt</code> <code>.P-1</code>〜<code>.P-9</code> <code>.P10</code> <code>.DAT</code> 拡張子なし</td></tr>
+            <tr><td><code>brother</code></td><td>有効</td><td><code>.NC</code></td></tr>
+            <tr><td><code>HEIDENHAIN</code></td><td>無効</td><td><code>.H</code> <code>.I</code> <code>.HU</code> <code>.HC</code></td></tr>
+            <tr><td><code>Siemens</code></td><td>無効</td><td><code>.MPF</code> <code>.SPF</code> 拡張子なし</td></tr>
+            <tr><td><code>FAGOR</code></td><td>無効</td><td><code>.pim</code> <code>.pit</code> <code>.m55</code> <code>.t55</code> <code>.mod</code> <code>.fbs</code> <code>.fst</code> <code>.fiso</code> <code>.NC</code> 拡張子なし</td></tr>
+            <tr><td><code>Haas</code></td><td>無効</td><td><code>.NC</code> <code>.nc</code> <code>.PGM</code></td></tr>
+            <tr><td><code>LinuxCNC</code></td><td>無効</td><td><code>.ngc</code> <code>.NGC</code> <code>.nc</code> <code>.tap</code></td></tr>
+        </tbody>
+    </table>
+    <p><code>gcode.controllers.&lt;言語ID&gt;.enabled</code>が8言語分ある。同じスイッチが自動判別、本体の手動言語一覧、辞書一覧へ効く。VS Codeへ登録した言語自体は無効でも残る。</p>
+    <p><code>configurationDefaults</code>の<code>files.encoding</code>は、<code>OSP</code>が<code>shiftjis</code>、<code>FANUC</code>が<code>utf8</code>、<code>brother</code>が<code>windows1252</code>。他5言語の言語別既定は宣言していない。</p>
+
+    <h2>4. 画面・コマンド・メニュー</h2>
     <ul>
-        <li><code>"onLanguage:osp"</code>: 拡張子が <code>.min</code> などのOSPファイルが開かれた瞬間に自動起動します。</li>
+        <li><code>viewsContainers.activitybar</code>: <code>gcode-sidebar</code>（G-Code Helper、<code>media/icon1.svg</code>）、<code>gcode-editor-sidebar</code>（辞書編集、<code>media/icon2.svg</code>）、<code>gcode-import-sidebar</code>（一括インポート、<code>media/icon3.svg</code>）。</li>
+        <li><code>views</code>: Webview 4件。<code>gcode.configView</code>（言語・辞書設定、<code>initialSize: 1</code>）、<code>gcode.hintView</code>（ヒントと解説）、<code>gcode.editView</code>（辞書編集、<code>config.gcode.showEditPanel</code>）、<code>gcode.importView</code>（📥 一括インポート (Excel / JSON)、<code>config.gcode.showImportPanel</code>）。アイコンは各コンテナと同じSVG。</li>
+        <li><code>commands</code>（カテゴリは3件とも<code>Gコード辞書</code>）: <code>gcode.exportTemplate</code>（Excel雛形の出力）、<code>gcode.selectMachineLanguage</code>（NC言語の切り替え）、<code>gcode.openMacroEngine</code>（マクロシミュレーター、<code>$(play-circle)</code>）。最後は別拡張のコマンドへの委譲で、本体にマクロ実行は無い。</li>
+        <li><code>menus</code>: マクロシミュレーターを、辞書があるときの<code>editor/title</code>（<code>gcode.hasActiveDictionary</code>）と、ヒント画面の<code>view/title</code>（<code>view == gcode.hintView</code>）へ、どちらも<code>navigation</code>グループで置く。</li>
     </ul>
 
-    <h3>③ 貢献ポイント (contributes)</h3>
-    <p>VS CodeのUIに対して、この拡張機能が何を付け加えるかを定義します。</p>
-    <ul>
-        <li><code>languages</code>: 特定の拡張子を持つファイルを、独自の言語ID（<code>osp</code>など）としてVS Codeに登録します。</li>
-        <li><code>viewsContainers</code> &amp; <code>views</code>: アクティビティバーに専用の本のマーク（<code>$(book)</code>）を追加し、サイドバーにWebView画面を割り当てます。</li>
-        <li><code>configuration</code>: ユーザーが <code>Ctrl + ,</code>（設定画面）から変更できる設定項目を定義します。チェックボックスやプルダウンがVS Code上に自動生成されます。</li>
-    </ul>
-
-    <h3>④ 依存関係 (dependencies)</h3>
-    <p>文字化けを防ぎ、Shift-JIS等のエンコーディングを正しく解釈するために必須となる外部ライブラリ <code>iconv-lite</code> を定義・固定します。</p>
+    <h2>5. VS Code設定 (<code>configuration</code>)</h2>
+    <p>タイトルは<code>gcode-debug</code>、項目は制御盤スイッチ8件を含め24件。</p>
+    <table>
+        <thead><tr><th style="width: 42%;">項目</th><th>既定と範囲</th></tr></thead>
+        <tbody>
+            <tr><td><code>gcode.checkMode</code></td><td><code>Realtime</code>。<code>Manual</code>では手動実行ボタンを出し、テキスト変更時の自動検査だけ止める。表示中エディタの色付けは追随し、開く・保存・切替・スクロール時の検査は止めない。</td></tr>
+            <tr><td><code>gcode.useMemoryCache</code></td><td><code>true</code>。辞書をメモリに保持し、ファイル変更は署名で反映する。</td></tr>
+            <tr><td><code>gcode.highlight.memorySavingMode</code></td><td><code>true</code>。スクロール時は表示範囲の前後50行だけ色分けし、離れた行の色を保持しない。</td></tr>
+            <tr><td><code>gcode.validators.axisRuleCheck</code><br><code>gcode.validators.commandFormatCheck</code><br><code>gcode.validators.blockNestingCheck</code><br><code>gcode.validators.finalNewlineCheck</code><br><code>gcode.validators.syntaxRulesCheck</code></td><td>いずれも<code>true</code>。辞書の<a href="settings.json.html"><code>settings.json</code></a>側で同じIDが<code>false</code>でも止まる。</td></tr>
+            <tr><td><code>gcode.validators.warnUnknownCommands</code></td><td><code>false</code>。コマンド形式検査の中の未知警告で、辞書側スイッチは無い。</td></tr>
+            <tr><td><code>gcode.showEditPanel</code> / <code>gcode.showImportPanel</code></td><td>どちらも<code>false</code>。取込設定の説明にはExcel雛形出力コマンドへのリンクがある。</td></tr>
+            <tr><td><code>gcode.highlight.customStrings.enabled</code></td><td><code>true</code>。辞書照合の後に指定文字列を色分けする。</td></tr>
+            <tr><td><code>gcode.highlight.customStrings.colorMap</code></td><td>文字列から文字色への対応。既定は<code>X</code> <code>#f14c4c</code>、<code>Y</code> <code>#66bb6a</code>、<code>Z</code> <code>#4fc3f7</code>。</td></tr>
+            <tr><td><code>gcode.highlight.customStrings.words</code></td><td>共通色の文字列配列。既定は空。<code>colorMap</code>が優先。</td></tr>
+            <tr><td><code>gcode.highlight.customStrings.textColor</code> / <code>gcode.highlight.customStrings.backgroundColor</code></td><td><code>#9cdcfe</code> / <code>transparent</code>。</td></tr>
+            <tr><td><code>gcode.controllers.&lt;言語ID&gt;.enabled</code></td><td>上表の既定。</td></tr>
+        </tbody>
+    </table>
+    <p>辞書ごとの検査規則・色は<a href="settings.json.html"><code>settings.json</code></a>、名前形式は<a href="vars.json.html"><code>vars.json</code></a>の<code>namePatterns</code>、コメント内指令は<code>mnemonics.json</code>エントリの<code>commentOnly</code>に置く。</p>
 </body>
 </html>

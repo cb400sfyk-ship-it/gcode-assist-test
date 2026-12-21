@@ -12,69 +12,71 @@
         th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
         tr:nth-child(even) { background-color: #f8fafc; }
         code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+        pre { background-color: #f7fafc; border: 1px solid #e2e8f0; padding: 12px; overflow-x: auto; font-size: 13px; }
     </style>
 </head>
 <body>
-    <h1>📁 Mコード辞書 仕様書 (<code>mcode.json</code>)</h1>
-    
-    <h2>1. 概要</h2>
-    <p>Mコード（補助機能）のヒントと制約を定義します。主軸制御や冷却液、プログラム終了など、同一行に共存してはならないコード（競合）のインターロック制御に重宝します。</p>
+<h1>📁 Mコード辞書 仕様書 (<code>mcode.json</code>)</h1>
 
-    <h2>2. プロパティ詳細</h2>
-    <p>構造は <code>gcode.json</code> と同一ですが、Mコードの特性に合わせた競合リストを定義します。</p>
+    <h2>1. 概要</h2>
+    <p>Mコードのサイドバーヒント・一覧、色付け、同じ行の引数・禁止・スペースの検査に使う宣言。項目は <a href="gcode.json.html"><code>gcode.json</code></a> と共通で、下表だけでも宣言できる。</p>
+    <p>各辞書は9ファイルで独立し、このファイルは解決先の辞書フォルダのものだけを読む。祖先フォルダへの補完や差分合成は無く、遡るのは <code>settings.json</code> のみ。同名キーが複数の辞書ファイルに有れば、<code>gcode</code>、<code>mcode</code>、<code>vars</code>、<code>funcs</code>、<code>mnemonics</code> の順で先のものを採る。</p>
+
+    <h2>2. 登録名</h2>
+    <p>キーは実際に書く固定表記そのもの。プレースホルダや可変部をキーに入れない。通常の登録名は大文字で書く。内部に空白を持つ登録名も一つのコードとして読む。前後の空白は付けず、内部の空白は個数まで書かれたとおりでなければ一致しない。重なる登録名は長いものを採る。</p>
+    <p>数字だけの <code>M</code> コードは、片方だけ登録すればもう片方を補う（<code>M1</code> と <code>M01</code>）。小数入りは補わない。</p>
+
+    <h2>3. プロパティ詳細</h2>
+    <p>登録名をキーとして、以下のオブジェクトを定義する。項目はコード系の辞書ファイルで共通。</p>
     <table>
-        <thead>
-            <tr>
-                <th style="width: 20%;">プロパティ名</th>
-                <th style="width: 15%;">型</th>
-                <th style="width: 10%;">必須</th>
-                <th style="width: 55%;">説明</th>
-            </tr>
-        </thead>
+        <thead><tr><th style="width: 24%;">プロパティ名</th><th style="width: 14%;">型</th><th style="width: 8%;">必須</th><th style="width: 54%;">説明</th></tr></thead>
         <tbody>
-            <tr>
-                <td><code>title</code></td>
-                <td>string</td>
-                <td>◯</td>
-                <td>Mコードの簡易名称（例: <code>"主軸正転"</code>）。</td>
-            </tr>
-            <tr>
-                <td><code>desc</code></td>
-                <td>string</td>
-                <td>◯</td>
-                <td>動作説明。安全上の注意や、完了待ちの挙動などを記載すると効果的です。</td>
-            </tr>
-            <tr>
-                <td><code>format.required</code></td>
-                <td>string</td>
-                <td>-</td>
-                <td>Mコードと同時に必須となるアドレス（例: <code>M03</code> 時の回転数指定 <code>"S"</code>）。複数指定はカンマ区切り。</td>
-            </tr>
-            <tr>
-                <td><code>conflicts.alone</code></td>
-                <td>boolean</td>
-                <td>-</td>
-                <td><code>true</code> の場合、そのMコードのみの単独ブロック（行）にする制約（例: <code>M00</code>、<code>M01</code>）。</td>
-            </tr>
-            <tr>
-                <td><code>conflicts.anywhere</code></td>
-                <td>array</td>
-                <td>-</td>
-                <td><strong>同時に指令できないコードを指定</strong>。主軸の「正転(<code>M03</code>)・逆転(<code>M04</code>)・停止(<code>M05</code>)」を相互に指定することで、不可能な同時指令をエラー検知します。</td>
-            </tr>
-            <tr>
-                <td><code>example</code></td>
-                <td>string</td>
-                <td>-</td>
-                <td>ヒント表示に出る記入例。<code>|</code> 区切りで分割し、<code>exampleStyle</code> と対応させて色付け表示します。</td>
-            </tr>
-            <tr>
-                <td><code>checkSpace</code></td>
-                <td>boolean</td>
-                <td>-</td>
-                <td><code>true</code> にすると、<code>format</code> の記述をテンプレートとして、スペースの有無・個数まで記述通りか照合します（不足・過剰ともエラー）。リスト内のスペースがそのまま正解のスペースです。</td>
-            </tr>
+            <tr><td><code>title</code></td><td>string</td><td>-</td><td>サイドバーのヒント・一覧に出る名称。本体の読込では必須でない（辞書編集画面から保存するときは必須）。</td></tr>
+            <tr><td><code>desc</code></td><td>string</td><td>-</td><td>ヒントに出る説明。必須でない。</td></tr>
+            <tr><td><code>example</code></td><td>string</td><td>-</td><td>記入例。<code>exampleStyle</code> が無ければ本文そのもの（改行可）。有れば <code>|</code> 区切りで、本文の <code>|</code> と <code>\</code> は <code>\|</code>、<code>\\</code> と書く。</td></tr>
+            <tr><td><code>exampleStyle</code></td><td>string</td><td>-</td><td><code>example</code> の区切りごとの色IDを並べた文字列。<code>0</code>=自動色、<code>1</code>〜<code>9</code>・<code>A</code>=色指定。</td></tr>
+            <tr><td><code>checkSpace</code></td><td>boolean</td><td>-</td><td><code>true</code> かつ <code>format</code> が有るとき、<code>format</code> の記述どおりに半角スペースの有無・個数を照合する（下記）。</td></tr>
+            <tr><td><code>format</code></td><td>object</td><td>-</td><td>同じ行の引数・項目の宣言。各項目はカンマ区切りの文字列で、項目内の空白は保持する。</td></tr>
+            <tr><td><code>format.required</code></td><td>string</td><td>-</td><td>同じ行（自分の出現を除く）に必ず有る項目。位置は問わない。</td></tr>
+            <tr><td><code>format.preRequired</code></td><td>string</td><td>-</td><td>コードの前（左側）に必ず有る項目。</td></tr>
+            <tr><td><code>format.preOptional</code></td><td>string</td><td>-</td><td>コードの前に置ける任意項目。有無はエラーにしない。</td></tr>
+            <tr><td><code>format.postRequired</code></td><td>string</td><td>-</td><td>コードの後（右側）のどこかに必ず有る項目。決まった位置までは判定しない。</td></tr>
+            <tr><td><code>format.optional</code></td><td>string</td><td>-</td><td>コードの後に置ける任意項目。有無はエラーにしない。</td></tr>
+            <tr><td><code>format.requireOneOf</code></td><td>string</td><td>-</td><td>同じ行に最低1つ必要な項目。</td></tr>
+            <tr><td><code>format.suffix</code></td><td>string</td><td>-</td><td>行末記号。ヒントの形式表示と、<code>conflicts.alone</code> で行末に残ってよいものとして読む。有無・スペースは検査しない。</td></tr>
+            <tr><td><code>conflicts</code></td><td>object</td><td>-</td><td>同じ行の禁止と単独行の宣言。禁止相手は文字列の配列。</td></tr>
+            <tr><td><code>conflicts.anywhere</code></td><td>array</td><td>-</td><td>同じ行に置けない相手。</td></tr>
+            <tr><td><code>conflicts.preForbidden</code></td><td>array</td><td>-</td><td>コードの前に置けない相手。</td></tr>
+            <tr><td><code>conflicts.postForbidden</code></td><td>array</td><td>-</td><td>コードの後に置けない相手。</td></tr>
+            <tr><td><code>conflicts.alone</code></td><td>boolean</td><td>-</td><td>単独行。自分のコード、宣言されたシーケンス、自分の宣言引数・項目とその値、行末の <code>format.suffix</code>、空白、コメント以外が残ればエラー。</td></tr>
+            <tr><td><code>macroArgs</code></td><td>object</td><td>-</td><td>コードの後の引数宣言。引数名は大文字で書く。</td></tr>
+            <tr><td><code>macroArgs.required</code></td><td>string</td><td>-</td><td>必須の引数（カンマ区切り）。形式トークンだけの宣言は飛び先の書式になる（下記）。</td></tr>
+            <tr><td><code>macroArgs.optional</code></td><td>string</td><td>-</td><td>任意の引数（カンマ区切り）。</td></tr>
+            <tr><td><code>macroArgs.allowedValues</code></td><td>object</td><td>-</td><td>引数ごとの値制限。値は文字列の配列で、列挙 <code>{"A": ["1", "2"]}</code> または範囲 <code>{"B": ["0~100"]}</code>。値は書かれたトークンのまま照合する（列挙は文字列の一致、範囲は数値の大小）。リストに <code>{USER}</code> を入れると、そのトークンがユーザー変数辞書（user_variables.json）に変数名として登録されている場合も許可される。変数か式か数値かという種別による免除は無い。</td></tr>
         </tbody>
     </table>
+
+    <h2>4. 宣言の約束</h2>
+    <ul>
+        <li>検査は語・行単位。コメントは除いて見る。引数の意味やプログラム全体の正しさは判定しない。<code>gcode.validators.commandFormatCheck</code>、または <code>settings.json</code> の <code>validators.commandFormatCheck</code> が <code>false</code> なら行検査をしない。</li>
+        <li><code>checkSpace</code>: <code>format</code> の文字列中のスペースがそのまま正解のスペース（例: <code>" P"</code> はコードとの間にスペース1つ）。対象は <code>preRequired</code> / <code>preOptional</code> / <code>required</code> / <code>postRequired</code> / <code>optional</code> と、空白入り <code>requireOneOf</code> の表記。<code>suffix</code> は対象外。見つからない項目、間に別のトークンが有る箇所はスペース照合をしない。照合の中では <code>__</code> は数値部だが、必須の有無は項目名そのもので見るので、必須項目に <code>__</code> を付けない。</li>
+        <li><code>macroArgs</code> は飛び先を除き、コードの後、次の登録コードの手前までを見る。数値、<code>#</code> 変数、角括弧の式などを引数の値として読む。</li>
+        <li>飛び先: <code>macroArgs.required</code> が形式トークンだけなら、そのコードは飛び先を取る語として書式を検査する。トークンは <a href="settings.json.html"><code>settings.json</code></a> の <code>labels</code> の接頭辞、<code>0</code>=数字、<code>[]</code>=角括弧式、<code>&lt;&gt;</code>=裸式、<code>A-Z</code>=文字列。文字列の先頭にスペースを置くと、コードと飛び先の間のスペースが必須になる。<code>optional</code> の形式トークンは許す形式を足す。本体は書式までで、飛び先の実在は判定しない。</li>
+        <li>ラベル自体の形式は <a href="settings.json.html"><code>settings.json</code></a> の <code>labels</code> で宣言する。エントリ内の <code>label</code> 宣言は読まない。</li>
+        <li>禁止相手はJSONでは配列の要素そのもの（空白・カンマ入り名も要素のまま）。辞書編集画面・Excelのカンマ区切り欄では、カンマ入り名を二重引用符で囲む。Excelでは空白入り名も囲む。</li>
+        <li>可変部を持つ変数名はここへ並べず、<a href="vars.json.html"><code>vars.json</code></a> の <code>namePatterns</code> で宣言する。ここは固定した登録名のみ。</li>
+    </ul>
+
+    <h2>5. 例</h2>
+    <p>宣言形式の例。実在するコードではない。</p>
+    <pre>{
+  "M999": {
+    "title": "名称",
+    "desc": "説明",
+    "example": "M999 S1000",
+    "format": { "required": "S" },
+    "conflicts": { "anywhere": ["M998"] }
+  }
+}</pre>
 </body>
 </html>

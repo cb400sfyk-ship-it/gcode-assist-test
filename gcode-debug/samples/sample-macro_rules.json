@@ -258,7 +258,6 @@
       },
       "entries": [
         {
-          "access": "readOnly",
           "name": "#5001",
           "note": "現在位置（例）",
           "source": "position",
@@ -267,7 +266,6 @@
       ],
       "patterns": [
         {
-          "access": "readWrite",
           "note": "工具補正量（例）",
           "pattern": "^#2[0-9]{3}$",
           "source": "toolOffset",

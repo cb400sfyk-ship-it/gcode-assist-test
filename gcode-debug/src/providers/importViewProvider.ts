@@ -7,11 +7,13 @@ import { DictionaryManager } from '../services/dictionaryManager';
 export class ImportViewProvider implements vscode.WebviewViewProvider {
     private _view?: vscode.WebviewView;
     private _manager: DictionaryManager;
+    // ビュー未生成・破棄後に来た取込。生成時に一度だけ、来た順に渡す。
+    private _queuedMessages: any[] = [];
 
     constructor(
         private readonly _context: vscode.ExtensionContext,
         // 💡 変更：fileName を受け取れるように引数を追加
-        private readonly _onExcelImported: (base64Data: string, fileName?: string) => void,
+        private readonly _onExcelImported: (base64Data: string, fileName?: string) => Promise<void>,
         private readonly _onSaveComplete: () => void
     ) {
         this._manager = new DictionaryManager(this._context);
@@ -32,25 +34,40 @@ export class ImportViewProvider implements vscode.WebviewViewProvider {
             switch (message.command) {
                 case 'importExcel':
                     // 💡 変更：fileName も渡す
-                    this._onExcelImported(message.base64, message.fileName);
+                    await this._onExcelImported(message.base64, message.fileName);
                     break;
                 case 'saveDictionary':
-                    await this._manager.saveDictionary(message.items, message.machineName, () => {
-                        this._view?.webview.postMessage({ command: 'saveComplete' });
-                        this._onSaveComplete(); 
-                    }, this._view);
+                    try {
+                        await this._manager.saveDictionary(message.items, message.machineName, () => {
+                            this._view?.webview.postMessage({ command: 'saveComplete' });
+                            this._onSaveComplete();
+                        }, this._view);
+                    } catch (e: any) {
+                        vscode.window.showErrorMessage(`辞書保存失敗（取込画面・反映先 ${String(message.machineName)}）: ${e?.message ?? e}`);
+                    }
                     break;
                 case 'showError':
                     vscode.window.showErrorMessage(message.message);
                     break;
             }
         });
+
+        webviewView.onDidDispose?.(() => {
+            if (this._view === webviewView) { this._view = undefined; }
+        });
+
+        // 渡し済みは再生成でも再送しないよう、先に待ち行列から外す。
+        for (const message of this._queuedMessages.splice(0)) {
+            void webviewView.webview.postMessage(message);
+        }
     }
 
     public addImportedItems(newItems: any[]) {
+        const message = { command: 'addImportedItems', items: newItems };
         if (this._view) {
-            // 🔧修正：コマンド名を 'newItems' から 'addImportedItems' に統一
-            this._view.webview.postMessage({ command: 'addImportedItems', items: newItems });
+            void this._view.webview.postMessage(message);
+        } else {
+            this._queuedMessages.push(message);
         }
     }
 }

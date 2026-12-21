@@ -16,18 +16,28 @@
     "Gコード",
     "NC",
     "CNC",
-    "FANUC",
     "OSP",
-    "Brother",
+    "FANUC",
+    "brother",
+    "HEIDENHAIN",
+    "Siemens",
+    "FAGOR",
+    "Haas",
+    "LinuxCNC",
     "マシニングセンタ",
     "旋盤"
   ],
   "activationEvents": [
+    "onStartupFinished",
     "onView:gcode.hintView",
     "onLanguage:OSP",
     "onLanguage:FANUC",
     "onLanguage:brother",
-    "onLanguage:HEIDENHAIN"
+    "onLanguage:HEIDENHAIN",
+    "onLanguage:Siemens",
+    "onLanguage:FAGOR",
+    "onLanguage:Haas",
+    "onLanguage:LinuxCNC"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -53,7 +63,8 @@
           ".min",
           ".ssb",
           ".sub",
-          ".lib"
+          ".lib",
+          ""
         ]
       },
       {
@@ -63,7 +74,19 @@
         ],
         "extensions": [
           ".nc",
-          ".txt"
+          ".txt",
+          ".P-1",
+          ".P-2",
+          ".P-3",
+          ".P-4",
+          ".P-5",
+          ".P-6",
+          ".P-7",
+          ".P-8",
+          ".P-9",
+          ".P10",
+          ".DAT",
+          ""
         ]
       },
       {
@@ -82,7 +105,61 @@
         ],
         "extensions": [
           ".H",
-          ".I"
+          ".I",
+          ".HU",
+          ".HC"
+        ]
+      },
+      {
+        "id": "Siemens",
+        "aliases": [
+          "Siemens"
+        ],
+        "extensions": [
+          ".MPF",
+          ".SPF",
+          ""
+        ]
+      },
+      {
+        "id": "FAGOR",
+        "aliases": [
+          "FAGOR"
+        ],
+        "extensions": [
+          ".pim",
+          ".pit",
+          ".m55",
+          ".t55",
+          ".mod",
+          ".fbs",
+          ".fst",
+          ".fiso",
+          ".NC",
+          ""
+        ]
+      },
+      {
+        "id": "Haas",
+        "aliases": [
+          "Haas"
+        ],
+        "extensions": [
+          ".NC",
+          ".nc",
+          ".PGM"
+        ]
+      },
+      {
+        "id": "LinuxCNC",
+        "aliases": [
+          "LinuxCNC"
+        ],
+        "extensions": [
+          ".ngc",
+          ".NGC",
+          ".nc",
+          ".tap"
         ]
       }
     ],
@@ -95,12 +172,12 @@
         },
         {
           "id": "gcode-editor-sidebar",
-          "title": "gcode.editView",
+          "title": "辞書編集",
           "icon": "media/icon2.svg"
         },
         {
           "id": "gcode-import-sidebar",
-          "title": "gcode.importView",
+          "title": "一括インポート",
           "icon": "media/icon3.svg"
         }
       ]
@@ -111,7 +188,8 @@
           "type": "webview",
           "id": "gcode.configView",
           "name": "言語・辞書設定",
-          "icon": "media/icon1.svg"
+          "icon": "media/icon1.svg",
+          "initialSize": 1
         },
         {
           "type": "webview",
@@ -133,7 +211,7 @@
         {
           "type": "webview",
           "id": "gcode.importView",
-          "name": "📥 一括インポート (Excel)",
+          "name": "📥 一括インポート (Excel / JSON)",
           "when": "config.gcode.showImportPanel",
           "icon": "media/icon3.svg"
         }
@@ -154,7 +232,7 @@
         },
         "gcode.useMemoryCache": {
           "type": "boolean",
-          "default": false,
+          "default": true,
           "order": 2,
           "description": "辞書をメモリに保持し再読込を省く。ファイル変更は自動反映。無効時は切替ごとに破棄。"
         },
@@ -168,19 +246,19 @@
           "type": "boolean",
           "default": true,
           "order": 4,
-          "description": "軸の小数点（X10.等）をチェック。"
+          "description": "axisRulesに無い標準軸、小数点必須軸の欠落・小数点2個以上をチェック。"
         },
         "gcode.validators.commandFormatCheck": {
           "type": "boolean",
           "default": true,
           "order": 5,
-          "description": "G/Mコードの引数・禁止文字列をチェック。"
+          "description": "辞書登録コードの引数・値制限・競合・単独行・スペースとラベル形式をチェック。"
         },
         "gcode.validators.blockNestingCheck": {
           "type": "boolean",
           "default": true,
           "order": 6,
-          "description": "括弧の入れ子・閉じ忘れをチェック。"
+          "description": "blocks.json宣言ペアの入れ子・閉じ忘れ・対応なしをチェック。"
         },
         "gcode.validators.finalNewlineCheck": {
           "type": "boolean",
@@ -192,13 +270,13 @@
           "type": "boolean",
           "default": false,
           "order": 8,
-          "description": "辞書に無いコマンドを警告（N番号・軸指令を除く）。"
+          "description": "辞書に無い語を警告（宣言シーケンス・標準軸・宣言引数・名前形式を除く）。commandFormatCheck有効時のみ。"
         },
         "gcode.validators.syntaxRulesCheck": {
           "type": "boolean",
           "default": true,
           "order": 9,
-          "description": "syntaxRules（ファイル名・行形式・行末）をチェック。"
+          "description": "syntaxRules（ファイル名・プログラム番号一致・指定行形式・行末文字）をチェック。"
         },
         "gcode.showImportPanel": {
           "type": "boolean",
@@ -251,6 +329,54 @@
           "default": "transparent",
           "order": 16,
           "description": "wordsの背景色（16進数／\"transparent\"）。"
+        },
+        "gcode.controllers.OSP.enabled": {
+          "type": "boolean",
+          "default": true,
+          "order": 17,
+          "description": "OSPを自動判別と一覧に含める。"
+        },
+        "gcode.controllers.FANUC.enabled": {
+          "type": "boolean",
+          "default": true,
+          "order": 18,
+          "description": "FANUCを自動判別と一覧に含める。"
+        },
+        "gcode.controllers.brother.enabled": {
+          "type": "boolean",
+          "default": true,
+          "order": 19,
+          "description": "brotherを自動判別と一覧に含める。"
+        },
+        "gcode.controllers.HEIDENHAIN.enabled": {
+          "type": "boolean",
+          "default": false,
+          "order": 20,
+          "description": "HEIDENHAINを自動判別と一覧に含める。"
+        },
+        "gcode.controllers.Siemens.enabled": {
+          "type": "boolean",
+          "default": false,
+          "order": 21,
+          "description": "Siemensを自動判別と一覧に含める。"
+        },
+        "gcode.controllers.FAGOR.enabled": {
+          "type": "boolean",
+          "default": false,
+          "order": 22,
+          "description": "FAGORを自動判別と一覧に含める。"
+        },
+        "gcode.controllers.Haas.enabled": {
+          "type": "boolean",
+          "default": false,
+          "order": 23,
+          "description": "Haasを自動判別と一覧に含める。"
+        },
+        "gcode.controllers.LinuxCNC.enabled": {
+          "type": "boolean",
+          "default": false,
+          "order": 24,
+          "description": "LinuxCNCを自動判別と一覧に含める。"
         }
       }
     },

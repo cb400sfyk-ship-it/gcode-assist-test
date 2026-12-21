@@ -24,6 +24,7 @@
 import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
+import { randomUUID } from 'crypto';
 
 const BACKUP_FILE_PREFIX = 'dictionary-backup-';
 const BACKUP_FILE_SUFFIX = '.json';
@@ -45,12 +46,27 @@ interface OldBackup {
 // 保存・復旧の同時実行で書き込みが交錯しないよう直列化する。
 // 保存は呼び出しごとに必ず実行する (間引きで最新状態を取りこぼさない)。
 let operationQueue: Promise<void> = Promise.resolve();
-let tmpCounter = 0;
 
 function enqueue<T>(operation: () => Promise<T>): Promise<T> {
     const run = operationQueue.then(operation, operation);
     operationQueue = run.then(() => undefined, () => undefined);
     return run;
+}
+
+// Promise.all は最初の失敗で戻るため、開始済みの書込みが直列キューの外に
+// 残って次の保存・復旧と交錯する。全件の成功・失敗が確定するまで待ち、
+// 失敗は場所と原因を保ったまままとめて返す。成功分の部分適用は変えない。
+async function waitForAllWrites(operations: Promise<void>[]): Promise<void> {
+    const results = await Promise.allSettled(operations);
+    const errors = results.flatMap(result => result.status === 'rejected'
+        ? [result.reason instanceof Error ? result.reason : new Error(String(result.reason))]
+        : []);
+    if (errors.length === 1) {
+        throw errors[0];
+    }
+    if (errors.length > 1) {
+        throw new Error(`${errors.length}件失敗: ${errors.map(error => error.message).join(' / ')}`);
+    }
 }
 
 function getExtensionVersion(context: vscode.ExtensionContext): string {
@@ -77,12 +93,31 @@ function getDataDir(context: vscode.ExtensionContext): string {
     return path.join(context.extensionUri.fsPath, 'data');
 }
 
-async function writeFileAtomic(filePath: string, data: Buffer | string): Promise<void> {
-    const tmpPath = `${filePath}.tmp-${process.pid}-${tmpCounter++}`;
+// 同じフォルダの一時ファイルへ全内容を書いて同期してから rename で置換する。
+// 書込・同期・rename のどれで失敗しても元のファイルへ直接書かず、一時ファイルを
+// 消してエラーを返す。Node の rename は Windows でも既存ファイルを置換するが、
+// 宛先が開かれている・読み取り専用等では失敗し得る。その場合も直接上書きへ
+// 落とさない。これは1ファイル単位の保証で、複数ファイル全体は同時更新にならない。
+export async function writeFileAtomic(filePath: string, data: Buffer | string): Promise<void> {
+    let tmpPath = '';
+    let handle: fs.promises.FileHandle | undefined;
+    while (!handle) {
+        tmpPath = `${filePath}.tmp-${process.pid}-${randomUUID()}`;
+        try {
+            // 'wx' で既存の一時ファイルを上書きしない。万一衝突したら別名で再試行。
+            handle = await fs.promises.open(tmpPath, 'wx');
+        } catch (error: any) {
+            if (error?.code !== 'EEXIST') { throw error; }
+        }
+    }
     try {
-        await fs.promises.writeFile(tmpPath, data);
+        await handle.writeFile(data);
+        await handle.sync();
+        await handle.close();
+        handle = undefined;
         await fs.promises.rename(tmpPath, filePath);
     } catch (error) {
+        await handle?.close().catch(() => undefined);
         await fs.promises.unlink(tmpPath).catch(() => undefined);
         throw error;
     }
@@ -253,7 +288,7 @@ async function restoreDictionaryBackup(context: vscode.ExtensionContext, backup:
 
     const directories = (directoryNames as string[]).map(relativePath => {
         checkDuplicate(relativePath);
-        return resolveBackupTarget(dataDir, relativePath);
+        return { relativePath, targetPath: resolveBackupTarget(dataDir, relativePath) };
     });
     const files = fileNames.map(relativePath => {
         checkDuplicate(relativePath);
@@ -268,10 +303,16 @@ async function restoreDictionaryBackup(context: vscode.ExtensionContext, backup:
         return { relativePath, targetPath: resolveBackupTarget(dataDir, relativePath), content };
     });
 
-    await Promise.all(directories.map(dir => fs.promises.mkdir(dir, { recursive: true })));
-    await Promise.all(files.map(async file => {
-        await fs.promises.mkdir(path.dirname(file.targetPath), { recursive: true });
+    await waitForAllWrites(directories.map(async dir => {
         try {
+            await fs.promises.mkdir(dir.targetPath, { recursive: true });
+        } catch (error: any) {
+            throw new Error(`${dir.relativePath} のフォルダ作成に失敗しました: ${error?.message ?? error}`);
+        }
+    }));
+    await waitForAllWrites(files.map(async file => {
+        try {
+            await fs.promises.mkdir(path.dirname(file.targetPath), { recursive: true });
             await writeFileAtomic(file.targetPath, file.content);
         } catch (error: any) {
             throw new Error(`${file.relativePath} の書き戻しに失敗しました: ${error?.message ?? error}`);

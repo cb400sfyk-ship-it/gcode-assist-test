@@ -33,13 +33,13 @@ export function getImportHtmlContent(machineDirs: string[]): string {
         
         <div class="form-group">
             <label>1. 反映先フォルダ</label>
-            <input list="machineList" id="machineName" placeholder="例: osp/Lathe">
+            <input list="machineList" id="machineName" placeholder="例: FANUC/MAKINO/a61nx">
             <datalist id="machineList"></datalist>
         </div>
 
         <div class="form-group">
             <label>2. 読込</label>
-            <button onclick="document.getElementById('fileInput').click()" style="width: 100%;">📁 Excelファイルを選択</button>
+            <button onclick="document.getElementById('fileInput').click()" style="width: 100%;">📁 Excel / JSONファイルを選択</button>
             <input type="file" id="fileInput" accept=".xlsx,.json" style="display: none;" />
         </div>
 
@@ -106,6 +106,10 @@ export function getImportHtmlContent(machineDirs: string[]): string {
                         const base64 = window.btoa(binary);
                         vscode.postMessage({ command: 'importExcel', base64: base64, fileName: file.name });
                     };
+                    reader.onerror = () => {
+                        const reason = (reader.error && (reader.error.message || reader.error.name)) || 'ファイルを読めません。';
+                        vscode.postMessage({ command: 'showError', message: '取込失敗（' + fileName + '）: ' + reason });
+                    };
                     reader.readAsArrayBuffer(file);
                     e.target.value = ''; // 連続インポート用にリセット
                 }
@@ -127,7 +131,7 @@ export function getImportHtmlContent(machineDirs: string[]): string {
 
                     const typeSpan = document.createElement('span');
                     typeSpan.className = 'item-type';
-                    typeSpan.innerText = item.dictType || '辞書タイプ未指定（保存不可）';
+                    typeSpan.innerText = item.dictType === '__namePatterns__' ? '名前形式' : item.dictType === '__structuredJson__' ? item.structuredType + ' 構造保持' : item.dictType || '辞書タイプ未指定（保存不可）';
 
                     const titleSpan = document.createElement('span');
                     titleSpan.className = 'item-title';

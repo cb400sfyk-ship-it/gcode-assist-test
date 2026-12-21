@@ -16,6 +16,8 @@ export interface TrieNode {
 export interface KeyTrie {
     root: TrieNode;
     maxKeyLength: number;
+    /** true なら大小を区別して照合する（辞書の settings 宣言で決まる） */
+    caseSensitive: boolean;
 }
 
 // RegExp の 'i' フラグ (u フラグなし) の大文字小文字同一視に合わせる。
@@ -30,7 +32,8 @@ export function foldCaseChar(ch: string): string {
     return upper;
 }
 
-export function buildKeyTrie(keys: string[]): KeyTrie {
+export function buildKeyTrie(keys: string[], caseSensitive = false): KeyTrie {
+    const fold = caseSensitive ? (ch: string) => ch : foldCaseChar;
     const root: TrieNode = { children: new Map(), terminal: false };
     let maxKeyLength = 0;
     for (const key of keys) {
@@ -38,7 +41,7 @@ export function buildKeyTrie(keys: string[]): KeyTrie {
         maxKeyLength = Math.max(maxKeyLength, key.length);
         let node = root;
         for (let i = 0; i < key.length; i++) {
-            const folded = foldCaseChar(key[i]);
+            const folded = fold(key[i]);
             let next = node.children.get(folded);
             if (!next) {
                 next = { children: new Map(), terminal: false };
@@ -48,7 +51,7 @@ export function buildKeyTrie(keys: string[]): KeyTrie {
         }
         node.terminal = true;
     }
-    return { root, maxKeyLength };
+    return { root, maxKeyLength, caseSensitive };
 }
 
 export interface TrieMatch {
@@ -57,34 +60,39 @@ export interface TrieMatch {
     text: string;
 }
 
-// 語の途中にある部分一致を止める境界条件 (ヒント照合用)。
-// 色付け側の mode 別境界 (code/var) と同じ考え方で、辞書を混ぜた
-// trie でも使える形にしたもの:
-// - 英字・_ で始まるキーは、直前が英字・_ なら語の途中 (例 MYVAR 内の Y)。
-//   直前の数字は許す (G01X10 の X のように値へ続くアドレス文字がある)。
-// - 英字・_ で終わるキーは、直後が英字・_ なら語の途中 (例 TOTAL 内の TO)。
-//   直後の数字は許す (VC1 の VC、GOTO100 の GOTO、X10 の X)。
-// - 数字で終わるキーは、直後が英数字・_ なら途中 (例 #10000 内の #1000)。
-// - . で終わるキー (名前の区切りで終わる形) は、直後が英数字・_ なら途中。
-// 演算子などの記号キーは境界を問わない (=、[、$ 等)。
-export function hasKeyBoundary(line: string, start: number, end: number): boolean {
-    const first = line[start];
-    if (/[A-Za-z_]/.test(first) && start > 0 && /[A-Za-z_]/.test(line[start - 1])) {
-        return false;
+// 複数の trie を1つに統合する (辞書キーと利用者設定の語を、最長一致の
+// 同じ土俵で競わせるため)。元の trie は変更しない: 片側にしか無い
+// 部分木はそのまま共有し、重なる部分だけ新しいノードを作る。
+// 非 null が1つだけなら、その trie をそのまま返す。
+export function mergeKeyTries(tries: (KeyTrie | null)[]): KeyTrie | null {
+    const present = tries.filter((t): t is KeyTrie => t !== null);
+    if (present.length === 0) { return null; }
+    if (present.length === 1) { return present[0]; }
+    const mergeNodes = (a: TrieNode, b: TrieNode): TrieNode => {
+        const children = new Map<string, TrieNode>();
+        for (const [ch, childA] of a.children) {
+            const childB = b.children.get(ch);
+            children.set(ch, childB ? mergeNodes(childA, childB) : childA);
+        }
+        for (const [ch, childB] of b.children) {
+            if (!a.children.has(ch)) { children.set(ch, childB); }
+        }
+        return { children, terminal: a.terminal || b.terminal };
+    };
+    let root = present[0].root;
+    let maxKeyLength = present[0].maxKeyLength;
+    const caseSensitive = present[0].caseSensitive;
+    for (let i = 1; i < present.length; i++) {
+        root = mergeNodes(root, present[i].root);
+        maxKeyLength = Math.max(maxKeyLength, present[i].maxKeyLength);
     }
-    if (end >= line.length) { return true; }
-    const last = line[end - 1];
-    const next = line[end];
-    if (/[A-Za-z_]/.test(last)) { return !/[A-Za-z_]/.test(next); }
-    if (/\d/.test(last)) { return !/[A-Za-z0-9_]/.test(next); }
-    if (last === '.') { return !/[A-Za-z0-9_]/.test(next); }
-    return true;
+    return { root, maxKeyLength, caseSensitive };
 }
 
 // line 中の一致を順に onMatch へ渡す。onMatch が false を返したら止める
 // (カーソルを含む一致で打ち切るヒント側用)。accept が渡された場合は、
-// 開始位置・終了位置の境界条件を通る一致だけを候補にする
-// (色付けの mode 別境界用)。空の trie (maxKeyLength 0) では何にも一致しない。
+// それを通る一致だけを候補にする (コメント内専用指令の除外等)。
+// 空の trie (maxKeyLength 0) では何にも一致しない。
 export function scanKeyTrie(
     trie: KeyTrie,
     line: string,
@@ -92,18 +100,19 @@ export function scanKeyTrie(
     onMatch: (match: TrieMatch) => boolean | void
 ): void {
     const { root, maxKeyLength } = trie;
+    const fold = trie.caseSensitive ? (ch: string) => ch : foldCaseChar;
     let pos = 0;
     while (pos < line.length) {
         let matchedEnd = -1;
         let matchedStart = -1;
         for (let start = pos; start < line.length && matchedEnd < 0; start++) {
-            let node: TrieNode | undefined = root.children.get(foldCaseChar(line[start]));
+            let node: TrieNode | undefined = root.children.get(fold(line[start]));
             if (!node) { continue; }
             let best = 0;
             const limit = Math.min(line.length, start + maxKeyLength);
             for (let end = start + 1; end <= limit; end++) {
                 if (end > start + 1) {
-                    const nextNode: TrieNode | undefined = node.children.get(foldCaseChar(line[end - 1]));
+                    const nextNode: TrieNode | undefined = node.children.get(fold(line[end - 1]));
                     if (!nextNode) { break; }
                     node = nextNode;
                 }

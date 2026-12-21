@@ -42,7 +42,7 @@
           "M00"
         ]
       },
-      "desc": "入力できる項目を全部並べた記入例です。全部を同時に使う前提ではなく、項目の置き場所と書き方の例です。title / desc / example / exampleStyle / checkSpace と format / conflicts / macroArgs が全辞書ファイル共通の項目で、vars の entries でも同じ形で書けます。example は | 区切りで分割表示され、exampleStyle は区切りごとの色ID（0=自動色、1〜9・A=色指定）を区切りの数だけ並べます。format の各項目はカンマ区切りで、__ は数値のプレースホルダです。required / preRequired / postRequired / requireOneOf は有無を検査し、optional / preOptional はヒント表示と checkSpace の照合用、suffix はヒント表示のみです。checkSpace=true のとき、format の記述中のスペースがそのまま正解のスペースとして照合されます（この例では required の先頭スペース、preRequired / preOptional の末尾スペース、optional の先頭スペース）。conflicts は anywhere=行内同時記述禁止、preForbidden / postForbidden=前 / 後への記述禁止、alone=単独行のみ。macroArgs は required / optional が引数名のカンマ区切り、allowedValues は引数ごとの値制限で、列挙または 0~100 のような範囲で書きます。",
+      "desc": "入力できる項目を全部並べた記入例です。全部を同時に使う前提ではなく、項目の置き場所と書き方の例です。title / desc / example / exampleStyle / checkSpace と format / conflicts / macroArgs が全辞書ファイル共通の項目で、vars の entries でも同じ形で書けます。example は | 区切りで分割表示され、exampleStyle は区切りごとの色ID（0=自動色、1〜9・A=色指定）を区切りの数だけ並べます。format の各項目はカンマ区切りで、__ は数値のプレースホルダです。required / preRequired / postRequired / requireOneOf は有無を検査し、optional / preOptional はヒント表示と checkSpace の照合用、suffix はヒントの形式表示と conflicts.alone で行末に残ってよいものとして読み、有無・スペースは検査しません。checkSpace=true のとき、format の記述中のスペースがそのまま正解のスペースとして照合されます（この例では required の先頭スペース、preRequired / preOptional の末尾スペース、optional の先頭スペース）。conflicts は anywhere=行内同時記述禁止、preForbidden / postForbidden=前 / 後への記述禁止、alone=単独行のみ。macroArgs は required / optional が引数名のカンマ区切り、allowedValues は引数ごとの値制限で、列挙または 0~100 のような範囲で書きます。",
       "example": "G90 |SAMPLEVAR| P1000| R1.0",
       "exampleStyle": "0252",
       "format": {
@@ -118,7 +118,7 @@
       }
     },
     {
-      "desc": "プレースホルダが無ければ vars は省略できます。patterns から生成されるのは title / desc のみで、format 等の共通項目は patterns には書けません（書いても生成結果に残りません）。共通項目が要る個別変数は entries 側に書き、entries が patterns の帯より優先されます。帯同士が重なる場合は配列で先に現れた pattern が勝ちます。旧形式（コードをキーにした平らな形式）も読めますが、二層形式と1ファイルに混在はできません。二層形式にする場合は既存エントリを entries の下へ移します。",
+      "desc": "プレースホルダが無ければ vars は省略できます。range / vars 以外の項目欄は既知・未知を問わず生成結果へ渡るので、example / format / access 等を帯全体に付けられます。項目欄の文字列（入れ子・配列の中も）の波括弧で囲んだ名前も置換されます。entries が patterns の帯より優先されます。帯同士が重なる場合は配列で先に現れた pattern が勝ちます。旧形式（コードをキーにした平らな形式）も読めますが、二層形式と1ファイルに混在はできません。二層形式にする場合は既存エントリを entries の下へ移します。",
       "range": [
         3000,
         3099

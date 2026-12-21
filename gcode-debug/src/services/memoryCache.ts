@@ -2,16 +2,20 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
-import * as iconv from 'iconv-lite';
 import { resolveLanguageId, buildDictPath } from './dictionaryResolver';
-import { getLanguageEncoding } from '../coreModule/environmentResolver';
-import { parseCommentSpec, extractCommentContent } from '../coreModule/commentSpec';
-import { collectUsageNotes, collectUserVariableNodes, collectReservedWords } from './userVariables';
+import { isControllerEnabled } from '../coreModule/environmentResolver';
+import { dictionaryJsonEncodings, parseDictionaryJson } from './dictionaryJson';
+import { parseCommentSpecs, extractCommentContent, findCommentRanges, blockPairErrors } from '../coreModule/commentSpec';
+import { operatorSymbolErrors } from '../coreModule/operatorSpec';
+import { collectUsageNotes, collectUserVariableNodes, collectUserVariableDeclarationErrors } from './userVariables';
 import { KeyTrie, buildKeyTrie } from '../coreModule/keyTrie';
-import { parseAxisOrder, VarsDictionary } from './varsDictionary';
+import {
+    AxisOrderState, parseAxisOrder, validateAxisOrder, validateVarsNamePatterns, VarsDictionary
+} from './varsDictionary';
+import { ValidatedNamePatterns } from './namePatterns';
 
 // gcode.useMemoryCache が ON のとき、辞書切り替え (clearDictionaryCache) で
-// キャッシュを消さず辞書ごとに保持する。無効化は mtime+size 署名で行うため、
+// 重いキャッシュを消さず辞書ごとに保持する。無効化は mtime+size 署名で行うため、
 // 外部編集・辞書編集保存は次回ロードで反映される。OFF のときは従来通り
 // 切り替えのたびに全消しする (メモリ節約の選択肢)。
 // 保持数の歯止め: FANUC級辞書は結果+一覧で約18MBあるため、結果は4辞書まで
@@ -37,7 +41,8 @@ function touchLru<K, V>(map: Map<K, V>, key: K, value: V, maxEntries: number): v
 // 外部で辞書ファイルを編集すれば次回読み込みで反映される。
 // FANUC vars.json (12.8MB / 40,210キー) のような巨大辞書を
 // loadDictionary のたびに再パースしないための対策。
-const parsedJsonCache = new Map<string, { mtimeMs: number, size: number, encodings: string, parsed: any, parseError?: string }>();
+type JsonProblemKind = 'emptyFile' | 'whitespaceOnly' | 'nonObject';
+const parsedJsonCache = new Map<string, { mtimeMs: number, size: number, encodings: string, parsed: any, parseError?: string, problemKind?: JsonProblemKind }>();
 // loadDictionary 結果のキャッシュ。候補ファイル群の mtime+size 署名が
 // 一致する間だけ再利用する (cmdTrie 構築・キー列生成の繰り返し回避)。
 const dictionaryResultCache = new Map<string, { signature: string, result: any }>();
@@ -45,8 +50,15 @@ const dictionaryResultCache = new Map<string, { signature: string, result: any }
 // キー集合の署名が同一なら再構築しない。以前は全キーの選択正規表現で、
 // 初回コンパイルに 227〜289ms かかっていた (2026-12-12 trie 化)。
 const cmdTrieCache = new Map<string, { signature: string, trie: KeyTrie }>();
+// アドオンが辞書を指定して照合する分は、エディタ解決分の結果・trie と分ける。
+// 同じ辞書でも dbPath の作り方が違い得るため、外部照合でエディタ表示や
+// hasActiveDictionary、ロード中判定を書き換えない。
+const externalDictionaryResultCache = new Map<string, { signature: string, result: any }>();
+const externalCmdTrieCache = new Map<string, { signature: string, trie: KeyTrie }>();
 // 機種フォルダ検索のキャッシュ (制御盤+機種名 -> フォルダ)。
-const folderSearchCache = new Map<string, string | null>();
+// 見つかった結果だけ保持する。「無かった」を保持すると、後から追加した
+// フォルダを再起動まで見つけられない。
+const folderSearchCache = new Map<string, string>();
 
 let manualSelectedDictPaths: { [uri: string]: string } = {};
 
@@ -71,11 +83,25 @@ export function setManualDictionaryPath(uri: string, dictPath: string | null) {
     clearDictionaryCache();
 }
 
+// 設定で無効化された制御盤の手動割当を外す。辞書パスの先頭が言語ID。
+export function removeDisabledManualDictionaryPaths(): number {
+    let removed = 0;
+    for (const [uri, dictPath] of Object.entries(manualSelectedDictPaths)) {
+        const languageId = dictPath.split(/[\\/]/).filter(Boolean)[0];
+        if (!languageId || !isControllerEnabled(languageId)) {
+            delete manualSelectedDictPaths[uri];
+            removed++;
+        }
+    }
+    if (removed > 0) { clearDictionaryCache(); }
+    return removed;
+}
+
 export function getExtensionConfig() {
     const config = vscode.workspace.getConfiguration('gcode');
     return {
         checkMode: config.get<string>('checkMode', 'Realtime'),
-        useMemoryCache: config.get<boolean>('useMemoryCache', false)
+        useMemoryCache: config.get<boolean>('useMemoryCache', true)
     };
 }
 
@@ -101,7 +127,9 @@ function findFolderRecursive(currentPath: string, targetFolderName: string): str
 // 黙って進めないよう parseError に理由を残し、警告ログにも出す
 // (キャッシュにより同一ファイル版では1回だけ)。
 // exists=false / parseError ありのとき parsed は {} (呼び出し側の従来挙動は維持)。
-function readJsonParsedState(filePath: string, jsonEncodings: string[]): { exists: boolean, parsed: any, parseError?: string } {
+// problemKind は読めない理由のうち機械判定できるものだけの追加メタデータで、
+// exists / parsed / parseError は変えない。読み取り失敗と通常のparse失敗は無し。
+function readJsonParsedState(filePath: string, jsonEncodings: string[]): { exists: boolean, parsed: any, parseError?: string, problemKind?: JsonProblemKind } {
     let stat: fs.Stats;
     try {
         stat = fs.statSync(filePath);
@@ -112,26 +140,29 @@ function readJsonParsedState(filePath: string, jsonEncodings: string[]): { exist
     const cached = parsedJsonCache.get(filePath);
     if (cached && cached.mtimeMs === stat.mtimeMs && cached.size === stat.size && cached.encodings === encodingsKey) {
         touchLru(parsedJsonCache, filePath, cached, MAX_PARSED_JSON_ENTRIES);
-        return { exists: true, parsed: cached.parsed, parseError: cached.parseError };
+        return { exists: true, parsed: cached.parsed, parseError: cached.parseError, problemKind: cached.problemKind };
     }
     let parsed: any = {};
     let parseError: string | undefined;
+    let problemKind: JsonProblemKind | undefined;
     try {
+        // 文字コード判定は保存側と共有 (dictionaryJson)。厳密UTF-8の次に
+        // 宣言encoding、不正バイト列は置換文字へ化けさせずparse失敗。
         const buffer = fs.readFileSync(filePath);
-        let lastError: any = null;
         let ok = false;
-        for (const enc of jsonEncodings) {
-            try {
-                parsed = JSON.parse(iconv.decode(buffer, enc));
-                ok = true;
-                break;
-            } catch (e) { lastError = e; continue; }
-        }
-        if (!ok) {
-            parseError = `JSON parse失敗: ${lastError?.message ?? lastError}`;
+        try {
+            parsed = parseDictionaryJson(buffer, jsonEncodings);
+            ok = true;
+        } catch (e: any) {
+            parseError = `JSON parse失敗: ${e?.message ?? e}`;
             parsed = {};
-        } else if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            // 分類はparse失敗時のみ。BOMのみはUTF-8文字列のtrimで空になる。
+            if (buffer.length === 0) { problemKind = 'emptyFile'; }
+            else if (buffer.toString('utf8').trim() === '') { problemKind = 'whitespaceOnly'; }
+        }
+        if (ok && (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))) {
             parseError = 'JSONのトップレベルがオブジェクトではありません';
+            problemKind = 'nonObject';
             parsed = {};
         }
     } catch (e: any) {
@@ -142,9 +173,9 @@ function readJsonParsedState(filePath: string, jsonEncodings: string[]): { exist
         console.warn(`[GCode] 辞書ファイルを読めません: ${filePath} (${parseError})`);
     }
     touchLru(parsedJsonCache, filePath,
-        { mtimeMs: stat.mtimeMs, size: stat.size, encodings: encodingsKey, parsed, parseError },
+        { mtimeMs: stat.mtimeMs, size: stat.size, encodings: encodingsKey, parsed, parseError, problemKind },
         MAX_PARSED_JSON_ENTRIES);
-    return { exists: true, parsed, parseError };
+    return { exists: true, parsed, parseError, problemKind };
 }
 
 function readJsonParsed(filePath: string, jsonEncodings: string[]): any {
@@ -170,8 +201,7 @@ function findMachineFolder(baseDir: string, machineModel: string): string | null
 // 優先順位: 手動割当 > 機種名コメント検索 > 制御盤汎用 (segments は [langId] のみ)。
 function resolveTarget(document: vscode.TextDocument, context: vscode.ExtensionContext): ResolvedTarget {
     const langId = resolveLanguageId(document);
-    const encoding = getLanguageEncoding(langId);
-    const jsonEncodings = ['utf8', encoding].filter((value, index, self) => self.indexOf(value) === index);
+    const jsonEncodings = dictionaryJsonEncodings(langId);
     const dataDir = path.join(context.extensionPath, 'data');
     const baseDir = path.join(dataDir, langId);
 
@@ -233,31 +263,45 @@ function resolveTarget(document: vscode.TextDocument, context: vscode.ExtensionC
     });
     if (settingLine !== undefined) { targetLine = settingLine; }
 
-    // 機種名コメントの形式も辞書宣言 (macro_rules の
-    // expressions.brackets.comment) で決める。宣言が無ければ抽出しない
-    // (決め打ちに戻さない)。
-    const commentSpec = findDeclarationUnderBase('macro_rules.json', (filePath) =>
-        parseCommentSpec(readJsonParsed(filePath, jsonEncodings)) ?? undefined) ?? null;
+    // 機種名コメントの形式も辞書宣言 (blocks.json のペアの役割) で
+    // 決める。宣言が無ければ抽出しない (決め打ちに戻さない)。
+    const commentSpecs = findDeclarationUnderBase('blocks.json', (filePath) => {
+        const specs = parseCommentSpecs(readJsonParsed(filePath, jsonEncodings));
+        return specs.length > 0 ? specs : undefined;
+    }) ?? [];
 
-    let machineModel = "";
+    // 単一行宣言はその行の最初のコメントのみ。範囲宣言では範囲内のコメントを
+    // 順に候補にし、実在する機種フォルダが見つかったものを採用する
+    // (機種名でないコメントが先に在っても、そこで止まらない)。
+    const machineModels: string[] = [];
     const linesToScan = Array.isArray(targetLine) ? targetLine : [targetLine, targetLine];
     const startLine = Math.max(0, linesToScan[0] - 1);
     const endLine = Math.min(document.lineCount, linesToScan[1]);
     for (let i = startLine; i < endLine; i++) {
-        const content = extractCommentContent(document.lineAt(i).text, commentSpec);
-        if (content) {
-            machineModel = content.trim();
+        const text = document.lineAt(i).text;
+        if (!Array.isArray(targetLine)) {
+            const content = extractCommentContent(text, commentSpecs);
+            if (content) { machineModels.push(content.trim()); }
             break;
+        }
+        for (const r of findCommentRanges(text, commentSpecs)) {
+            const inner = text.substring(r.start + r.spec.start.length,
+                r.spec.end === '' ? r.end : r.end - r.spec.end.length).trim();
+            if (inner) { machineModels.push(inner); }
         }
     }
 
-    if (machineModel && fs.existsSync(baseDir)) {
+    for (const machineModel of machineModels) {
+        if (!machineModel || !fs.existsSync(baseDir)) { break; }
         const cacheKey = baseDir + '\0' + machineModel;
         let foundDir = folderSearchCache.get(cacheKey);
-        if (foundDir && !fs.existsSync(foundDir)) { foundDir = undefined; }
+        if (foundDir && !fs.existsSync(foundDir)) {
+            folderSearchCache.delete(cacheKey);
+            foundDir = undefined;
+        }
         if (foundDir === undefined) {
-            foundDir = findMachineFolder(baseDir, machineModel);
-            folderSearchCache.set(cacheKey, foundDir);
+            foundDir = findMachineFolder(baseDir, machineModel) ?? undefined;
+            if (foundDir) { folderSearchCache.set(cacheKey, foundDir); }
         }
         if (foundDir) {
             const rel = path.relative(dataDir, foundDir);
@@ -330,18 +374,53 @@ export function peekDictionaryTarget(
 }
 
 export function loadDictionary(document: vscode.TextDocument, context: vscode.ExtensionContext): any {
-    const target = resolveTarget(document, context);
+    return loadDictionaryTarget(resolveTarget(document, context), true);
+}
+
+/**
+ * data ルート相対パスで指定された独立辞書1件だけを読む。
+ * 文書・拡張子・手動割当から再解決せず、エディタ用の文脈・ロード中判定・
+ * 結果キャッシュにも触れない。指定が data 配下の実在する独立辞書でなければ null。
+ */
+export function loadDictionaryByRelativePath(
+    relativePath: string,
+    context: vscode.ExtensionContext
+): any | null {
+    if (typeof relativePath !== 'string' || path.isAbsolute(relativePath)) { return null; }
+    const segments = relativePath.split(/[\\/]/).filter(s => s.length > 0);
+    if (segments.length < 2 || segments.some(s => s === '.' || s === '..')) { return null; }
+    const dataDir = path.join(context.extensionPath, 'data');
+    const dir = path.resolve(dataDir, ...segments);
+    const rel = path.relative(path.resolve(dataDir), dir);
+    if (rel.startsWith('..') || path.isAbsolute(rel)) { return null; }
+    if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) { return null; }
+    if (!fs.existsSync(path.join(dir, 'macro_rules.json'))) { return null; }
+    const langId = segments[0];
+    return loadDictionaryTarget({
+        langId,
+        segments,
+        dbPath: segments.join('\n'),
+        jsonEncodings: dictionaryJsonEncodings(langId),
+        dataDir
+    }, false);
+}
+
+function loadDictionaryTarget(target: ResolvedTarget, activeDocument: boolean): any {
     const { segments, dbPath, jsonEncodings, dataDir } = target;
+    const resultCache = activeDocument ? dictionaryResultCache : externalDictionaryResultCache;
+    const trieCache = activeDocument ? cmdTrieCache : externalCmdTrieCache;
     const dictDir = path.join(dataDir, ...segments);
 
     const signature = dictionarySignature(segments, dataDir, jsonEncodings);
     const resultCacheKey = segments.join('/');
-    const cachedResult = dictionaryResultCache.get(resultCacheKey);
+    const cachedResult = resultCache.get(resultCacheKey);
     if (cachedResult && cachedResult.signature === signature) {
-        touchLru(dictionaryResultCache, resultCacheKey, cachedResult, MAX_CACHED_DICTIONARIES);
-        dictionaryLoadPending = false;
-        const hasActiveDict = cachedResult.result.gcodeKeys.length > 0 || cachedResult.result.mcodeKeys.length > 0;
-        vscode.commands.executeCommand('setContext', 'gcode.hasActiveDictionary', hasActiveDict);
+        touchLru(resultCache, resultCacheKey, cachedResult, MAX_CACHED_DICTIONARIES);
+        if (activeDocument) {
+            dictionaryLoadPending = false;
+            const hasActiveDict = cachedResult.result.gcodeKeys.length > 0 || cachedResult.result.mcodeKeys.length > 0;
+            vscode.commands.executeCommand('setContext', 'gcode.hasActiveDictionary', hasActiveDict);
+        }
         return cachedResult.result;
     }
 
@@ -386,7 +465,19 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
         }
     }
 
+    // 大小の区別は辞書の settings 宣言 (caseSensitive) で決める。全制御盤の
+    // settings に明示し、宣言が無ければ区別する側に倒す。
+    const caseSensitive = settings?.caseSensitive !== false;
+
     const mergedBlocks = loadJsonFile('blocks').blocks || [];
+    // 形が合わず読み手が黙って除いている宣言は、構成エラーとして知らせる
+    // (黙って飛ばす扱いを他の宣言と揃える)。
+    for (const error of blockPairErrors(mergedBlocks)) {
+        configErrors.push(`blocks.json の ${error}`);
+    }
+    for (const error of operatorSymbolErrors(settings)) {
+        configErrors.push(`settings.json の ${error}`);
+    }
 
     const addAliases = (data: any) => {
         const newData = { ...data };
@@ -434,12 +525,27 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
         console.warn(`[GCode] vars.json の二層形式が不正です (${segments.join('/')}): ${error}`);
         varsDictionary = new VarsDictionary({}, axisLetters);
     }
+    varsDictionary.namePatterns.caseInsensitive = !caseSensitive;
+    if (varsDictionary.namePatternsError) {
+        // 名前形式の宣言不正は構成エラーとして表面化する (vars 本体は使う)。
+        configErrors.push(varsDictionary.namePatternsError);
+    }
+    // 個別項目の不正はその項目だけ止めて構成エラーで表面化する
+    // (正常な項目と帯は使う。帯上書きの不正は帯生成へ戻さない)。
+    for (const error of varsDictionary.entryErrors) {
+        configErrors.push(`vars.json の ${error}（この項目だけ停止）`);
+    }
 
     // macro_rules / user_variables も解決先フォルダのフル定義をそのまま返す
     // (独立辞書構成。差分合成はしない)。
     const macroRules: any = loadJsonFile('macro_rules');
     const userVariablesRaw = loadJsonFile('user_variables');
     const userVariables = Object.keys(userVariablesRaw).length > 0 ? userVariablesRaw : null;
+    if (userVariables) {
+        for (const error of collectUserVariableDeclarationErrors(userVariables)) {
+            configErrors.push(`user_variables.json の ${error}`);
+        }
+    }
 
     // 同名キーは辞書タイプ優先順 (dictTypes.ts) の先勝ち:
     // gcode > mcode > vars > funcs > mnemonics。
@@ -447,27 +553,30 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
     // (テンプレートエントリは生成済みの形。旧形式では全エントリ) で、
     // 帯のキーは dict[key] の直接参照時に VarsDictionary が遅延生成する。
     // Object.entries(dict) 等の列挙は実体化エントリ分だけになる。
-    // 列挙側の代表は labelCheck.parseGotoArgSpecs で、macroArgs を宣言した
-    // エントリを探すが、pattern 生成エントリは title/desc のみで
-    // macroArgs を持たないため、帯を列挙しても拾うものは無い。
+    // 列挙側は空白入り名の対応表などで、#番号の帯キーは対象にならない。
+    // 帯の記入例・書式等は、ヒントと行検査の直接参照で生成分が読める。
     // 帯を実体化すると二層化で消したはずの数万件生成が戻ってしまう。
     const varsMaterialized: Record<string, any> = {};
     if (!varsLoadFailed) {
-        const sourceEntries = varsDictionary.twoLayer ? varsRaw.entries : varsRaw;
-        for (const key of Object.keys(sourceEntries)) {
+        // 予約キー namePatterns を登録名として実体化しない。
+        for (const key of varsDictionary.entryKeys()) {
             varsMaterialized[key] = varsDictionary.get(key);
         }
     }
     const highPriorityData: Record<string, any> = { ...mcodeData, ...gcodeData };
     const materializedDict: Record<string, any> = {
-        ...mnemonicsData, ...funcsData, ...varsMaterialized, ...highPriorityData,
-        blocks: [...mergedBlocks]
+        ...mnemonicsData, ...funcsData, ...varsMaterialized, ...highPriorityData
     };
+    const blocksData = [...mergedBlocks];
     const mergedDict = new Proxy(materializedDict, {
         get(target, prop, receiver) {
             if (typeof prop !== 'string') { return Reflect.get(target, prop, receiver); }
-            // blocks は従来通り最優先 (スプレッドで最後に重ねていた)。
-            if (prop === 'blocks') { return target.blocks; }
+            // blocks は列挙には出さず直接参照でだけ返す (user_variables と
+            // 同じ予約名の扱い)。
+            if (prop === 'blocks') { return blocksData; }
+            // user_variables は列挙には出さず直接参照でだけ生データを返す
+            // (blocks と同じ予約名の扱い)。{USER} 指定の判定が使う。
+            if (prop === 'user_variables') { return userVariables; }
             if (Object.prototype.hasOwnProperty.call(highPriorityData, prop)) {
                 return highPriorityData[prop];
             }
@@ -498,8 +607,10 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
         }
     });
 
-    const hasActiveDict = Object.keys(gcodeData).length > 0 || Object.keys(mcodeData).length > 0;
-    vscode.commands.executeCommand('setContext', 'gcode.hasActiveDictionary', hasActiveDict);
+    if (activeDocument) {
+        const hasActiveDict = Object.keys(gcodeData).length > 0 || Object.keys(mcodeData).length > 0;
+        vscode.commands.executeCommand('setContext', 'gcode.hasActiveDictionary', hasActiveDict);
+    }
 
     const gcodeKeys = Object.keys(gcodeData);
     const mcodeKeys = Object.keys(mcodeData);
@@ -507,13 +618,12 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
     const funcsKeys = Object.keys(funcsData);
     const mnemonicsKeys = Object.keys(mnemonicsData);
     // user_variables は帯域・パターン定義が主で、個別キーとして抽出できるのは
-    // name/token の完全一致エントリと予約語のみ。範囲・パターンはキーにしない。
+    // name/token の完全一致エントリのみ。範囲・パターンはキーにしない。
     const userVariablesKeys: string[] = [];
     if (userVariables) {
         for (const node of collectUserVariableNodes(userVariables)) {
             if (node.exactName) { userVariablesKeys.push(node.exactName); }
         }
-        for (const w of collectReservedWords(userVariables)) { userVariablesKeys.push(w); }
         // 使い方メモのコードも user_variables 所属として扱う (説明専用)
         for (const note of collectUsageNotes(userVariables)) { userVariablesKeys.push(note.code); }
     }
@@ -526,16 +636,16 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
     // 空辞書は空のまま、欠落は missingFiles で表面化させる。
     // 照合は trie 走査 (keyTrie.ts)。長さ降順の選択正規表現と等価で、
     // 最も早い開始位置の最長一致を順に返す。
-    let cmdTrie: KeyTrie = { root: { children: new Map(), terminal: false }, maxKeyLength: 0 };
+    let cmdTrie: KeyTrie = { root: { children: new Map(), terminal: false }, maxKeyLength: 0, caseSensitive };
     if (allKeys.length > 0) {
-        const trieSignature = allKeys.join('\0');
-        const cachedTrie = cmdTrieCache.get(resultCacheKey);
+        const trieSignature = (caseSensitive ? 'S\0' : 'I\0') + allKeys.join('\0');
+        const cachedTrie = trieCache.get(resultCacheKey);
         if (cachedTrie && cachedTrie.signature === trieSignature) {
             cmdTrie = cachedTrie.trie;
-            touchLru(cmdTrieCache, resultCacheKey, cachedTrie, MAX_CACHED_DICTIONARIES);
+            touchLru(trieCache, resultCacheKey, cachedTrie, MAX_CACHED_DICTIONARIES);
         } else {
-            cmdTrie = buildKeyTrie(allKeys);
-            touchLru(cmdTrieCache, resultCacheKey,
+            cmdTrie = buildKeyTrie(allKeys, caseSensitive);
+            touchLru(trieCache, resultCacheKey,
                 { signature: trieSignature, trie: cmdTrie }, MAX_CACHED_DICTIONARIES);
         }
     }
@@ -546,21 +656,31 @@ export function loadDictionary(document: vscode.TextDocument, context: vscode.Ex
     if (parseErrorFiles.length > 0) {
         console.warn(`[GCode] 辞書ファイルのparseに失敗しています (${segments.join('/')}): ${parseErrorFiles.map(p => `${p.file} (${p.error})`).join(', ')}`);
     }
-    const result = { dict: mergedDict, dbPath, settings, cmdTrie, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, userVariablesKeys, macroRules, userVariables, missingFiles, parseErrorFiles, configErrors, varsDictionary };
-    touchLru(dictionaryResultCache, resultCacheKey, { signature, result }, MAX_CACHED_DICTIONARIES);
-    dictionaryLoadPending = false;
+    const result = {
+        dict: mergedDict,
+        // タブ別一覧用。統合 dict はカーソルヒントの優先順位そのものなので、
+        // 同名キーの低優先側はここにある各ファイル実体からしか読めない。
+        // vars は varsDictionary、user_variables は userVariables が実体。
+        dictFiles: { gcode: gcodeData, mcode: mcodeData, funcs: funcsData, mnemonics: mnemonicsData },
+        dbPath, settings, cmdTrie, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, userVariablesKeys, macroRules, userVariables, missingFiles, parseErrorFiles, configErrors, varsDictionary
+    };
+    touchLru(resultCache, resultCacheKey, { signature, result }, MAX_CACHED_DICTIONARIES);
+    if (activeDocument) { dictionaryLoadPending = false; }
     return result;
 }
 
 export function clearDictionaryCache() {
-    // 設定ONでは保持する。辞書ファイルが変わっていれば署名不一致で
-    // 次回ロード時に再構築されるため、ここで消す必要はない。
+    // フォルダ検索は署名で変化を判定できないため、設定ONでも明示的な
+    // 無効化では消す。重い辞書キャッシュは設定ONでは保持し、辞書ファイルが
+    // 変わっていれば署名不一致で次回ロード時に再構築される。
     // ロード中表示の要否は peekDictionaryTarget の署名判定が決める。
+    folderSearchCache.clear();
     if (isMemoryCacheEnabled()) { return; }
     parsedJsonCache.clear();
     dictionaryResultCache.clear();
     cmdTrieCache.clear();
-    folderSearchCache.clear();
+    externalDictionaryResultCache.clear();
+    externalCmdTrieCache.clear();
     dictionaryLoadPending = true;
 }
 
@@ -610,4 +730,108 @@ export function getDictionaryHierarchy(document: vscode.TextDocument, context: v
         macroRules: readJsonOrNull(path.join(dir, 'macro_rules.json')),
         userVariables: readJsonOrNull(path.join(dir, 'user_variables.json'))
     }];
+}
+
+// ==========================================================================
+// getDictionaryFiles（アドオン連携用）
+// data ルート相対パスで指定されたフォルダの辞書ファイルの状態を、
+// パース済みJSONキャッシュ経由でそのまま返す。辞書としての成立判定は
+// しない (macro_rules.json の存在は不要)。合成・別名追加もしない。
+// settings.json は遡り先を決めず、辞書
+// フォルダから data ルートまでの全段を順に返す (選ぶのは呼び出し側)。
+// data はキャッシュの実体なので、呼び出し側は書き換えてはならない。
+// 同じ呼び出し・同じファイル状態から、validatedVars.namePatterns
+// (名前形式の宣言1件単位の検証結果と個別登録の重なり) と、settings
+// 候補ごとの axisOrder 検証結果も返す。別APIにしないのは、ファイル
+// 変更の合間に生vars・settings・検証済み宣言がずれないため。契約側は
+// キャッシュから切り離したコピーで、access の意味判定・必須化はしない。
+// 契約版は持たない (現行の本体とアドオンの組合せだけ)。
+// ==========================================================================
+export type DictionaryFileState =
+    | { state: 'missing' }
+    | { state: JsonProblemKind | 'error', error: string }
+    | { state: 'ok', data: Record<string, any> };
+
+export function getDictionaryFiles(
+    relativePath: string,
+    context: vscode.ExtensionContext
+): {
+    path: string;
+    files: {
+        macroRules: DictionaryFileState;
+        userVariables: DictionaryFileState;
+        gcode: DictionaryFileState;
+        mcode: DictionaryFileState;
+        funcs: DictionaryFileState;
+        mnemonics: DictionaryFileState;
+        vars: DictionaryFileState;
+        blocks: DictionaryFileState;
+    };
+    validatedVars: { namePatterns: ValidatedNamePatterns };
+    settings: { folder: string, file: DictionaryFileState, axisOrder: AxisOrderState }[];
+} | null {
+    if (typeof relativePath !== 'string'
+        || path.isAbsolute(relativePath) || path.win32.isAbsolute(relativePath)) { return null; }
+    const segments = relativePath.split(/[\\/]/).filter(s => s.length > 0);
+    if (segments.length < 2 || segments.some(s => s === '.' || s === '..')) { return null; }
+    const dataDir = path.join(context.extensionPath, 'data');
+    const dir = path.resolve(dataDir, ...segments);
+    const rel = path.relative(path.resolve(dataDir), dir);
+    if (rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel)) { return null; }
+    try {
+        if (!fs.statSync(dir).isDirectory()) { return null; }
+    } catch {
+        return null;
+    }
+    const jsonEncodings = dictionaryJsonEncodings(segments[0]);
+    const fileState = (filePath: string): DictionaryFileState => {
+        const { exists, parsed, parseError, problemKind } = readJsonParsedState(filePath, jsonEncodings);
+        if (!exists) { return { state: 'missing' }; }
+        if (parseError) { return { state: problemKind ?? 'error', error: parseError }; }
+        return { state: 'ok', data: parsed };
+    };
+    const fileNames = {
+        macroRules: 'macro_rules',
+        userVariables: 'user_variables',
+        gcode: 'gcode',
+        mcode: 'mcode',
+        funcs: 'funcs',
+        mnemonics: 'mnemonics',
+        vars: 'vars',
+        blocks: 'blocks'
+    } as const;
+    const files = {} as Record<keyof typeof fileNames, DictionaryFileState>;
+    for (const key of Object.keys(fileNames) as (keyof typeof fileNames)[]) {
+        files[key] = fileState(path.join(dir, `${fileNames[key]}.json`));
+    }
+    // vars が不在・読めない場合は、正常宣言が一部あるように見せず容器不正。
+    // 宣言なし (absent) は、読めた vars に namePatterns が無い場合だけ。
+    const namePatterns: ValidatedNamePatterns = files.vars.state === 'ok'
+        ? validateVarsNamePatterns(files.vars.data)
+        : {
+            state: 'invalidContainer',
+            errors: [{
+                code: 'invalidContainer',
+                message: files.vars.state === 'missing'
+                    ? 'vars.json がありません'
+                    : `vars.json を読めません: ${files.vars.error}`,
+            }],
+        };
+    const settings: { folder: string, file: DictionaryFileState, axisOrder: AxisOrderState }[] = [];
+    for (let i = segments.length; i >= 0; i--) {
+        const folder = segments.slice(0, i);
+        const file = fileState(path.join(dataDir, ...folder, 'settings.json'));
+        // 遡り先は決めないので候補ごとに検証する。不在は宣言なし、
+        // 読めないファイルは宣言なしに化けさせず error。
+        const axisOrder: AxisOrderState = file.state === 'ok'
+            ? validateAxisOrder(file.data)
+            : file.state === 'missing'
+                ? { state: 'absent' }
+                : { state: 'error', message: `settings.json を読めません: ${file.error}` };
+        settings.push({ folder: folder.join('/'), file, axisOrder });
+    }
+    return {
+        path: segments.join('/'), files,
+        validatedVars: { namePatterns }, settings
+    };
 }

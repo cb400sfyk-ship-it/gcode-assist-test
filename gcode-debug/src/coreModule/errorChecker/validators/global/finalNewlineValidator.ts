@@ -24,8 +24,10 @@ export class FinalNewlineValidator implements IGlobalValidator {
         const lastLineIndex = lines.length - 1;
         const lastLine = lines[lastLineIndex];
 
-        // 最終行のテキスト前後の空白を取り除いても文字が残る場合（＝改行で終わっていない状態）
-        if (lastLine.length !== 0) {
+        // lines は '\n' 分割なので、最終行が空・空白・タブだけなら、
+        // 内容のある行は改行で終わっている（CRLF の '\r' も空白扱い）。
+        // 空白だけのファイルも内容なし。内容が残る最終行だけ診断する。
+        if (!/^[ \t\r]*$/.test(lastLine)) {
             // エディタ上で見えやすいよう、最終行の末尾文字の位置に警告の波線を引く
             const range = new vscode.Range(
                 lastLineIndex,

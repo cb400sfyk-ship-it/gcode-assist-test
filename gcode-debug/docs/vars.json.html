@@ -7,55 +7,82 @@
         body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 30px auto; padding: 20px; background: #fff; }
         h1 { color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; margin-bottom: 20px; font-size: 24px; }
         h2 { color: #2c5282; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-top: 30px; font-size: 18px; }
+        h3 { color: #4a5568; margin-top: 20px; font-size: 15px; }
         table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
         th, td { border: 1px solid #cbd5e0; padding: 10px; text-align: left; }
         th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f8fafc; }
         code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+        pre { overflow-x: auto; }
     </style>
 </head>
 <body>
-    <h1>📁 変数辞書 仕様書 (<code>vars.json</code>)</h1>
-    
-    <h2>1. 概要</h2>
-    <p>OSPのコモン変数（例: <code>V1</code>）やシステム変数、およびマクロ共通変数（例: <code>#100</code>）のタイトルと説明文を管理します。</p>
+<h1>📁 変数辞書 仕様書 (<code>vars.json</code>)</h1>
 
-    <h2>2. プロパティ詳細</h2>
-    <p>変数には複雑な構文ルール（format）は適用されないため、シンプルな表示用プロパティのみで構成されます。</p>
+    <h2>1. 概要</h2>
+    <p>辞書9ファイルの1つ。システム変数等の個別定義、<code>#</code>番号帯、名前形式を置く。解決先フォルダの1件だけを読み、祖先とのマージはしない。ローカル／コモン変数のカテゴリ・範囲・使い方メモは<a href="user_variables.json.html"><code>user_variables.json</code></a>で、表示タブも分ける。</p>
+    <p>現行形は<code>entries</code>と<code>patterns</code>の二層形式で、任意で<code>namePatterns</code>を加える。コードを直接キーにした平らな旧形式も読むが、<code>entries</code>か<code>patterns</code>の片方だけが有る形は不正。<code>namePatterns</code>はどちらの形でも予約キーで、登録名ではない。</p>
+    <pre><code>{
+  "entries": {
+    "#5001": { "title": "現在位置", "desc": "個別定義" }
+  },
+  "patterns": [
+    { "range": [1000, 1031], "title": "入力信号{v0}", "desc": "番号帯",
+      "vars": { "v0": { "pad": 3 } } }
+  ],
+  "namePatterns": [
+    { "form": "V.A.{axis}", "slots": { "axis": { "kind": "name", "maxLength": 2 } },
+      "title": "軸変数", "desc": "名前形式" }
+  ]
+}</code></pre>
+
+    <h2>2. entries (個別定義)</h2>
+    <p>キーは実表記。番号帯と重なれば<code>entries</code>が優先する。先行ゼロ付き番号は帯の正準形とは別キー。</p>
     <table>
-        <thead>
-            <tr>
-                <th style="width: 25%;">キー名（サンプル）</th>
-                <th style="width: 20%;">型</th>
-                <th style="width: 55%;">説明</th>
-            </tr>
-        </thead>
+        <thead><tr><th style="width: 28%;">項目</th><th>内容</th></tr></thead>
         <tbody>
-            <tr>
-                <td><code>"V1"</code> ～ <code>"V20"</code></td>
-                <td>string (Key)</td>
-                <td>アルファベットの <code>V</code> から始まる、工作機械固有の共通変数・ローカル変数。</td>
-            </tr>
-            <tr>
-                <td><code>"#100"</code> ～ <code>"#500"</code></td>
-                <td>string (Key)</td>
-                <td>シャープ <code>#</code> から始まる、マクロ共通変数（完全対応済み）。</td>
-            </tr>
-            <tr>
-                <td><code>title</code></td>
-                <td>string</td>
-                <td>変数の用途や一般的な定義名（例: <code>"共通変数 V1"</code>）。</td>
-            </tr>
-            <tr>
-                <td><code>desc</code></td>
-                <td>string</td>
-                <td>その変数が保持するデータの意味や、システムによる書き換え条件などの解説。</td>
-            </tr>
-            <tr>
-                <td><code>example</code></td>
-                <td>string</td>
-                                <td>ヒント表示に出る記入例。<code>|</code> 区切りで分割し、<code>exampleStyle</code> と対応させて色付け表示します。</td>
-            </tr>
+            <tr><td><code>title</code> / <code>desc</code></td><td>表示名と説明。書く場合は文字列。</td></tr>
+            <tr><td><code>example</code> / <code>exampleStyle</code></td><td>記入例。<code>exampleStyle</code>が無ければ本文そのもの。有れば<code>|</code>で分け、各部へ色ID<code>0</code>（自動）、<code>1</code>〜<code>9</code>、<code>A</code>を対応させる。本文の<code>|</code>と<code>\</code>は<code>\|</code>、<code>\\</code>。</td></tr>
+            <tr><td><code>checkSpace</code></td><td><code>format</code>に書いたスペースの有無・個数を照合する。</td></tr>
+            <tr><td><code>format</code></td><td><code>required</code>、<code>preRequired</code>、<code>preOptional</code>、<code>postRequired</code>、<code>optional</code>、<code>suffix</code>、<code>requireOneOf</code>。</td></tr>
+            <tr><td><code>conflicts</code></td><td><code>anywhere</code>、<code>preForbidden</code>、<code>postForbidden</code>、<code>alone</code>。</td></tr>
+            <tr><td><code>macroArgs</code></td><td><code>required</code>、<code>optional</code>、<code>allowedValues</code>。</td></tr>
+            <tr><td><code>vars</code></td><td>テンプレート生成用。下記計算を<code>i=0</code>で行い、<code>title</code> / <code>desc</code>の<code>{名前}</code>を置換する。生成結果から<code>vars</code>は除き、他の項目は残す。</td></tr>
+            <tr><td><code>access</code></td><td>別マクロエンジン用の保護宣言。<code>readOnly</code>（書込み不可）、<code>writeOnly</code>（読取り不可）、<code>reserved</code>（両方不可）、<code>readWrite</code>（追加制限なし）、<code>readWriteCaution</code>（書込み後に注意）。本体の表示・行検査では強制しない。</td></tr>
         </tbody>
     </table>
+    <p><code>commentOnly</code>はここでは効かない。コメント内指令は<code>mnemonics.json</code>のエントリへ置く。<code>access</code>は個別定義、番号帯、<code>namePatterns</code>に置ける。<code>readOnly</code>のときだけ<code>writePrograms</code>（書込みを通すプログラム識別子の配列。そのまま書き、置換は使わない）を加えられる。本体は文字列・文字列配列という形だけを見て、語彙・組合せの意味判定も必須化もしない。宣言なしは宣言なしのまま渡す。保護宣言だけでは変数の存在や実行定義を作らない。</p>
+
+    <h2>3. patterns (番号帯)</h2>
+    <ul>
+        <li>各要素は<code>range: [開始, 終了]</code>、文字列の<code>title</code> / <code>desc</code>、任意の<code>vars</code>。範囲は<code>0 &lt;= 開始 &lt;= 終了</code>の整数で、対象は先行ゼロの無い<code>#番号</code>だけ。</li>
+        <li>帯同士が重なれば配列で先の帯が勝つ。<code>range</code> / <code>vars</code>以外の項目欄は既知・未知を問わず生成項目へ渡るので、<code>example</code>、<code>format</code>、<code>access</code>等を帯全体に付けられる。配列・入れ子は生成のたびに複製する。個別定義が有る番号は帯を止める。</li>
+        <li>項目欄の文字列（入れ子・配列の中も）の<code>{名前}</code>は、<code>title</code> / <code>desc</code>と同じ規則で置換する。</li>
+        <li><code>i = 番号 - range[0]</code>。通常の計算は<code>mul*i+add</code>（既定<code>mul: 1</code>、<code>add: 0</code>）。<code>period</code>付きは<code>divMul*floor((i+phase)/period)+modMul*((i+phase)%period)+add</code>で、剰余は非負。</li>
+        <li><code>period</code>有りでは<code>mul</code>、無しでは<code>phase</code> / <code>divMul</code> / <code>modMul</code>を使えない。<code>pad</code>は非負整数のゼロ埋め幅で、係数は整数にする。</li>
+        <li><code>{axisName}</code>は<code>vars.axis</code>の値から作る。軸文字は<a href="settings.json.html"><code>settings.json</code></a>の<code>axisOrder</code>だけで決まり、宣言なし・範囲外は軸文字なし。</li>
+        <li>未知の置換名、閉じていない波括弧、範囲・計算宣言の不正は二層形式全体の構成エラーとなり、<code>vars</code>は空扱い。</li>
+    </ul>
+
+    <h2>4. namePatterns (名前形式)</h2>
+    <p>固定部と置換部で名前の形を表す配列。正規表現は書かない。各要素は<code>form</code>、<code>slots</code>、文字列の<code>title</code> / <code>desc</code>、任意の<code>example</code> / <code>access</code> / <code>writePrograms</code>だけ。実行注釈（文脈・式可否・スロット役割等）はここへ置かない。</p>
+    <ul>
+        <li><code>form</code>は固定部で始め、置換部<code>{名前}</code>を1つ以上持つ。置換部同士は固定部で隔てる。固定名だけのものは<code>entries</code>へ書く。</li>
+        <li><code>number</code>: 数字列。任意で<code>min</code> / <code>max</code> / <code>minDigits</code> / <code>maxDigits</code>。</li>
+        <li><code>name</code>: 既定は英字・<code>_</code>で始まる英数字・<code>_</code>の列。任意で<code>firstCharacters</code>（先頭）、<code>characters</code>（2文字目以降。先頭宣言が無ければ先頭にも効く）、<code>minLength</code> / <code>maxLength</code>。</li>
+        <li><code>choice</code>: <code>values</code>のいずれか。</li>
+        <li>固定部・選択肢・文字種は大小を同一視する。コメント・文字列内、語の途中は拾わない。個別登録が形式全体を覆えば個別登録を出し、形式同士は固定部の合計長が長い方を採る。同順位で複数が当たれば構成エラー。</li>
+        <li>本体表示では、宣言不正で名前形式だけを空にして構成エラーを出し、<code>entries</code> / <code>patterns</code>は使う。編集・取込の全体検証も同じ。</li>
+        <li>アドオンへは<code>getDictionaryFiles</code>の同じ戻りの<code>validatedVars.namePatterns</code>で渡す。宣言なしは<code>absent</code>、空配列は宣言0件の<code>ok</code>、配列でない・二層構造が成立しない・<code>vars.json</code>不在や破損は<code>invalidContainer</code>。<code>ok</code>では不正1件、重複<code>form</code>、明白な同順位の関係宣言だけを外して正常宣言とエラー一覧を返し、個別キー全件を検証済み宣言へ全体照合した重なり（キー、当たった宣言全件、個別の<code>access</code> / <code>writePrograms</code>）も付ける。番号帯のキーは重なりに含めない。戻りは辞書キャッシュから切り離したコピーで、契約版は持たない。</li>
+    </ul>
+
+    <h2>5. 本体での使い方</h2>
+    <ul>
+        <li>システム変数タブは<code>namePatterns</code>の<code>form</code>を先頭に出し、続けて<code>entries</code>と番号帯のキーを出す。帯の説明は要求時に生成する。</li>
+        <li>ヒントと変数色は個別キー、番号帯、名前形式を読む。名前形式内部の短い部分一致より形式全体を出す。</li>
+        <li>未知警告は、辞書キーと受理された名前形式の範囲を未知にしない。<code>user_variables.json</code>だけに有る名前は、この除外の対象ではない。</li>
+        <li>個別定義と番号帯生成分の共通項目は、辞書キーがコマンドワードとして拾われた場合に通常の行検査でも読む。名前形式には共通項目が無い。</li>
+        <li>存在・値・実行可否の判定は本体表示とは別で、別マクロエンジンが辞書宣言から行う。</li>
+    </ul>
 </body>
 </html>

@@ -13,92 +13,89 @@
         th { background-color: #f7fafc; color: #4a5568; font-weight: bold; }
         tr:nth-child(even) { background-color: #f8fafc; }
         code { background-color: #edf2f7; color: #2d3748; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+        pre { overflow-x: auto; }
     </style>
 </head>
 <body>
-    <h1>📁 環境・表示設定ファイル 仕様書 (<code>settings.json</code>)</h1>
-    
-    <h2>1. 概要</h2>
-    <p>拡張機能のメイン動作設定、小数点チェックの有無、先頭行フォーマット（O番号制限）、およびエディタ上の文字色・背景色（シンタックスハイライト）を一括管理する最も重要な構成ファイルです。</p>
+<h1>📁 環境・表示設定ファイル 仕様書 (<code>settings.json</code>)</h1>
 
-    <h2>2. 各セクションの詳細</h2>
+    <h2>1. 概要と読み方</h2>
+    <p>辞書9ファイルの1つ。辞書は解決先フォルダごとに独立し、差分マージはしない。<code>settings.json</code>だけ例外で、解決先から<code>data</code>直下まで遡り、最初に見つかった非空の1件をそのまま使う。無いファイルと空オブジェクトは遡り続け、壊れたファイルでは祖先へ代替せず読込エラーにする。フォルダ間のキー単位マージは無い。</p>
+    <p>採用した1件には本体既定を下敷きにする。<code>theme</code>は背景<code>#333333</code>・文字<code>#ffffff</code>、<code>axisRules</code> / <code>syntaxRules</code> / <code>syntaxHighlight</code>は空。読むコードの無いキーは効かない。</p>
 
-    <h3>① axisOrder / axisRules (軸順・数値ルール)</h3>
-    <p><code>axisOrder</code> は実軸名を第1軸から並べた配列です（例: <code>["X", "Y", "Z", "B"]</code>）。vars の <code>{axisName}</code> だけが使い、宣言なし・範囲外は軸文字なしになります。空・重複・空白入り・文字列以外は設定エラーです。</p>
-    <p><code>axisRules</code> は各アドレス（X, Y, Z, Fなど）に対して、小数点検知を行うかを決定します。並び順は軸順ではありません。</p>
+    <h2>2. 辞書解決と制御盤</h2>
     <ul>
-        <li><code>requireDecimal</code> (boolean): <code>true</code> に設定すると、数値の中に <code>.</code> が含まれていない場合（例: <code>X100</code>）に「小数点が必要です」というエラー波線を表示します（<code>X100.</code> は正常と判定）。</li>
+        <li><code>machineNameTargetLine</code> (number | [number, number]): 機種名コメントを見る行。1始まり。数値はその行の最初の空でないコメントだけ、配列は開始行から終了行まで含め、範囲内のコメントを順に試して実在する機種フォルダを採用する。未宣言は1行目。</li>
+        <li>この項目は機種フォルダが決まる前に読むため、制御盤フォルダの<code>default</code>、制御盤直下、配下の浅い順・名前順で最初に見つかった宣言を使う。コメント形式は<a href="macro_rules.json.html"><code>macro_rules.json</code></a>の<code>expressions.brackets.comment</code>で、宣言が無ければ抽出しない。</li>
+        <li><code>controller</code> (string): 別マクロエンジンが必須とする制御盤名。<code>FANUC</code> / <code>OSP</code> / <code>brother</code> / <code>Haas</code> / <code>LinuxCNC</code> / <code>FAGOR</code> / <code>HEIDENHAIN</code> / <code>Siemens</code>のいずれかを正確に書く。本体の自動判別は<code>package.json</code>の言語宣言で決まり、この値では決まらない。</li>
     </ul>
 
-    <h3>② syntaxRules (構文ルール)</h3>
+    <h2>3. caseSensitive (大小の区別)</h2>
+    <p><code>caseSensitive</code> (boolean): 辞書との照合で英字の大小を区別するか。<code>true</code>で区別する、<code>false</code>で同一視する。全制御盤の settings に明示する。未宣言なら区別する。</p>
+
+    <h2>4. 軸</h2>
+    <h3>axisOrder</h3>
+    <p>実軸名を第1軸から並べた配列（例: <code>["X", "Y", "Z", "B"]</code>）。本体表示では<a href="vars.json.html"><code>vars.json</code></a>の<code>{axisName}</code>が使い、宣言なし・範囲外は軸文字なし。空・重複・空白入り・文字列以外は構成エラー。アドオンへは<code>getDictionaryFiles</code>で<code>settings.json</code>候補ごとに検証結果（<code>absent</code> / <code>ok</code>と値のコピー / <code>error</code>と理由）を付け、遡り先は本体で決めない。不在は宣言なし、読めないファイルは<code>error</code>。</p>
+    <h3>axisRules / axisRuleCheck</h3>
+    <p><code>axisRules</code>は1文字アドレスから規則への対応で、並び順は軸順ではない。<code>requireDecimal: true</code>のアドレスに小数点が無ければWarning（<code>X100.</code>は可）。小数点2個以上もWarning。標準軸<code>X Y Z A B C I J K U V W R</code>のうち未宣言の軸ワードは未定義軸Warning。同じ行のコマンドが<code>macroArgs</code>に宣言した文字は軸検査から外す。トップレベルの<code>axisRuleCheck: false</code>でも軸検査は止まる。英字1文字のキーは別マクロエンジンの宣言済みアドレス集合にも入る。</p>
+
+    <h2>5. labels (ラベル形式)</h2>
+    <p>ラベル形式の配列。本体はこの宣言を読まない（プログラムの検査・色付け・ヒントには使わない）。辞書編集の保存時検証と、アドオン側（構文チェック等が接頭辞を読む）のための宣言として残る。実際にラベルとして働くか、飛び先が有るかは本体で判定しない。</p>
     <ul>
-        <li><code>lineFormatCheck</code> (object): 特定行の文字列パターンを強制します。
-            <ul>
-                <li><code>lineNumber</code>: 対象となる行（1始まり。1を指定するとファイル先頭行）。</li>
-                <li><code>format</code>: 正規表現。<code>"^O\\d{4}$"</code> で「半角英字Oのあとに数字が4つぴったり並ぶこと」を強制します。</li>
-                <li><code>errorMessage</code>: 正規表現にマッチしなかった際のエラーメッセージ文。</li>
-            </ul>
-        </li>
-        <li><code>requireEob</code> (string): 行末に必要な終端文字（エンド・オブ・ブロック）を指定します（例: <code>";"</code>）。空行以外の全ての行末にこの文字がない場合、エラーになります。空白にするとEOBチェックは無効化されます。</li>
+        <li><code>prefix</code> (string、必須): 接頭辞。</li>
+        <li><code>charset</code> (string、必須): 本体の一律文字種。<code>alnum</code> / <code>number</code>、または<code>A-Z</code>、<code>0-9A-Z_</code>等の文字集合記法。別名は大小を同一視し、文字集合は書かれた大小で判定する。</li>
+        <li><code>maxLength</code> (number、任意): 接頭辞を除く最大桁数。正数でなければ桁数制限なし。</li>
+        <li><code>positionCharsets</code> (string[]、任意): 桁位置別の文字種。配列より長い桁は最後の要素を繰り返す。</li>
+        <li><code>charsetSequence</code> (string[]、任意): 文字群の順序。各群0文字以上、本体全体は1文字以上で、後の群から前へは戻れない。例: <code>["A-Za-z", "0-9"]</code>。</li>
+        <li><code>minValue</code> (number、任意): 数字本体の数値下限。0以上の整数。先行ゼロは数値として判定し、数字以外の本体には効かない。</li>
+        <li><code>trailingSpaceOrTabRequired</code> (boolean、任意): 本体形式に合う単独ワードの直後に別の文字がある場合、半角スペースまたはタブを求める。行末、飛び先引数内、全体が有効な名前にもなる融合形は役割を推測して判定しない。</li>
+        <li><code>reservedBodyPrefixes</code> (string[]、任意): 本体がその接頭辞で始まり、さらに本体文字が続く予約名前形式。接頭辞だけの単独形は含めない。登録済み固定コードかユーザー定義かの役割判定なしに、禁止診断には使わない。</li>
+    </ul>
+    <p><code>positionCharsets</code>と<code>charsetSequence</code>は併用不可。どちらかがある場合はその宣言が文字種を決める。不正な要素は除外して設定エラーにする。</p>
+
+    <h2>6. programName (プログラム名の形式)</h2>
+    <p>プログラム名をそのまま書く呼出し（裸名前呼出し）で許可されるプログラム名の形式。本体はこの宣言を使わない。呼出しの解決と実行は別マクロエンジン側の仕事で、形式はそちらが使う。</p>
+    <ul>
+        <li><code>namePattern</code> (string、必須): 名前全体へ当てる正規表現。</li>
+        <li><code>title</code> (string): 呼出し指令の表示名。</li>
+        <li><code>note</code> (string): 形式と引数の渡し方の説明。</li>
     </ul>
 
-    <h3>③ syntaxHighlight (カラー定義)</h3>
-    <p>リアルタイムでエディタ内のNCコードを色塗りする設定です。各要素（<code>gcode</code>, <code>mcode</code>, <code>variable</code>, <code>comment</code>, <code>operator</code>, <code>function</code>, <code>mnemonics</code>, <code>sequence</code>）ごとに以下を設定します。</p>
-    <p>色を付けたい分類を <code>settings.json</code> の <code>syntaxHighlight</code> へ宣言し、<code>enabled</code> を <code>true</code> にします。</p>
-    <pre><code>"syntaxHighlight": {
-  "operator": { "enabled": true, "textColor": "#D4D4D4", "backgroundColor": "transparent" },
-  "sequence": { "enabled": true, "textColor": "#B5CEA8", "backgroundColor": "transparent" }
+    <h2>7. validators</h2>
+    <p>辞書側の検査スイッチ。読むIDは<code>axisRuleCheck</code>、<code>commandFormatCheck</code>、<code>blockNestingCheck</code>、<code>finalNewlineCheck</code>、<code>syntaxRulesCheck</code>。ここが<code>false</code>、またはVS Code設定の同じIDが無効なら止まる。ここへ<code>true</code>と書いてもVS Code設定の無効は戻らない。未知警告<code>warnUnknownCommands</code>はVS Code設定だけで、コマンド形式検査が止まれば出ない。</p>
+    <p><code>finalNewlineCheck</code>は末尾改行の有無だけを見る。内容のある最終行に改行が無ければError。改行後の空白・タブ・空行だけは許す。改行文字そのものを宣言する項目は無い。括弧等の対は<code>blocks.json</code>に置く。</p>
+
+    <h2>8. syntaxRules</h2>
+    <p>ファイル名と行の形の検査。プログラム全体の構文判定ではない。診断はError、正規表現不正は構成エラー。</p>
+    <ul>
+        <li><code>fileNameRules</code>: <code>minLen</code> / <code>maxLen</code>は拡張子を含むファイル名の文字数。<code>allowedChars</code>はファイル名へ当てる正規表現で、全体一致が要る場合は宣言側で<code>^</code>と<code>$</code>を書く。<code>errorMessage</code>は任意。</li>
+        <li><code>lineFormatCheck</code>: <code>lineNumber</code>は1始まり、未宣言・1未満は1行目。<code>format</code>の正規表現を、前後空白を除いた指定行へ当てる。<code>errorMessage</code>は任意。</li>
+        <li><code>requireEob</code> (string): 行末空白を除いた各行の末尾に求める文字列。空になる行だけを除き、コメント行やプログラム番号行も対象。未宣言・空文字では検査しない。</li>
+    </ul>
+
+    <h2>9. syntaxHighlight / theme</h2>
+    <p><code>syntaxHighlight</code>の分類は<code>gcode</code>、<code>mcode</code>、<code>variable</code>、<code>comment</code>、<code>operator</code>、<code>function</code>、<code>mnemonics</code>、<code>sequence</code>。各分類に<code>enabled</code>、<code>textColor</code>、<code>backgroundColor</code>を書く。<code>enabled: true</code>で、文字色・背景色の少なくとも一方が空でも<code>transparent</code>でもない場合だけ塗る。</p>
+    <pre><code>{
+  "syntaxHighlight": {
+    "operator": { "enabled": true, "textColor": "#D4D4D4", "backgroundColor": "transparent" },
+    "sequence": { "enabled": true, "textColor": "#B5CEA8", "backgroundColor": "transparent" }
+  }
 }</code></pre>
-    <table>
-        <thead>
-            <tr>
-                <th style="width: 25%;">サブキー</th>
-                <th style="width: 20%;">型</th>
-                <th style="width: 55%;">説明</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><code>enabled</code></td>
-                <td>boolean</td>
-                <td>そのグループの色塗りを個別に有効にするかどうかのフラグ。</td>
-            </tr>
-            <tr>
-                <td><code>textColor</code></td>
-                <td>string</td>
-                <td>文字の色。16進数（例: <code>"#569CD6"</code>）や <code>"transparent"</code> が指定可能。</td>
-            </tr>
-            <tr>
-                <td><code>backgroundColor</code></td>
-                <td>string</td>
-                <td>背景の色。特定のコードを目立たせたい場合に背景色を指定します。</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h3>④ theme (UIテーマカラー)</h3>
-    <p>サイドバー（Webview）の背景色（<code>backgroundColor</code>）と基本文字色（<code>textColor</code>）を指定し、VS Code全体のカラーテーマと調和させます。</p>
-
-    <h3>⑤ マクロ用項目</h3>
     <ul>
-        <li><code>controller</code> (string、必須): 制御盤名。<code>FANUC</code> / <code>OSP</code> / <code>brother</code> / <code>Haas</code> / <code>LinuxCNC</code> / <code>FAGOR</code> / <code>HEIDENHAIN</code> / <code>Siemens</code> のいずれかを正確に書きます。</li>
-        <li><code>settingUnit</code> (number): 丸めに使う設定単位。正の有限数を書きます。<code>macro_rules.json</code> の <code>settingUnits</code> より優先されますが、実行時の供給値や関数自体の単位宣言がある場合はそちらが優先されます。</li>
-        <li><code>commonType</code> (string): 番号式コモン変数の装着構成の選択。<code>user_variables.json</code> の <code>installedCounts.setting</code> がこの名前を指す辞書だけで効き、値は同宣言の <code>options</code> のキーです。無い値・未記入では宣言の <code>default</code> になります。</li>
-        <li><code>commonCapacity</code> (string): 名前式コモン変数の装着範囲の選択。<code>user_variables.json</code> の <code>capacity.setting</code> がこの名前を指す辞書だけで効き、値は同宣言の <code>options</code> のキーです。無い値・未記入では宣言の <code>default</code> になります。</li>
-        <li><code>parameter.&lt;名前&gt;</code> (0 / 1): <code>macro_rules.json</code> の <code>parameters</code> に宣言されたパラメータの値。例: <code>"parameter.G67": 1</code>。辞書の既定値より優先され、実行時の供給値がある場合はそちらが優先されます。宣言の無い名前は効きません。</li>
+        <li><code>mnemonics</code>だけ未宣言でも本体既定色で塗る。<code>mnemonics</code>が無い場合に限り旧名<code>mnemonic</code>も読む。他分類は未宣言なら塗らない。</li>
+        <li><code>variable</code>は<code>vars.json</code>のキーと<code>namePatterns</code>。<code>comment</code>は<code>blocks.json</code>の役割付きペア、<code>operator</code>は<code>funcs.json</code>の記号項目、<code>sequence</code>は本体では対象を持たない（<code>labels</code>は本体で読まない）。</li>
+        <li>指定文字列の色は辞書ではなくVS Code設定<code>gcode.highlight.customStrings.*</code>。トップレベルの<code>syntaxHighlight.enabled</code>は読まない。</li>
+        <li><code>theme.backgroundColor</code> / <code>theme.textColor</code>はヒント画面ヘッダの背景色・文字色だけ。サイドバー全体のテーマではない。</li>
     </ul>
-    <h3>⑥ labels (ラベル形式)</h3>
-    <p>ラベル形式の配列です。同接頭辞を複数書いた場合は、どれか1つに合えば通ります。</p>
+
+    <h2>10. 別マクロエンジン用項目</h2>
     <ul>
-        <li><code>prefix</code> (string): 接頭辞。</li>
-        <li><code>charset</code> (string): 本体の一律文字種。<code>alnum</code> / <code>number</code>、または <code>A-Z</code>、<code>0-9A-Z_</code> 等の文字集合記法。</li>
-        <li><code>maxLength</code> (number、任意): 接頭辞を除く最大桁数。</li>
-        <li><code>positionCharsets</code> (string[]、任意): 桁位置別の文字種。配列より長い桁は最後の要素を繰り返します。</li>
-        <li><code>charsetSequence</code> (string[]、任意): 文字群の順序。各群0文字以上、本体全体は1文字以上で、後の群から前へは戻れません。例: <code>["A-Za-z", "0-9"]</code>。</li>
-        <li><code>minValue</code> (number、任意): 数字本体の数値下限。0以上の整数。先行ゼロは数値として判定し、数字以外の本体には効きません。</li>
-        <li><code>trailingSpaceOrTabRequired</code> (boolean、任意): 本体形式に合う単独ワードの直後に別の文字がある場合、半角スペースまたはタブを求めます。行末、飛び先引数内、全体が有効な名前にもなる融合形は役割を推測して判定しません。</li>
-        <li><code>reservedBodyPrefixes</code> (string[]、任意): 本体がその接頭辞で始まり、さらに本体文字が続く予約名前形式の定義。接頭辞だけの単独形は対象に含めません。登録済み固定コードかユーザー定義かの役割判定なしに、禁止診断には使いません。</li>
+        <li><code>settingUnit</code> (number | 数値文字列): 丸めに使う設定単位。正の有限数。<code>macro_rules.json</code>の<code>settingUnits</code>より優先されるが、実行時の供給値や関数自体の単位宣言があればそちらが優先される。</li>
+        <li><code>commonType</code> (string): <a href="user_variables.json.html"><code>user_variables.json</code></a>の<code>installedCounts.setting</code>がこの名前を指す辞書だけで効く装着構成の選択。値は同宣言の<code>options</code>のキー。無い値・未記入では宣言の<code>default</code>。</li>
+        <li><code>commonCapacity</code> (string): 同ファイルの<code>capacity.setting</code>がこの名前を指す辞書だけで効く装着範囲の選択。値は同宣言の<code>options</code>のキー。無い値・未記入では宣言の<code>default</code>。</li>
+        <li><code>parameter.&lt;番号#ビット&gt;</code> (0 / 1): <code>macro_rules.json</code>の<code>parameters</code>に宣言されたパラメータの値。キーはパラメータ番号とビットで、宣言の<code>name</code>は使わない。例: <code>"parameter.6000#0": 1</code>。辞書の既定値より優先され、実行時の供給値があればそちらが優先される。宣言の無い番号は効かない。</li>
+        <li><code>fagorGeneration</code> (string): 世代の切替えキーではない。残す場合は辞書内の世代サブキー（<code>gen8055</code> / <code>gen8060</code>）と一致しなければエラー。</li>
     </ul>
-    <p><code>positionCharsets</code> と <code>charsetSequence</code> は併用できません。どちらかがある場合はその宣言が文字種を決めます。不正な宣言は設定エラーになります。</p>
+    <p>名前形式は<code>vars.json</code>の<code>namePatterns</code>、コメント内指令は<code>mnemonics.json</code>エントリの<code>commentOnly: true</code>。どちらも<code>settings.json</code>には置かない。</p>
 </body>
 </html>
