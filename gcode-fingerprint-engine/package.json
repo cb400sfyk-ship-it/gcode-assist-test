@@ -119,7 +119,7 @@
           "type": "number",
           "default": 3,
           "minimum": 1,
-          "description": "階層判別でフォルダを確定できなかったときに提案リストへ出す候補の最大数（default は常に別枠で含まれます）。"
+          "description": "階層判別でフォルダを確定できなかったときに提案リストへ出す候補の最大数（実在する default、無ければ辞書を固定しない選択肢が別枠で含まれます）。"
         },
         "gcode-fingerprint-engine.scoreThresholds": {
           "type": "object",

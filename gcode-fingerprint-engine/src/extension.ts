@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { Worker } from 'worker_threads';
 import * as path from 'path';
+import * as fs from 'fs';
 import { FingerprintProvider } from './sidebar/FingerprintProvider';
 import { DataManagementProvider, KnownLanguageItem } from './sidebar/DataManagementProvider';
 
@@ -182,14 +183,23 @@ async function resetLearningDataOnceForExtractionChange(context: vscode.Extensio
 }
 
 /**
- * 本体の dbPath（改行区切りの表示形式）から、data/ からの相対フォルダパスを取り出す。
- * 例: 'OSP\nOSP300\nMACHINING\nMU-6300V-L' -> 'OSP/OSP300/MACHINING/MU-6300V-L'
+ * 本体の正式APIから、解決先の data/ 相対パスを取る。
+ * getDictionaryHierarchy は中間フォルダや制御盤だけの解決でも segments 由来の
+ * パスを返す。未解決の空文字は解決先なし。APIが無い旧本体では例外にし、
+ * 表示用文字列からは復元しない。
  */
-function resolvedPathFromDbPath(dbPath: unknown): string | undefined {
-    if (typeof dbPath !== 'string' || dbPath.length === 0) { return undefined; }
-    const segments = dbPath.split(/[\n/\\]+/).map(s => s.trim()).filter(s => s.length > 0);
-    if (segments.length === 0) { return undefined; }
-    return segments.join('/');
+function resolvedDictionaryPath(coreApi: any, document: vscode.TextDocument): string | undefined {
+    if (typeof coreApi?.getDictionaryHierarchy !== 'function') {
+        throw new Error('本体の公開API (getDictionaryHierarchy) が見つかりません。');
+    }
+    const hierarchy = coreApi.getDictionaryHierarchy(document);
+    if (!Array.isArray(hierarchy)) { return undefined; }
+    const resolvedPath = hierarchy[0]?.path;
+    if (typeof resolvedPath !== 'string'
+        || !resolvedPath.split('/').some((segment: string) => segment.length > 0)) {
+        return undefined;
+    }
+    return resolvedPath;
 }
 
 /**
@@ -828,8 +838,8 @@ async function analyzeDocumentWithWorker(document: vscode.TextDocument, context:
     // 現在の解決先フォルダ（階層学習・訂正検出に使う）。取れない場合は undefined
     let resolvedPath: string | undefined = undefined;
     try {
-        resolvedPath = resolvedPathFromDbPath(coreApi.getEnvironmentData(document)?.dbPath);
-    } catch { /* 解決先が取れない場合は制御盤単位の従来動作に落とす */ }
+        resolvedPath = resolvedDictionaryPath(coreApi, document);
+    } catch { /* API欠落・例外時は表示文字列へ戻らず、制御盤単位の従来動作に落とす */ }
 
     const extensionPath = context.extensionPath;
     const workerPath = path.join(extensionPath, 'out', 'worker', 'fingerprintWorker.js');
@@ -994,10 +1004,10 @@ async function analyzeDocumentWithWorker(document: vscode.TextDocument, context:
                                     // まず言語だけ適用し、続いて階層判別で辞書フォルダを決める
                                     await applyLanguageOnlyViaCoreApi(document.uri, bestMatch.langId);
                                     const finalPath = await descendHierarchy(context, fingerprints, transitions, bestMatch.langId);
-                                    if (finalPath) {
+                                    if (finalPath !== undefined) {
                                         await pinDictionaryViaCoreApi(document.uri, bestMatch.langId, finalPath);
                                     } else {
-                                        // 階層で決まらなければ従来動作（解決先の制御盤が違うときだけ default を指す）
+                                        // 階層で決まらなければ従来動作（解決先の制御盤が違うときだけ、実在する default を指す）
                                         await applyLanguageViaCoreApi(document.uri, bestMatch.langId);
                                     }
                                     vscode.window.showInformationMessage(`言語モードを ${bestMatch.langId} に変更しました。`);
@@ -1040,12 +1050,51 @@ async function analyzeDocumentWithWorker(document: vscode.TextDocument, context:
     }
 }
 
+/** 正式APIの解決先パスから制御盤フォルダ名を取り出す。 */
+function rootControllerFromResolvedPath(resolvedPath: string | undefined): string | undefined {
+    return resolvedPath ? resolvedPath.split('/')[0] : undefined;
+}
+
 /**
- * 本体が解決した辞書フォルダ（dbPath）から制御盤フォルダ名を取り出す
+ * 本体の実配置で、同じ制御盤配下に実在する辞書フォルダだけを返す。
+ * 学習後に消えたフォルダ、ファイル、別制御盤や範囲外のパスは固定先にしない。
  */
-function rootControllerFromDbPath(dbPath: unknown): string | undefined {
-    const resolved = resolvedPathFromDbPath(dbPath);
-    return resolved ? resolved.split('/')[0] : undefined;
+function existingDictionaryPath(dictPath: string, controllerLangId: string): string | undefined {
+    if (typeof dictPath !== 'string' || path.isAbsolute(dictPath)) { return undefined; }
+    const segments = dictPath.split(/[\\/]/).filter(segment => segment.length > 0);
+    if (segments.length === 0 || segments[0] !== controllerLangId || segments.includes('..')) {
+        return undefined;
+    }
+    const coreExtension = vscode.extensions.getExtension('ykid.gcode-debug');
+    const corePath = coreExtension?.extensionUri?.fsPath || coreExtension?.extensionPath;
+    if (!corePath) { return undefined; }
+    try {
+        return fs.statSync(path.join(corePath, 'data', ...segments)).isDirectory()
+            ? segments.join('/')
+            : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
+/**
+ * 実在する辞書だけを固定する。確認後に消えるなどして本体が拒否した場合は、
+ * 言語変更ごと落とさず、手動割当を外して本体の通常解決へ任せる。
+ */
+async function updateLanguageWithDictionary(
+    api: any,
+    uri: vscode.Uri,
+    newLanguageId: string,
+    dictPath: string | null | undefined
+): Promise<{ success: boolean, dictPath: string | null | undefined }> {
+    const checkedPath = typeof dictPath === 'string'
+        ? existingDictionaryPath(dictPath, newLanguageId) ?? null
+        : dictPath;
+    const success = await api.updateLanguageId(uri, newLanguageId, checkedPath);
+    if (!success && typeof checkedPath === 'string') {
+        return { success: await api.updateLanguageId(uri, newLanguageId, null), dictPath: null };
+    }
+    return { success, dictPath: checkedPath };
 }
 
 /**
@@ -1063,13 +1112,18 @@ async function applyLanguageOnlyViaCoreApi(uri: vscode.Uri, newLanguageId: strin
 
 /**
  * 言語と辞書フォルダをセットで適用する（階層判別の到達先を指す）。
+ * null は辞書を固定せず、本体の通常解決へ任せる明示の選択。
  */
-async function pinDictionaryViaCoreApi(uri: vscode.Uri, newLanguageId: string, dictPath: string): Promise<void> {
+async function pinDictionaryViaCoreApi(uri: vscode.Uri, newLanguageId: string, dictPath: string | null): Promise<void> {
     const api = await getCoreApi();
     if (!api || typeof api.updateLanguageId !== 'function') { return; }
     try {
-        const success = await api.updateLanguageId(uri, newLanguageId, dictPath);
-        console.log(`[Fingerprint Engine] 辞書フォルダを '${dictPath}' に固定しました (成功: ${success})`);
+        const result = await updateLanguageWithDictionary(api, uri, newLanguageId, dictPath);
+        if (typeof result.dictPath === 'string') {
+            console.log(`[Fingerprint Engine] 辞書フォルダを '${result.dictPath}' に固定しました (成功: ${result.success})`);
+        } else {
+            console.log(`[Fingerprint Engine] 辞書を固定せず本体の通常解決へ任せました (成功: ${result.success})`);
+        }
     } catch (err) {
         console.error('[Fingerprint Engine] 本体APIの呼び出し中にエラーが発生しました:', err);
     }
@@ -1078,22 +1132,25 @@ async function pinDictionaryViaCoreApi(uri: vscode.Uri, newLanguageId: string, d
 /**
  * 階層判別: 制御盤が確定した文書について、フォルダツリーを1段ずつ判別して降りる。
  * 各階層では兄弟プロファイル同士を比較し、確定できれば降り、確定できなければ
- * 上位N個＋default の提案を出す。到達したフォルダが「実際に指してよいフォルダ」
- * （解決先になったことのあるフォルダ）ならそのパスを、葉の祖先フォルダ
- * （世代・ライン等）まで確定した場合は '<到達フォルダ>/default' を、
- * default が選ばれた場合は '<制御盤>/default' を返す。
- * 決まらなければ undefined（呼び出し側が従来動作に落とす）。
+ * 上位N個と、実在する default（無ければ辞書を固定しない選択肢）の提案を出す。
+ * 学習後に消えたフォルダは候補にしない。到達したフォルダが「実際に指してよい
+ * フォルダ」（解決先になったことのあるフォルダ）ならそのパスを、葉の祖先
+ * フォルダ（世代・ライン等）まで確定した場合は実在する配下 default を返す。
+ * 固定しない選択は null、決まらなければ undefined（呼び出し側が従来動作に落とす）。
  */
 async function descendHierarchy(
     context: vscode.ExtensionContext,
     fingerprints: string[],
     transitions: { [sequence: string]: number },
     controllerLangId: string
-): Promise<string | undefined> {
+): Promise<string | null | undefined> {
     const config = vscode.workspace.getConfiguration('gcode-fingerprint-engine');
     const topN = Math.max(1, config.get<number>('suggestionTopN', 3));
-    const knownPaths = getKnownFolderPaths(context);
-    const targetFolders = getKnownTargetFolders(context);
+    const existingPaths = (paths: string[]) => paths
+        .map(folderPath => existingDictionaryPath(folderPath, controllerLangId))
+        .filter((folderPath): folderPath is string => folderPath !== undefined);
+    const knownPaths = existingPaths(getKnownFolderPaths(context));
+    const targetFolders = existingPaths(getKnownTargetFolders(context));
     let node = controllerLangId;
 
     for (let guard = 0; guard < 16; guard++) {
@@ -1123,35 +1180,39 @@ async function descendHierarchy(
             continue;
         }
 
-        // 確定できない階層では提案を出す（上位N個 + default）
-        type PickItem = vscode.QuickPickItem & { folderPath?: string; isDefault?: boolean };
+        // 確定できない階層では提案を出す（上位N個 + 実在する default、無ければ固定しない）
+        type PickItem = vscode.QuickPickItem & { folderPath?: string; isDefault?: boolean; isLanguageOnly?: boolean };
         const items: PickItem[] = scores.slice(0, topN).map(s => ({
             label: s.path,
             description: `適合率 ${Math.round(s.score * 100)}%`,
             folderPath: s.path
         }));
-        items.push({ label: `${controllerLangId}/default`, description: 'どれでもない（制御盤の標準辞書）', isDefault: true });
+        const rootDefault = existingDictionaryPath(`${controllerLangId}/default`, controllerLangId);
+        items.push(rootDefault
+            ? { label: rootDefault, description: 'どれでもない（制御盤の標準辞書）', isDefault: true }
+            : { label: '辞書を固定しない', description: 'どれでもない（本体の通常解決）', isLanguageOnly: true });
         const choice = await vscode.window.showQuickPick(items, {
             placeHolder: `${node} の下のフォルダを特定できませんでした。辞書フォルダを選んでください`
         });
         if (!choice) { break; }
-        if (choice.isDefault) { return `${controllerLangId}/default`; }
+        if (choice.isLanguageOnly) { return null; }
+        if (choice.isDefault) { return rootDefault; }
         if (choice.folderPath) { node = choice.folderPath; continue; }
         break;
     }
 
     if (node === controllerLangId) { return undefined; }
     if (targetFolders.includes(node)) { return node; }
-    // 葉の祖先フォルダ (世代フォルダ FAGOR/8055 やライン OSP/OSP300/MACHINING 等)
-    // まで確定した場合は、その配下の default ユニットを指す。実在しない
-    // パスは本体 updateLanguageId の検証で弾かれる (何も変更されない)。
+    // 葉の祖先フォルダ（世代・ライン等）まで確定した場合は、実在する配下の
+    // default ユニットだけを指す。無ければ固定先を作らず従来動作へ落とす。
     const hasKnownChildren = knownPaths.some(p => parentPathOf(p) === node);
-    return hasKnownChildren ? undefined : `${node}/default`;
+    return hasKnownChildren ? undefined : existingDictionaryPath(`${node}/default`, controllerLangId);
 }
 
 /**
  * 本体（gcode-debug）のAPIを呼び出して言語IDを強制上書きする。
- * 現在の解決先の制御盤が推論結果と違うときだけ、辞書も default フォルダに固定する
+ * 現在の解決先の制御盤が推論結果と違うときだけ、実在する default フォルダへ
+ * 固定し、無ければ手動割当を外して本体の通常解決へ任せる
  * （合っているときは機種名コメント検出などの既存の解決を壊さない）。
  */
 async function applyLanguageViaCoreApi(uri: vscode.Uri, newLanguageId: string) {
@@ -1164,19 +1225,16 @@ async function applyLanguageViaCoreApi(uri: vscode.Uri, newLanguageId: string) {
 
     try {
         if (typeof api.updateLanguageId === 'function') {
-            let dictPath: string | undefined = undefined;
+            let dictPath: string | null | undefined = undefined;
             try {
-                if (typeof api.getEnvironmentData === 'function') {
-                    const document = await vscode.workspace.openTextDocument(uri);
-                    const env = api.getEnvironmentData(document);
-                    if (rootControllerFromDbPath(env?.dbPath) !== newLanguageId) {
-                        dictPath = `${newLanguageId}/default`;
-                    }
+                const document = await vscode.workspace.openTextDocument(uri);
+                if (rootControllerFromResolvedPath(resolvedDictionaryPath(api, document)) !== newLanguageId) {
+                    dictPath = existingDictionaryPath(`${newLanguageId}/default`, newLanguageId) ?? null;
                 }
             } catch (e) {
                 console.error('[Fingerprint Engine] 現在の辞書解決先を確認できませんでした（言語のみ切り替えます）:', e);
             }
-            const success = await api.updateLanguageId(uri, newLanguageId, dictPath);
+            const { success } = await updateLanguageWithDictionary(api, uri, newLanguageId, dictPath);
             if (success) {
                 console.log(`[Fingerprint Engine] 自動適用成功: ${newLanguageId}`);
             }
