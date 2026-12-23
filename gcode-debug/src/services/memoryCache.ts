@@ -2,17 +2,17 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
-import { resolveLanguageId, buildDictPath } from './dictionaryResolver';
-import { isControllerEnabled } from '../coreModule/environmentResolver';
-import { dictionaryJsonEncodings, parseDictionaryJson } from './dictionaryJson';
-import { parseCommentSpecs, extractCommentContent, findCommentRanges, blockPairErrors } from '../coreModule/commentSpec';
-import { operatorSymbolErrors } from '../coreModule/operatorSpec';
-import { collectUsageNotes, collectUserVariableNodes, collectUserVariableDeclarationErrors } from './userVariables';
-import { KeyTrie, buildKeyTrie } from '../coreModule/keyTrie';
+import { isControllerEnabled, resolveLanguageId } from '../coreModule/environmentResolver';
+import { dictionaryJsonEncodings, parseDictionaryJson } from '../parts/dictionaryJson';
+import { parseCommentSpecs, extractCommentContent, findCommentRanges, blockPairErrors } from '../parts/commentSpec';
+import { operatorSymbolErrors } from '../parts/operatorSpec';
+import { collectUsageNotes, collectUserVariableNodes, collectUserVariableDeclarationErrors } from '../parts/userVariables';
+import { KeyTrie, buildKeyTrie } from '../parts/keyTrie';
 import {
     AxisOrderState, parseAxisOrder, validateAxisOrder, validateVarsNamePatterns, VarsDictionary
-} from './varsDictionary';
-import { ValidatedNamePatterns } from './namePatterns';
+} from '../parts/varsDictionary';
+import { ValidatedNamePatterns } from '../parts/namePatterns';
+
 
 // gcode.useMemoryCache が ON のとき、辞書切り替え (clearDictionaryCache) で
 // 重いキャッシュを消さず辞書ごとに保持する。無効化は mtime+size 署名で行うため、
@@ -35,6 +35,24 @@ function touchLru<K, V>(map: Map<K, V>, key: K, value: V, maxEntries: number): v
         const oldest = map.keys().next().value as K;
         map.delete(oldest);
     }
+}
+
+// 辞書解決用パス生成（langIdベース）。旧 dictionaryResolver から移転
+// 💡 辞書解決用パス生成（langIdベース）
+function buildDictPath(langId: string, baseDir: string, machineDir: string | null): string {
+    // 💡 修正箇所1：無意味なディレクトリ名取得を廃止し、常に langId (osp等) をルートとする
+    const topFolder = langId;
+
+    if (!machineDir) { return topFolder; }
+
+    const relativePath = path.relative(baseDir, machineDir);
+    const segments = relativePath.split(path.sep).filter((segment: string) => segment.length > 0);
+
+    const resolvedPath = [topFolder, ...segments].join('\n');
+
+    // 💡 【追跡用ログ】デバッグコンソールに出力
+
+    return resolvedPath;
 }
 
 // パース済みJSONのキャッシュ。mtime+size が一致する間だけ再利用するので、

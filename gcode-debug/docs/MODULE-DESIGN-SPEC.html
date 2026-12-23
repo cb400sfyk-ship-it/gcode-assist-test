@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<title>VS Code NC辞書拡張機能：ソースコード詳細設計仕様書</title>
-<style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VS Code NC辞書拡張機能：ソースコード詳細設計仕様書</title>
+    <style>
         @page {
             size: A4;
             margin: 20mm 15mm;
@@ -156,432 +157,294 @@
         }
     </style>
 </head>
-<body>
-    <h1>VS Code NC辞書拡張機能：ソースコード詳細設計仕様書</h1>
-    <div class="doc-info">更新日: 2026年12月21日 / 対象: gcode-debug 0.3.31（<code>package.json</code> の版）/ 本書は現在のソースコードを実地に解析して書き起こしたものである</div>
-
-    <p>本体の責務は、辞書の解決と読込、ヒントと色付け、語・行・文書単位の検査、辞書編集と取込である。制御盤・機械ごとの定義は外部JSON（辞書と settings）に置く。全文法の構文判定とマクロ実行は本体の機能ではない（マクロ側の定義ファイル macro_rules.json は、アドオン向けの取得では状態だけを返し、本体の照合・検査は読まない）。</p>
+<body>    <h1>VS Code NC辞書拡張機能：ソースコード詳細設計仕様書</h1>
+    <div class="doc-info">更新日: 2026-12-21 / 対象: gcode-debug 0.3.31（src 配下 TypeScript 34ファイル、計13,401行）/ 本書は現在のソースコードを実地に解析して書き起こしたものである</div>
 
     <h2>1. 構成</h2>
-    <p><code>src/</code> は37ファイル・13,315行。宣言は <a href="package.json.html"><code>package.json</code></a>、辞書は <code>data/</code> 配下に置く。</p>
-    <pre>
-gcode-debug/
+    <pre>gcode-debug/
 ├─ package.json            拡張宣言（言語・設定・コマンド・ビュー）
 ├─ src/
-│  ├─ extension.ts (819)   入口。起動配線とアドオン公開API
-│  ├─ coreModule/          辞書に依存しない基盤と検査器
+│  ├─ extension.ts (829)   入口。起動配線とアドオン公開API
+│  ├─ coreModule/          基幹
+│  │  └─ environmentResolver.ts (139)  言語IDと経路を決める基幹
+│  ├─ parts/               基礎（状態を持たない部品と辞書の解釈）
 │  │  ├─ keyTrie.ts (132)           共有の最長一致トライ
 │  │  ├─ commentSpec.ts (182)       コメント／ブロック／式ペアの宣言読み
 │  │  ├─ operatorSpec.ts (66)       演算記号の設定読みと正規表現の構築
-│  │  ├─ languageEncoding.ts (23)   言語別エンコーディングの宣言読み
-│  │  ├─ environmentResolver.ts (122) 言語・制御盤環境の解決
-│  │  └─ errorChecker/
-│  │     ├─ errorCheckerManager.ts (241) 検査の実行管理
-│  │     ├─ types.ts (81)                辞書項目と検査器の型契約
-│  │     ├─ wordShape.ts (164)           語形定義の集約
-│  │     ├─ labelCheck.ts (138)          settings.labels の解析（編集・アドオン用）
-│  │     ├─ spacingTemplate.ts (153)     間隔テンプレートと macroArgs の読み
-│  │     └─ validators/
-│  │        ├─ validatorRegistry.ts (33) 検査器の登録
-│  │        ├─ global/
-│  │        │  ├─ blockNestingValidator.ts (79)   括弧対応（文書全体）
-│  │        │  ├─ finalNewlineValidator.ts (49)   最終改行
-│  │        │  └─ syntaxRulesValidator.ts (88)    settings.syntaxRules の実行
-│  │        └─ line/
-│  │           ├─ axisRuleValidator.ts (188)      軸の行検査
-│  │           └─ commandFormatValidator.ts (668) 書式・引数の行検査
-│  ├─ services/            辞書の読込・保存・解釈
-│  │  ├─ memoryCache.ts (837)        辞書の解決・読込・キャッシュ、公開面の実体
-│  │  ├─ dictionaryManager.ts (785)  編集・取込の保存経路
-│  │  ├─ dictionaryResolver.ts (23)  言語解決の再公開と辞書パス構築
-│  │  ├─ dictTypes.ts (43)           辞書種別の優先順位と既知キーの定義
-│  │  ├─ dictionaryJson.ts (85)      辞書JSONのエンコーディング処理
-│  │  ├─ dictionaryBackup.ts (416)   data/ 全体のバックアップ／復元
-│  │  ├─ varsDictionary.ts (553)     vars.json の読み（帯・名前形式）
-│  │  ├─ namePatterns.ts (872)       名前形式の照合エンジン
-│  │  ├─ userVariables.ts (745)      user_variables.json の解釈
-│  │  ├─ exampleFormat.ts (64)       記入例の格納形式
-│  │  ├─ forbiddenField.ts (80)      禁止名リスト欄の解析・整形
-│  │  ├─ importParser.ts (709)       Excel／構造化JSONの取込変換
-│  │  └─ templateExporter.ts (121)   取込用Excelテンプレートの生成
-│  ├─ providers/           サイドバーのビュー
-│  │  ├─ hintProvider.ts (1361)      ヒント表示とカーソル位置の照合
-│  │  ├─ configViewProvider.ts (140) 機種・言語の選択
-│  │  ├─ editViewProvider.ts (115)   辞書編集ビューの仲介
-│  │  └─ importViewProvider.ts (72)  取込ビューの仲介
+│  │  ├─ wordShape.ts (156)         軸ワード切り出し・帯の形・残りの区間
+│  │  ├─ labelCheck.ts (138)        ラベル形式宣言（settings.labels）の読み
+│  │  ├─ dictionaryJson.ts (85)      符号化判定と辞書JSONの読み
+│  │  ├─ exampleFormat.ts (113)     記入例の整形
+│  │  ├─ dictTypes.ts (43)          辞書種別の優先順
+│  │  ├─ varsDictionary.ts (553)    vars の解釈
+│  │  ├─ userVariables.ts (745)    ユーザー変数の解釈
+│  │  └─ namePatterns.ts (872)     名前形式の解釈
+│  ├─ errorChecker/        検査の実行監督と検査器
+│  │  ├─ errorCheckerManager.ts (297)  検査の実行監督・診断の所有
+│  │  ├─ types.ts (81)               辞書項目と検査器の型
+│  │  ├─ spacingTemplate.ts (153)    書式テンプレートと引数宣言の読み
+│  │  └─ validators/
+│  │     ├─ line/axisRuleValidator.ts (188)         軸の検査
+│  │     ├─ line/commandFormatValidator.ts (668)    書式・引数・未知の検査
+│  │     ├─ global/blockNestingValidator.ts (79)    括弧対応の検査
+│  │     ├─ global/finalNewlineValidator.ts (49)    最終改行の検査
+│  │     └─ global/syntaxRulesValidator.ts (88)     宣言規則の検査
+│  ├─ services/            辞書サービス
+│  │  ├─ memoryCache.ts (855)       辞書の読み込みと保持（読込の枝）
+│  │  ├─ dictionaryManager.ts (808) 編集の枝の頭（保存と枝の入口）
+│  │  ├─ importParser.ts (709)       Excel／JSON取込の変換
+│  │  ├─ templateExporter.ts (121)   Excel雛形の出力
+│  │  ├─ dictionaryBackup.ts (416)   辞書控えの保存と復旧
+│  │  └─ forbiddenField.ts (80)      禁止欄の読み書き
+│  ├─ providers/           Webviewの提供者
+│  │  ├─ hintProvider.ts (1401)     ヒント表示
+│  │  ├─ configViewProvider.ts (140) 言語・辞書設定ビュー
+│  │  ├─ editViewProvider.ts (115)   編集画面の窓口
+│  │  └─ importViewProvider.ts (72)  取込画面の窓口
 │  ├─ syntax/
-│  │  └─ syntaxHighlighter.ts (721)  エディタの色付け
-│  └─ views/               Webview の HTML 生成
-│     ├─ editViewHtml.ts (2169)      辞書編集画面
-│     └─ importViewHtml.ts (178)     取込画面
-├─ data/                   辞書（制御盤／系統／ユニットのフォルダ階層）
-│  └─ &lt;制御盤&gt;/&lt;系統&gt;/&lt;ユニット&gt;/
-│     ├─ settings.json        そのユニットの設定（祖先フォルダにも置ける）
-│     ├─ gcode.json / mcode.json / vars.json / funcs.json / mnemonics.json
-│     ├─ blocks.json          コメント／ブロック／式のペア宣言
-│     ├─ macro_rules.json     マクロアドオン側の定義
-│     └─ user_variables.json  ユーザー変数の登録
-└─ docs/                   本書と、package.json・各辞書ファイルの文書
-    </pre>
-    <p>拡張の宣言（package.json）: 言語は8つ（OSP、FANUC、brother、HEIDENHAIN、Siemens、FAGOR、Haas、LinuxCNC）。コマンドは3つ（<code>gcode.selectMachineLanguage</code>、<code>gcode.exportTemplate</code>、<code>gcode.openMacroEngine</code>）。ビューは4つ（configView、hintView、editView、importView。後3者は非表示時も状態を保持）。起動条件は起動完了時、各言語の初回オープン、各ビューの初回表示。</p>
+│  │  └─ syntaxHighlighter.ts (681)  編集画面の色付け
+│  └─ views/               WebviewのHTML生成
+│     ├─ editViewHtml.ts (2169)      編集画面のHTML
+│     └─ importViewHtml.ts (178)     取込画面のHTML
+└─ data/                   制御盤別辞書フォルダ群
+</pre>
+    <p>package.json の宣言: バージョン 0.3.31。コマンドは3件（gcode.exportTemplate、gcode.selectMachineLanguage、gcode.openMacroEngine）。言語は8件（OSP、FANUC、brother、HEIDENHAIN、Siemens、FAGOR、Haas、LinuxCNC）。ビューは4件（gcode.configView、gcode.hintView、gcode.editView、gcode.importView）。設定キーは24件。起動条件は onStartupFinished と各ビューの表示・各言語の文書。エントリーポイントは ./out/extension.js。</p>
+    <p>モジュールの依存は、入口（extension.ts）が全体を配線し、基幹（environmentResolver.ts）が言語と経路の判定を全モジュールへ供給し、実行監督・辞書サービス・表示がその下に並ぶ一方向の形である。extension.ts を import するモジュールは無い。</p>
 
     <h2>2. モジュール責務</h2>
-    <p>各モジュールの役割、公開する関数・クラス、処理の内容、読む辞書・設定、呼び出し元を、現在のコードから確認した事実として記す。</p>
-
-    <h3>2.1 基盤（coreModule 直下）</h3>
-
-    <h4>keyTrie.ts（132行）</h4>
+    <h3>2.1 基幹（coreModule）</h3>
+<h4>environmentResolver.ts（139行）</h4>
     <ul>
-        <li>役割: 辞書キーの共有の最長一致エンジン。キー集合からトライを構築し、行を左から走査して「最も早い開始位置で、受理された最長一致」を返し、一致の末尾から再開する。巨大な選択正規表現の代替（コメントに、40,260キーで正規表現の初回コンパイル 227〜289ms に対しトライ構築 11〜13ms 程度とある）。</li>
-        <li>公開: <code>buildKeyTrie(keys, caseSensitive = false)</code>、<code>mergeKeyTries(tries)</code>（辞書キーと利用者設定の語を最長一致の同じ土俵で競わせるため、元のトライは変更せず重なる部分だけ新ノードを作る）、<code>scanKeyTrie(trie, line, accept, onMatch)</code>、<code>foldCaseChar(ch)</code>、型 <code>KeyTrie</code>（<code>root</code> / <code>maxKeyLength</code> / <code>caseSensitive</code>）、型 <code>TrieMatch</code>（start / end / text）。</li>
-        <li>大小の扱い: 折り畳みは RegExp の <code>i</code> フラグ（u フラグなし）の Canonicalize 規則に合わせ、単純な toLowerCase は使わない。<code>foldCaseChar</code> は、大文字化が1文字でない場合と、非ASCII文字の大文字化がASCIIになる場合は元の文字を返し、それ以外は大文字化した文字を返す。</li>
-        <li>走査の意味論: 「長さ降順の選択正規表現を exec で回す」形と等価（コメント）。accept を通る一致だけを候補にし、一致が採用されなくても再開位置は一致の末尾。onMatch が false を返したら走査を止める。空のトライでは何にも一致しない。</li>
+        <li>基幹。全ての処理の入り口で、文書ごとに言語を判定し、辞書と設定の経路を決める。制御盤名をコードに直書きせず、言語と有効／無効の正は package.json の宣言だけに置く。coreModule に置くのはこのファイルだけである。</li>
+        <li>公開: getDeclaredLanguages（宣言言語の取り出し）、getControllerSettingKeys（gcode.controllers.&lt;言語ID&gt;.enabled の実在キー）、isControllerEnabled、getEnabledLanguages、resolveLanguageId（ファイル名・文書から拡張子で言語IDを解決。完全一致を先に探し、次に大小を無視して探す）、enforceCorrectLanguageId（文書の言語IDを解決結果へ合わせる）、getLanguageEncoding（言語別 files.encoding を VS Code 設定から読み、無ければ package.json の宣言、最終的には utf8）、declaredEncodingFromPackage、encodingDisplayName。</li>
     </ul>
-
-    <h4>commentSpec.ts（182行）</h4>
+    <h3>2.2 基礎（parts）</h3>
+<h4>keyTrie.ts（132行）</h4>
     <ul>
-        <li>役割: コメント形式の宣言駆動ヘルパー（純粋関数のみ）。コメント形式は制御盤ごとに違うため決め打ちせず、辞書の blocks.json のペア宣言（start / end / role）から読む。宣言が無い辞書ではコメント処理を一切しない。コメントには、FANUC の ; はコメントではなく EOB 表示記号であり OSP では使えないため、宣言に無い記号以降を捨てる処理は誤りになる、と明記されている。</li>
-        <li>公開: 型 <code>CommentSpec</code>（end が空文字なら行コメント）/ <code>CommentRange</code>、<code>parseCommentSpecs</code>、<code>parseBlockSpecs</code>、<code>parseExpressionPair</code>、<code>blockPairErrors</code>、<code>findCommentRanges</code>、<code>maskComments</code>、<code>extractCommentContent</code>、<code>commentOnlyKeys</code>。</li>
-        <li>宣言の読み: <code>parseCommentSpecs</code> は role が 'comment' のペアだけを読む。<code>parseBlockSpecs</code> は役割を問わず全ペアを読む（未知の残りから宣言された文字列を取り除くために使う）。<code>parseExpressionPair</code> は role が 'expression' のペアを1つだけ読む。<code>blockPairErrors</code> は、形が合わず読み手が黙って除いているペアをペア番号つきのメッセージで列挙する（役割による選別は壊れではないので含めない）。</li>
-        <li>範囲とマスク: 複数宣言がある場合は最も早く始まるものを取り、その範囲の内側は他の宣言で拾わない（入れ子にしない）。行コメントは行末までを範囲とし、そこで列挙を終える。閉じていないブロックコメントは範囲にしない。<code>maskComments</code> は文字数を維持し、ブロックコメントは開始・終了記号を残して内側だけ空白化、行コメントは開始記号から行末まで空白化する。</li>
-        <li><code>commentOnlyKeys</code>: 辞書エントリの <code>commentOnly: true</code> 宣言だけで決める。ヒントと色付けだけが読む宣言であり、エラーチェックとマクロではコメントのまま（コメントの記述）。</li>
+        <li>辞書キー集合を巨大な選択正規表現で照合する代わりに trie（木）で走査する共通部品。色付けとヒントのキー照合で共有する。</li>
+        <li>公開: buildKeyTrie（キー集合から trie を構築）、scanKeyTrie（最も早い開始位置で accept を通る最長キーに一致し、一致の末尾から再開する）、mergeKeyTries（複数の trie を統合し、辞書キーと利用者設定の語を同じ土俵で競わせる）、foldCaseChar（RegExp の i フラグの規則に合わせた1文字の大小同一視）。</li>
     </ul>
-
-    <h4>operatorSpec.ts（66行）</h4>
+<h4>commentSpec.ts（182行）</h4>
     <ul>
-        <li>役割: 演算記号の宣言駆動ヘルパー（純粋関数のみ）。集合は settings.json の <code>operators</code> 一覧から読み、色付けと未知の判定が同じ一覧を共有する。一覧に無い記号は演算記号として扱わない。<code>=</code> を入れるかどうかも一覧への記入による指定である（コメント）。</li>
-        <li>公開: <code>readOperatorSymbols(settings)</code>（配列でなければ空。各要素は文字列のみ採用し、前後空白を除去し、空または空白を含む要素は除く。重複除去）、<code>operatorSymbolErrors(settings)</code>（読み手が黙って除いている要素を列挙する。operators が未定義ならエラーにしない）、<code>buildOperatorRegex(symbols)</code>（長さ降順の最長優先。英数字を含む記号には単語の一部を拾わないよう境界を付ける）。</li>
+        <li>コメント形式を本体に決め打ちせず、辞書の blocks.json のペア宣言から読む宣言駆動の純粋関数群。宣言が無い辞書ではコメント処理をしない。</li>
+        <li>公開: parseCommentSpecs（役割が comment のペアだけを読む）、parseBlockSpecs（役割を問わず全ペアを読む。未知の残りの判定で宣言文字列を取り除くために使う）、parseExpressionPair（役割が expression のペアを1つ読む）、blockPairErrors（形が合わず黙って除かれる宣言を列挙する）、findCommentRanges、maskComments（ブロックは記号を残して内側だけ、行コメントは記号から行末までを空白化する）、extractCommentContent、commentOnlyKeys（commentOnly 宣言のあるキーを返す。読むのはヒントと色付けだけ）。</li>
     </ul>
-
-    <h4>languageEncoding.ts（23行）</h4>
+<h4>operatorSpec.ts（66行）</h4>
     <ul>
-        <li>役割: 言語別文字コードの宣言を読む小さいヘルパー。言語別文字コードの正は package.json の <code>contributes.configurationDefaults</code> のみ（lang-config.json のような第二の宣言場所は持たない、とコメント）。</li>
-        <li>公開: <code>declaredEncodingFromPackage(packageJson, languageId)</code>（<code>[&lt;言語ID&gt;]</code> の <code>files.encoding</code> を引く）、<code>encodingDisplayName(encoding)</code>（shiftjis → 'Japanese (Shift JIS)'、utf8 → 'UTF-8'、windows1252 → 'Western (Windows 1252)'。未知の encoding はそのまま返す）。</li>
+        <li>演算記号の集合を settings.json の operators 一覧から読む宣言駆動の純粋関数群。色付けと未知の判定が同じ一覧を共有し、一覧に無い記号は演算記号として扱わない。</li>
+        <li>公開: readOperatorSymbols（文字列でない要素・空白を含む要素を除き重複を取り除く）、operatorSymbolErrors（除かれる要素を理由つきで列挙する）、buildOperatorRegex（ハイライト用の照合正規表現）。</li>
     </ul>
-
-    <h4>environmentResolver.ts（122行）</h4>
+<h4>wordShape.ts（156行）</h4>
     <ul>
-        <li>役割: 言語（制御盤）の宣言・有効無効・ファイルからの言語ID解決・言語別文字コードの取得。言語と有効／無効設定の正は package.json の宣言だけであり、設定キーは <code>gcode.controllers.&lt;言語ID&gt;.enabled</code> とし、コードへ制御盤名を置かない（コメント）。</li>
-        <li>公開: 型 <code>DeclaredLanguage</code>、<code>getDeclaredLanguages</code>、<code>getControllerSettingKeys</code>、<code>isControllerEnabled</code>、<code>getEnabledLanguages</code>、<code>resolveLanguageId</code>、<code>enforceCorrectLanguageId</code>、<code>getLanguageEncoding</code>。</li>
-        <li>有効判定: 設定キーの宣言が無ければ true。宣言の default が真偽値ならそれを、そうでなければ true を既定値として、VS Code 設定の値で上書きする。</li>
-        <li>言語ID解決: 文書またはファイル名から引く。仮想文書（scheme が file でも vscode-remote でもない）は対象にせず既定値を返す。拡張子の照合は宣言順で、まず完全一致を全件先に、次に大小を無視して照合する。</li>
-        <li><code>enforceCorrectLanguageId</code>: 解決した言語IDが文書の languageId と違えば付け替える。候補が全て無効で解決できず、かつ文書の languageId が宣言済み言語のいずれかなら 'plaintext' に付け替える。</li>
-        <li>文字コード: まず VS Code 設定（言語別 files.encoding）から読み、引けない場合は package.json の宣言を直接読み、それも無ければ 'utf8' を返す。</li>
+        <li>ワード字形の共通定義。軸ワードの切り出し、名前の大小同一視による畳み込み、範囲を除いた残りの切り出し、辞書の帯（範囲指定）の形の分解を担う。変数辞書の帯とユーザー変数の帯で共有される。</li>
+        <li>公開: STANDARD_AXES（軸として指令され得る13文字の全体集合。使える軸は settings.axisOrder が決める）、extractAxisWordMatches（区間は軸文字から次の英字まで、空白は区切りにも数値にも数えない。区間内は数字・点・# 以外で区切られ、# を含む区切りは変数参照として数値に数えない）、foldName、buildKeyByFolded（畳んだ名前から実キーへの対応表）、segmentsOutside（指定範囲を除いた残りを位置つきで返す）、splitBandForm（書かれたキーの形を最後の数値の並びで固定部／数値／固定部に分ける）、bandKeyText、bandLooseValue、bandCanonicalValue、rangeOverlaps。</li>
     </ul>
-
-    <h3>2.2 検査の基盤（errorChecker 直下）</h3>
-
-    <h4>types.ts（81行）</h4>
+<h4>labelCheck.ts（138行）</h4>
     <ul>
-        <li>役割: 辞書データと検査器共通インターフェースの型定義（コメント: 全モジュール共通の統一スキーマ）。</li>
-        <li>公開: <code>DictionaryItem</code>（code / title / desc、任意の example / customColor / checkSpace / format{required, preRequired, preOptional, postRequired, optional, suffix, requireOneOf} / conflicts{anywhere, preForbidden, postForbidden, alone} / macroArgs{required, optional, allowedValues}）、<code>IValidator</code>（readonly id、prepare(settings, dict, cmdTrie?)）、<code>ILineValidator</code>（validateLine(text, lineIndex)）、<code>IGlobalValidator</code>（validateDocument(lines, fileName?)）。</li>
-        <li>コメントに、cmdTrie は loadDictionary が作る本体共有の照合索引で、辞書判定を検査器ごとに作り直さないために渡す、とある。</li>
+        <li>settings.json の labels 宣言（ラベル形式の宣言）を読む純粋関数群。labels は辞書編集の保存時検証とアドオン側が使うもので、本体のプログラム検査・色付け・ヒントは labels を読まない。</li>
+        <li>公開: parseSettingsLabels（有効な宣言の配列と元の要素数を返す）、resolveCharset（charset 宣言を検証して文字クラスへ解決する。不正な記法は null）、BARE_EXPRESSION_TOKEN（macroArgs の裸式形式トークン '&lt;&gt;'）。</li>
+        <li>charset は別名（alnum、number）と文字クラス記法の直接記述を受け、自前で検証する。正規表現をそのまま注入させない。不正な要素は既定へ落とさず除外し、元の件数で表面化できるようにする。</li>
     </ul>
-
-    <h4>wordShape.ts（164行）</h4>
+    <h4>dictionaryJson.ts（85行）</h4>
     <ul>
-        <li>役割: ワード字形の共通定義。箇所ごとに散っていた正規表現をここへ寄せ、用途ごとの差異はコメントで明示する。空白入り登録名の照合そのものは本体共有の cmdTrie が担う（コメント）。</li>
-        <li>公開: 定数 <code>STANDARD_AXES</code>（X Y Z A B C I J K U V W R の13字）、<code>isStandardAxis</code>、<code>headLetters</code>（先頭の英字部分）、<code>extractAxisWordMatches</code>、<code>foldName</code>、<code>buildKeyByFolded</code>（畳んだ名前→辞書の実キー。最初に現れたキーが勝つ）、型 <code>TextSegment</code> / <code>RangeSpan</code>、<code>rangeOverlaps</code>、<code>segmentsOutside</code>、帯の形の部品（<code>splitBandForm</code>、型 <code>BandForm</code>、<code>bandNumberText</code>、<code>bandKeyText</code>、<code>bandLooseValue</code>、<code>bandCanonicalValue</code>）。</li>
-        <li>軸ワードの字形（コメントの定義）: 対象軸文字1字＋次の英字までの区間。対象は settings.axisRules の定義軸と標準軸13字の和集合だけ（呼び出し側が targetAxes として渡す）。空白は区切りとして使わない。区間内は数字・点・# 以外の文字で区切り、空白は素通りさせる。# を含む片は変数参照として数値に数えず、数字と点だけで数字を含むものを数値の片として全て返す。字形の誤りかどうかは検査側が判定する（この関数は切り出しだけ）。</li>
-        <li><code>segmentsOutside</code>: 指定範囲を除いた残りを、元のテキスト内での開始位置つきで返す。範囲は開始位置の昇順に渡される前提。</li>
-        <li>帯の形: <code>splitBandForm</code> は書かれたキーの形を「最後の数値の並び」で固定部（前）／数値／固定部（後）に分ける。<code>bandLooseValue</code> は桁の書き方を問わず数値を返し、<code>bandCanonicalValue</code> は帯の生成形そのままのときだけ数値を返す。変数辞書の帯とユーザー変数の帯で共有する（コメント）。</li>
+        <li>辞書 JSON の文字コード判定と厳密な読み込みを、読み込み側と保存・編集側で共有する部品。不正バイト列を置換文字へ化けさせず例外にする。</li>
+        <li>公開: dictionaryJsonEncodings（候補文字コード列。utf8 と言語の宣言文字コード）、dictionaryLanguageId（data 相対フォルダの先頭セグメントを言語IDとして返す）、decodeProgramText（プログラム本文を非 fatal に復号する）、parseDictionaryJson（候補の順に厳密デコードと parse を試し、全候補で失敗したら例外）、readDictionaryJsonObject。宣言文字コードは environmentResolver の getLanguageEncoding から取る。</li>
     </ul>
-
-    <h4>labelCheck.ts（138行）</h4>
+<h4>exampleFormat.ts（113行）</h4>
     <ul>
-        <li>役割: settings.json の <code>labels</code> 宣言を読む純粋関数群。冒頭コメントによれば、labels は辞書編集の保存時検証とアドオン側が使い、本体のプログラム検査・色付け・ヒントは labels を読まない。</li>
-        <li>公開: 定数 <code>BARE_EXPRESSION_TOKEN = '&lt;&gt;'</code>（macroArgs の裸式形式トークン）、型 <code>LabelSpec</code> / <code>ResolvedCharset</code>、<code>resolveCharset</code>、<code>parseSettingsLabels</code>。</li>
-        <li>charset は別名 'alnum'（→ 0-9A-Z）/ 'number'（→ 0-9）か、文字クラス記法（範囲は X-Y、先頭・末尾の '-' はリテラル）を自前パースする。空白・バックスラッシュ・角括弧・先頭 '^'、長さ129以上、範囲の逆転・幅257以上は不正として null。不正な要素は既定へ落とさず除外し、元の要素数（rawCount）との差で構成エラーとして表面化できる形にする（コメント）。positionCharsets と charsetSequence の併用は不正。minValue は0以上の安全な整数のみ。reservedBodyPrefixes は重複・空白入り・空を不正とする。prefix は大文字化して格納する。</li>
+        <li>記入例（example）の保存形式を定義する。色付け情報（exampleStyle）がある場合だけ | で部分を分け、本文中の \ と | を逃がす符号化・復号と、スタイル定義そのものを保持する。</li>
+        <li>公開: decodeExampleParts、encodeExampleParts、examplePlainText（区切りを除いた本文だけを返す）、exampleFormatWebviewScript（同じ形式判定を Webview 内でも使うため、上記関数のソース文字列を連結したもの）、exampleStyleMap（スタイルIDごとの色と名前の定義。色付け・ヒント・編集画面が共通で使う）。</li>
     </ul>
-
-    <h4>spacingTemplate.ts（153行）</h4>
-    <ul>
-        <li>役割: 辞書の format 記述を「スペース込みテンプレート」として扱う純粋関数群。カンマが項目区切り、スペースは期待するスペースそのものとして解釈する。</li>
-        <li>公開: <code>splitCommaList</code>（項目の前後スペースを除去し項目内のスペースは保持）、<code>brokenMacroArgsListFields</code>（required / optional に宣言があるのに文字列でないものを返す）、型 <code>MacroArgsDeclaration</code> と <code>readMacroArgs</code>（壊れた欄がある宣言全体を undefined として返し、通知自体は呼び出し側の仕事とする、とコメント）、型 <code>TemplateFragment</code> と <code>parseTemplateFragment</code>（項目と各項目直前・末尾のスペース列に分解）、型 <code>SpacingIssue</code> / <code>LocatedItem</code>、<code>locateInOrder</code>（項目ごとの候補範囲から順序どおりに位置を決める）、<code>checkPrecedingGaps</code> / <code>checkFollowingGaps</code>（項目の前後ギャップが全てスペースの場合だけ期待スペース列と照合し、相違を返す。項目が見つからない・間に別トークンが挟まる場合は対象外）。</li>
-    </ul>
-
-<h3>2.3 検査の実行と検査器</h3>
-
-<h4>errorCheckerManager.ts（241行）</h4>
-<ul>
-<li>役割: 診断の管理側。文書ごとにデバウンス（300ms）して辞書を読み、各検査器へ行・文書を渡し、結果を diagnosticCollection へ反映する。</li>
-<li>公開: <code>updateDiagnostics(document, context, visibleRanges?, forceFullScan = false)</code>、<code>clearAllInitialScanStates()</code>、<code>forgetDocumentDiagnostics(uri)</code>。</li>
-<li>有効判定: 機種 settings.json の <code>validators.&lt;id&gt;</code> と VS Code 設定 <code>gcode.validators.&lt;id&gt;</code> のどちらか一方が false なら、その検査を停止する（コメントに明記）。</li>
-<li>実行条件: 辞書の解決先名が無ければ検査せず診断を空にする。フルスキャンの条件は forceFullScan、初回、visibleRanges 無し。エコモード時は可視範囲±5行だけ行検査し、範囲外の旧診断（source が gcode-dictionary / gcode-global のものを除く）を引き継ぐ。グローバル検査はフルスキャン時、または実効行数（末尾の空行1つだけを差し引いた行数）が 10,000 行以下なら編集中も実行する。</li>
-<li>行検査へは生行ではなく、コメントをマスクした行（maskComments、仕様は blocks.json の宣言から作る）を渡す。</li>
-<li>検査器の例外は検査ごとに捕捉し、その検査だけを止めて <code>[構成エラー] &lt;id&gt;を実行できません（&lt;原因&gt;）。この検査だけ停止。</code>（Warning、1行目全体、その走査で検査あたり1件）を出す。辞書側の parseErrorFiles は <code>[構成エラー] &lt;file&gt;を読めません（&lt;error&gt;）。空辞書扱い。</code>、configErrors は <code>[構成エラー] &lt;error&gt;。</code> として1行目に出す。計算中は対象範囲に点線アンダーライン装飾を付け、完了500ms後に消す。</li>
-</ul>
-
-<h4>validatorRegistry.ts（33行）</h4>
-<ul>
-<li>役割: 検査器のシングルトン一覧の保持と提供。行検査は AxisRuleValidator、CommandFormatValidator の順。文書検査は BlockNestingValidator、FinalNewlineValidator、SyntaxRulesValidator の順。</li>
-<li>公開: <code>getLineValidators()</code>、<code>getGlobalValidators()</code>。</li>
-</ul>
-
-<h4>axisRuleValidator.ts（188行、id: axisRuleCheck）</h4>
-<ul>
-<li>役割: 軸の語について、存在（axisOrder）・字形・小数点の有無を検査する行検査器。</li>
-<li>prepare は caseSensitive（settings.caseSensitive!== false）、共有 cmdTrie（形を満たす場合だけ採用し、そうでなければ辞書キーから構築）、keyByFolded、commentSpecs を保持する。</li>
-<li>validateLine: settings が無いか <code>settings.axisRuleCheck === false</code> なら何もしない。共有トライ走査で辞書項目として解決できた一致範囲とブロックコメント範囲を除いた残り区間に、extractAxisWordMatches（対象は axisRules の定義軸＋標準軸13字）で軸の語を拾う。</li>
-<li>マクロ引数スルー: 行内の辞書項目の macroArgs で宣言された名前（required / optional / allowedValues のキー、大文字化）は、その名前の値として書かれた軸の語を検査対象外にする（複数文字名・数字入り名も、語頭からの一致で判定）。</li>
-<li>診断はいずれも Warning: 禁止軸（標準軸のうち settings.axisOrder に無いもの。axisOrder の指定が無いユニットでは存在判定なし）→ <code>[未定義軸] &lt;文字&gt;はaxisOrderにありません。</code>／数値の区切りに小数点が2個以上 → <code>[軸字形] &lt;文字&gt;の小数点が2個以上あります。</code>／axisRules で requireDecimal: true の軸でどの区切りにも小数点が無い → <code>[小数点] &lt;文字&gt;に小数点がありません。</code></li>
-</ul>
-
-<h4>commandFormatValidator.ts（668行、id: commandFormatCheck）</h4>
-<ul>
-<li>役割: 辞書項目の出現ごとに format・conflicts・macroArgs・checkSpace の宣言と行を照合し、設定が有効な場合は未知の語も警告する行検査器。</li>
-<li>出現の決め方: 共有トライの最長一致のうち辞書項目として解決できたものだけ（解決できない一致は出現にしない）。commentOnly の区別は検査ではしない（コメントに明記）。</li>
-<li>宣言項目の範囲: 出現ごとに1回だけ、宣言名（macroArgs の名前と format の項目）を行全体から作り（findDeclaredNameRanges、宣言名探しの唯一の実装）、全判定で共有する。名前の形による条件は付けず、直前の文字が英字・_・.・-・:・#・$ なら別名の一部として拾わない。値（コロン値・数値）は名前の後ろから読む。</li>
-<li>[未知]（Warning）: VS Code 設定 <code>gcode.validators.warnUnknownCommands</code>（既定 false）が有効な場合だけ。辞書に一致した部分、blocks.json で宣言された記号（ペアの開始・終了の文字列。範囲ごとは除かない）、settings の演算記号、ユーザー変数として判定される範囲（findUserVariableRangesInLine）、軸の語を取り除いた残りを、空白で分かれた塊ごとに警告する。数値として成立する塊は除く。メッセージ <code>[未知] &lt;塊&gt;は辞書にありません。</code></li>
-<li>[引数未登録]（Warning）: 範囲はコードから、そのコードの宣言引数として照合できた最後のものの終わりまで。その範囲から宣言引数の範囲とコメント範囲を除いた残りの塊で、そのコードの format 項目に一致するものと、既に警告した範囲と重なるものを除いて警告する。辞書にある語かどうかは区別しない。メッセージ <code>[引数未登録] '&lt;塊&gt;'は&lt;コード&gt;の引数として登録されていません。</code></li>
-<li>format（Error）: <code>[必須エラー] &lt;cmd&gt; には &lt;item&gt; が必要です。</code>／preRequired は <code>[順序] &lt;item&gt;は&lt;cmd&gt;の前。</code>／postRequired は <code>[順序] &lt;item&gt;は&lt;cmd&gt;の後。</code>／requireOneOf は <code>[選択必須] &lt;cmd&gt;には&lt;一覧&gt;のいずれかが必要。</code>有無は宣言項目の共有範囲で見る。</li>
-<li>conflicts（Error）: alone は、出現自身・その宣言引数と項目・行末の接尾・コメント範囲以外が残れば <code>[単独行] &lt;cmd&gt;は単独行のみ。</code>（同一コードでは1回だけ）。禁止は行の出現（辞書照合の結果）同士で判定し、宣言文字列を行から探し直さない: anywhere は <code>[競合] &lt;cmd&gt;と&lt;相手&gt;は同行不可。</code>、preForbidden は <code>[順序] &lt;相手&gt;は&lt;cmd&gt;の前禁止。</code>、postForbidden は <code>[順序] &lt;相手&gt;は&lt;cmd&gt;の後禁止。</code></li>
-<li>macroArgs: 値の照合は書かれたトークンのまま（列挙は文字列一致、<code>~</code> は数値の範囲、<code>{USER}</code> はユーザー変数辞書への登録）で <code>[マクロ値] '&lt;名前&gt;'は[ &lt;一覧&gt;]のみ。</code>（Error）。必須は、required に固定形式トークン（<code>0</code>・<code>[]</code>・<code>&lt;&gt;</code>・<code>A-Z</code>・<code>{USER}</code>）を含む場合は代替形式として読み、コードの後ろの範囲の塊のどれかが形式か宣言名の引数を満たせばよい（<code>[]</code> は blocks 宣言の式ペアで判定し、宣言が無ければ読まない）として <code>[マクロ必須] &lt;cmd&gt;には'&lt;名前&gt;'が必要。</code> または <code>'&lt;a&gt;/&lt;b&gt;'のいずれかが必要。</code>、含まない場合は名前ごとに同じ [マクロ必須]（Error）。</li>
-<li>checkSpace（Error）: format をテンプレートとしてスペースの有無・個数まで照合し、<code>[スペース不足]</code> / <code>[スペース過剰] &lt;cmd&gt; &lt;場所&gt;: &lt;期待&gt;個（現在&lt;実際&gt;個）。</code>、requireOneOf のスペース入り項目は <code>[スペース不一致] &lt;cmd&gt;の「&lt;項目&gt;」は辞書どおりに記述。</code></li>
-<li>macroArgs の required / optional が文字列でない項目は、その宣言だけを止め、1行目に <code>[構成エラー] &lt;code&gt; macroArgs.&lt;欄&gt;は文字列が必要。このマクロ引数宣言だけ停止。</code>（Warning）を出す。</li>
-<li>準備（buildPreparation）は辞書実体と settings の組ごとに WeakMap で使い回す。準備には commentSpecs / blockSpecs / expressionPair、{USER} 判定（ヒント側と同じ userVariables の読みを使う）、ユーザー変数の範囲、macroArgs の構成問題が含まれる。</li>
-</ul>
-
-<h4>blockNestingValidator.ts（79行、id: blockNestingCheck）</h4>
-<ul>
-<li>役割: 辞書の blocks 宣言のペアについて、文書全体で対応と入れ子を検査する文書検査器。blocks 宣言が無い/空なら何もしない（コード既定のペアは持たない、とコメント）。文書の行は管理側から生のまま渡される（この検査ではマスクしない）。</li>
-<li>処理: ペアごとに走査しスタックで対応を取る。診断は全て Error: 入れ子禁止（allowNesting が false）のペアで入れ子 → 宣言の nestingErrorMessage または <code>'&lt;開始&gt;' の入れ子は許可されていません。</code>／対応する開きが無い終了 → unmatchedEndMessage || errorMessage または <code>対応する開き文字 '&lt;開始&gt;' がありません。</code>／閉じられていない開始 → errorMessage または <code>'&lt;終了&gt;' が閉じられていません。</code>checkNesting が false のペアは対象外。highlightWholeLine が true のペアは範囲を行全体にする。</li>
-</ul>
-
-<h4>finalNewlineValidator.ts（49行、id: finalNewlineCheck）</h4>
-<ul>
-<li>役割: 最終行の改行を検査する文書検査器。辞書・設定は使わない。</li>
-<li>処理: 行配列の最終要素が空・空白・タブ・\r のみなら問題なし（内容のある行が改行で終わっているとみなす）。内容が残る最終行には、その行全体の範囲で <code>最終行に改行が必要です。</code>（Error）を出す。空ファイルは対象外。</li>
-</ul>
-
-<h4>syntaxRulesValidator.ts（88行、id: syntaxRulesCheck）</h4>
-<ul>
-<li>役割: settings.json の syntaxRules 宣言を読む文書検査器。規則が無いユニットでは何もしない。診断は全て Error、範囲は行全体。</li>
-<li>fileNameRules: ファイル名の minLen / maxLen / allowedChars（正規表現）を検査し、不一致なら errorMessage または <code>ファイル名「&lt;名前&gt;」が規則に合いません。</code> を1行目に出す。正規表現が不正なら [構成エラー] を出し、ファイル名自体は判定しない。</li>
-<li>lineFormatCheck: 指定行（既定1、範囲外は空行扱い）の trim 後に format 正規表現と照合し、不一致なら errorMessage または <code>&lt;n&gt;行目が形式「&lt;形式&gt;」に合いません。</code></li>
-<li>requireEob: 空でない各行の末尾（trimEnd 後）が指定文字で終わらなければ <code>行末に「&lt;文字&gt;」が必要です。</code></li>
-</ul>
-
-<h3>2.4 辞書サービス（services）</h3>
-
-<h4>memoryCache.ts（837行）</h4>
-<ul>
-<li>役割: 辞書の解決・読み込み・キャッシュの中核。文書ごとに適用される辞書フォルダを解決し、そのフォルダの辞書ファイル群を読んで、統合辞書・キー一覧・照合用トライ・settings・構成エラーを1つの結果オブジェクトにまとめて返す。アドオン向けの辞書ファイル取得 API の実体も持つ。</li>
-<li>公開: <code>isDictionaryLoadPending()</code>、<code>getManualDictionaryPath(uri)</code> / <code>setManualDictionaryPath(uri, dictPath)</code>、<code>removeDisabledManualDictionaryPaths()</code>、<code>getExtensionConfig()</code>（checkMode 既定 'Realtime'、useMemoryCache 既定 true）、<code>peekDictionaryTarget(document, context)</code>、<code>loadDictionary(document, context)</code>、<code>loadDictionaryByRelativePath(relativePath, context)</code>（エディタ用キャッシュ・文脈に触れない。macro_rules.json の無いフォルダは null）、<code>clearDictionaryCache()</code>、<code>getDictionaryLocation(document, context)</code>、<code>getDictionaryHierarchy(document, context)</code>（解決先1件分だけを返す。階層・差分合成は無い、とコメント）、<code>getDictionaryFiles(relativePath, context)</code> と型 <code>DictionaryFileState</code>。</li>
-<li>解決の優先順位: 手動割当（実在するフォルダパスのみ有効）→ 機種名コメント検索 → 制御盤汎用。機種名コメントの抽出行は settings.json の <code>machineNameTargetLine</code> 宣言で決め（単一値はその行の最初のコメント、配列は範囲内のコメントを順に候補化）、コメントの形式は blocks.json のコメントペア宣言で決める。宣言探索は制御盤フォルダ配下を「default → 制御盤直下 → 浅い順・名前順の BFS（深さ上限10）」で行い、機種フォルダ検索は名前順・深さ優先の再帰で最初に見つかったフォルダを選ぶ。汎用解決は <code>&lt;言語ID&gt;/default</code> が実在すればそれを、無ければ言語IDのみ（辞書空）とする。</li>
-<li>読み込み: 解決先フォルダのファイルだけを読む。祖先フォールバック・差分マージはしない。例外は settings.json のみで、親フォルダを data ルートまで遡り、最初に見つかった非空のものをそのまま使う（キー単位マージなし。ただし既定値オブジェクトの theme / axisRules / syntaxRules / syntaxHighlight の4節だけは節単位で浅く重ねる）。壊れた settings.json は祖先で黙って代替せず parse 失敗として記録して遡行を止める。</li>
-<li>ファイルの状態: 不存在は missingFiles、空の <code>{}</code> は正常な空、parse 失敗は理由付きで parseErrorFiles に記録し、空辞書として黙って進めない。構成エラーとして集めるもの: blocks.json のペアの形、settings の operators の要素、vars の axisOrder 例外・名前形式のエラー・個別項目のエラー、user_variables の宣言の形。</li>
-<li>別名生成（addAliases）: gcode / mcode の <code>^[GM]\d+$</code> のキーから、数値そのままの形と2桁ゼロ埋めの形を <code>isAlias: true, originalCode</code> 付きで補う。既存キーがあれば上書きしない。</li>
-<li>統合辞書は Proxy。同名キーは辞書タイプ優先順（gcode ＞ mcode ＞ vars ＞ funcs ＞ mnemonics）の先勝ち。vars の帯キーは実体化せず varsDictionary の has/get で遅延解決し、列挙には entries 分だけ出す。<code>blocks</code> と <code>user_variables</code> は列挙に出さず直接参照でのみ返す。大小区別は settings の <code>caseSensitive</code> 宣言で決め、宣言が無ければ区別する側（<code>!== false</code>）。</li>
-<li>読み込み結果は <code>{ dict, dictFiles（gcode/mcode/funcs/mnemonics）, dbPath, settings, cmdTrie, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, userVariablesKeys, macroRules, userVariables, missingFiles, parseErrorFiles, configErrors, varsDictionary}</code>。userVariablesKeys は user_variables の完全一致名と使い方メモのコードだけ。</li>
-<li>キャッシュは4種: パース済み JSON（ファイルパス単位、mtime+size 一致時のみ再利用、LRU 64件）、読み込み結果（辞書単位、候補ファイル群の mtime+size 署名、LRU 4件。エディタ用とアドオン用で別系統）、cmdTrie（キー集合の署名、LRU 4件）、機種フォルダ検索（見つかった結果のみ）。</li>
-<li><code>getDictionaryFiles</code> は合成・別名追加をせず、8種のファイルの状態と、検証済みの vars 名前形式、settings 候補全段分（フォルダごとのファイル状態と axisOrder 検証結果）を返す。</li>
-</ul>
-
-<h4>dictionaryManager.ts（785行）</h4>
-<ul>
-<li>役割: 辞書編集の保存経路。編集画面から届く平らな項目群を検証し、既存辞書 JSON へ書き戻す。平らな辞書、二層 vars、user_variables、settings の labels / axisOrder、vars の namePatterns、構造保持取込（JSON）を扱う。</li>
-<li>公開: クラス <code>DictionaryManager</code> の <code>saveDictionary(items, machineName, onSaveComplete, view?)</code> と <code>getDirectories(srcPath, relativePath?)</code>。他は全て private。</li>
-<li>保存前検証: items は配列、machineName は文字列必須。各項目の code は文字列、既知の文字列欄・真偽値欄の型、unknownEntryKeys に既知キーを含めないこと、JSON 化可能であること等。1件でも不正なら保存全体を中止し、エラーメッセージを表示する。</li>
-<li>dictType は項目側の指定（辞書ファイル基準）でのみ決まる。コードの頭文字からの推測や既定値補完はしない。編集可能なタイプに無い項目があれば保存全体を中止。旧ラベル設定（labelPrefix のある項目）は settings.labels へ移行済みとして保存を中止して表面化する。<code>namePatterns</code> という code の vars 項目は予約キーとして中止する。</li>
-<li>書き込みは全ての事前検証・準備が通ってから行う。対象フォルダの生成も書き込み直前（保存中止時に空フォルダを残さない）。既存ファイルが parse 失敗する場合は、空辞書として読み直して上書きしないよう保存全体を中止する。</li>
-<li>平らな辞書: 既存エントリの未知キーを保持した上に編集項目を重ねる。commentOnly は明示された真偽値のときだけ変える。保存キーは登録名をそのまま使い、既存完全一致を優先、無ければ大小無視で一致する実キー、新規の大小違い重複は先頭項目の表記へまとめる。書き出し前に並べ替え（先頭文字→長さ→数値の順。blocks キーは対象外）を通し、4空白インデントで書く。</li>
-<li>項目の組み立て: 編集項目の平らな欄から辞書エントリを作る。format の各欄、conflicts（禁止欄は文字列から変換、alone は真偽値）、macroArgs（required / optional と、allowedValues は「名前 (値, 値)」形式の文字列を解析）。空の欄は書かない。</li>
-<li>二層 vars: patterns とトップレベルの未知キーは保持し entries だけ更新する。保存項目が雛形生成文（軸文字あり/なし両方で照合）と一致すれば個別例外を書かず、既存の平らな例外も消して雛形へ戻す。未知キーが生成文と違えば例外として残す。テンプレートエントリは保持する。</li>
-<li>user_variables: 書き戻しを複製に対して先に全件検証し、検証済みの複製をそのまま書く（並べ替えを通さない）。ファイルが無ければ新規作成しない。</li>
-<li>settings の labels / axisOrder は専用項目（<code>__labels__</code> / <code>__axisOrder__</code>）で届き、各1件まで。labels は parseSettingsLabels で、axisOrder は parseAxisOrder で検証する。対象フォルダに settings.json が無ければ、親を data の根まで遡って最初に見つかった非空の祖先 settings.json を複写して作る（parse 失敗では遡行を止めて中止。どの祖先にも無ければ空から作る）。</li>
-<li>vars の namePatterns は専用項目（<code>__namePatterns__</code>）で宣言全体を置き換える（空配列は宣言削除）。保存前に parseNamePatterns で検証する。</li>
-<li>構造保持取込: vars / user_variables のみ。保存先ファイルが無いか <code>{}</code> のときだけ構造そのものを書き、非空の既存辞書では通常項目へ展開してマージする（全体置換しない）。同種の個別保留との同時保存は中止する。</li>
-<li>保存完了後に情報メッセージを出し、キャッシュを消してから完了コールバックを呼ぶ。既存ファイルの読みは読込側と同じ文字コード判定で行い、読めなければ中止する。書き込みは writeFileAtomic で JSON 4空白インデント。</li>
-</ul>
-
-<h4>dictionaryResolver.ts（23行）</h4>
-<ul>
-<li>役割: 辞書解決用の薄い橋渡し。言語 ID 解決の再輸出と、辞書パスの文字列生成だけを行う。</li>
-<li>公開: <code>resolveLanguageId</code> の再輸出（実体は environmentResolver 側。コメントに統一の経緯あり）、<code>buildDictPath(langId, baseDir, machineDir)</code>（machineDir が null なら言語IDのみ。そうでなければ相対パスの区切りを言語IDの後ろに並べ、改行で join した文字列を返す。あわせてデバッグコンソールへ追跡ログを出す）。</li>
-</ul>
-
 <h4>dictTypes.ts（43行）</h4>
-<ul>
-<li>役割: 辞書タイプの優先順の単一定義と、キーから所属辞書タイプを解決する関数。コメントに、同名キーが複数の辞書ファイルにある場合、この順で最初に当たった辞書ファイルがそのキーの所属になり、統合辞書の重ね順もこの順に揃える、とある。</li>
-<li>公開: <code>DICT_TYPE_PRIORITY = ['gcode', 'mcode', 'vars', 'funcs', 'mnemonics', 'user_variables']</code>、型 <code>DictType</code>、<code>EDITABLE_DICT_TYPES</code>（編集・保存で扱えるタイプ、同じ6種）、<code>KNOWN_ENTRY_KEYS</code>（title / desc / example / exampleStyle / checkSpace / format / conflicts / macroArgs。旧 <code>label</code> キーは含めず、未知キーとして保持する旨コメントにある）、<code>resolveDictTypes(cmd, keySets)</code>（キーが登録されている全タイプを優先順で返す。どの辞書にも無ければ空配列。照合はキーそのものと大文字化した形の両方を見る）。blocks / macro_rules / settings は辞書タイプの対象外（コメント）。</li>
-</ul>
-
-<h4>dictionaryJson.ts（85行）</h4>
-<ul>
-<li>役割: 辞書 JSON の文字コード判定と厳密な読み込み。読込と保存・編集画面で同じ判定を共有する（保存側だけ緩く読むと、Shift_JIS 等の既存辞書へ保存した際に他項目まで置換文字へ化けて上書きされる、という問題への対処とコメントにある）。</li>
-<li>公開: <code>dictionaryJsonEncodings(languageId)</code>（候補は厳密 UTF-8、次に言語の宣言文字コード）、<code>dictionaryLanguageId(relativeDir)</code>（相対フォルダの先頭要素を言語 ID として返す）、<code>decodeProgramText(languageId, bytes)</code>（プログラム本文を宣言文字コードで非 fatal に復号）、<code>parseDictionaryJson(buffer, encodings)</code>（候補順に厳密デコード＋JSON parse。全候補で読めなければ原因を連ねて例外）、<code>readDictionaryJsonObject(filePath, languageId)</code>。</li>
-<li>復号: UTF 系は fatal 指定可能な TextDecoder（BOM は TextDecoder が外す）。それ以外は iconv-lite で復号し、fatal の場合は結果に U+FFFD が含まれれば「不正なバイト列」として例外にする。</li>
-</ul>
-
-<h4>dictionaryBackup.ts（416行）</h4>
-<ul>
-<li>役割: 辞書全体のバックアップと復旧。拡張のバージョンアップで同梱辞書に置き換わっても編集済み辞書を戻せるようにする。保存は本体側に一元化され、マクロ側の辞書編集も本体公開 API 経由でここを呼ぶ（コメント）。</li>
-<li>公開: <code>writeFileAtomic(filePath, data)</code>、<code>saveDictionaryBackup(context)</code>、<code>promptRestoreOldDictionaryBackups(context, onRestored)</code>。</li>
-<li>保存先は globalStorage（拡張フォルダの外）。ファイル名は <code>dictionary-backup-&lt;version&gt;.json</code>。保存タイミングは辞書の編集・インポート保存時だけ（起動時の保存はしない）。保存・復旧はキューで直列化し、保存は呼び出しごとに必ず実行する。</li>
-<li>走査は data/ 配下を再帰的に集める（辞書ファイル名をコードに列挙せず走査で決める）。実パスで循環リンクを検出してエラー。名前に \ を含むもの、通常ファイルでもフォルダでもないものは黙って落とさずエラー。</li>
-<li>保存: data/ が無い、またはファイルが0件なら保存せずエラー。全ファイルの内容を base64 で保持し、{version, savedAt, directories, files} の JSON を writeFileAtomic で書く。writeFileAtomic は同じフォルダ内の一時ファイルへ全内容を書いて sync してから rename で置換し、失敗時は一時ファイルを消して元のファイルへ直接は書かない（1ファイル単位の保証であり、複数ファイル全体の同時更新にはならない、とコメント）。</li>
-<li>復旧: 書き込み前に全件検証する（JSON パース、内容のバージョンとファイル名の一致、files が空でないこと、各内容が base64 として往復一致すること）。相対パスは絶対パス・空要素・.・..・\ を含むものを拒否し、解決先が data/ 配下に収まることを確認する。不正なら何も書かない。バックアップに無い既存ファイルは削除しない（上書きのみ）。</li>
-<li>起動時の確認: 旧バージョンのバックアップが無ければ何も聞かない。複数あれば新しい順に1件ずつ、モーダルで上書きするか聞く（文面に旧・現在の両バージョンを明記）。ダイアログを閉じた場合はその件について削除も聞かず次へ進む。「上書きする」で復旧し、失敗したらエラーを表示してバックアップを残し、以降の確認を打ち切る。復旧成功後は画面更新コールバックを呼ぶ。その後、削除するか聞き、「削除する」でファイルを消す。現在バージョンのバックアップでは聞かない。</li>
-</ul>
-
+    <ul>
+        <li>辞書タイプの優先順と、編集可能なタイプ・既知エントリキーの単一定義を置く定義ファイル。</li>
+        <li>公開: DICT_TYPE_PRIORITY（gcode、mcode、vars、funcs、mnemonics、user_variables の順。同名キーの先勝ち順）、DictType 型、EDITABLE_DICT_TYPES、KNOWN_ENTRY_KEYS（title、desc、example、exampleStyle、checkSpace、format、conflicts、macroArgs）、resolveDictTypes（cmd が登録されている全辞書タイプを優先順で返す）。</li>
+    </ul>
 <h4>varsDictionary.ts（553行）</h4>
-<ul>
-<li>役割: vars.json の読み込み側。旧形式（平らな <code>{ "#1000": {...}}</code>）と二層形式（<code>{ entries, patterns}</code>）の両方を受け、二層形式の pattern 帯のエントリは参照されたキー分だけ遅延生成する（帯を全展開しない）。あわせて settings の axisOrder の読み取り・検証と、アドオン契約用の名前形式検証の入口を持つ。</li>
-<li>公開: 型 <code>VarsVarSpec</code> / <code>VarsPattern</code>、<code>isTwoLayerVars</code>、<code>parseAxisOrder</code>、型 <code>AxisOrderState</code> と <code>validateAxisOrder</code>、<code>validateVarsNamePatterns</code>、クラス <code>VarsDictionary</code>（twoLayer、namePatterns、namePatternsError、entryErrors、<code>keys()</code>、<code>entryKeys()</code>、<code>assertEntriesValid()</code>、<code>has/get</code>、<code>getGenerated(key)</code>、<code>expandAll()</code>）。</li>
-<li>axisOrder: 宣言なしは空配列（axisRules のキー順へは戻さない）。宣言があれば「空白を含まない空でない文字列の、重複のない空でない配列」でなければ例外。</li>
-<li>帯: pattern のキーは range 両端に書かれた形（固定部＋数値＋固定部）で決まる。両端の固定部は一致しなければならず、数値はその間。ゼロ埋めは両端の桁数から決まる。pattern 同士が重なる場合は配列で先に現れた pattern が勝つ。</li>
-<li>置換: 項目欄の文字列中の <code>{名前}</code> は vars の計算値で置換する（<code>i = n - range[0]</code>）。spec の意味はファイル冒頭コメントに定義される（period 有りは divMul・modMul・add 等の式、period 無しは mul*i + add、pad はゼロ埋め幅）。<code>{axisName}</code> は軸文字があれば「第a軸・X軸」、無ければ「第a軸」。未知の置換名・閉じていない波括弧は不正。pattern の構造欄（range / vars）以外の項目欄は、既知・未知を問わず生成項目へそのまま渡す。</li>
-<li>個別 entries の不正（オブジェクトでない、title/desc の型、雛形の vars・置換）はその項目だけを止めて entryErrors に場所と原因を残し、そのキーは帯生成へも戻さない。名前形式の宣言が不正な場合は vars 本体を空にせず、名前形式だけを空にして namePatternsError に理由を残す。</li>
-</ul>
-
-<h4>namePatterns.ts（872行）</h4>
-<ul>
-<li>役割: vars.json の名前形式（namePatterns）の宣言検証と照合。辞書へ正規表現は書かず、<code>form</code>（固定部と <code>{名前}</code> の置換部）と <code>slots</code>（置換部の種別宣言）で形式を宣言する。実行可否と値の判定はマクロ側で、本体はヒントと色付けまで（コメント）。</li>
-<li>公開: 型群（NumberSlot / NameSlot / ChoiceSlot、NamePatternDeclaration、NamePattern、NamePatternSet、NamePatternMatch、NamePatternTokenResult、NamePatternLineResult、ValidatedNamePatterns 等）、<code>parseNamePatterns</code>（本体用。不正な宣言は例外）、<code>validateNamePatterns</code>（アドオン契約用。不正を切り分けて正常宣言を生かす）、<code>matchNamePatternToken</code>、<code>findNamePatternMatches</code>、<code>toNamePatternDeclaration</code>、<code>findNamePatternsInLine</code>、<code>individualKeyRanges</code>。</li>
-<li>宣言検証: form は固定部で始まり、置換部同士は固定部で隔てられていること。置換部の無い形・閉じていない波括弧・同じ置換部の2回使用は不正。置換部は number / name / choice の3種だけ。範囲・桁数・文字種は宣言に書かれたものだけを見る（書かれていない制限は発明しない、とコメント）。name の firstCharacters は先頭1文字、characters は2文字目以降。宣言の未知フィールドは不正。form の重複（大小同一視）は不正。access / writePrograms は形だけ見て保持し、意味判定はしない。</li>
-<li>照合: 固定部・choice・文字種は大小を同一視する（集合の caseInsensitive が false の場合は区別する）。捕捉した置換部は元の表記のまま返す。順位は固定部の合計長で、長い方が勝ち、同順位で複数が当たれば黙って寄せず構成エラーとして返す。固定部の並びが同じで置換部が全て重なりうる2形式は宣言時の明白な同順位として構成エラー。</li>
-<li>行内走査（findNamePatternsInLine）: コメント範囲に触れる一致は拾わない。個別登録の一致が形式全体を覆う場合は個別登録が優先し、形式も同順位エラーも出さない。形式の内部にある短い部分一致では形式を消さない。同順位複数は errors のまま返す。境界は、直前が英数字・_・. なら語の途中として始めず、末尾が英数字・_ で直後も英数字・_ なら語の途中とする。</li>
-<li>契約側 validateNamePatterns: undefined は absent、配列でなければ invalidContainer、空配列は宣言0件の ok。不正1件はその宣言だけ、重複 form と明白な同順位は関係宣言だけを外して正常宣言を生かす。戻りの宣言・parts・配列は全てキャッシュ実体から切り離したコピー。</li>
-</ul>
-
+    <ul>
+        <li>vars.json の読み込み側。旧形式（平らな辞書）と二層形式（entries と patterns）の両方を受け、pattern の帯は参照されたキー分だけ遅延生成する。名前形式 namePatterns もここで読み込む。</li>
+        <li>公開: isTwoLayerVars、parseAxisOrder（settings の axisOrder を検証して返す。宣言なしは空配列で、axisRules へは戻さない。不正宣言は例外）、validateAxisOrder、validateVarsNamePatterns、VarsDictionary クラス（keys、entryKeys、has、get、getGenerated、expandAll、assertEntriesValid。プロパティ twoLayer、namePatterns、namePatternsError、entryErrors）。</li>
+        <li>処理: 帯のキーは range 両端に書かれた形から決まり、pattern 同士が重なれば配列で先のものが勝つ。項目欄の {名前} は vars の計算値で置換し、{axisName} は呼び出し側が渡した軸文字（settings の axisOrder 由来）で展開する。トップレベルと帯の不正はコンストラクタで例外にし、個別 entries の不正はその項目だけを止めて entryErrors に残す。namePatterns の宣言不正は vars 本体を空にせず、名前形式だけを空にして理由を残す。</li>
+    </ul>
 <h4>userVariables.ts（745行）</h4>
-<ul>
-<li>役割: user_variables.json（ローカル/コモン変数の定義データ）の解釈。定義データの構造は制御盤ごとに異なるため特定の制御盤に決め打ちせず、「range / ranges / patterns / name / token を持つオブジェクト」を定義ノードとして汎用的に収集し、ヒントのフォールバック照合・行内範囲の抽出・一覧表示・編集保存への書き戻しに使う。</li>
-<li>公開: 型群（UserVariableBand、UserVariableNode、UserVariableListEntry、UserVariableUsageNote、UserVariableEditableEntry）、<code>collectUserVariableDeclarationErrors</code>、<code>collectUserVariableNodes</code>、使い方メモの収集・検索・形の検証（<code>collectUsageNotes</code> / <code>findUsageNote</code> / <code>assertUsageNotesShape</code>）、<code>findUserVariableDefinition</code>、<code>findUserVariableRangesInLine</code>、<code>findUserVariableHintInLine</code>、<code>collectUserVariableEditableEntries</code>、<code>buildUserVariableListEntries</code>、<code>applyUserVariableEdits</code>。</li>
-<li>ノード収集はデータ全体を再帰的に歩く。トップレベルの meta / reservedWords / usageNotes は定義として扱わない。帯は [始まりのキー, 終わりのキー]（終わり null は上限なし）の配列形だけを対象とし、書かれた両端の形から固定部と数値を取り出す。文字列など別用途の range 欄は対象外。形が合わない帯・不正な正規表現パターンは、読み飛ばしつつエラーリストへ記録する。</li>
-<li>定義照合（findUserVariableDefinition）の優先順位はコメントに明記: ①本体辞書の完全一致（呼び出し側で先に判定し、ここでは knownWords として受け取って帯・パターンの発火抑止に使う）→ ②個別エントリ完全一致 → ③数値範囲（帯）→ ④名前パターン（最弱）。大小の扱いはユニットの caseSensitive 設定に従う。使い方メモがあれば定義と併記し、見出しにを付ける。定義に当たらなくてもメモだけで出す。</li>
-<li>行内候補の抽出（findUserVariableRangesInLine）は辞書定義基準: patterns、完全一致名、帯の形、使い方メモのコードから候補正規表現を生成し、各位置で境界を満たす最長一致を採る。アドレス文字（addressArguments / addressAssignments 等の entries の letter・address）の集合も辞書定義から取り、単体のアドレス文字は変数として拾わない。境界は、英数字で始まる候補の直前が英数字なら語の途中として除外、英数字で終わる候補の直後が英数字でも除外。# で始まる候補は直前を問わない。</li>
-<li>編集保存（applyUserVariableEdits）で保存できるのは説明だけ。カテゴリ定義は既存ノードの title / desc の書き戻し。対応する定義が無い新規追加は明示エラー。使い方メモは、その制御盤のユーザ変数として定義されているコードにだけ付けられる。対応外の欄に値がある項目は明示エラー。検証・対応付けを全件先に済ませ、エラー時は1件も書き換えない。</li>
-<li>一覧（buildUserVariableListEntries）は、同一 code の定義は先勝ちで1件、使い方メモは別件として載せる。</li>
-</ul>
-
-<h4>exampleFormat.ts（64行）</h4>
-<ul>
-<li>役割: 記入例の保存形式の符号化・復号。色付き部分を持つ記入例を、本文文字列と exampleStyle（部分ごとのスタイル ID の連結文字列）の組で表す。</li>
-<li>規則（コメント）: exampleStyle が無ければ example は本文そのもの。色付きのときだけ <code>|</code> で部分を分け、本文の <code>\</code> と <code>|</code> は逃がす。既存の色付き記入例は従来どおり <code>|</code> 区切りとして読める。</li>
-<li>公開: 型 <code>ExamplePart</code>、<code>decodeExampleParts</code>、<code>encodeExampleParts</code>（空の部分を落とし、隣り合う同じ sid の部分を連結。全て sid '0' なら exampleStyle を空にして本文だけを返す）、<code>examplePlainText</code>、定数 <code>exampleFormatWebviewScript</code>（上記3関数を文字列化して連結したもの。Webview でも同じ形式判定を使うため）。</li>
-</ul>
-
-<h4>forbiddenField.ts（80行）</h4>
-<ul>
-<li>役割: 禁止欄（行内禁止・前禁止・後禁止）の登録名リストの書式変換。空白・カンマを含む名前を二重引用符で囲む表記を、表示・Excel・編集画面の間で一貫させる。保留リストでも引用を保ち、保存時にだけ文字列配列へ戻す（コメント）。</li>
-<li>公開: <code>formatForbiddenNames</code>（名前を ", " で連結。空白またはカンマを含む名前だけ引用で囲む。名前に " を含むものはエラー）、<code>parseExcelForbiddenField</code>（Excel 欄用。空白とカンマの両方を区切りとして走査し、引用された名前も読む。引用の不正はエラー）、<code>parseForbiddenList</code>（編集画面・保留リスト用。引用の外側のカンマだけが区切りなので、無引用の空白入り名もそのまま読める）。</li>
-</ul>
-
+    <ul>
+        <li>user_variables.json（ローカル／コモン変数の定義データ）の解釈。制御盤ごとに異なるデータ構造を決め打ちせず、range／ranges／patterns／name／token を持つオブジェクトを定義ノードとして汎用的に収集し、ヒント照合・一覧表示・編集書き戻しに供給する。</li>
+        <li>公開: collectUserVariableNodes、collectUserVariableDeclarationErrors（帯の形が合わない宣言と不正なパターンを列挙する）、collectUsageNotes／findUsageNote、assertUsageNotesShape、findUserVariableDefinition（個別エントリ完全一致、数値範囲（帯）、名前パターンの順で照合する。呼び出し側が渡す既知語に当たるトークンは帯・パターンでは発火させない）、findUserVariableRangesInLine、findUserVariableHintInLine、buildUserVariableListEntries、applyUserVariableEdits（書き戻せるのは説明だけ。新規定義の追加は明示エラー）。大小の扱いは引数 caseSensitive に従う。</li>
+        <li>ノード収集ではトップレベルの meta／reservedWords／usageNotes は定義として扱わない。行内候補の抽出は定義データから候補正規表現を生成して行い、本体決め打ちの字形は持たない。</li>
+    </ul>
+<h4>namePatterns.ts（872行）</h4>
+    <ul>
+        <li>vars.json の名前形式 namePatterns の宣言検証と照合。辞書へ正規表現は書かず、form（固定部と {名前} の置換部）と置換部の種別宣言で名前の形を表す。</li>
+        <li>公開: parseNamePatterns（宣言を検証して照合用集合にする。不正は例外）、validateNamePatterns（アドオン契約用。不正な関係宣言だけを外して正常宣言を生かし、個別登録との重なりも作る）、matchNamePatternToken、findNamePatternsInLine（コメント範囲に触れる一致は拾わず、形式全体を覆う個別登録の一致があれば個別登録を優先する。同順位複数は errors として返す）、individualKeyRanges。</li>
+        <li>処理: 置換部は number／name／choice の3種だけ。form は固定部で始まり、置換部同士は固定部で隔てられていなければならない。照合の順位は固定部の合計長で、同順位で複数が当たれば黙って寄せず構成エラーとして返す。固定部・choice・文字種は大小を区別しない同一視で比べ（集合の caseInsensitive が false の場合は区別する）、捕捉した置換部の値は元の表記のまま返す。行内走査の内部関数と、照合用形式から宣言の形へ戻す関数は公開されていない。</li>
+    </ul>
+<h3>2.3 検査の基盤（errorChecker 直下）</h3>
+<h4>errorCheckerManager.ts（297行）</h4>
+    <ul>
+        <li>検査全体の実行監督。文書ごとに、入口が登録した供給関数で辞書を読み込み、検査器の有効・無効を振り分け、全体検査と行検査を実行して結果を診断へ反映する。診断の入れ物（DiagnosticCollection）はこのモジュールが作って所有する。</li>
+        <li>公開: initDiagnosticCollection（入れ物を作って所有し返す）、getDocumentDiagnostics（指定文書の現在の診断を返す）、disposeDiagnosticCollection、updateDiagnostics（検査の主入口）、clearAllInitialScanStates、forgetDocumentDiagnostics、setDictionaryLoader／setDictionaryTargetPeeker（入口が辞書の供給関数を登録する）。辞書の実体（memoryCache）は import せず、登録された関数を通してだけ受ける。</li>
+        <li>検査器の一覧（行検査2つ、全体検査3つ）は監督自身が定数として持つ。</li>
+        <li>処理: 文書 URI 単位でデバウンス（300ms）する。辞書の対象が無い文書では検査しない。初回・手動強制・可視範囲なしはフルスキャン、それ以外はエコモード（可視範囲の前後5行だけ行検査し、対象外行の既存診断を引き継ぐ。ただし構成エラーと全体検査の診断は毎回作り直す）。全体検査は通常フルスキャン時のみで、実効行数が10,000行以下なら編集中も実行する。各行は検査器へ渡す前に maskComments でコメント内を空白化する（マスクはこのファイルだけが行う）。検査器の有効判定は、機種別 settings.json の validators.&lt;id&gt; と VS Code 全体設定 gcode.validators.&lt;id&gt; のどちらか一方が OFF なら止める。各検査器は個別に例外を捕らえ、例外を出した検査器だけを止めて [構成エラー] を1行目へ出す。</li>
+    </ul>
+<h4>types.ts（81行）</h4>
+    <ul>
+        <li>辞書項目の形と検査器の共通インターフェースを定義する型だけのファイル。</li>
+        <li>公開: DictionaryItem（code、title、desc が必須。任意に example、customColor、checkSpace、format（required、preRequired、preOptional、postRequired、optional、suffix、requireOneOf）、conflicts（anywhere、preForbidden、postForbidden、alone）、macroArgs（required、optional、引数ごとの allowedValues））、IValidator（id と prepare）、ILineValidator（validateLine）、IGlobalValidator（validateDocument）。prepare の第3引数 cmdTrie は loadDictionary が作る本体共有の照合索引で、検査器ごとに辞書判定を作り直さないために渡される。</li>
+    </ul>
+<h4>spacingTemplate.ts（153行）</h4>
+    <ul>
+        <li>辞書の format 記述をスペース込みのテンプレートとして扱う純粋関数群と、macroArgs 宣言の読み取り。カンマが項目の区切り、スペースは期待するスペースそのものとして解釈する。</li>
+        <li>公開: splitCommaList、readMacroArgs（macroArgs 宣言の共有の読み。宣言が無い、または壊れた欄がある場合は undefined）、brokenMacroArgsListFields（宣言があるのに文字列でない欄の名前）、parseTemplateFragment（テンプレートを項目とスペース列に分解）、locateInOrder（項目ごとの候補範囲から並び順に位置を決める）、checkPrecedingGaps、checkFollowingGaps。項目が見つからない場合と、間に別のトークンが挟まって間隔がスペースだけになっていない場合は照合しない。</li>
+    </ul>
+    <h3>2.4 検査器（errorChecker/validators）</h3>
+<h4>axisRuleValidator.ts（188行、行検査）</h4>
+    <ul>
+        <li>軸の語について、軸順に無い軸の使用、小数点の要否、小数点が2個以上ある字形を警告する（id = axisRuleCheck）。</li>
+        <li>処理: 共有 cmdTrie で行内の辞書項目を拾い、辞書項目として解決できた一致範囲とコメント範囲を除いた残りに対してだけ軸の語を切り出す。検索対象は settings.axisRules の軸と標準軸13字だけ。macroArgs に挙がった名前はスルー集合に入れ、その軸の判定を丸ごと飛ばす。存在の基準は settings.axisOrder のみで、axisOrder が無い・空のユニットでは存在の判定をしない。優先順位は、スルー、未定義軸 [未定義軸]、小数点2個以上 [軸字形]、小数点必須 [小数点] の順で、前の判定に当たれば後ろは出さない。</li>
+    </ul>
+<h4>commandFormatValidator.ts（668行、行検査）</h4>
+    <ul>
+        <li>辞書項目の format、conflicts、macroArgs の宣言と行の内容の照合、および未知の語の警告を受け持つ（id = commandFormatCheck）。</li>
+        <li>宣言された名前を探す処理は findDeclaredNameRanges の1つだけであり、名前の形による条件は付けない。出現（辞書項目として解決できた最長一致）ごとに、その出現が宣言した項目の範囲を1回だけ作り、全ての判定で共有する（itemRanges）。</li>
+        <li>未知の判定（全体設定 gcode.validators.warnUnknownCommands が有効な場合のみ）: 辞書に一致した部分、blocks.json で宣言された文字列（ペアの開始・終了の文字列そのもの。範囲ごとは除かない）、settings の演算記号、ユーザー変数として判定される範囲、軸の語を取り除いた残りを見て、空白で分かれた塊ごとに [未知] を出す。数値として成立する塊は除く。</li>
+        <li>引数未登録の警告: 範囲はコードから、そのコードの宣言引数として照合できた最後のものの終わりまで。その範囲から宣言引数の範囲とコメント範囲を除いた残りを塊ごとに調べ、[引数未登録] を出す。辞書にある語かどうかは区別しない。</li>
+        <li>書式の判定: required が無ければ [必須エラー]、preRequired／postRequired の順序は [順序]、requireOneOf のどれも無ければ [選択必須]。競合の判定: anywhere／preForbidden／postForbidden を他の出現と照合し [競合]／[順序] を出す。宣言は書かれたとおりに読み、重複も畳まない。alone は出現自身・宣言引数・宣言接尾・コメント・空白以外が残れば [単独行] を出す。</li>
+        <li>マクロ引数の値の判定: 値は書かれたトークンのまま照合する。列挙は文字列の一致、~ を含む指定は数値の範囲、{USER} はユーザー変数辞書への登録で判定し、外れれば [マクロ値] を出す。マクロ必須の判定: required に固定形式トークン（0、[]、&lt;&gt;、A-Z、{USER}）が含まれる場合は代替形式として読み、コードの後ろ全体の塊のどれかがその形を満たせばよい。含まない場合は宣言名ごとに有無を見て [マクロ必須] を出す。</li>
+        <li>スペースの判定: checkSpace があり format がある項目だけが対象。宣言を項目とスペース列に分解し、項目の位置は共有範囲から決め、[スペース不足]／[スペース過剰] を出す。</li>
+        <li>壊れた macroArgs の欄は、その項目の宣言だけを止める構成エラーとして集め、0行目に出す。準備（コメント宣言、ブロック宣言、式ペア、ユーザー変数判定、構成エラー一覧）は辞書と settings の組ごとに作って使い回す。</li>
+    </ul>
+<h4>blockNestingValidator.ts（79行、全体検査）</h4>
+    <ul>
+        <li>辞書の blocks 宣言にあるペア文字列について、文書全体での対応と入れ子を検査する（id = blockNestingCheck）。コード既定のペアは持たない。</li>
+        <li>処理: checkNesting が false のペアは飛ばす。開始・終了文字列をスタックで照合し、入れ子を許可しないペアでの入れ子、対応する開きの無い終了、閉じられていない開きを出す。文言は宣言側が優先（nestingErrorMessage、unmatchedEndMessage から errorMessage の順、未閉じは errorMessage）で、無ければ既定文。highlightWholeLine が真のペアは診断範囲を行全体にする。</li>
+    </ul>
+<h4>finalNewlineValidator.ts（49行、全体検査）</h4>
+    <ul>
+        <li>ファイルの最終行に改行があるかを検査する（id = finalNewlineCheck）。最終行が空・空白だけなら正常とし、内容が残る最終行にだけ行全体の範囲でエラーを出す。</li>
+    </ul>
+<h4>syntaxRulesValidator.ts（88行、全体検査）</h4>
+    <ul>
+        <li>settings.json の syntaxRules に書かれた規則（ファイル名、指定行の形式、行末文字）を読む（id = syntaxRulesCheck）。規則が無いユニットでは何もしない。</li>
+        <li>処理: fileNameRules はファイル名の長さと allowedChars の正規表現、lineFormatCheck は指定行の内容を format の正規表現で照合、requireEob は空でない各行の行末文字を見る。正規表現が壊れている場合は [構成エラー] を1行目に出してその規則での判定はしない。</li>
+    </ul>
+    <h3>2.5 辞書サービス（services）</h3>
+<h4>memoryCache.ts（855行）</h4>
+    <ul>
+        <li>辞書読み込みの中核。文書ごとに適用される辞書フォルダを解決し、そのフォルダの辞書ファイル群を読み込んで統合辞書・キー一覧・照合用トライを構築する。結果やパース済み JSON をキャッシュし、アドオン向けの辞書取得 API の実体も持つ。</li>
+        <li>公開: loadDictionary、peekDictionaryTarget（ロードせず解決先名とキャッシュ命中だけを返す）、loadDictionaryByRelativePath、getManualDictionaryPath／setManualDictionaryPath、removeDisabledManualDictionaryPaths、getExtensionConfig、clearDictionaryCache、isDictionaryLoadPending、getDictionaryLocation、getDictionaryHierarchy、getDictionaryFiles（各辞書ファイルの状態、vars の名前形式検証結果、祖先 settings 候補ごとの axisOrder 検証結果を返す）。</li>
+        <li>解決の優先順位は、手動割当、機種名コメント検索、制御盤汎用の順。機種名は settings.json の machineNameTargetLine で指定された行のコメント内容から取る。辞書は解決先フォルダ1件だけを読む独立辞書構成で、祖先フォールバックも差分マージもしない。例外は settings.json のみで、無ければ親を遡り最初に見つかった非空のものをそのまま使う（キー単位のマージなし。ただし既定値オブジェクトの4セクションは浅く重ねる）。</li>
+        <li>ファイル不在・空・parse 失敗を区別して記録する。壊れた settings.json は祖先のもので黙って代替しない。キャッシュは mtime と size の署名で無効化し、パース済み JSON（上限64件）、辞書結果（上限4辞書）、cmdTrie は LRU で保持する。gcode.useMemoryCache が OFF のときは clearDictionaryCache が全てを消す。</li>
+        <li>G／M コードには addAliases でゼロ埋め有無の別名を生成する。同名キーは辞書タイプ優先順の先勝ちで統合し、blocks と user_variables は列挙に出さず直接参照でのみ返す統合辞書を作る。辞書パスの生成（buildDictPath）はこのファイルの内部関数である。形が合わず読み手が黙って除いている宣言（blocks のペア、settings の演算子記号、user_variables の宣言）は configErrors に集めて構成エラーとして表面化させる。caseSensitive は settings 宣言で決め、宣言が無ければ区別する側に倒す。</li>
+    </ul>
+<h4>dictionaryManager.ts（808行）</h4>
+    <ul>
+        <li>編集画面・取込から届いた辞書項目を検証し、辞書フォルダ配下の各辞書 JSON へ保存する書き込み側の担当。保存前に全件検証し、不正があれば何も書かずに中止する。</li>
+        <li>公開: DictionaryManager クラス。saveDictionary（項目群を検証して保存し、成功時に、入口が登録した依頼先を通してキャッシュ消去を行い、完了コールバックを行う）。ほかに編集の枝の入口として、parseImportExcel（取込の変換）、exportDictionaryTemplate（雛形の出力）、saveDictionaryBackupFile（控えの保存）、promptOldDictionaryBackupRestore（旧控えの復旧確認）、setCacheInvalidationHandler（入口がキャッシュ消去の依頼先を登録する）を公開する。読込の実体（memoryCache）は import しない、getDirectories。その他のメソッドは全て private。</li>
+        <li>処理: 保存入力の形を全件検査する。構造保持取込（vars／user_variables）は、保存先が無いか空のときだけ構造そのものを書き、非空の既存辞書では通常項目へ展開してマージする。labels／axisOrder は settings.json への専用保留項目として先に検証し、対象フォルダに settings.json が無ければ、読み込み側と同じ遡行規則で祖先の settings.json を複写して作る。既存ファイルの parse 失敗、二層形式 vars の構築例外、user_variables の書き戻し検証失敗は、他タイプを書き始める前に検出して保存全体を中止する。書き込みは writeFileAtomic で行う。平らな辞書では既存エントリの未知キーを保持し、保存キーは内部空白・大小をそのまま使う。user_variables の保存は定義構造とキー順を保持した複製をそのまま書く。</li>
+    </ul>
+<h4>dictionaryBackup.ts（416行）</h4>
+    <ul>
+        <li>辞書バックアップの保存・復旧を本体側に一元化する担当。拡張のバージョンアップで同梱辞書が置き換わっても、編集済み辞書を戻せるようにする。</li>
+        <li>公開: writeFileAtomic（一時ファイルへ書いて同期してから rename で置換する）、saveDictionaryBackup（data 配下全体を現在バージョン名のバックアップファイルへ保存する）、promptRestoreOldDictionaryBackups（起動時、旧バージョンのバックアップがあれば復旧するか聞く）。</li>
+        <li>処理: 保存先は globalStorage（拡張フォルダの外）。内容は base64 で保持し、バイト単位で書き戻せるようにする。保存・復旧は直列化キューで実行する。復旧は検証を書き込み前に全件行い、バックアップに無い既存ファイルは削除しない。ダイアログを閉じた場合は保留として次回も聞く。</li>
+    </ul>
 <h4>importParser.ts（709行）</h4>
-<ul>
-<li>役割: 取込ファイル（Excel / JSON）を保留リストの項目へ変換する。JSON の辞書ファイルはファイル名から辞書タイプを決めて検証しながら変換し、二層 vars と user_variables は構造を保ったままファイル単位1件として運ぶ。Excel は通常行の変換に加え、名前形式行がある場合だけ宣言全体を厳密に検証して置き換え項目を作る。</li>
-<li>公開: 定数 <code>STRUCTURED_JSON_IMPORT_TYPE = '__structuredJson__'</code>、<code>validateStructuredJsonImport</code>、<code>expandStructuredJsonImport</code>、<code>parseExcel(base64Data, fileName?)</code>（名前は parseExcel だが JSON も処理する）。</li>
-<li>JSON 経路（fileName が.json で終わる場合）: 辞書タイプはファイル名（パスを除いた名前から.json を除き小文字化）だけで決める。編集可能なタイプに無ければ対応一覧を挙げて中止する（推測はしない、とコメント）。base64 を UTF-8 の fatal 指定で復号する（Shift_JIS 等は置換文字に潰さずエラー）。JSON パース失敗、トップレベルがオブジェクトでない場合は中止。トップレベルキー blocks / settings は対応外として中止する。</li>
-<li>user_variables、または二層 vars と見なせる vars は、構造保持項目1件として返す。vars の namePatterns は専用保留項目として分離し運ぶ（不正な宣言は黙って落とさず中止）。</li>
-<li>通常項目化: コード名が空、項目がオブジェクトでない場合は中止。format / conflicts / macroArgs / label はオブジェクト必須、文字列欄は文字列必須、checkSpace / conflicts.alone / commentOnly は真偽値必須（文字列 "false" 等は潰さず表面化する）。禁止配列は引用を保った文字列へ。allowedValues は「キー(値1, 値2)」の文字列へ。項目直下の未知キーは unknownEntryKeys として保留・再編集・保存まで運ぶ。customColor は明示された場合だけ運ぶ。exampleStyle は運ばず、色付き記入例は本文へ区切りだけ戻す。label.prefix は labelPrefix として保持する。</li>
-<li>構造保持の検証（取込時と保存直前の両方で使う、とコメント）: user_variables は使い方メモの形で検証。vars は namePatterns があればその検証と VarsDictionary の全体検証を行い、二層形式でなければ中止する。構造保持の展開は、再検証のうえ user_variables は一覧項目を生成し、vars は namePatterns を除いたコピーを全展開して通常項目化する。</li>
-<li>Excel 経路: ExcelJS で読み、先頭シートのみを使う。1行目がヘッダー。名前形式行の事前検証として、辞書タイプ列を走査し、値が namePatterns / namePatternSlot の行が1行でもあれば厳密モードになる（通常行の現行挙動は変えない、とコメント）。厳密モードではヘッダー重複、ヘッダーやセルのオブジェクト値（日付・数式・リッチテキスト等）、対象外・未知列の値をいずれも行番号付きで中止する。</li>
-<li>namePatterns 行: コード名が form（必須、重複不可、大文字化も trim もしない）。「名前形式記入例宣言」（真偽）、「書込み可否」は trim して空でなければ access として保持する（意味の判定はしない）、「書込み例外プログラム」は JSON 文字列配列。namePatternSlot 行: 「置換部種類」が number / name / choice のいずれか必須で、種類ごとに対象欄が決まる。対象 form が無い、置換部の重複は中止する。宣言全体の検証は parseNamePatterns に任せ、エラー文中の位置から元の行番号へ戻して報告する。他欄が全て空の namePatterns 1行だけは宣言削除を表す。</li>
-<li>セル型変換: 文字欄は前後空白・改行を保持し、数値セルだけ表記へ戻す。真偽値・日付・数式・リッチテキスト等は黙って文字列化せず中止する。整数欄は数値または整数文字列のみ、真偽欄は真偽値または TRUE / FALSE 文字列のみ。</li>
-<li>通常行: コード名とタイトルが両方ある行だけ項目化する。コード名は大文字化＋trim、辞書タイプは小文字化＋trim。辞書タイプは Excel の明示値のみで、コードの頭文字から補完しない（空欄は空のまま残し保存時に表面化させる、とコメント）。タイトルは user_variables のときだけ trim しない。記入例は trim しない。「マクロ必須」は先頭スペースを保つため末尾だけ trim する。欄の対応: 必須引数・前必須・前任意・後必須・後任意・最後尾・最低1つ選択必須が format 系、行内禁止・前禁止・後禁止は禁止欄の変換経由、単独行のみ・スペースチェックは TRUE のとき真、コメント内のみは TRUE / FALSE の明示だけを運ぶ（空欄は既存宣言を消さない）。ユーザ変数区分は「使い方メモ / usagenote」→ usageNote、「カテゴリ定義 / definition」→ definition、それ以外は生の値を渡し保存時にエラーにする。旧ラベル列があれば labelPrefix に残す。項目 ID は Date.now() + 行番号。名前形式の項目は通常行の後に1件追加される。</li>
-</ul>
-
+    <ul>
+        <li>Excel ファイルと JSON ファイルを取り込み、取込画面の保留リストへ渡す取込項目の配列へ変換する。ファイル名・内容の形式検査を担い、不正な場合は理由を付けたエラーで取込全体を中止する。</li>
+        <li>公開: parseExcel（本体。拡張子が .json なら JSON 取込、それ以外は Excel 取込）、validateStructuredJsonImport、expandStructuredJsonImport、STRUCTURED_JSON_IMPORT_TYPE（構造保持取込の印）。</li>
+        <li>処理: JSON 取込はファイル名だけから辞書タイプを決め、編集可能タイプに無い名前、blocks／settings キーを含むファイルは中止する。型の違う欄は黙って変換せずエラーにし、エントリ直下の未知キーは保持する。二層 vars と user_variables は個別項目へ潰さず構造保持の1件として返す。Excel 取込は先頭シート・先頭ヘッダー行を採用する。名前形式行は通常行より先に全件検証し、不正なら全体を中止する。通常行はコード名とタイトルがある行だけ項目化し、辞書タイプは Excel の欄の明示値のみを使う（空欄でもコードの頭文字から補完しない）。文字欄では数値セルだけを表記へ戻し、真偽値・日付・数式は黙って文字列化せずエラーにする。</li>
+    </ul>
+<h4>forbiddenField.ts（80行）</h4>
+    <ul>
+        <li>禁止欄（行内禁止・前禁止・後禁止）に並ぶ登録名リストの読み書き。空白やカンマを含む登録名を二重引用符で囲んで保持し、引用の不備を黙って通さずエラーにする。</li>
+        <li>公開: formatForbiddenNames、parseExcelForbiddenField（Excel 欄用。空白も区切り）、parseForbiddenList（編集画面・保留リスト用。カンマだけが区切り）。読み取り関数が分かれているのは、Excel 用と編集画面用で区切りの規則が違うためである。</li>
+    </ul>
 <h4>templateExporter.ts（121行）</h4>
-<ul>
-<li>役割: 辞書取込用の Excel 雛形ファイル（.xlsx）を生成して保存する。公開は <code>exportExcelTemplate()</code> のみ。保存ダイアログ（初期名 dictionary_template.xlsx）を出し、キャンセルされたら何もしない。</li>
-<li>第1シート「辞書データ入力」: 36列のヘッダー（辞書タイプ、コード名、タイトル、説明、記入例、必須引数、前必須、前任意、後必須、後任意、最後尾、最低1つ選択必須、行内禁止、前禁止、後禁止、単独行のみ、マクロ必須、マクロ任意、マクロ値制限、スペースチェック、ユーザ変数区分、コメント内のみ、名前形式記入例宣言、置換部名、置換部種類、最小、最大、最小桁数、最大桁数、先頭文字、後続文字、最小長、最大長、選択肢、書込み可否、書込み例外プログラム）。雛形にデータ行は無い。</li>
-<li>第2シート「記述ルール説明」: 「項目 / 説明 / 例」の3列に25行のルールを書き出す。内容には、辞書タイプの必須値、ユーザ変数区分の意味、禁止欄の引用規則、マクロ値制限の書式、名前形式と置換部の書き方、書込み可否の値（readOnly / writeOnly / readWrite / readWriteCaution / reserved）、形式記号の意味（0＝数字、#＝変数、[]＝式、&lt;&gt;＝裸式、A-Z＝文字列、先頭スペース＝スペース必須 等）と、ラベル形式の宣言は settings.json の labels 側であること等が含まれる。</li>
-</ul>
-
-<h3>2.5 表示と入口（providers / syntax / views / extension）</h3>
-
-<h4>extension.ts（819行）</h4>
-<ul>
-<li>役割: 拡張の入口。activate が全ビュー・コマンド・イベント監視を登録し、外部公開 API を返す。deactivate が診断コレクションと装飾を破棄する。</li>
-<li>公開: <code>diagnosticCollection</code>、<code>editViewProvider</code>、<code>activate</code>、<code>deactivate</code>。登録コマンドは <code>gcode.selectMachineLanguage</code>（QuickPick で言語切替）、<code>gcode.exportTemplate</code>、<code>gcode.openMacroEngine</code>（エンジン側 <code>gcodeMacroEngine.openPanel</code> への委譲。失敗時は警告表示）。登録ビューは4つで、起動時に hintView へフォーカスし、ターミナル「G-Code Log」を開く。</li>
-<li>公開 API（activate の戻り値、9件）: <code>updateLanguageId</code>（辞書パスの検証付き。相対・<code>..</code> 禁止・先頭セグメント＝言語ID・実在ディレクトリを確認）、<code>getEnvironmentData</code>、<code>getDictionaryHierarchy</code>、<code>getDictionaryLocation</code>、<code>getDictionaryFiles</code>、<code>decodeProgramText</code>、<code>saveDictionaryBackup</code>、<code>showHintDetailForDictionaryLine</code>（引数の形を検証し、不正は false）、<code>invalidateDictionaryCache</code>。</li>
-<li>処理: 言語判定の強制は文書ごとに初回のみ。文書の close は言語変更でも対で来るため、少し待って実際に閉じたままのときだけ判別済み・診断状態・手動辞書割当を消す。辞書プルダウンの表示追随は表示のみで、手動割当として保存しない（コメント）。設定変更は群（制御盤・文字コード・メモリキャッシュ・色・検査）を先に全部拾い、キャッシュ破棄→言語再判別→診断・色→ヒントの順で文書ごとに1回にまとめる。テキスト変更時は範囲キャッシュへの反映を同期で先に済ませる。checkMode が Manual のときは色だけ追随し、表示が無ければ診断も読込も走らせない。辞書バックアップ保存は編集画面・取込画面からの保存完了時だけ（起動時保存はしない）。旧バックアップの復旧確認は activate をブロックせず非同期で行う。</li>
-</ul>
-
-<h4>hintProvider.ts（1,361行）</h4>
-<ul>
-<li>役割: ヒントビュー（gcode.hintView）の Webview プロバイダと、カーソル位置のヒント照合そのもの。照合の共通関数 lookupHintDetail（非公開）を、エディタ用 updateHint と外部指定用 lookupExternalHintDetail の両方が使う。</li>
-<li>公開: <code>clearEncodingCheckCache</code>、<code>rangeContainsCursorOrSelection</code>、型 <code>HintDetail</code>、<code>lookupExternalHintDetail</code>、<code>updateHint</code>、クラス <code>GCodeHintProvider</code>（resolveWebviewView、showEncodingWarning、showDictionaryLoading、hideDictionaryLoading、runWithDictionaryLoading、showExternalHintDetail、updateHint）。</li>
-<li>照合の順序: まずコメント内か判定する。コメント内なら、commentOnly 宣言の指令に当たればその項目、無ければ「ユーザーコメント」のダミーヒントを出して終了する（行コメントは行末で打ち切った直後もコメント扱い）。</li>
-<li>コメント外は共有トライの最長一致で走査し、採用するのはカーソルを含む一致だけ（最近傍で代用しない、とコメント）。commentOnly のキーはコメント外では拾わず、カーソルがその上にあれば後続のフォールバックも出さない。</li>
-<li>次に vars の名前形式。個別登録が形式全体を覆えば個別登録が勝ち、形式の構成エラー範囲では何も出さない。本体辞書の完全一致が無い場合のみ user_variables へフォールバックする（優先順位は ①本体辞書の完全一致 → ②user_variables 個別エントリ → ③数値範囲 → ④名前パターン。④は既知語では発火させない）。本体辞書の項目に使い方メモがあれば、説明へ「」として併記する。</li>
-<li>登録辞書名は dictTypesFor が各辞書の指定そのもので数える: 平らな辞書はキー集合、vars は名前形式の一致も登録として数え、user_variables は個別名・帯・パターン・用途注記の指定に当たるか。knownWords の抑止は使わない（コメント）。</li>
-<li>編集画面への受け渡しは本体辞書の完全一致だけが対象で、dictType は項目の実カテゴリ優先、無ければ dictTypesFor の先頭。既定値へは落とさない。</li>
-<li>一覧は拡張側に保持し、Webview へは件数メタと表示範囲の行だけ送る遅延方式（200行チャンク、listId で古い応答を破棄）。vars 一覧はキー列だけ持ち、行・詳細の要求時に1件ずつ生成する。名前形式は一覧先頭に「名前形式」行として出す。表示オプションは globalState の hintListDisplayOptions に保持する（既定は title のみ true）。</li>
-<li>文字化け判定は文書実体×版で持ち、全文を走査して U+FFFD があれば警告画面を出す（再検査ボタンは checkMode が Manual のときだけ表示）。ロード中表示は世代管理し、連続切り替え時は最新分だけが実行・復帰を担う。</li>
-</ul>
-
-<h4>syntaxHighlighter.ts（721行）</h4>
-<ul>
-<li>役割: エディタの色付け（装飾）。辞書と設定から行ごとの色範囲を計算して適用する。記入例の色表 exampleStyleMap（キー "0"〜"9" と "A" の色定義）もここが持つ。</li>
-<li>公開: <code>applyDecorationRangeEdits</code>、<code>updateDecorations</code>、<code>disposeDecorations</code>、<code>exampleStyleMap</code>。</li>
-<li>行内の手順: 占有した範囲は後の色で上書きされない方式。順序は ①コメント範囲（色の有無によらず内部を遮断。コメント内の commentOnly 指令部分だけニーモニック色、残りはコメント色。コメント外の指令は色を付けず占有だけ）→ ②名前形式（変数色。構成エラー範囲は色の有無によらず占有だけ）→ ③統合トライ走査 → ④ユーザー変数 → ⑤演算記号。</li>
-<li>③は辞書トライと設定由来の小さいトライ（customStrings）を統合したトライで1回だけ走査し、最長一致で決める。当たったキーの種別はキー集合から引く。変数の一致範囲は色の有無によらず集め、その内側だけの部分色を後続で止める（全体を覆う一致は通す）。④ユーザー変数はヒントと同じ判定を使い、辞書の一致が占有した範囲には付けない（辞書優先）。装飾が無い種別は走査の accept で落として走査を消費しない（変数を除く）。</li>
-<li>表示範囲更新は表示窓 ±50行だけ再計算してキャッシュへマージする。キャッシュが文書の版・行数・設定文字列・照合器の同一性と合わなければ全体計算へ戻る。装飾型の組は実際の色ごとに保持し上限8組（LRU、使用中は破棄しない）、範囲キャッシュは上限8文書。</li>
-<li>読む設定: 辞書フォルダの settings（syntaxHighlight、caseSensitive、operators は operatorSpec 経由）、VS Code 設定 gcode.highlight（customStrings.enabled 既定 true、colorMap 既定 X/Y/Z の色、words、textColor、backgroundColor、memorySavingMode 既定 true＝範囲キャッシュを持たない）。</li>
-</ul>
-
+    <ul>
+        <li>Excel 雛形ファイル（dictionary_template.xlsx）を生成し、保存ダイアログで選ばれた場所へ書き出す。取込が読む欄並びの、書き出し側の定義である。</li>
+        <li>公開: exportExcelTemplate のみ。第1シート「辞書データ入力」は36列の見出し行、第2シート「記述ルール説明」は各欄の書き方を文章で列挙する。</li>
+    </ul>
+    <h3>2.6 表示と入口（providers／syntax／views／extension）</h3>
+<h4>extension.ts（829行）</h4>
+    <ul>
+        <li>拡張機能の入口・司令塔。activate でコマンド、ステータスバー、4つの Webview ビューの登録と全イベント監視の配線を行い、検査・色付け・ヒントの呼び出しを調整する。共有物を他モジュールへ export する役割は持たず、診断の入れ物の初期化は errorCheckerManager の initDiagnosticCollection を呼ぶ形である。</li>
+        <li>公開: activate（末尾でアドオン連携用の公開 API を返す）、deactivate（診断の入れ物と装飾を破棄する）。</li>
+        <li>ヒント側への連携は import ではなく登録式である。setCheckRefreshHandler に再検査と再色付けのコールバックを渡し、setEditViewProvider で編集画面の実体を渡す。</li>
+        <li>言語一覧は package.json の宣言から読む（制御盤名の直書きなし）。言語IDの自動判別は文書ごとに初回のみで、手動選択した文書は判別の対象から外す。辞書ロードを伴う再描画は refreshWithDictionaryLoading に集約され、キャッシュ命中時は「辞書ロード中」表示なしで同期実行する。設定変更は関係する設定群をまとめて拾い、キャッシュ破棄、言語再判別、診断・色、ヒントの順に文書ごとに1回だけ更新する。テキスト変更時は装飾の範囲キャッシュへ先に同期適用し、checkMode が Manual なら診断を走らせず色だけ追随させる。コマンドは3件（言語切替の QuickPick、雛形出力、マクロエンジン画面を開く委譲）。起動時は旧バックアップの復旧確認を待たずに実行し、復旧後に辞書一覧の再走査と再描画を行う。</li>
+    </ul>
+<h4>hintProvider.ts（1401行）</h4>
+    <ul>
+        <li>ヒントサイドバー（gcode.hintView）の提供者。カーソル位置の語に対する辞書ヒントの照合、文字化け警告、辞書ロード中表示、辞書一覧（6タブ）の遅延供給を担う。Webview の HTML 全体もこのファイル内の文字列として保持している。</li>
+        <li>公開: GCodeHintProvider クラス、updateHint、lookupExternalHintDetail（外部指定辞書に対する照合）、clearEncodingCheckCache、rangeContainsCursorOrSelection、HintDetail 型、setEditViewProvider（編集画面の実体の受け口）、setCheckRefreshHandler（再検査・再色付けの依頼の受け口）。</li>
+        <li>照合の順序: (1) コメント範囲内なら、commentOnly 宣言のコメント内指令に当たればその定義、無ければユーザーコメントのダミーヒントを返して終了する。(2) コメント外では統合 trie を走査し、カーソルを含む一致だけを採用する（最近傍で代用しない）。commentOnly の語はコメント外では読み飛ばす。(3) vars の名前形式は個別登録より優先するが、同順位複数一致や構成エラーの上ではヒントを出さない。(4) 本体辞書の完全一致が無い場合のみ user_variables へフォールバックする。(5) 完全一致時でも使い方メモがあれば desc に併記する。</li>
+        <li>登録辞書名（dictTypes）は推測で決めず、各辞書のキー集合・名前形式照合・ユーザー変数判定の指定そのもので数え、優先順で全件並べる。診断は、入口が登録した読み取り関数を通して読む（検査の実行監督は import しない）。辞書まわり（読込・読込中判定・全体設定・手動辞書パス・解決先の確認）も、入口が登録した供給一式を通して受ける。編集画面を開く用事は、入口が登録した依頼先へ頼む。再検査の依頼（triggerCheckEco／triggerCheckFull）は登録済みコールバックへ渡し、検査・色付けモジュールを直接 import しない。編集画面への連動は、本体辞書の完全一致がある場合だけ既存定義を送る。</li>
+        <li>一覧は全件生成せず、件数メタと表示範囲の行（最大1000件）だけを Webview へ送る。vars 一覧はキー列だけを持つ遅延供給とし、詳細はクリック時に1件だけ生成する。一覧キャッシュは辞書の実体の同一性で判定し、useMemoryCache が ON のときは辞書ごとに最大4件保持する。文字化け判定は文書実体と版をキーにキャッシュする。</li>
+    </ul>
+<h4>syntaxHighlighter.ts（681行）</h4>
+    <ul>
+        <li>エディタ上の色付け（装飾）の実行者。辞書キー・名前形式・ユーザ変数・演算子・コメント・設定由来のカスタム文字列を、行ごとの占有管理のもとで種別ごとの装飾として適用する。</li>
+        <li>公開: updateDecorations（色付けの本体。visibleRanges があれば部分再計算とキャッシュへのマージ、無ければ全文計算）、applyDecorationRangeEdits（編集内容を範囲キャッシュへ同期的に反映する）、disposeDecorations。</li>
+        <li>処理: 辞書照合はヒント側と共有する統合 trie に一本化し、設定のカスタム文字列も小さな trie を作って統合し、同じ最長一致の土俵で競わせる。行内の処理順は、コメント範囲の占有、名前形式、統合 trie 走査、ユーザ変数、演算子の順。装飾型は実際に塗る色の組をキーに保持し（上限8組）、色も背景も無い種別は装飾型自体を作らない。記入例のスタイル定義はこのファイルには無く、exampleFormat の exampleStyleMap を使う側が取る。範囲キャッシュは文書の版・行数・設定文字列・照合器の同一性が全て一致するときだけ信頼し、highlight.memorySavingMode（既定 true）では範囲キャッシュ自体を保持しない。</li>
+    </ul>
 <h4>configViewProvider.ts（140行）</h4>
-<ul>
-<li>役割: 「言語・辞書設定」画面の提供者。辞書の一覧をプルダウンで表示し、現在開いているファイルの解決済み辞書に表示を追随させ、利用者が「切り替え」ボタンを押したときだけ選択を外部コールバックへ通知する。表示追随専用で、手動設定の保存はしない（コメント）。HTML はこのファイル内の文字列で生成する。自身はファイルの読み書きをしない。</li>
-<li>公開: クラス <code>ConfigViewProvider</code>（コンストラクタは extensionUri と onLanguageChanged コールバック）、<code>setLanguages</code>、<code>updateActiveLanguage</code>、<code>resolveWebviewView</code>。</li>
-<li>処理: setLanguages は一覧を保持し、一覧から消えた辞書が選択中なら空欄に戻してから画面を更新する。画面への送信は一覧と選択中 ID の2種で、項目を作り直すと選択が先頭に戻るため、空欄も含めて選択中 ID を必ず再送する（コメント）。画面側は、値が選択肢にあればそれを選択し、無ければ未選択表示にする。「切り替え」押下時は値が空なら何も送らない。</li>
-</ul>
-
+    <ul>
+        <li>「言語・辞書設定」画面の受け持ち。NC機械（辞書）の一覧と現在開いているファイルの解決済み辞書を表示し、利用者の切り替え操作を拡張側へ伝える。手動設定の保存はしない（表示追随専用）。</li>
+        <li>公開: ConfigViewProvider クラス、setLanguages、updateActiveLanguage、resolveWebviewView。HTML はこのファイル内に文字列として持つ。</li>
+    </ul>
 <h4>editViewProvider.ts（115行）</h4>
-<ul>
-<li>役割: 辞書編集画面の提供者。画面生成、画面からのメッセージ処理、未反映（保留）項目の保持と離脱警告、辞書復旧後の画面データ差し替え、ヒント側からの既存定義の画面への送信を行う。自身はファイル I/O をしない（保存実体は DictionaryManager）。</li>
-<li>公開: クラス <code>EditViewProvider</code>（コンストラクタは context と onSaveComplete）、<code>resolveWebviewView</code>、<code>refreshDictionaryData</code>、<code>sendExistingDefinition</code>。</li>
-<li>受信メッセージ: updatePending（保留項目を差し替え）、saveDictionary（DictionaryManager へ渡し、成功で保留を空にして saveComplete を送り、完了コールバックを呼ぶ。例外時は「辞書保存失敗（編集画面・反映先 …）」を表示）、showError。</li>
-<li>アクティブエディタが変わったとき保留があればモーダル警告「未反映データがあります。移動すると破棄されます。」を出し、「破棄してクリア」で保留を空にして画面へ discardPending を送る（保存完了とは別通知、とコメント）。</li>
-<li>sendExistingDefinition: 画面があれば loadDefinition を即送信。未生成時は待ち行列に積むが、古い loadDefinition は捨て最新1件だけを最後に残す。生成時に待ち行列は来た順に一度だけ送られる。refreshDictionaryData は、辞書復旧後に画面を作り直さず、読み直した辞書由来データだけを refreshDictionaryData メッセージで送る。</li>
-</ul>
-
+    <ul>
+        <li>編集画面（WebviewView）の受け持ち。画面の生成、画面からのメッセージ処理、辞書保存の仲介、未反映データがある状態での離脱警告を行う。</li>
+        <li>公開: EditViewProvider クラス、resolveWebviewView（getHtmlContent にフォルダ一覧・exampleStyleMap・data フォルダを渡して HTML を設定する。exampleStyleMap は exampleFormat から取る）、refreshDictionaryData（辞書復旧後に画面を作り直さず辞書由来データだけを入れ替える）、sendExistingDefinition。画面が未生成の間の送信は待ち行列に積み、loadDefinition は最新の1件だけを残す。</li>
+    </ul>
 <h4>importViewProvider.ts（72行）</h4>
-<ul>
-<li>役割: 辞書取込画面の提供者。画面生成、Excel 取込の外部コールバックへの受け渡し、取込画面からの保存、取込済み項目の画面への追加を行う。自身はファイル I/O をしない。</li>
-<li>公開: クラス <code>ImportViewProvider</code>（コンストラクタは context、onExcelImported コールバック、onSaveComplete）、<code>resolveWebviewView</code>、<code>addImportedItems</code>。</li>
-<li>受信メッセージ: importExcel（base64 と fileName をコールバックへ渡す）、saveDictionary（編集画面と同じ形で DictionaryManager を呼び、成功で saveComplete 送信と完了コールバック、例外時は「辞書保存失敗（取込画面・反映先 …）」）、showError。addImportedItems は画面があれば即送信、無ければ待ち行列へ積み、生成時に来た順に一度だけ送る。</li>
-</ul>
-
-<h4>editViewHtml.ts（2,169行）</h4>
-<ul>
-<li>役割: 辞書編集ビューの HTML 全体（CSS・フォーム・Webview 内スクリプト）を文字列として生成する。VS Code API は使わず、生成と辞書由来データの読込だけを行う。</li>
-<li>公開: <code>readEditDictionaryData(machineDirs, dataDir)</code>、<code>getHtmlContent(machineDirs, styleMap, dataDir?)</code>。</li>
-<li>フォーム: 反映先フォルダ（datalist）、タイプ（gcode / mcode / vars / funcs / mnemonics / user_variables。未選択＝必須で、既定へ落とさない）、コード名、タイトル、説明、記入例リッチエディタ（範囲選択＋右クリックで色パレット、色表の sid を span に保持して直列化）。</li>
-<li>高度な設定: 形式（必須・前必須・後必須・前任意・後任意・最後尾・最低1つ必須）、競合（行内禁止・前禁止・後禁止・単独行。カンマ入り名は二重引用符、という規則を Webview 側でも検証）、マクロ引数（欄のラベルに形式記法の説明あり: 接頭辞＝ラベル、先頭スペース＝スペース必須、0＝数字、#＝変数、[]＝式、&lt;&gt;＝裸式、A-Z＝文字列）、ラベル設定、軸順設定、名前形式。</li>
-<li>commentOnly は三値（未指定は既存宣言を変えない、false は宣言を外す）。取込項目だけが持つ labelPrefix / unknownEntryKeys / customColor は欄が無く、再編集の間だけ保持する。</li>
-<li>名前形式はフォーム⇄JSON の同期規則付き（片方だけ変更ならその側、両方変更なら保留せず明示エラー。フォームで表せない宣言は理由付きで残し JSON で直す）。最終検証は保存側の parseNamePatterns に委ねる（コメント）。</li>
-<li>保留リストは特殊項目（<code>__labels__</code> / <code>__axisOrder__</code> / <code>__namePatterns__</code> / <code>__structuredJson__</code>）も同居し、構造保持取込は個別編集不可のメッセージを出す。コードの重複バッジ表示あり。</li>
-<li>生成時に各フォルダの settings.json（labels / axisOrder）と vars.json（namePatterns）を読む。settings.json が無いフォルダは labels: null（保存不可。新規作成しない）。vars.json が無いフォルダは空宣言から編集可。parse 失敗は error として埋め込む。受信メッセージ refreshDictionaryData では、入力中の欄は保持し、読込時の値と変わっていない欄だけ読み直す。loadDefinition 受信時、反映先フォルダはヒントの辞書パスで上書きしない（コメント）。</li>
-</ul>
-
+    <ul>
+        <li>取込画面（WebviewView）の受け持ち。画面の生成、ファイル取込の仲介、辞書保存の仲介、取込済み項目の画面への追加を行う。</li>
+        <li>公開: ImportViewProvider クラス、resolveWebviewView、addImportedItems。取込メッセージは base64 とファイル名を取込コールバックへ渡すだけで、パースはこのファイルでは行わない。</li>
+    </ul>
+<h4>editViewHtml.ts（2169行）</h4>
+    <ul>
+        <li>編集画面の HTML 全文を生成する。あわせて、画面へ埋め込む辞書由来データ（フォルダごとの labels・axisOrder・namePatterns の現在値）をファイルから読み出す処理も持つ。</li>
+        <li>公開: getHtmlContent（styleMap、labelsByDir、namePatternsByDir を JSON として埋め込み、exampleFormatWebviewScript を画面内スクリプトとして差し込む）、readEditDictionaryData（画面生成時と辞書復旧後の更新で同じ読込を使う）。</li>
+        <li>画面の構成: 反映先フォルダ、コード情報（タイプ・コード名・ユーザ変数区分・スペースチェック・コメント内のみ・タイトル・説明・記入例のリッチエディタ）、高度な設定のアコーディオン（形式、競合、マクロ引数、ラベル設定、軸順設定、名前形式）、保留リスト。記入例エディタは範囲選択と色パレットで data-sid 付き span として色を付け、保存形式への符号化は exampleFormat の関数で行う。保留リストの収集ではタイプの明示選択が必須で既定値を補わない。禁止欄の検査関数と整形関数は forbiddenField の処理を画面内スクリプトとして複製したものである（このファイルは forbiddenField を import していない）。ラベル設定・軸順設定・名前形式はフォルダごとの現在値を読み、形の違う宣言は消さずに JSON 文字列として見せ、保存側の検証で表面化させる。宣言全体の最終検証は保存側に任せる。</li>
+    </ul>
 <h4>importViewHtml.ts（178行）</h4>
-<ul>
-<li>役割: 取込ビューの HTML を生成する。公開は <code>getImportHtmlContent(machineDirs)</code> のみ。このファイル自体はファイルや設定を読まない。</li>
-<li>処理: 手順表示は「1. 反映先フォルダ」「2. 読込」。ファイル選択（.xlsx /.json）→ FileReader で ArrayBuffer → base64 化して importExcel（base64 と fileName）を送信する（読み直しできるよう input は毎回リセット）。保留リストは addImportedItems 受信時に逆順で先頭へ追加する（Excel の上の行が上に来る、とコメント）。saveComplete で全消去する。項目の削除と一括キャンセルは Webview 内のローカル処理のみ。</li>
-</ul>
+    <ul>
+        <li>取込画面の HTML 全文を生成する。反映先フォルダの入力、ファイル選択、保留リストの表示と操作、保存と一括キャンセルの画面側処理を持つ。</li>
+        <li>公開: getImportHtmlContent のみ。ファイル入力は .xlsx と .json を受け、base64 化してファイル名とともに拡張側へ送る。保留リストは受信した項目を逆順に先頭へ追加する。一括キャンセルは画面内のリストを空にするだけで、拡張側へは送らない。</li>
+    </ul>
 
-<h2>3. 言語と辞書の解決</h2>
-<p>言語の判定は package.json の宣言だけから行う（environmentResolver）。文書の言語IDは、拡張子の完全一致（大小そのまま）を有効な全言語で先に試し、次に大小を問わない一致で決める。言語の有効／無効は <code>gcode.controllers.&lt;言語ID&gt;.enabled</code> で、宣言の既定値を VS Code 設定で上書きする。文字コードの正は package.json の configurationDefaults で、VS Code の言語別設定があればそれが先に効く。</p>
-<p>辞書フォルダの解決と読込は memoryCache が担い、順序は「手動指定 → 機種名コメント検索 → 制御盤の既定」である（詳細は 2.4 の memoryCache の項）。辞書ファイルは解決フォルダ自身のものだけを読み、親への遡行は settings.json に限る。settings は最初に見つかった非空のファイルを丸ごと使い、キー単位の統合はしない（既定値オブジェクトの4節だけ節単位で重ねる）。大小の区別は設定キー <code>caseSensitive</code>（settings.json の宣言、既定は区別あり）で決まり、トライ・名前形式・ユーザー変数・両行検査器が同じ読みを共有する。</p>
-<p>VS Code 側の設定キーは package.json に24ある: <code>gcode.checkMode</code>、<code>gcode.useMemoryCache</code>、<code>gcode.highlight.*</code>（memorySavingMode、customStrings の有効・色・語の一覧）、<code>gcode.validators.*</code>（axisRuleCheck / commandFormatCheck / blockNestingCheck / finalNewlineCheck / warnUnknownCommands / syntaxRulesCheck）、<code>gcode.showImportPanel</code>、<code>gcode.showEditPanel</code>、制御盤ごとの <code>gcode.controllers.&lt;言語&gt;.enabled</code>（8言語）。</p>
+    <h2>3. 言語と辞書の解決</h2>
+    <p>言語の宣言は package.json の contributes.languages だけが正であり、制御盤名や拡張子対応をコードに直書きしない。environmentResolver が宣言から言語一覧と有効／無効の設定キーを作り、文書のファイル名の拡張子から言語IDを解決する（完全一致を先に探し、次に大小を無視して探す）。辞書フォルダの解決は memoryCache が担い、優先順位は手動割当、機種名コメント検索、制御盤汎用の順である。解決先はフォルダ1件だけを読む独立辞書構成で、辞書ファイルはフォルダ内のものをそのまま使い、祖先へのフォールバックや辞書同士のマージはしない。settings.json だけは例外で、対象フォルダに無ければ親を遡って最初に見つかった非空のものをキー単位のマージなしでそのまま使う。文字コードは言語ごとに VS Code 設定の files.encoding を正とし、辞書 JSON の読み取りは dictionaryJson が候補文字コードで厳密に試みる。</p>
+    <p>読み込まれた辞書は、辞書タイプ優先順（gcode、mcode、vars、funcs、mnemonics、user_variables）の先勝ちで統合され、G／M コードにはゼロ埋め有無の別名が生成される。blocks と user_variables は統合辞書の列挙には出さず、直接参照でのみ返す。照合用の統合 trie（cmdTrie）は読み込み時に1回だけ構築され、検査器・ヒント・色付けが共有する。宣言の形が合わず読み手が黙って除いているもの（blocks のペア、settings の演算子記号、user_variables の宣言、名前形式の宣言不正）は、読み込み時に構成エラーとして集められる。</p>
 
-<h2>4. 検査</h2>
-<p>検査の実行管理は errorCheckerManager が担う。文書ごとにデバウンス（300ms）して辞書を読み、行検査へはコメントをマスクした行を渡し、文書検査へは生の行を渡す。各検査の有効／無効は、機種 settings.json の <code>validators.&lt;id&gt;</code> と VS Code 設定 <code>gcode.validators.&lt;id&gt;</code> のどちらか一方が false なら停止、という二層で決まる。検査器が例外を出したら、その検査だけを止めて [構成エラー] を1行目に出す。辞書の parse 失敗と宣言の形の誤りも [構成エラー] として1行目に出る。</p>
-<p>行検査は2つ。commandFormatValidator は、共有トライの最長一致のうち辞書項目として解決できた出現ごとに、format（必須・前後・選択必須）、conflicts（同行不可・前後禁止・単独行）、macroArgs（値の照合と必須）、checkSpace（スペースの有無・個数）を宣言と照合する。宣言名の範囲は出現ごとに1回だけ作って全判定で共有する。[未知] は warnUnknownCommands が有効な場合だけ、辞書一致・宣言された記号・演算記号・ユーザー変数の範囲・軸の語を取り除いた残りの塊について出す。[引数未登録] は、コードから宣言引数として照合できた最後のものの終わりまでの範囲の残りについて、辞書にある語かどうかを区別せずに出す。axisRuleValidator は、辞書項目の範囲とコメント範囲を除いた残りで軸の語を拾い、存在（axisOrder、指定が無いユニットでは判定なし）・小数点の個数・小数点の必須を検査する。macroArgs で宣言された名前の値として書かれた軸の語は対象外にする。</p>
-<p>文書検査は3つ。blockNestingValidator は blocks 宣言のペアについて対応と入れ子をスタックで検査し、文言と範囲はペアごとの宣言で上書きできる。finalNewlineValidator は最終行の改行だけを見る。syntaxRulesValidator は settings の syntaxRules 宣言（ファイル名の規則、指定行の形式、行末文字）を実行する。宣言が無いユニットではいずれも何もしない。</p>
+    <h2>4. 検査</h2>
+    <p>検査の実行監督は errorCheckerManager であり、診断の入れ物を所有する。検査器は行検査2つ（axisRuleValidator、commandFormatValidator）と全体検査3つ（blockNestingValidator、finalNewlineValidator、syntaxRulesValidator）で、監督が一覧を持つ。各検査器の有効・無効は、機種別 settings.json の validators と VS Code 全体設定 gcode.validators のどちらか一方が OFF なら止まる二層の判定である。</p>
+    <p>行は検査器へ渡す前に、blocks.json のコメント宣言でマスクされる（マスクは監督だけが行う）。行検査は本体共有の統合 trie の最長一致で辞書項目を拾い、辞書項目として解決できた一致だけを出現とする。本体は辞書との照合結果だけで処理し、名前や語の形でカテゴリを認識しない。照合できなかった残りが未知であり、未知の判定は宣言された文字列・演算記号・ユーザー変数・軸の語を取り除いた残りを対象とする。宣言された名前を探す処理は commandFormatValidator 内の1つだけであり、出現ごとに作った宣言項目の範囲を全ての判定で共有する。</p>
+    <p>実行の形態は、初回・手動強制・可視範囲なしの場合のフルスキャンと、可視範囲の前後5行だけを対象とするエコモードの2つである。全体検査は通常フルスキャン時のみで、実効行数が10,000行以下なら編集中も実行する。検査器が例外を出した場合は、その検査器だけを止めて構成エラーとして知らせ、他の検査器と既に出た診断は残す。</p>
 
-<h2>5. UI・編集・取込</h2>
-<p>ヒント（hintProvider）は、カーソル位置の照合をヒントビューと外部指定の両方で共有する。順序は、コメント内（commentOnly の項目か、ユーザーコメントのダミー）→ 共有トライの最長一致でカーソルを含むもの → vars の名前形式 → user_variables へのフォールバック（個別エントリ → 数値範囲 → 名前パターン）である。登録辞書名の表示は、各辞書の指定そのもので数え直す（dictTypesFor）。一覧は遅延方式で、Webview へは表示範囲の行だけを送る。</p>
-<p>色付け（syntaxHighlighter）は、占有した範囲を後の色で上書きしない方式で、コメント範囲 → 名前形式 → 統合トライ（辞書と利用者設定の語を統合）→ ユーザー変数 → 演算記号の順に処理する。変数の一致範囲の内側だけの部分色は後続で止める。表示範囲の更新は表示窓 ±50行だけ再計算する。</p>
-<p>編集と取込の保存は DictionaryManager に一元化され、全件検証を通ってから書き込む。1件でも不正なら保存全体を中止する。平らな辞書は既存エントリの未知キーを保持し、二層 vars は雛形生成文と一致する項目を雛形へ戻し、user_variables は説明だけを書き戻す。settings の labels / axisOrder の保存先フォルダに settings.json が無ければ、祖先の settings.json を複写して作る。取込（importParser）は、JSON はファイル名から辞書タイプを決め、Excel は通常行と名前形式行を分けて変換する。型の合わない値は黙って変換せず中止する。保存完了時には辞書全体のバックアップ（dictionaryBackup）が globalStorage へ書かれ、旧バージョンのバックアップがあれば起動時に復旧を確認する。</p>
-<p>設定画面（configViewProvider）は表示追随専用で、手動設定の保存はしない。切り替えは利用者がボタンを押したときだけ通知される。編集画面（editViewProvider）は未反映の保留項目を持ち、エディタ移動時に破棄の警告を出す。取込画面（importViewProvider）は Excel 取込を外部コールバックへ渡し、保存は編集画面と同じ経路を使う。</p>
+    <h2>5. UI・編集・取込</h2>
+    <p>表示は4つの Webview ビューで構成される。ヒント（hintProvider）はカーソル位置の語に対する辞書ヒントと辞書一覧（6タブ）を供給する。色付け（syntaxHighlighter）は編集画面の装飾を担い、ヒントと同じ統合 trie で照合する。設定ビュー（configViewProvider）は辞書の一覧と解決済み辞書の表示追随専用であり、手動設定の保存はしない。編集画面（editViewProvider と editViewHtml）は辞書項目の編集と保留リストを持ち、取込画面（importViewProvider と importViewHtml）は Excel／JSON の取込項目の保留リストを持つ。</p>
+    <p>編集と取込の保存はどちらも dictionaryManager へ集約され、保存前に全件検証し、不正があれば何も書かずに中止する。保存が成功すると入口が辞書バックアップの保存、キャッシュ消去、再描画を行う。取込の変換は importParser が担い、Excel と JSON のどちらの経路でも、型の違う欄や未知の扱いは黙って通さずエラーにするか保持する。記入例の保存形式とスタイル定義は exampleFormat に一元化され、編集画面の Webview 内でも同じ関数がスクリプトとして差し込まれて使われる。辞書の控えは dictionaryBackup が globalStorage へ保存し、起動時に旧バージョンの控えがあれば復旧を確認する。</p>
 
-<h2>6. アドオン公開面</h2>
-<p>activate の戻り値として9つの API を公開する: <code>updateLanguageId</code>（辞書パスの検証付き）、<code>getEnvironmentData</code>、<code>getDictionaryHierarchy</code>（解決先1件分だけ。階層・差分合成は無い）、<code>getDictionaryLocation</code>、<code>getDictionaryFiles</code>、<code>decodeProgramText</code>、<code>saveDictionaryBackup</code>、<code>showHintDetailForDictionaryLine</code>、<code>invalidateDictionaryCache</code>。</p>
-<p><code>getDictionaryFiles</code> の実体は memoryCache にあり、合成・別名追加をせず、8種のファイル（gcode / mcode / vars / funcs / mnemonics / blocks / macro_rules / user_variables）それぞれの状態（missing / エラー / ok + data）と、検証済みの vars 名前形式（validateVarsNamePatterns による契約側の検証結果）、settings 候補全段分（フォルダごとのファイル状態と axisOrder 検証結果）を返す。名前形式の契約側検証は、不正な宣言を切り分けて正常な宣言を生かす形で、本体の parseNamePatterns（不正は例外）とは読み分けられている。settings の labels 宣言もアドオン側が読む前提で、本体はプログラム検査・色付け・ヒントでは読まない。</p>
+    <h2>6. アドオン公開面</h2>
+    <p>activate が返す公開 API は9件である。</p>
+    <ul>
+        <li>updateLanguageId(uri, newLanguageId, dictPath?): 外部拡張からの言語ID・辞書パスの強制上書き。dictPath は data ルート配下の実在ディレクトリであること、先頭セグメントが言語IDと一致すること、.. や絶対パスを含まないことを検証し、不正なら何も変更せず false を返す。</li>
+        <li>getEnvironmentData(document): 適用中の辞書と設定をそのまま返す。</li>
+        <li>getDictionaryHierarchy(document): 解決先フォルダの macro_rules.json／user_variables.json の生データを配列で返す。</li>
+        <li>getDictionaryLocation(document): 解決先フォルダの data 相対パスと絶対パスを返す（不成立なら null）。</li>
+        <li>getDictionaryFiles(relativePath): 指定フォルダの辞書ファイル状態と、data ルートまでの settings.json 全段を返す。validatedVars.namePatterns や軸順検証結果も含む。</li>
+        <li>decodeProgramText(languageId, bytes): 言語の宣言文字コードでバイト列を非 fatal に復号する。</li>
+        <li>saveDictionaryBackup(): 本体の globalStorage へ辞書バックアップを保存する。</li>
+        <li>showHintDetailForDictionaryLine(request): 指定辞書・原文1行・桁でヒント詳細だけを差し替える。カーソル・診断・色付け・一覧には触れない。</li>
+        <li>invalidateDictionaryCache(): キャッシュを消去し、アクティブエディタを強制再描画する。</li>
+    </ul>
+    <p>辞書ファイルの種類は8種（gcode、mcode、vars、funcs、mnemonics、user_variables、macro_rules、blocks）であり、getDictionaryFiles は blocks を含めて返す。blocks は統合辞書の列挙には出さず、直接参照でのみ取得できる。</p>
+    <h2>7. モジュール間の情報の流れ（全体図）</h2>
+    <p>この図は、34モジュール間の import の関係の全数（85本）を、省略せずに1枚に描いたものである。左が基礎（parts の11モジュール）、右が入口・幹・枝の木である。基礎を使う関係も、幹（environmentResolver）への相談も、全て矢印で描き、各矢印に流れるものをラベルで示した。状態や実体を持つモジュールの取り手は木の中で1つだけであり、入口（extension）は枝の頭にだけ触れる。枝をまたぐ用事（辞書の供給、診断の読み、編集画面を開く依頼、保存後のキャッシュ消去）は、入口が起動時に相手へ関数を登録することで配線する。基礎の11モジュールは状態を持たないため複数のモジュールから使われ、その関係は全て左の列からの矢印として描いてある。</p>
+    <h3>7.1 全体図</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1208 1800" font-family="Helvetica Neue, Arial, Hiragino Sans, sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs><path d="M714,29.666666666666664 L308.8070175438597,29.666666666666664 L308.8070175438597,1189.0 L826,1189.0" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M714,49.0 L315.6140350877193,49.0 L315.6140350877193,1341.0 L826,1341.0" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M714,68.33333333333334 L322.42105263157896,68.33333333333334 L322.42105263157896,741.75 L276,741.75" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,175.625 L329.2280701754386,175.625 L329.2280701754386,125.0 L770,125.0" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,182.875 L336.03508771929825,182.875 L336.03508771929825,562.0 L276,562.0" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,190.125 L342.8421052631579,190.125 L342.8421052631579,620.6666666666666 L276,620.6666666666666" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,197.375 L349.64912280701753,197.375 L349.64912280701753,692.875 L276,692.875" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,204.625 L356.4561403508772,204.625 L356.4561403508772,759.25 L276,759.25" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,211.875 L363.2631578947368,211.875 L363.2631578947368,862.8333333333334 L276,862.8333333333334" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,219.125 L370.0701754385965,219.125 L370.0701754385965,927.75 L276,927.75" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,226.375 L376.8771929824561,226.375 L376.8771929824561,998.5 L276,998.5" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,277.0 L383.6842105263158,277.0 L383.6842105263158,572.0 L276,572.0" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,353.0 L390.49122807017545,353.0 L390.49122807017545,701.625 L276,701.625" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,485.6666666666667 L397.29824561403507,485.6666666666667 L397.29824561403507,528.75 L276,528.75" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,505.0 L404.10526315789474,505.0 L404.10526315789474,582.0 L276,582.0" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M276,520.0 L283,520.0 L283,675.375 L276,675.375" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,524.3333333333334 L417.719298245614,524.3333333333334 L417.719298245614,710.375 L276,710.375" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,556.8333333333334 L424.5263157894737,556.8333333333334 L424.5263157894737,546.25 L276,546.25" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,566.5 L431.33333333333337,566.5 L431.33333333333337,592.0 L276,592.0" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,576.1666666666666 L438.140350877193,576.1666666666666 L438.140350877193,644.0 L276,644.0" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,585.8333333333334 L444.9473684210526,585.8333333333334 L444.9473684210526,719.125 L276,719.125" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,595.5 L451.7543859649123,595.5 L451.7543859649123,812.5 L276,812.5" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,605.1666666666666 L458.56140350877195,605.1666666666666 L458.56140350877195,874.5 L276,874.5" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M276,768.0 L465.36842105263156,768.0 L465.36842105263156,101.66666666666667 L770,101.66666666666667" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,859.625 L472.17543859649123,859.625 L472.17543859649123,148.33333333333334 L770,148.33333333333334" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,866.875 L478.9824561403509,866.875 L478.9824561403509,602.0 L276,602.0" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,874.125 L485.7894736842105,874.125 L485.7894736842105,727.875 L276,727.875" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,881.375 L492.59649122807014,881.375 L492.59649122807014,886.1666666666666 L276,886.1666666666666" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,888.625 L499.4035087719298,888.625 L499.4035087719298,945.25 L276,945.25" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M276,892.0 L289,892.0 L289,493.75 L276,493.75" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,895.875 L513.0175438596491,895.875 L513.0175438596491,1010.1666666666666 L276,1010.1666666666666" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,903.125 L519.8245614035088,903.125 L519.8245614035088,1117.3333333333333 L276,1117.3333333333333" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,910.375 L526.6315789473684,910.375 L526.6315789473684,1176.4166666666665 L276,1176.4166666666665" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,937.8 L533.438596491228,937.8 L533.438596491228,612.0 L276,612.0" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M276,939.5 L295,939.5 L295,511.25 L276,511.25" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,949.4 L547.0526315789474,949.4 L547.0526315789474,667.3333333333334 L276,667.3333333333334" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,961.0 L553.859649122807,961.0 L553.859649122807,736.625 L276,736.625" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M276,968.5 L283,968.5 L283,986.8333333333334 L276,986.8333333333334" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,972.6 L567.4736842105262,972.6 L567.4736842105262,897.8333333333334 L276,897.8333333333334" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,984.2 L574.280701754386,984.2 L574.280701754386,1021.8333333333334 L276,1021.8333333333334" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M276,1001.5 L289,1001.5 L289,552.0 L276,552.0" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M276,1030.5 L295,1030.5 L295,684.125 L276,684.125" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,1088.8333333333333 L594.7017543859649,1088.8333333333333 L594.7017543859649,776.75 L276,776.75" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,1098.5 L601.5087719298245,1098.5 L601.5087719298245,847.5 L276,847.5" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,1108.1666666666667 L608.3157894736842,1108.1666666666667 L608.3157894736842,909.5 L276,909.5" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,1117.8333333333333 L615.1228070175439,1117.8333333333333 L615.1228070175439,962.75 L276,962.75" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,1127.5 L621.9298245614035,1127.5 L621.9298245614035,1033.5 L276,1033.5" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M770,1137.1666666666667 L628.7368421052631,1137.1666666666667 L628.7368421052631,1140.6666666666665 L276,1140.6666666666665" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,1189.0 L635.5438596491229,1189.0 L635.5438596491229,1193.9166666666665 L276,1193.9166666666665" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M882,1250.5 L642.3508771929825,1250.5 L642.3508771929825,794.25 L276,794.25" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M882,1279.5 L649.1578947368421,1279.5 L649.1578947368421,1211.4166666666665 L276,1211.4166666666665" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,1469.8 L655.9649122807018,1469.8 L655.9649122807018,921.1666666666666 L276,921.1666666666666" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,1481.4 L662.7719298245613,1481.4 L662.7719298245613,980.25 L276,980.25" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,1493.0 L669.578947368421,1493.0 L669.578947368421,1045.1666666666667 L276,1045.1666666666667" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,1504.6 L676.3859649122808,1504.6 L676.3859649122808,1163.9999999999998 L276,1163.9999999999998" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,1516.2 L683.1929824561403,1516.2 L683.1929824561403,1228.9166666666665 L276,1228.9166666666665" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M728,72 L728,125 L770,125" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M728,72 L728,201 L770,201" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M728,72 L728,277 L770,277" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M784,300 L784,353 L826,353" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M784,300 L784,505 L826,505" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M784,300 L784,581 L826,581" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M784,300 L784,657 L826,657" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M784,300 L784,733 L826,733" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M784,300 L784,809 L826,809" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M728,72 L728,885 L770,885" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M728,72 L728,961 L770,961" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M728,72 L728,1037 L770,1037" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M728,72 L728,1113 L770,1113" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,1189 L784,1189 L784,1136" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M840,1212 L840,1265 L882,1265" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,1341 L784,1341 L784,1136" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M840,1364 L840,1417 L882,1417" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M784,1136 L784,1493 L826,1493" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M784,1136 L784,1569 L826,1569" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M784,1136 L784,1645 L826,1645" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M784,1136 L784,1721 L826,1721" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,1493 L812,1493 L812,1721 L826,1721" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,505 L812,505 L812,429 L826,429" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,505 L812,505 L812,353 L826,353" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,581 L812,581 L812,429 L826,429" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,581 L812,581 L812,353 L826,353" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,657 L812,657 L812,353 L826,353" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,733 L812,733 L812,353 L826,353" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><path d="M826,809 L812,809 L812,353 L826,353" fill="none" stroke="#4a5568" stroke-width="1.3" marker-end="url(#arr)"/><rect x="498.90350877192986" y="1169.5" width="137.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="567.4035087719299" y="1182.5" font-size="11" fill="#2d3748" text-anchor="middle">編集画面を起動し登録</text><rect x="502.3070175438596" y="1321.5" width="137.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="570.8070175438596" y="1334.5" font-size="11" fill="#2d3748" text-anchor="middle">取込画面を起動し登録</text><rect x="449.7105263157895" y="48.83333333333334" width="137.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="518.2105263157895" y="61.83333333333334" font-size="11" fill="#2d3748" text-anchor="middle">プログラム文の符号化</text><rect x="481.11403508771923" y="105.5" width="137.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="549.6140350877192" y="118.5" font-size="11" fill="#2d3748" text-anchor="middle">言語IDと経路の解決</text><rect x="490.7675438596491" y="163.375" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="553.0175438596491" y="176.375" font-size="11" fill="#2d3748" text-anchor="middle">ブロック宣言の検証</text><rect x="293.0921052631579" y="396.8958333333333" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="342.8421052631579" y="409.8958333333333" font-size="11" fill="#2d3748" text-anchor="middle">演算記号の一覧</text><rect x="293.64912280701753" y="436.625" width="112.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="349.64912280701753" y="449.625" font-size="11" fill="#2d3748" text-anchor="middle">統合トライの構築</text><rect x="500.9780701754386" y="185.125" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="563.2280701754386" y="198.125" font-size="11" fill="#2d3748" text-anchor="middle">辞書JSONの読み</text><rect x="301.0131578947368" y="528.8541666666667" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="363.2631578947368" y="541.8541666666667" font-size="11" fill="#2d3748" text-anchor="middle">ユーザー変数の解釈</text><rect x="295.3201754385965" y="564.9375" width="149.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="370.0701754385965" y="577.9375" font-size="11" fill="#2d3748" text-anchor="middle">vars の解釈と保持</text><rect x="276.68859649122805" y="979.0" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="326.43859649122805" y="992.0" font-size="11" fill="#2d3748" text-anchor="middle">名前形式の解釈</text><rect x="520.8421052631579" y="257.5" width="112.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="576.8421052631579" y="270.5" font-size="11" fill="#2d3748" text-anchor="middle">コメントのマスク</text><rect x="302.2456140350877" y="682.125" width="62.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="333.2456140350877" y="695.125" font-size="11" fill="#2d3748" text-anchor="middle">走査の型</text><rect x="549.3991228070175" y="466.1666666666667" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="611.6491228070175" y="479.1666666666667" font-size="11" fill="#2d3748" text-anchor="middle">軸ワードの切り出し</text><rect x="296.5526315789474" y="586.5" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="340.0526315789474" y="599.5" font-size="11" fill="#2d3748" text-anchor="middle">コメント範囲</text><rect x="253.75" y="589.1875" width="74.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="291.0" y="602.1875" font-size="11" fill="#2d3748" text-anchor="middle">大小の畳み</text><rect x="297.109649122807" y="714.875" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="346.859649122807" y="727.875" font-size="11" fill="#2d3748" text-anchor="middle">最長一致の走査</text><rect x="588.0131578947369" y="537.3333333333334" width="74.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="625.2631578947369" y="550.3333333333334" font-size="11" fill="#2d3748" text-anchor="middle">残りの区間</text><rect x="310.1666666666667" y="572.5" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="353.6666666666667" y="585.5" font-size="11" fill="#2d3748" text-anchor="middle">コメント範囲</text><rect x="307.3201754385965" y="624.5" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="357.0701754385965" y="637.5" font-size="11" fill="#2d3748" text-anchor="middle">演算記号の一覧</text><rect x="585.7236842105262" y="566.3333333333334" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="635.4736842105262" y="579.3333333333334" font-size="11" fill="#2d3748" text-anchor="middle">最長一致の走査</text><rect x="307.8771929824561" y="793.0" width="112.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="363.8771929824561" y="806.0" font-size="11" fill="#2d3748" text-anchor="middle">ラベル形式の判定</text><rect x="305.030701754386" y="855.0" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="367.280701754386" y="868.0" font-size="11" fill="#2d3748" text-anchor="middle">ユーザー変数の範囲</text><rect x="574.1842105263158" y="82.16666666666667" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="617.6842105263158" y="95.16666666666667" font-size="11" fill="#2d3748" text-anchor="middle">言語の符号化</text><rect x="565.0877192982456" y="128.83333333333334" width="112.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="621.0877192982456" y="141.83333333333334" font-size="11" fill="#2d3748" text-anchor="middle">言語の符号化表示</text><rect x="499.74122807017545" y="847.375" width="249.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="624.4912280701755" y="860.375" font-size="11" fill="#2d3748" text-anchor="middle">コメント範囲と commentOnly</text><rect x="331.14473684210526" y="732.375" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="380.89473684210526" y="745.375" font-size="11" fill="#2d3748" text-anchor="middle">最長一致の走査</text><rect x="303.29824561403507" y="890.6666666666666" width="162.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="384.29824561403507" y="903.6666666666666" font-size="11" fill="#2d3748" text-anchor="middle">ユーザー変数の判定と一覧</text><rect x="312.95175438596493" y="925.75" width="149.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="387.70175438596493" y="938.75" font-size="11" fill="#2d3748" text-anchor="middle">vars の一覧と詳細</text><rect x="287.25" y="872.5" width="49.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="312.0" y="885.5" font-size="11" fill="#2d3748" text-anchor="middle">帯の形</text><rect x="344.75877192982455" y="1014.6666666666666" width="99.5" height="16.999999999999886" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="394.50877192982455" y="1027.6666666666665" font-size="11" fill="#2d3748" text-anchor="middle">名前形式の照合</text><rect x="354.4122807017544" y="1097.8333333333333" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="397.9122807017544" y="1110.8333333333333" font-size="11" fill="#2d3748" text-anchor="middle">種別の優先順</text><rect x="326.5657894736842" y="1156.9166666666665" width="149.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="401.3157894736842" y="1169.9166666666665" font-size="11" fill="#2d3748" text-anchor="middle">記入例の整形とスタイル</text><rect x="526.969298245614" y="918.3" width="249.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="651.719298245614" y="931.3" font-size="11" fill="#2d3748" text-anchor="middle">コメント範囲と commentOnly</text><rect x="278.25" y="716.875" width="49.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="303.0" y="729.875" font-size="11" fill="#2d3748" text-anchor="middle">帯の形</text><rect x="361.7763157894737" y="647.8333333333334" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="411.5263157894737" y="660.8333333333334" font-size="11" fill="#2d3748" text-anchor="middle">演算記号の一覧</text><rect x="605.9298245614035" y="941.5" width="112.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="661.9298245614035" y="954.5" font-size="11" fill="#2d3748" text-anchor="middle">統合トライで走査</text><rect x="241.25" y="969.1666666666667" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="291.0" y="982.1666666666667" font-size="11" fill="#2d3748" text-anchor="middle">名前形式の集合</text><rect x="359.4868421052631" y="878.3333333333334" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="421.7368421052631" y="891.3333333333334" font-size="11" fill="#2d3748" text-anchor="middle">ユーザー変数の判定</text><rect x="622.390350877193" y="964.7" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="672.140350877193" y="977.7" font-size="11" fill="#2d3748" text-anchor="middle">名前形式の照合</text><rect x="253.5" y="768.25" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="297.0" y="781.25" font-size="11" fill="#2d3748" text-anchor="middle">コメント範囲</text><rect x="253.25" y="848.8125" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="303.0" y="861.8125" font-size="11" fill="#2d3748" text-anchor="middle">最長一致の走査</text><rect x="373.10087719298247" y="757.25" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="435.35087719298247" y="770.25" font-size="11" fill="#2d3748" text-anchor="middle">辞書JSONの読み</text><rect x="382.7543859649123" y="828.0" width="112.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="438.7543859649123" y="841.0" font-size="11" fill="#2d3748" text-anchor="middle">ラベル形式の検証</text><rect x="633.1578947368421" y="1088.6666666666667" width="112.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="689.1578947368421" y="1101.6666666666667" font-size="11" fill="#2d3748" text-anchor="middle">編集の適用と検証</text><rect x="370.81140350877195" y="943.25" width="149.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="445.56140350877195" y="956.25" font-size="11" fill="#2d3748" text-anchor="middle">vars の構築と検証</text><rect x="399.21491228070175" y="1038.0" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="448.96491228070175" y="1051.0" font-size="11" fill="#2d3748" text-anchor="middle">名前形式の検証</text><rect x="408.86842105263156" y="1121.1666666666665" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="452.36842105263156" y="1134.1666666666665" font-size="11" fill="#2d3748" text-anchor="middle">種別の優先順</text><rect x="399.7719298245614" y="1198.4166666666665" width="112.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="455.7719298245614" y="1211.4166666666665" font-size="11" fill="#2d3748" text-anchor="middle">記入例のスタイル</text><rect x="415.67543859649123" y="774.75" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="459.17543859649123" y="787.75" font-size="11" fill="#2d3748" text-anchor="middle">符号化の判定</text><rect x="387.82894736842104" y="1215.9166666666665" width="149.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="462.57894736842104" y="1228.9166666666665" font-size="11" fill="#2d3748" text-anchor="middle">記入例整形のスクリプト</text><rect x="678.7324561403509" y="1450.3" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="740.9824561403509" y="1463.3" font-size="11" fill="#2d3748" text-anchor="middle">ユーザー変数の構築</text><rect x="413.38596491228066" y="960.75" width="112.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="469.38596491228066" y="973.75" font-size="11" fill="#2d3748" text-anchor="middle">vars の構築</text><rect x="698.0394736842105" y="1473.5" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="747.7894736842105" y="1486.5" font-size="11" fill="#2d3748" text-anchor="middle">名前形式の構築</text><rect x="432.6929824561404" y="1144.4999999999998" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="476.1929824561404" y="1157.4999999999998" font-size="11" fill="#2d3748" text-anchor="middle">種別の優先順</text><rect x="436.09649122807014" y="1233.4166666666665" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="479.59649122807014" y="1246.4166666666665" font-size="11" fill="#2d3748" text-anchor="middle">記入例の整形</text><rect x="747.75" y="78.5" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="810.0" y="91.5" font-size="11" fill="#2d3748" text-anchor="middle">経路と符号化の判定</text><rect x="716.5" y="180.5" width="187.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="810.0" y="193.5" font-size="11" fill="#2d3748" text-anchor="middle">辞書の供給と公開APIの委譲</text><rect x="722.75" y="256.5" width="174.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="810.0" y="269.5" font-size="11" fill="#2d3748" text-anchor="middle">検査を指示し供給関数を登録</text><rect x="697.75" y="864.5" width="224.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="810.0" y="877.5" font-size="11" fill="#2d3748" text-anchor="middle">供給一式・診断の読み・依頼先を登録</text><rect x="716.5" y="940.5" width="187.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="810.0" y="953.5" font-size="11" fill="#2d3748" text-anchor="middle">供給関数を登録し色付けを指示</text><rect x="760.25" y="1016.5" width="99.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="810.0" y="1029.5" font-size="11" fill="#2d3748" text-anchor="middle">設定画面を登録</text><rect x="704.0" y="1092.5" width="212.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="810.0" y="1105.5" font-size="11" fill="#2d3748" text-anchor="middle">枝の入口を使い消去の依頼先を登録</text><rect x="828.75" y="306.5" width="74.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="866.0" y="319.5" font-size="11" fill="#2d3748" text-anchor="middle">検査器の型</text><rect x="797.5" y="484.5" width="137.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="866.0" y="497.5" font-size="11" fill="#2d3748" text-anchor="middle">辞書と行を渡して検査</text><rect x="797.5" y="560.5" width="137.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="866.0" y="573.5" font-size="11" fill="#2d3748" text-anchor="middle">辞書と行を渡して検査</text><rect x="791.25" y="636.5" width="149.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="866.0" y="649.5" font-size="11" fill="#2d3748" text-anchor="middle">辞書と文書を渡して検査</text><rect x="791.25" y="712.5" width="149.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="866.0" y="725.5" font-size="11" fill="#2d3748" text-anchor="middle">辞書と文書を渡して検査</text><rect x="791.25" y="788.5" width="149.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="866.0" y="801.5" font-size="11" fill="#2d3748" text-anchor="middle">辞書と文書を渡して検査</text><rect x="810.0" y="1218.5" width="112.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="866.0" y="1231.5" font-size="11" fill="#2d3748" text-anchor="middle">保存と検証を依頼</text><rect x="803.75" y="1370.5" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="866.0" y="1383.5" font-size="11" fill="#2d3748" text-anchor="middle">取込後の保存を依頼</text><rect x="810.0" y="1142.5" width="112.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="866.0" y="1155.5" font-size="11" fill="#2d3748" text-anchor="middle">取込の変換と検証</text><rect x="810.0" y="1548.5" width="112.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="866.0" y="1561.5" font-size="11" fill="#2d3748" text-anchor="middle">雛形の出力を依頼</text><rect x="803.75" y="1624.5" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="866.0" y="1637.5" font-size="11" fill="#2d3748" text-anchor="middle">原子書き込みと控え</text><rect x="822.5" y="1700.5" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="866.0" y="1713.5" font-size="11" fill="#2d3748" text-anchor="middle">禁止欄の読み</text><rect x="859.75" y="1244.5" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="922.0" y="1257.5" font-size="11" fill="#2d3748" text-anchor="middle">画面HTMLの生成</text><rect x="859.75" y="1396.5" width="124.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="922.0" y="1409.5" font-size="11" fill="#2d3748" text-anchor="middle">画面HTMLの生成</text><rect x="760.5" y="1598.5" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="804.0" y="1611.5" font-size="11" fill="#2d3748" text-anchor="middle">禁止欄の読み</text><rect x="729.25" y="458.5" width="149.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="804.0" y="471.5" font-size="11" fill="#2d3748" text-anchor="middle">書式テンプレートの読み</text><rect x="760.5" y="420.5" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="804.0" y="433.5" font-size="11" fill="#2d3748" text-anchor="middle">辞書項目の型</text><rect x="821.25" y="539.5" width="149.5" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="896.0" y="552.5" font-size="11" fill="#2d3748" text-anchor="middle">書式テンプレートの読み</text><rect x="760.5" y="458.5" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="804.0" y="471.5" font-size="11" fill="#2d3748" text-anchor="middle">辞書項目の型</text><rect x="852.5" y="615.5" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="896.0" y="628.5" font-size="11" fill="#2d3748" text-anchor="middle">辞書項目の型</text><rect x="852.5" y="691.5" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="896.0" y="704.5" font-size="11" fill="#2d3748" text-anchor="middle">辞書項目の型</text><rect x="852.5" y="767.5" width="87.0" height="17.0" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-width="0.7"/><text x="896.0" y="780.5" font-size="11" fill="#2d3748" text-anchor="middle">辞書項目の型</text><rect x="714" y="26" width="300" height="46" rx="8" fill="#ebf5ff" stroke="#2b6cb0" stroke-width="1.5"/><text x="726" y="46" font-size="13.5" font-weight="bold" fill="#1a365d">extension.ts</text><text x="726" y="64" font-size="10.5" fill="#4a5568">入口・司令塔</text><rect x="770" y="102" width="300" height="46" rx="8" fill="#ebf5ff" stroke="#2b6cb0" stroke-width="1.5"/><text x="782" y="122" font-size="13.5" font-weight="bold" fill="#1a365d">environmentResolver.ts</text><text x="782" y="140" font-size="10.5" fill="#4a5568">幹（全員が仰ぐ基幹）</text><rect x="770" y="178" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="782" y="198" font-size="13.5" font-weight="bold" fill="#1a365d">memoryCache.ts</text><text x="782" y="216" font-size="10.5" fill="#4a5568">読込の枝</text><rect x="770" y="254" width="300" height="46" rx="8" fill="#ebf5ff" stroke="#2b6cb0" stroke-width="1.5"/><text x="782" y="274" font-size="13.5" font-weight="bold" fill="#1a365d">errorCheckerManager.ts</text><text x="782" y="292" font-size="10.5" fill="#4a5568">検査の枝の頭</text><rect x="826" y="330" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="350" font-size="13.5" font-weight="bold" fill="#1a365d">types.ts</text><text x="838" y="368" font-size="10.5" fill="#4a5568">辞書項目の型</text><rect x="826" y="406" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="426" font-size="13.5" font-weight="bold" fill="#1a365d">spacingTemplate.ts</text><text x="838" y="444" font-size="10.5" fill="#4a5568">書式テンプレート</text><rect x="826" y="482" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="502" font-size="13.5" font-weight="bold" fill="#1a365d">axisRuleValidator.ts</text><text x="838" y="520" font-size="10.5" fill="#4a5568">軸の検査</text><rect x="826" y="558" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="578" font-size="13.5" font-weight="bold" fill="#1a365d">commandFormatValidator.ts</text><text x="838" y="596" font-size="10.5" fill="#4a5568">書式・引数・未知</text><rect x="826" y="634" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="654" font-size="13.5" font-weight="bold" fill="#1a365d">blockNestingValidator.ts</text><text x="838" y="672" font-size="10.5" fill="#4a5568">括弧対応</text><rect x="826" y="710" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="730" font-size="13.5" font-weight="bold" fill="#1a365d">finalNewlineValidator.ts</text><text x="838" y="748" font-size="10.5" fill="#4a5568">最終改行</text><rect x="826" y="786" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="806" font-size="13.5" font-weight="bold" fill="#1a365d">syntaxRulesValidator.ts</text><text x="838" y="824" font-size="10.5" fill="#4a5568">宣言規則</text><rect x="770" y="862" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="782" y="882" font-size="13.5" font-weight="bold" fill="#1a365d">hintProvider.ts</text><text x="782" y="900" font-size="10.5" fill="#4a5568">表示（ヒント）</text><rect x="770" y="938" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="782" y="958" font-size="13.5" font-weight="bold" fill="#1a365d">syntaxHighlighter.ts</text><text x="782" y="976" font-size="10.5" fill="#4a5568">表示（色付け）</text><rect x="770" y="1014" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="782" y="1034" font-size="13.5" font-weight="bold" fill="#1a365d">configViewProvider.ts</text><text x="782" y="1052" font-size="10.5" fill="#4a5568">表示（設定画面）</text><rect x="770" y="1090" width="300" height="46" rx="8" fill="#ebf5ff" stroke="#2b6cb0" stroke-width="1.5"/><text x="782" y="1110" font-size="13.5" font-weight="bold" fill="#1a365d">dictionaryManager.ts</text><text x="782" y="1128" font-size="10.5" fill="#4a5568">編集の枝の頭</text><rect x="826" y="1166" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="1186" font-size="13.5" font-weight="bold" fill="#1a365d">editViewProvider.ts</text><text x="838" y="1204" font-size="10.5" fill="#4a5568">編集画面の窓口</text><rect x="882" y="1242" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="894" y="1262" font-size="13.5" font-weight="bold" fill="#1a365d">editViewHtml.ts</text><text x="894" y="1280" font-size="10.5" fill="#4a5568">編集画面HTML</text><rect x="826" y="1318" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="1338" font-size="13.5" font-weight="bold" fill="#1a365d">importViewProvider.ts</text><text x="838" y="1356" font-size="10.5" fill="#4a5568">取込画面の窓口</text><rect x="882" y="1394" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="894" y="1414" font-size="13.5" font-weight="bold" fill="#1a365d">importViewHtml.ts</text><text x="894" y="1432" font-size="10.5" fill="#4a5568">取込画面HTML</text><rect x="826" y="1470" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="1490" font-size="13.5" font-weight="bold" fill="#1a365d">importParser.ts</text><text x="838" y="1508" font-size="10.5" fill="#4a5568">取込の変換</text><rect x="826" y="1546" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="1566" font-size="13.5" font-weight="bold" fill="#1a365d">templateExporter.ts</text><text x="838" y="1584" font-size="10.5" fill="#4a5568">雛形の出力</text><rect x="826" y="1622" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="1642" font-size="13.5" font-weight="bold" fill="#1a365d">dictionaryBackup.ts</text><text x="838" y="1660" font-size="10.5" fill="#4a5568">控えと復旧</text><rect x="826" y="1698" width="300" height="46" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/><text x="838" y="1718" font-size="13.5" font-weight="bold" fill="#1a365d">forbiddenField.ts</text><text x="838" y="1736" font-size="10.5" fill="#4a5568">禁止欄</text><rect x="26" y="683.0" width="250" height="46" rx="8" fill="#f7fafc" stroke="#2b6cb0" stroke-width="1.5"/><text x="38" y="703.0" font-size="13.5" font-weight="bold" fill="#1a365d">keyTrie.ts</text><text x="38" y="721.0" font-size="10.5" fill="#4a5568">最長一致トライ</text><rect x="26" y="559.0" width="250" height="46" rx="8" fill="#f7fafc" stroke="#2b6cb0" stroke-width="1.5"/><text x="38" y="579.0" font-size="13.5" font-weight="bold" fill="#1a365d">commentSpec.ts</text><text x="38" y="597.0" font-size="10.5" fill="#4a5568">コメント／ブロック／式の宣言</text><rect x="26" y="621.0" width="250" height="46" rx="8" fill="#f7fafc" stroke="#2b6cb0" stroke-width="1.5"/><text x="38" y="641.0" font-size="13.5" font-weight="bold" fill="#1a365d">operatorSpec.ts</text><text x="38" y="659.0" font-size="10.5" fill="#4a5568">演算記号の宣言</text><rect x="26" y="497.0" width="250" height="46" rx="8" fill="#f7fafc" stroke="#2b6cb0" stroke-width="1.5"/><text x="38" y="517.0" font-size="13.5" font-weight="bold" fill="#1a365d">wordShape.ts</text><text x="38" y="535.0" font-size="10.5" fill="#4a5568">軸ワード・帯・残り</text><rect x="26" y="807.0" width="250" height="46" rx="8" fill="#f7fafc" stroke="#2b6cb0" stroke-width="1.5"/><text x="38" y="827.0" font-size="13.5" font-weight="bold" fill="#1a365d">labelCheck.ts</text><text x="38" y="845.0" font-size="10.5" fill="#4a5568">ラベル形式の宣言</text><rect x="26" y="745.0" width="250" height="46" rx="8" fill="#f7fafc" stroke="#2b6cb0" stroke-width="1.5"/><text x="38" y="765.0" font-size="13.5" font-weight="bold" fill="#1a365d">dictionaryJson.ts</text><text x="38" y="783.0" font-size="10.5" fill="#4a5568">符号化判定と読込</text><rect x="26" y="1179.6666666666665" width="250" height="46" rx="8" fill="#f7fafc" stroke="#2b6cb0" stroke-width="1.5"/><text x="38" y="1199.6666666666665" font-size="13.5" font-weight="bold" fill="#1a365d">exampleFormat.ts</text><text x="38" y="1217.6666666666665" font-size="10.5" fill="#4a5568">記入例の整形</text><rect x="26" y="1117.6666666666665" width="250" height="46" rx="8" fill="#f7fafc" stroke="#2b6cb0" stroke-width="1.5"/><text x="38" y="1137.6666666666665" font-size="13.5" font-weight="bold" fill="#1a365d">dictTypes.ts</text><text x="38" y="1155.6666666666665" font-size="10.5" fill="#4a5568">種別の優先順</text><rect x="26" y="931.0" width="250" height="46" rx="8" fill="#f7fafc" stroke="#2b6cb0" stroke-width="1.5"/><text x="38" y="951.0" font-size="13.5" font-weight="bold" fill="#1a365d">varsDictionary.ts</text><text x="38" y="969.0" font-size="10.5" fill="#4a5568">vars の解釈</text><rect x="26" y="869.0" width="250" height="46" rx="8" fill="#f7fafc" stroke="#2b6cb0" stroke-width="1.5"/><text x="38" y="889.0" font-size="13.5" font-weight="bold" fill="#1a365d">userVariables.ts</text><text x="38" y="907.0" font-size="10.5" fill="#4a5568">ユーザー変数の解釈</text><rect x="26" y="993.0" width="250" height="46" rx="8" fill="#f7fafc" stroke="#2b6cb0" stroke-width="1.5"/><text x="38" y="1013.0" font-size="13.5" font-weight="bold" fill="#1a365d">namePatterns.ts</text><text x="38" y="1031.0" font-size="10.5" fill="#4a5568">名前形式の解釈</text></svg>
+    <p>読込の枝（memoryCache）の取り手は入口だけであり、検査と表示は辞書を入口が登録した供給関数を通して受ける。編集の枝は dictionaryManager を頭とし、取込の変換・雛形の出力・控えはその部下であり、入口は頭を通してだけ使う。表示の3つ（ヒント・色付け・設定画面）は入口が直接配線する葉であり、互いにも他の枝へも触れない。基礎を使う矢印は、受ける側の入口を基礎の並び順にそろえてあり、同じ基礎からの矢印は順にたどれる。</p>
+
 </body>
 </html>

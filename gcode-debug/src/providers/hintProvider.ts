@@ -1,25 +1,66 @@
 // hintProvider.ts
 import * as vscode from 'vscode';
-import { updateDiagnostics } from '../coreModule/errorChecker/errorCheckerManager';
-import { diagnosticCollection, editViewProvider } from '../extension';
-import { updateDecorations } from '../syntax/syntaxHighlighter';
-import { loadDictionary, isDictionaryLoadPending, getExtensionConfig, getManualDictionaryPath, peekDictionaryTarget } from '../services/memoryCache';
-import { buildUserVariableListEntries, findUsageNote, findUserVariableDefinition, findUserVariableHintInLine } from '../services/userVariables';
-import { exampleStyleMap } from '../syntax/syntaxHighlighter';
-import { parseCommentSpecs, findCommentRanges, commentOnlyKeys } from '../coreModule/commentSpec';
-import { getLanguageEncoding } from '../coreModule/environmentResolver';
-import { encodingDisplayName } from '../coreModule/languageEncoding';
-import { resolveDictTypes, DICT_TYPE_PRIORITY, type DictType } from '../services/dictTypes';
-import { foldCaseChar, scanKeyTrie } from '../coreModule/keyTrie';
-import type { VarsDictionary } from '../services/varsDictionary';
-import { findNamePatternsInLine, matchNamePatternToken } from '../services/namePatterns';
-import { exampleFormatWebviewScript } from '../services/exampleFormat';
 
-import type { CommentSpec } from '../coreModule/commentSpec';
+// 辞書まわりの供給は入口が起動時にまとめて登録する（読込の実体を import しない）。
+// 未登録の間は「辞書なし」として振る舞う。
+export interface HintDictionaryService {
+    loadDictionary: (document: vscode.TextDocument, context: vscode.ExtensionContext) => any;
+    isDictionaryLoadPending: () => boolean;
+    getExtensionConfig: () => any;
+    getManualDictionaryPath: (uri: string) => string | undefined;
+    peekDictionaryTarget: (document: vscode.TextDocument, context: vscode.ExtensionContext) => { name: string, cached: boolean };
+}
+let dictionaryService: HintDictionaryService | undefined;
+export function setDictionaryService(service: HintDictionaryService): void {
+    dictionaryService = service;
+}
+function loadDictionary(document: vscode.TextDocument, context: vscode.ExtensionContext): any {
+    return dictionaryService ? dictionaryService.loadDictionary(document, context) : {};
+}
+function isDictionaryLoadPending(): boolean {
+    return dictionaryService ? dictionaryService.isDictionaryLoadPending() : false;
+}
+function getExtensionConfig(): any {
+    return dictionaryService ? dictionaryService.getExtensionConfig() : {};
+}
+function getManualDictionaryPath(uri: string): string | undefined {
+    return dictionaryService ? dictionaryService.getManualDictionaryPath(uri) : undefined;
+}
+function peekDictionaryTarget(document: vscode.TextDocument, context: vscode.ExtensionContext): { name: string, cached: boolean } {
+    return dictionaryService ? dictionaryService.peekDictionaryTarget(document, context) : { name: '', cached: false };
+}
+import { buildUserVariableListEntries, findUsageNote, findUserVariableDefinition, findUserVariableHintInLine } from '../parts/userVariables';
+import { parseCommentSpecs, findCommentRanges, commentOnlyKeys } from '../parts/commentSpec';
+import { getLanguageEncoding, encodingDisplayName } from '../coreModule/environmentResolver';
+import { resolveDictTypes, DICT_TYPE_PRIORITY, type DictType } from '../parts/dictTypes';
+import { foldCaseChar, scanKeyTrie } from '../parts/keyTrie';
+import type { VarsDictionary } from '../parts/varsDictionary';
+import { findNamePatternsInLine, matchNamePatternToken } from '../parts/namePatterns';
+import { exampleFormatWebviewScript, exampleStyleMap } from '../parts/exampleFormat';
+
+import type { CommentSpec } from '../parts/commentSpec';
 
 // 文字化け判定は文書実体と版で持つ。同じ版では正常・文字化けとも
 // 全文を読み直さず、閉じて再開した文書や再利用URIへ判定を引き継がない。
 let encodingCheckCache = new WeakMap<vscode.TextDocument, { version: number; garbled: boolean }>();
+
+// 編集画面を開く依頼先は入口が起動時に登録する（編集画面の実体を import しない）
+let editViewOpener: ((data: any, machineName: string) => void) | undefined;
+export function setEditViewOpener(opener: (data: any, machineName: string) => void): void {
+    editViewOpener = opener;
+}
+
+// 現在の診断を読む関数は入口が起動時に登録する（検査の実行監督を import しない）
+let diagnosticsReader: ((uri: vscode.Uri) => readonly vscode.Diagnostic[]) | undefined;
+export function setDiagnosticsReader(reader: (uri: vscode.Uri) => readonly vscode.Diagnostic[]): void {
+    diagnosticsReader = reader;
+}
+
+// 再検査・再色付けは入口が登録したコールバックへ依頼する（検査と色付けを直接呼ばない）
+let checkRefreshHandler: ((editor: vscode.TextEditor, ranges: readonly vscode.Range[] | undefined, forceFull: boolean) => void) | undefined;
+export function setCheckRefreshHandler(handler: (editor: vscode.TextEditor, ranges: readonly vscode.Range[] | undefined, forceFull: boolean) => void): void {
+    checkRefreshHandler = handler;
+}
 
 export function clearEncodingCheckCache() {
     encodingCheckCache = new WeakMap();
@@ -536,14 +577,14 @@ export function updateHint(editor: vscode.TextEditor | undefined, provider: GCod
     const cacheEntry = dictionaryHintCacheEntry(loaded, dictListCache);
     const { gcodeList, mcodeList, varsList, funcsList, mnemonicsList, userVariablesList } = cacheEntry;
 
-    const diags = diagnosticCollection.get(doc.uri) || [];
+    const diags = diagnosticsReader ? diagnosticsReader(doc.uri) : [];
     const lineDiags = diags.filter(d => d.range.start.line === line);
     const errorMessages = lineDiags.map(d => d.message);
     const result = lookupHintDetail(loaded, cacheEntry, currentLineText, charIdx, selectedRange);
     const hintData = result.exact?.data;
     const targetCommand = result.exact?.targetCommand ?? "";
 
-    if (hintData && editViewProvider && sendToEditView) {
+    if (hintData && editViewOpener && sendToEditView) {
         // dictType: 辞書の実カテゴリを優先し、なければ表示と同じ数え方
         // (登録されている辞書を全て数える dictTypesFor) の先頭で決める。
         // どの辞書にも無ければ未確定のまま渡す。
@@ -560,7 +601,7 @@ export function updateHint(editor: vscode.TextEditor | undefined, provider: GCod
         };
         // machineName: dbPath は '\n' 区切りの階層パスなので、最後のセグメントをフォルダ名として渡す
         const machineNameForEdit = dbPath.split('\n').filter((s: string) => s.length > 0).join('/');
-        editViewProvider.sendExistingDefinition(payload, machineNameForEdit);
+        editViewOpener(payload, machineNameForEdit);
     }
 
     provider.updateHint(result.detail.command, result.detail.hint, errorMessages, dbPath, theme, gcodeList, mcodeList, checkMode, diags.length, varsList, funcsList, mnemonicsList, userVariablesList, result.detail.dictTypes);
@@ -621,8 +662,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                     const ranges = forceFull ? undefined : editor.visibleRanges;
 
                     const work = () => {
-                        updateDiagnostics(editor.document, this._context, ranges, forceFull);
-                        updateDecorations(editor, this._context);
+                        checkRefreshHandler?.(editor, ranges, forceFull);
                     };
                     if (isDictionaryLoadPending()) {
                         const name = getManualDictionaryPath(editor.document.uri.toString()) ?? editor.document.languageId;
@@ -682,7 +722,7 @@ export class GCodeHintProvider implements vscode.WebviewViewProvider {
                     .dict-names { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
                     .dict-name { font-size: 0.72em; line-height: 1.4; padding: 0 5px; border: 1px solid var(--vscode-panel-border); border-radius: 3px; opacity: 0.8; }
                     h3 { margin-top: 0; margin-bottom: 5px; font-size: 1.1em; }
-                    p { margin: 0; font-size: 0.95em; line-height: 1.4; color: var(--vscode-sideBar-foreground); }
+                    p { margin: 0; font-size: 0.95em; line-height: 1.4; color: var(--vscode-sideBar-foreground); white-space: pre-line; }
                     
                     .example-container { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--vscode-panel-border); }
                     .example-title { font-size: 0.85em; opacity: 0.8; font-weight: bold; margin-bottom: 6px; letter-spacing: 0.3px; display: flex; align-items: center; }

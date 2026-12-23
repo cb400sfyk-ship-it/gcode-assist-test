@@ -2,7 +2,6 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
-import { declaredEncodingFromPackage } from './languageEncoding';
 
 export interface DeclaredLanguage {
     id: string;
@@ -119,4 +118,22 @@ export function getLanguageEncoding(languageId: string): string {
         console.error('Failed to read declared encoding:', error);
     }
     return 'utf8';
+}
+
+/** package.json の configurationDefaults から言語の宣言 encoding を引く */
+export function declaredEncodingFromPackage(packageJson: any, languageId: string): string | undefined {
+    const defaults = packageJson?.contributes?.configurationDefaults;
+    if (!defaults || typeof defaults !== 'object') { return undefined; }
+    const enc = defaults[`[${languageId}]`]?.['files.encoding'];
+    return typeof enc === 'string' && enc ? enc : undefined;
+}
+
+/** VS Code のエンコード選択画面での表示名。未知の encoding はそのまま返す */
+export function encodingDisplayName(encoding: string): string {
+    const names: { [key: string]: string } = {
+        'shiftjis': 'Japanese (Shift JIS)',
+        'utf8': 'UTF-8',
+        'windows1252': 'Western (Windows 1252)'
+    };
+    return names[encoding.toLowerCase()] ?? encoding;
 }

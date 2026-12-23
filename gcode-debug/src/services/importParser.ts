@@ -1,12 +1,12 @@
 //importParser.ts
 import * as ExcelJS from 'exceljs';
 import { TextDecoder } from 'util';
-import { isTwoLayerVars, VarsDictionary } from './varsDictionary';
-import { assertUsageNotesShape, buildUserVariableListEntries } from './userVariables';
-import { parseNamePatterns } from './namePatterns';
+import { isTwoLayerVars, VarsDictionary } from '../parts/varsDictionary';
+import { assertUsageNotesShape, buildUserVariableListEntries } from '../parts/userVariables';
+import { parseNamePatterns } from '../parts/namePatterns';
 import { formatForbiddenNames, parseExcelForbiddenField } from './forbiddenField';
-import { EDITABLE_DICT_TYPES, KNOWN_ENTRY_KEYS } from './dictTypes';
-import { examplePlainText } from './exampleFormat';
+import { EDITABLE_DICT_TYPES, KNOWN_ENTRY_KEYS } from '../parts/dictTypes';
+import { examplePlainText } from '../parts/exampleFormat';
 
 // commentOnly / customColor は取込で扱う欄、vars は二層varsの生成宣言。
 // exampleStyle を含む既知キーと合わせ、未知キー保持の対象から除く。

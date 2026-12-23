@@ -3,7 +3,7 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import { getHtmlContent, readEditDictionaryData } from '../views/editViewHtml';
 import { DictionaryManager } from '../services/dictionaryManager';
-import { exampleStyleMap } from '../syntax/syntaxHighlighter'; // 💡 追加: スタイルマップのインポート
+import { exampleStyleMap } from '../parts/exampleFormat';
 
 export class EditViewProvider implements vscode.WebviewViewProvider {
     private _view?: vscode.WebviewView;

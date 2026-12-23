@@ -2,23 +2,20 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
-import { GCodeHintProvider, lookupExternalHintDetail, updateHint } from './providers/hintProvider';
+import { GCodeHintProvider, lookupExternalHintDetail, updateHint, setEditViewOpener, setDiagnosticsReader, setCheckRefreshHandler, setDictionaryService } from './providers/hintProvider';
 import { ConfigViewProvider } from './providers/configViewProvider';
 import { resolveLanguageId, enforceCorrectLanguageId, getLanguageEncoding, getDeclaredLanguages, getEnabledLanguages, getControllerSettingKeys } from './coreModule/environmentResolver';
 import { EditViewProvider } from './providers/editViewProvider';
-import { parseExcel } from './services/importParser';
-import { exportExcelTemplate } from './services/templateExporter';
 import { ImportViewProvider } from './providers/importViewProvider';
 import { clearDictionaryCache, getDictionaryFiles, getDictionaryHierarchy, getDictionaryLocation, getExtensionConfig, getManualDictionaryPath, isDictionaryLoadPending, loadDictionary, loadDictionaryByRelativePath, peekDictionaryTarget, removeDisabledManualDictionaryPaths, setManualDictionaryPath } from './services/memoryCache';
-import { decodeProgramText } from './services/dictionaryJson';
-import { promptRestoreOldDictionaryBackups, saveDictionaryBackup } from './services/dictionaryBackup';
-import { updateDiagnostics, clearAllInitialScanStates, forgetDocumentDiagnostics } from './coreModule/errorChecker/errorCheckerManager';
+import { setCacheInvalidationHandler, parseImportExcel, exportDictionaryTemplate, saveDictionaryBackupFile, promptOldDictionaryBackupRestore } from './services/dictionaryManager';
+import { decodeProgramText } from './parts/dictionaryJson';
+import { updateDiagnostics, clearAllInitialScanStates, forgetDocumentDiagnostics, initDiagnosticCollection, disposeDiagnosticCollection, getDocumentDiagnostics, setDictionaryLoader as setCheckerDictionaryLoader, setDictionaryTargetPeeker as setCheckerDictionaryTargetPeeker } from './errorChecker/errorCheckerManager';
 import { clearEncodingCheckCache } from './providers/hintProvider';
-import { updateDecorations, disposeDecorations, applyDecorationRangeEdits } from './syntax/syntaxHighlighter';
+import { updateDecorations, disposeDecorations, applyDecorationRangeEdits, setDictionaryLoader as setHighlighterDictionaryLoader } from './syntax/syntaxHighlighter';
 
-export let diagnosticCollection: vscode.DiagnosticCollection;
 
-export let editViewProvider: EditViewProvider;
+let editViewProvider: EditViewProvider;
 
 // =========================================================================
 // 🚀 拡張機能の起動（activate）
@@ -189,9 +186,21 @@ export function activate(context: vscode.ExtensionContext) {
     terminal.show();
 
     vscode.commands.executeCommand('gcode.hintView.focus');
-    diagnosticCollection = vscode.languages.createDiagnosticCollection('gcode');
+    context.subscriptions.push(initDiagnosticCollection());
+
+    // 辞書の供給と、保存後のキャッシュ消去の依頼先を各枝へ登録する
+    setCheckerDictionaryLoader(loadDictionary);
+    setCheckerDictionaryTargetPeeker(peekDictionaryTarget);
+    setHighlighterDictionaryLoader(loadDictionary);
+    setDictionaryService({ loadDictionary, isDictionaryLoadPending, getExtensionConfig, getManualDictionaryPath, peekDictionaryTarget });
+    setCacheInvalidationHandler(() => clearDictionaryCache());
 
     const provider = new GCodeHintProvider(context);
+    setDiagnosticsReader((uri) => getDocumentDiagnostics(uri));
+    setCheckRefreshHandler((editor, ranges, forceFull) => {
+        updateDiagnostics(editor.document, context, ranges, forceFull);
+        updateDecorations(editor, context);
+    });
     context.subscriptions.push(vscode.window.registerWebviewViewProvider('gcode.hintView', provider));
 
     refreshWithDictionaryLoading = async (document, work, options) => {
@@ -305,7 +314,7 @@ export function activate(context: vscode.ExtensionContext) {
     // 起動時の保存はしない。失敗は握り潰さず表示する (辞書自体の保存は
     // 完了しているため、その旨を文面で分ける)。
     const backupDictionaryAfterSave = () => {
-        void saveDictionaryBackup(context).catch(error => {
+        void saveDictionaryBackupFile(context).catch(error => {
             console.error('[GCode] 辞書バックアップの保存に失敗しました:', error);
             void vscode.window.showErrorMessage(`辞書は保存済み。バックアップ失敗: ${error instanceof Error ? error.message : String(error)}`);
         });
@@ -327,6 +336,7 @@ export function activate(context: vscode.ExtensionContext) {
         }
     });
 
+    setEditViewOpener((data, machineName) => editViewProvider.sendExistingDefinition(data, machineName));
     context.subscriptions.push(
         vscode.window.registerWebviewViewProvider("gcode.editView", editViewProvider, {
             webviewOptions: { retainContextWhenHidden: true }
@@ -544,7 +554,7 @@ export function activate(context: vscode.ExtensionContext) {
     // 💡 雛形出力コマンドの登録
     context.subscriptions.push(
         vscode.commands.registerCommand('gcode.exportTemplate', async () => {
-            await exportExcelTemplate();
+            await exportDictionaryTemplate();
         })
     );
 
@@ -574,7 +584,7 @@ export function activate(context: vscode.ExtensionContext) {
                 title: "読込中…",
                 cancellable: false
             }, async () => {
-                const parsedItems = await parseExcel(base64Data, fileName);
+                const parsedItems = await parseImportExcel(base64Data, fileName);
 
                 if (parsedItems.length > 0) {
                     // ⭕ 修正箇所：editViewProvider ではなく、自分自身の画面(importProvider)にデータを送る
@@ -732,7 +742,7 @@ export function activate(context: vscode.ExtensionContext) {
          * 失敗時は例外を投げる (表示は呼び出し側の責務)。
          */
         saveDictionaryBackup: async (): Promise<string> => {
-            return saveDictionaryBackup(context);
+            return saveDictionaryBackupFile(context);
         },
 
         /**
@@ -784,7 +794,7 @@ export function activate(context: vscode.ExtensionContext) {
     // その後そのバックアップを削除するか聞く (無ければ何も聞かない)。
     // activate をブロックしないよう待たずに実行する (公開APIの取得を
     // ダイアログ応答待ちにしない)。
-    void promptRestoreOldDictionaryBackups(context, async () => {
+    void promptOldDictionaryBackupRestore(context, async () => {
         clearDictionaryCache();
         clearAllInitialScanStates();
         clearEncodingCheckCache();
@@ -814,6 +824,6 @@ export function activate(context: vscode.ExtensionContext) {
 // =========================================================================
 
 export function deactivate() {
-    if (diagnosticCollection) { diagnosticCollection.dispose(); }
+    disposeDiagnosticCollection();
     disposeDecorations();
 }

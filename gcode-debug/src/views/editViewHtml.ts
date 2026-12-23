@@ -1,8 +1,8 @@
 // editViewHtml.ts
 import * as fs from 'fs';
 import * as path from 'path';
-import { exampleFormatWebviewScript } from '../services/exampleFormat';
-import { dictionaryLanguageId, readDictionaryJsonObject } from '../services/dictionaryJson';
+import { exampleFormatWebviewScript } from '../parts/exampleFormat';
+import { dictionaryLanguageId, readDictionaryJsonObject } from '../parts/dictionaryJson';
 
 // 編集画面へ埋める辞書由来データ。生成時と辞書復旧後の更新で同じ読込を使う
 // (復旧後だけ古い値・別の読み方にならないよう、列挙や判定を複製しない)。
@@ -529,7 +529,7 @@ export function getHtmlContent(machineDirs: string[], styleMap: any,
                 document.getElementById('namePatternsStatus').textContent = text;
             }
             // 名前形式（vars.json namePatterns）の専用フォーム。宣言の形は
-            // src/services/namePatterns.ts の現行宣言そのもの
+            // src/parts/namePatterns.ts の現行宣言そのもの
             // （{form,slots,title,desc,example?}、置換部は number/name/choice。
             // 正規表現は書かず、任意部は別宣言）。選択中の1件だけ描画し、
             // 未保存編集は下書きに保持する。フォームで表せない宣言

@@ -1,12 +1,20 @@
 //syntaxHighlighter.ts
 import * as vscode from 'vscode';
-import { loadDictionary } from '../services/memoryCache';
-import { parseCommentSpecs, findCommentRanges, commentOnlyKeys } from '../coreModule/commentSpec';
-import { readOperatorSymbols, buildOperatorRegex } from '../coreModule/operatorSpec';
 
-import { KeyTrie, buildKeyTrie, mergeKeyTries, scanKeyTrie, foldCaseChar } from '../coreModule/keyTrie';
-import { findNamePatternsInLine, individualKeyRanges } from '../services/namePatterns';
-import { findUserVariableRangesInLine } from '../services/userVariables';
+// 辞書の供給は入口が起動時に登録する（読込の実体を import しない）。
+let registeredDictionaryLoader: ((document: vscode.TextDocument, context: vscode.ExtensionContext) => any) | undefined;
+export function setDictionaryLoader(loader: (document: vscode.TextDocument, context: vscode.ExtensionContext) => any): void {
+    registeredDictionaryLoader = loader;
+}
+function loadDictionary(document: vscode.TextDocument, context: vscode.ExtensionContext): any {
+    return registeredDictionaryLoader ? registeredDictionaryLoader(document, context) : {};
+}
+import { parseCommentSpecs, findCommentRanges, commentOnlyKeys } from '../parts/commentSpec';
+import { readOperatorSymbols, buildOperatorRegex } from '../parts/operatorSpec';
+
+import { KeyTrie, buildKeyTrie, mergeKeyTries, scanKeyTrie, foldCaseChar } from '../parts/keyTrie';
+import { findNamePatternsInLine, individualKeyRanges } from '../parts/namePatterns';
+import { findUserVariableRangesInLine } from '../parts/userVariables';
 
 // 装飾型は実際の色 (render options) ごとに保持する。全域で1組だけ持って
 // 設定が違うたびに破棄すると、画面分割で同時表示している他方のエディタの
@@ -671,51 +679,3 @@ export function disposeDecorations() {
     appliedDecorationSets.clear();
     decorationRangeCache.clear();
 }
-
-export const exampleStyleMap = {
-    "0": {
-        color: "auto",
-        name: ""
-    },
-    "1": {
-        color: "#ffffff",
-        name: ""
-    },
-    "2": {
-        color: "#b80000",
-        name: ""
-    },
-    "3": {
-        color: "#b86800",
-        name: ""
-    },
-    "4": {
-        color: "#b8b800",
-        name: ""
-    },
-    "5": {
-        color: "#06b800",
-        name: ""
-    },
-    "6": {
-        color: "#009cb8",
-        name: ""
-    },
-    "7": {
-        color: "#0025b8",
-        name: ""
-    },
-    "8": {
-        color: "#7500b8",
-        name: ""
-    },
-    "9": {
-        color: "#000000",
-        name: ""
-    },
-    "A": {
-        color: "#000000",
-        name: ""
-
-    }
-};

@@ -2,16 +2,23 @@
 import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
-import { clearDictionaryCache } from './memoryCache';
-import { dictionaryLanguageId, readDictionaryJsonObject } from './dictionaryJson';
-import { EDITABLE_DICT_TYPES, KNOWN_ENTRY_KEYS } from './dictTypes';
-import { isTwoLayerVars, parseAxisOrder, VarsDictionary } from './varsDictionary';
-import { applyUserVariableEdits, buildUserVariableListEntries } from './userVariables';
-import { parseSettingsLabels } from '../coreModule/errorChecker/labelCheck';
-import { parseNamePatterns } from './namePatterns';
-import { writeFileAtomic } from './dictionaryBackup';
+
+// 保存後のキャッシュ消去は、入口が登録した依頼先へ頼む（読込の実体を import しない）
+let cacheInvalidationHandler: (() => void) | undefined;
+export function setCacheInvalidationHandler(handler: () => void): void {
+    cacheInvalidationHandler = handler;
+}
+import { dictionaryLanguageId, readDictionaryJsonObject } from '../parts/dictionaryJson';
+import { EDITABLE_DICT_TYPES, KNOWN_ENTRY_KEYS } from '../parts/dictTypes';
+import { isTwoLayerVars, parseAxisOrder, VarsDictionary } from '../parts/varsDictionary';
+import { applyUserVariableEdits, buildUserVariableListEntries } from '../parts/userVariables';
+import { parseSettingsLabels } from '../parts/labelCheck';
+import { parseNamePatterns } from '../parts/namePatterns';
+import { writeFileAtomic, saveDictionaryBackup, promptRestoreOldDictionaryBackups } from './dictionaryBackup';
 import { parseForbiddenList } from './forbiddenField';
 import { expandStructuredJsonImport, STRUCTURED_JSON_IMPORT_TYPE, validateStructuredJsonImport } from './importParser';
+import { parseExcel } from './importParser';
+import { exportExcelTemplate } from './templateExporter';
 
 export class DictionaryManager {
     constructor(private readonly _context: vscode.ExtensionContext) {}
@@ -459,7 +466,7 @@ export class DictionaryManager {
         }
 
         vscode.window.showInformationMessage(`[${machineName}]へ保存済み。`);
-        clearDictionaryCache();
+        cacheInvalidationHandler?.();
         onSaveComplete();
     }
 
@@ -783,4 +790,19 @@ export class DictionaryManager {
         }
         return dirs;
     }
+}
+
+// 編集の枝の入口。入口（extension）はこの枝の内部（取込の変換・雛形の出力・控え）へ
+// 直接触れず、ここを通す。
+export async function parseImportExcel(base64Data: string, fileName?: string): Promise<any[]> {
+    return parseExcel(base64Data, fileName);
+}
+export async function exportDictionaryTemplate(): Promise<void> {
+    return exportExcelTemplate();
+}
+export async function saveDictionaryBackupFile(context: vscode.ExtensionContext): Promise<string> {
+    return saveDictionaryBackup(context);
+}
+export async function promptOldDictionaryBackupRestore(context: vscode.ExtensionContext, onRestored: () => void | Promise<void>): Promise<void> {
+    return promptRestoreOldDictionaryBackups(context, onRestored);
 }
