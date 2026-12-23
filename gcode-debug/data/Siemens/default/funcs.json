@@ -1,238 +1,238 @@
 {
-    "<<": {
-        "title": "文字列連結",
-        "desc": "文字列連結演算子（未検証）"
-    },
-    "<=": {
-        "title": "小なりイコール",
-        "desc": "比較演算子（以下）。結果は BOOL（未検証）"
-    },
-    "<>": {
-        "title": "等しくない",
-        "desc": "比較演算子（等しくない）。結果は BOOL（未検証）"
-    },
-    "==": {
-        "title": "等しい",
-        "desc": "比較演算子（等しい）。結果は BOOL（未検証）"
-    },
-    ">=": {
-        "title": "大なりイコール",
-        "desc": "比較演算子（以上）。結果は BOOL（未検証）"
-    },
-    "ABS": {
-        "title": "絶対値",
-        "desc": "未検証"
-    },
-    "ACOS": {
-        "title": "アークコサイン",
-        "desc": "逆余弦関数（未検証）"
-    },
-    "AND": {
-        "title": "論理積",
-        "desc": "論理演算子 AND。結果は BOOL（未検証）"
-    },
-    "ASIN": {
-        "title": "アークサイン",
-        "desc": "逆正弦関数（未検証）"
-    },
-    "ATAN2": {
-        "title": "アークタンジェント2",
-        "desc": "逆正接。値域 -180°<θ<+180°（未検証）",
-        "example": "ATAN2(_, _)",
-        "exampleStyle": "0"
-    },
-    "BOUND": {
-        "title": "範囲制限",
-        "desc": "値を範囲内に制限（未検証）",
-        "example": "BOUND(_, _, _)",
-        "exampleStyle": "0"
-    },
-    "B_AND": {
-        "title": "ビットAND",
-        "desc": "ビットごとの AND（未検証）"
-    },
-    "B_NOT": {
-        "title": "ビットNOT",
-        "desc": "ビットごとの NOT（未検証）"
-    },
-    "B_OR": {
-        "title": "ビットOR",
-        "desc": "ビットごとの OR（未検証）"
-    },
-    "B_XOR": {
-        "title": "ビットXOR",
-        "desc": "ビットごとの XOR（未検証）"
-    },
-    "COS": {
-        "title": "コサイン",
-        "desc": "余弦関数"
-    },
-    "DIV": {
-        "title": "整数除算",
-        "desc": "除算演算子。REAL に対しても使用可（未検証）"
-    },
-    "EXP": {
-        "title": "指数関数",
-        "desc": "未検証"
-    },
-    "INDEX": {
-        "title": "文字列検索",
-        "desc": "文字列中の位置を検索する（未検証）"
-    },
-    "LN": {
-        "title": "自然対数",
-        "desc": "未検証"
-    },
-    "MAXVAL": {
-        "title": "最大値",
-        "desc": "2値のうち大きい方を返す（未検証）"
-    },
-    "MINVAL": {
-        "title": "最小値",
-        "desc": "2値のうち小さい方を返す（未検証）"
-    },
-    "MOD": {
-        "title": "剰余",
-        "desc": "剰余演算子。REALにも使用可（未検証）"
-    },
-    "NOT": {
-        "title": "論理否定",
-        "desc": "論理演算子 NOT。結果は BOOL（未検証）"
-    },
-    "OR": {
-        "title": "論理和",
-        "desc": "論理演算子 OR。結果は BOOL（未検証）"
-    },
-    "POT": {
-        "title": "2乗",
-        "desc": "2乗専用（一般の累乗ではない）（未検証）"
-    },
-    "ROUND": {
-        "title": "四捨五入",
-        "desc": "未検証"
-    },
-    "ROUNDUP": {
-        "title": "切り上げ",
-        "desc": "詳細未確定（未検証）"
-    },
-    "SIN": {
-        "title": "サイン",
-        "desc": "正弦関数"
-    },
-    "SPRINT": {
-        "title": "文字列フォーマット",
-        "desc": "文字列の書式化（未検証）"
-    },
-    "SQRT": {
-        "title": "平方根",
-        "desc": "ルート"
-    },
-    "STRLEN": {
-        "title": "文字列長",
-        "desc": "文字列の長さを返す（未検証）"
-    },
-    "SUBSTR": {
-        "title": "部分文字列",
-        "desc": "文字列の一部を取り出す（未検証）"
-    },
-    "TAN": {
-        "title": "タンジェント",
-        "desc": "正接関数（未検証）"
-    },
-    "TRUNC": {
-        "title": "切り捨て",
-        "desc": "整数部取得"
-    },
-    "XOR": {
-        "title": "排他的論理和",
-        "desc": "論理演算子 XOR。結果は BOOL（未検証）"
-    },
-    "AXNAME": {
-        "title": "Converts input string into axis identifier",
-        "desc": "未検証"
-    },
-    "AXSTRING": {
-        "title": "Converts an axis identifier into a string",
-        "desc": "未検証"
-    },
-    "AXTOSPI": {
-        "title": "Converts axis identifier into a spindle index",
-        "desc": "未検証"
-    },
-    "CMIRROR": {
-        "title": "Mirror on a coordinate axis",
-        "desc": "未検証"
-    },
-    "CROT": {
-        "title": "Rotation of the current coordinate system",
-        "desc": "未検証"
-    },
-    "CSCALE": {
-        "title": "Scale factor for multiple axes",
-        "desc": "未検証"
-    },
-    "ISAXIS": {
-        "title": "Checks whether the specified geometry axis exists",
-        "desc": "未検証"
-    },
-    "ISVAR": {
-        "title": "Check whether the transfer parameter contains a variable declared in the NC",
-        "desc": "未検証"
-    },
-    "MODAXVAL": {
-        "title": "Determine modulo position of a modulo rotary axis",
-        "desc": "未検証"
-    },
-    "SPI": {
-        "title": "Converts spindle number into axis identifier",
-        "desc": "未検証"
-    },
-    "EQ": {
-        "title": "等しい（==）",
-        "desc": "比較演算子EQ（==と同義）（未検証）"
-    },
-    "NE": {
-        "title": "等しくない（<>）",
-        "desc": "比較演算子NE（<>と同義）（未検証）"
-    },
-    "LT": {
-        "title": "より小さい（<）",
-        "desc": "比較演算子LT（<と同義）（未検証）"
-    },
-    "GT": {
-        "title": "より大きい（>）",
-        "desc": "比較演算子GT（>と同義）（未検証）"
-    },
-    "LE": {
-        "title": "以下（<=）",
-        "desc": "比較演算子LE（<=と同義）（未検証）"
-    },
-    "GE": {
-        "title": "以上（>=）",
-        "desc": "比較演算子GE（>=と同義）（未検証）"
-    },
-    "FIX": {
-        "title": "整数部（切捨て）",
-        "desc": "小数部を切り捨てて整数部を返す関数（未検証）"
-    },
-    "FUP": {
-        "title": "切上げ",
-        "desc": "小数部を切り上げる関数（未検証）"
-    },
-    "ATAN": {
-        "title": "アークタンジェント",
-        "desc": "関数。ATAN2との関係未確定（未検証）"
-    },
-    "BIN": {
-        "title": "BCDから2進への変換",
-        "desc": "BCD値を2進値へ変換（未検証）"
-    },
-    "BCD": {
-        "title": "2進からBCDへの変換",
-        "desc": "2進値をBCD値へ変換（未検証）"
-    },
-    "**": {
-        "title": "べき乗",
-        "desc": "べき乗演算子（未検証）"
-    }
+  "<<": {
+    "title": "文字列連結",
+    "desc": "文字列連結演算子（未検証）"
+  },
+  "<=": {
+    "title": "小なりイコール",
+    "desc": "比較演算子（以下）。結果は BOOL（未検証）"
+  },
+  "<>": {
+    "title": "等しくない",
+    "desc": "比較演算子（等しくない）。結果は BOOL（未検証）"
+  },
+  "==": {
+    "title": "等しい",
+    "desc": "比較演算子（等しい）。結果は BOOL（未検証）"
+  },
+  ">=": {
+    "title": "大なりイコール",
+    "desc": "比較演算子（以上）。結果は BOOL（未検証）"
+  },
+  "ABS": {
+    "title": "絶対値",
+    "desc": "絶対値（大きさ）を返す。"
+  },
+  "ACOS": {
+    "title": "アークコサイン",
+    "desc": "逆余弦関数（未検証）"
+  },
+  "AND": {
+    "title": "論理積",
+    "desc": "論理演算子 AND。結果は BOOL（未検証）"
+  },
+  "ASIN": {
+    "title": "アークサイン",
+    "desc": "逆正弦関数（未検証）"
+  },
+  "ATAN2": {
+    "title": "アークタンジェント2",
+    "desc": "逆正接。値域 -180°<θ<+180°（未検証）",
+    "example": "ATAN2(_, _)",
+    "exampleStyle": "0"
+  },
+  "BOUND": {
+    "title": "範囲制限",
+    "desc": "値を範囲内に制限（未検証）",
+    "example": "BOUND(_, _, _)",
+    "exampleStyle": "0"
+  },
+  "B_AND": {
+    "title": "ビットAND",
+    "desc": "ビットごとの AND（未検証）"
+  },
+  "B_NOT": {
+    "title": "ビットNOT",
+    "desc": "ビットごとの NOT（未検証）"
+  },
+  "B_OR": {
+    "title": "ビットOR",
+    "desc": "ビットごとの OR（未検証）"
+  },
+  "B_XOR": {
+    "title": "ビットXOR",
+    "desc": "ビットごとの XOR（未検証）"
+  },
+  "COS": {
+    "title": "コサイン",
+    "desc": "余弦関数（三角関数）。"
+  },
+  "DIV": {
+    "title": "整数除算",
+    "desc": "除算演算子。REAL に対しても使用可（未検証）"
+  },
+  "EXP": {
+    "title": "指数関数",
+    "desc": "指数関数（eの累乗）。"
+  },
+  "INDEX": {
+    "title": "文字列検索",
+    "desc": "文字列中の位置を検索する（未検証）"
+  },
+  "LN": {
+    "title": "自然対数",
+    "desc": "自然対数（底eの対数）。"
+  },
+  "MAXVAL": {
+    "title": "最大値",
+    "desc": "2値のうち大きい方を返す（未検証）"
+  },
+  "MINVAL": {
+    "title": "最小値",
+    "desc": "2値のうち小さい方を返す（未検証）"
+  },
+  "MOD": {
+    "title": "剰余",
+    "desc": "剰余演算子。REALにも使用可（未検証）"
+  },
+  "NOT": {
+    "title": "論理否定",
+    "desc": "論理演算子 NOT。結果は BOOL（未検証）"
+  },
+  "OR": {
+    "title": "論理和",
+    "desc": "論理演算子 OR。結果は BOOL（未検証）"
+  },
+  "POT": {
+    "title": "2乗",
+    "desc": "2乗専用（一般の累乗ではない）（未検証）"
+  },
+  "ROUND": {
+    "title": "四捨五入",
+    "desc": "小数位の四捨五入。"
+  },
+  "ROUNDUP": {
+    "title": "切り上げ",
+    "desc": "詳細未確定（未検証）"
+  },
+  "SIN": {
+    "title": "サイン",
+    "desc": "正弦関数（三角関数）。"
+  },
+  "SPRINT": {
+    "title": "文字列フォーマット",
+    "desc": "文字列の書式化（未検証）"
+  },
+  "SQRT": {
+    "title": "平方根",
+    "desc": "平方根（算術関数）。"
+  },
+  "STRLEN": {
+    "title": "文字列長",
+    "desc": "文字列の長さを返す（未検証）"
+  },
+  "SUBSTR": {
+    "title": "部分文字列",
+    "desc": "文字列の一部を取り出す（未検証）"
+  },
+  "TAN": {
+    "title": "タンジェント",
+    "desc": "正接関数（三角関数）。"
+  },
+  "TRUNC": {
+    "title": "切り捨て",
+    "desc": "小数位の切り捨て（整数部取得）。"
+  },
+  "XOR": {
+    "title": "排他的論理和",
+    "desc": "論理演算子 XOR。結果は BOOL（未検証）"
+  },
+  "AXNAME": {
+    "title": "入力文字列を軸識別子に変換",
+    "desc": "入力文字列を軸識別子へ変換する。"
+  },
+  "AXSTRING": {
+    "title": "軸識別子を文字列に変換",
+    "desc": "軸識別子を文字列へ変換する。"
+  },
+  "AXTOSPI": {
+    "title": "軸識別子を主軸インデックスに変換",
+    "desc": "軸識別子を主軸インデックスへ変換する。"
+  },
+  "CMIRROR": {
+    "title": "座標軸に対するミラー",
+    "desc": "座標軸でのミラーリング（FRAMEを返す）。"
+  },
+  "CROT": {
+    "title": "現在の座標系の回転",
+    "desc": "現在の座標系の回転（FRAMEを返す）。"
+  },
+  "CSCALE": {
+    "title": "複数軸用スケール係数",
+    "desc": "複数軸のスケール係数（FRAMEを返す）。"
+  },
+  "ISAXIS": {
+    "title": "指定された形状軸が存在するかをチェックする",
+    "desc": "パラメータで指定した形状軸が存在するかを確認する。"
+  },
+  "ISVAR": {
+    "title": "転送パラメータがNCで宣言された変数を含むかをチェック",
+    "desc": "転送パラメータがNCで宣言された変数を含むかを確認する。"
+  },
+  "MODAXVAL": {
+    "title": "モジュロ回転軸のモジュロ位置を決定",
+    "desc": "モジュロ回転軸のモジュロ位置を求める。"
+  },
+  "SPI": {
+    "title": "主軸番号を軸識別子に変換",
+    "desc": "主軸番号を軸識別子へ変換する。"
+  },
+  "EQ": {
+    "title": "等しい（==）",
+    "desc": "比較演算子EQ（==と同義）（未検証）"
+  },
+  "NE": {
+    "title": "等しくない（<>）",
+    "desc": "比較演算子NE（<>と同義）（未検証）"
+  },
+  "LT": {
+    "title": "より小さい（<）",
+    "desc": "比較演算子LT（<と同義）（未検証）"
+  },
+  "GT": {
+    "title": "より大きい（>）",
+    "desc": "比較演算子GT（>と同義）（未検証）"
+  },
+  "LE": {
+    "title": "以下（<=）",
+    "desc": "比較演算子LE（<=と同義）（未検証）"
+  },
+  "GE": {
+    "title": "以上（>=）",
+    "desc": "比較演算子GE（>=と同義）（未検証）"
+  },
+  "FIX": {
+    "title": "整数部（切捨て）",
+    "desc": "小数部を切り捨てて整数部を返す関数（未検証）"
+  },
+  "FUP": {
+    "title": "切上げ",
+    "desc": "小数部を切り上げる関数（未検証）"
+  },
+  "ATAN": {
+    "title": "アークタンジェント",
+    "desc": "関数。ATAN2との関係未確定（未検証）"
+  },
+  "BIN": {
+    "title": "BCDから2進への変換",
+    "desc": "BCD値を2進値へ変換（未検証）"
+  },
+  "BCD": {
+    "title": "2進からBCDへの変換",
+    "desc": "2進値をBCD値へ変換（未検証）"
+  },
+  "**": {
+    "title": "べき乗",
+    "desc": "べき乗演算子（未検証）"
+  }
 }
