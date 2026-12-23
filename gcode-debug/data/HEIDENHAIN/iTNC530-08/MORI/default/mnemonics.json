@@ -1,0 +1,927 @@
+{
+  "AN": {
+    "title": "導入接線の傾斜角度",
+    "desc": "FK直線／円弧の傾斜角度。",
+    "example": "FL AN+40"
+  },
+  "APPR CT": {
+    "desc": "輪郭へ円弧で接線接続して接近する。",
+    "title": "輪郭接近・円弧・接線"
+  },
+  "APPR LCT": {
+    "desc": "輪郭へ直線と円弧で接線接続して接近する。",
+    "title": "輪郭接近・直線＋円弧"
+  },
+  "APPR LN": {
+    "desc": "輪郭へ直線で垂直方向に接近する。",
+    "title": "輪郭接近・直線・垂直"
+  },
+  "APPR LT": {
+    "desc": "輪郭へ直線で接線方向に接近する。",
+    "title": "輪郭接近・直線・接線"
+  },
+  "APPR PCT": {
+    "desc": "輪郭へ極を中心に円弧で接線接続して接近する。",
+    "title": "輪郭接近・極座標・円弧接線"
+  },
+  "APPR PLCT": {
+    "desc": "輪郭へ極を中心に直線と円弧で接線接続して接近する。",
+    "title": "輪郭接近・極座標・直線＋円弧"
+  },
+  "APPR PLN": {
+    "desc": "輪郭へ極を中心に直線で垂直方向に接近する。",
+    "title": "輪郭接近・極座標・直線垂直"
+  },
+  "APPR PLT": {
+    "desc": "輪郭へ極を中心に直線で接線方向に接近する。",
+    "title": "輪郭接近・極座標・直線接線"
+  },
+  "AXIS POS": {
+    "desc": "プログラムした軸角度をそのまま回転軸位置として解釈する。",
+    "title": "TCPM・軸位置解釈"
+  },
+  "AXIS SPAT": {
+    "desc": "プログラムした値を空間角として解釈し、回転軸位置を計算する。",
+    "title": "TCPM・空間角解釈"
+  },
+  "BACK BORING": {
+    "desc": "CYCL DEF 204 のサイクル名称。定義と引数は gcode.json の G204 を参照。",
+    "title": "バックボーリング"
+  },
+  "BASIC ROTATION": {
+    "desc": "CYCL DEF 400 のサイクル名称。定義と引数は gcode.json の G400 を参照。",
+    "title": "ベーシックローテーション（2点）"
+  },
+  "BEGIN PGM": {
+    "desc": "プログラムの最初のブロック。プログラム名と有効な単位（MM/INCH）を併記する。",
+    "format": {
+      "requireOneOf": "MM,INCH"
+    },
+    "macroArgs": {
+      "optional": "A-Z"
+    },
+    "title": "プログラム開始"
+  },
+  "BLK FORM": {
+    "desc": "グラフィックシミュレーション用の未加工材定義。0.1でスピンドル軸と最小点、0.2で最大点を指定する。",
+    "title": "未加工ワークピース定義"
+  },
+  "BORE MILLING": {
+    "desc": "CYCL DEF 208 のサイクル名称。定義と引数は gcode.json の G208 を参照。",
+    "title": "ボアミーリング"
+  },
+  "BORING": {
+    "desc": "CYCL DEF 202 のサイクル名称。定義と引数は gcode.json の G202 を参照。",
+    "title": "ボーリング"
+  },
+  "BX": {
+    "desc": "PLANE VECTORの基底ベクトルのX成分。",
+    "title": "基底ベクトルX成分"
+  },
+  "BY": {
+    "desc": "PLANE VECTORの基底ベクトルのY成分。",
+    "title": "基底ベクトルY成分"
+  },
+  "BZ": {
+    "desc": "PLANE VECTORの基底ベクトルのZ成分。",
+    "title": "基底ベクトルZ成分"
+  },
+  "C": {
+    "title": "円弧",
+    "desc": "円中心点CCを中心とした円経路。事前にCCを入力する。円経路直前の工具位置が円弧の始点。円終点の座標と回転方向DRを指定する。"
+  },
+  "CALIBRATE TS": {
+    "desc": "CYCL DEF 460 のサイクル名称。定義と引数は gcode.json の G460 を参照。",
+    "title": "TS校正"
+  },
+  "CALIBRATE TT": {
+    "desc": "CYCL DEF 480 のサイクル名称。定義と引数は gcode.json の G480 を参照。",
+    "title": "TT校正"
+  },
+  "CALL LBL": {
+    "desc": "サブプログラム呼出し、またはREP付きでプログラムセクション反復。宛先はラベル番号・ラベル名・QSパラメータ。",
+    "title": "ラベル呼出し"
+  },
+  "CALL PGM": {
+    "desc": "別プログラムを名前／パスでサブプログラムとして呼び出す。",
+    "title": "プログラム呼出し"
+  },
+  "CALL SELECTED PGM": {
+    "desc": "SEL PGMで選択したプログラムを呼び出す（マニュアル前文では CALL SELECTED と略記）。",
+    "title": "選択プログラム呼出し"
+  },
+  "CC": {
+    "desc": "円中心点または極座標の極を定義する。",
+    "title": "円中心／極"
+  },
+  "CCA": {
+    "title": "円弧中心点角度",
+    "desc": "円弧の中心角度。APPR CT/DEP CTおよびFKで使用する。"
+  },
+  "CCPA": {
+    "title": "円中心点極座標角度",
+    "desc": "FK円中心点を極座標で指定する角度。",
+    "example": "FC CCPR+35 CCPA+40"
+  },
+  "CCPR": {
+    "title": "円中心点極座標半径",
+    "desc": "FK円中心点を極座標で指定する半径。",
+    "example": "FC CCPR+35 CCPA+40"
+  },
+  "CCX": {
+    "title": "円中心点X座標",
+    "desc": "FK円経路の中心点X座標。",
+    "example": "FC CCX+20 CCY+15"
+  },
+  "CCY": {
+    "title": "円中心点Y座標",
+    "desc": "FK円経路の中心点Y座標。",
+    "example": "FC CCX+20 CCY+15"
+  },
+  "CENTERING": {
+    "desc": "CYCL DEF 240 のサイクル名称。定義と引数は gcode.json の G240 を参照。",
+    "title": "センタリング"
+  },
+  "CHF": {
+    "desc": "2本の直線の間に面取り辺を挿入する。面取り辺の長さを指定する。",
+    "title": "面取り"
+  },
+  "CIRCULAR PATTERN": {
+    "desc": "CYCL DEF 220 のサイクル名称。定義と引数は gcode.json の G220 を参照。",
+    "title": "円形パターン"
+  },
+  "CIRCULAR POCKET": {
+    "desc": "CYCL DEF 252 のサイクル名称。定義と引数は gcode.json の G252 を参照。",
+    "title": "円形ポケット"
+  },
+  "CIRCULAR SLOT": {
+    "desc": "CYCL DEF 254 のサイクル名称。定義と引数は gcode.json の G254 を参照。",
+    "title": "円弧スロット"
+  },
+  "CIRCULAR STUD": {
+    "desc": "CYCL DEF 257 のサイクル名称。定義と引数は gcode.json の G257 を参照。",
+    "title": "円形ボス"
+  },
+  "CLSD": {
+    "desc": "閉じた輪郭の開始（CLSD+）と終了（CLSD-）を示す。",
+    "title": "FK閉輪郭マーク"
+  },
+  "CONTOUR DATA": {
+    "desc": "CYCL DEF 120 のサイクル名称。定義と引数は gcode.json の G120 を参照。",
+    "title": "輪郭データ"
+  },
+  "CONTOUR GEOMETRY": {
+    "desc": "CYCL DEF 37 のサイクル名称。定義と引数は gcode.json の G37 を参照。",
+    "title": "輪郭形状"
+  },
+  "CONTOUR TRAIN": {
+    "desc": "CYCL DEF 125 のサイクル名称。定義と引数は gcode.json の G125 を参照。",
+    "title": "輪郭列"
+  },
+  "CONTOUR TRAIN DATA": {
+    "desc": "CYCL DEF 270 のサイクル名称。定義と引数は gcode.json の G270 を参照。",
+    "title": "輪郭列データ"
+  },
+  "COORD ROT": {
+    "desc": "PLANE AXIALで座標系を回転させる位置決め方法。",
+    "title": "座標回転"
+  },
+  "CP": {
+    "desc": "極を中心とする極座標の円経路。",
+    "title": "円弧・極座標"
+  },
+  "CR": {
+    "desc": "半径Rで定義する円経路。回転方向はDR+/DR-で指定する。",
+    "title": "円弧・半径指定"
+  },
+  "CT": {
+    "desc": "前の輪郭要素に接線接続する円経路。",
+    "title": "円弧・接線接続"
+  },
+  "CTP": {
+    "desc": "前の輪郭要素に接線接続する極座標の円経路。",
+    "title": "円弧・極座標接線接続"
+  },
+  "CYCL CALL": {
+    "desc": "直前に定義したサイクルを現在の位置で呼び出す（モーダル有効なサイクルにも使う）。",
+    "title": "サイクル呼出し"
+  },
+  "CYCL CALL PAT": {
+    "desc": "PATTERN DEFまたはポイントテーブルで定義した全加工位置でサイクルを呼び出す。",
+    "title": "サイクル呼出し・パターン"
+  },
+  "CYCL CALL POS": {
+    "desc": "サイクル呼出しと加工位置の指定を1ブロックで行う。",
+    "title": "サイクル呼出し・位置指定"
+  },
+  "CYCL DEF": {
+    "desc": "固定サイクルを定義する。サイクル番号とパラメータを指定する。",
+    "title": "サイクル定義"
+  },
+  "CYL. SURFACE CONTOUR": {
+    "desc": "CYCL DEF 139 のサイクル名称。定義と引数は gcode.json の G139 を参照。",
+    "title": "円筒面外形輪郭"
+  },
+  "CYLINDER SURFACE": {
+    "desc": "CYCL DEF 127 のサイクル名称。定義と引数は gcode.json の G127 を参照。",
+    "title": "円筒面"
+  },
+  "CYLINDER SURFACE RIDGE": {
+    "desc": "CYCL DEF 129 のサイクル名称。定義と引数は gcode.json の G129 を参照。",
+    "title": "円筒面リッジ"
+  },
+  "DATUM AT CENTER OF 4 HOLES": {
+    "desc": "CYCL DEF 418 のサイクル名称。定義と引数は gcode.json の G418 を参照。",
+    "title": "原点・4穴中心"
+  },
+  "DATUM CIRCLE CENTER": {
+    "desc": "CYCL DEF 416 のサイクル名称。定義と引数は gcode.json の G416 を参照。",
+    "title": "原点・円中心"
+  },
+  "DATUM FROM INSIDE OF CIRCLE": {
+    "desc": "CYCL DEF 412 のサイクル名称。定義と引数は gcode.json の G412 を参照。",
+    "title": "原点・円内側"
+  },
+  "DATUM FROM INSIDE OF CORNER": {
+    "desc": "CYCL DEF 415 のサイクル名称。定義と引数は gcode.json の G415 を参照。",
+    "title": "原点・内側コーナー"
+  },
+  "DATUM FROM INSIDE OF RECTANGLE": {
+    "desc": "CYCL DEF 410 のサイクル名称。定義と引数は gcode.json の G410 を参照。",
+    "title": "原点・矩形内側"
+  },
+  "DATUM FROM OUTSIDE OF CIRCLE": {
+    "desc": "CYCL DEF 413 のサイクル名称。定義と引数は gcode.json の G413 を参照。",
+    "title": "原点・円外側"
+  },
+  "DATUM FROM OUTSIDE OF CORNER": {
+    "desc": "CYCL DEF 414 のサイクル名称。定義と引数は gcode.json の G414 を参照。",
+    "title": "原点・外側コーナー"
+  },
+  "DATUM FROM OUTSIDE OF RECTANGLE": {
+    "desc": "CYCL DEF 411 のサイクル名称。定義と引数は gcode.json の G411 を参照。",
+    "title": "原点・矩形外側"
+  },
+  "DATUM IN ONE AXIS": {
+    "desc": "CYCL DEF 419 のサイクル名称。定義と引数は gcode.json の G419 を参照。",
+    "title": "原点・1軸"
+  },
+  "DATUM IN TOUCH PROBE AXIS": {
+    "desc": "CYCL DEF 417 のサイクル名称。定義と引数は gcode.json の G417 を参照。",
+    "title": "原点・プローブ軸"
+  },
+  "DATUM SETTING": {
+    "desc": "CYCL DEF 247 のサイクル名称。定義と引数は gcode.json の G247 を参照。",
+    "title": "原点設定"
+  },
+  "DATUM SHIFT": {
+    "desc": "CYCL DEF 54 のサイクル名称。定義と引数は gcode.json の G54 を参照。",
+    "title": "原点シフト"
+  },
+  "DECLARE STRING": {
+    "desc": "文字列パラメータQSへ文字列を割り当てる。使用前に割り当てが必要。",
+    "title": "文字列宣言"
+  },
+  "DEP CT": {
+    "desc": "輪郭から円弧で接線接続して退避する。",
+    "title": "輪郭退避・円弧・接線"
+  },
+  "DEP LCT": {
+    "desc": "輪郭から直線と円弧で接線接続して退避する。",
+    "title": "輪郭退避・直線＋円弧"
+  },
+  "DEP LN": {
+    "desc": "輪郭から直線で垂直方向に退避する。",
+    "title": "輪郭退避・直線・垂直"
+  },
+  "DEP LT": {
+    "desc": "輪郭から直線で接線方向に退避する。",
+    "title": "輪郭退避・直線・接線"
+  },
+  "DEP PLCT": {
+    "desc": "輪郭から、極を中心に直線と円弧で接線接続して退避する。",
+    "title": "輪郭退避・極座標直線＋円弧"
+  },
+  "DL": {
+    "title": "工具長さデルタ値",
+    "desc": "TOOL CALLの工具長さLのオーバーサイズ（デルタ値）。"
+  },
+  "DP": {
+    "title": "補助点と直線の間隔",
+    "desc": "FKで補助点（平行要素）と直線との間隔。",
+    "example": "FL PAR 17 DP 12.5"
+  },
+  "DR": {
+    "title": "回転方向",
+    "desc": "円動作の回転方向。DR-は時計回り、DR+は反時計回り。"
+  },
+  "DR2": {
+    "title": "工具半径2デルタ値",
+    "desc": "TOOL CALLの工具半径R2のオーバーサイズ（デルタ値）。"
+  },
+  "DRILLING": {
+    "desc": "CYCL DEF 200 のサイクル名称。定義と引数は gcode.json の G200 を参照。",
+    "title": "ドリル"
+  },
+  "DWELL TIME": {
+    "desc": "CYCL DEF 9 のサイクル名称。定義と引数は gcode.json の G04 を参照。",
+    "title": "ドゥエル時間"
+  },
+  "END PGM": {
+    "desc": "プログラムの最後のブロック。プログラム名と有効な単位を併記する。",
+    "format": {
+      "requireOneOf": "MM,INCH"
+    },
+    "macroArgs": {
+      "optional": "A-Z"
+    },
+    "title": "プログラム終了"
+  },
+  "ENGRAVING": {
+    "desc": "CYCL DEF 225 のサイクル名称。定義と引数は gcode.json の G225 を参照。",
+    "title": "彫刻"
+  },
+  "EULNU": {
+    "desc": "PLANE EULERの章動角。",
+    "title": "章動角"
+  },
+  "EULPR": {
+    "desc": "PLANE EULERの歳差角。",
+    "title": "歳差角"
+  },
+  "EULROT": {
+    "desc": "PLANE EULERの傾斜平面内での回転角。",
+    "title": "回転角"
+  },
+  "FACE MILLING": {
+    "desc": "CYCL DEF 232 のサイクル名称。定義と引数は gcode.json の G232 を参照。",
+    "title": "フェースミル"
+  },
+  "FAST PROBING": {
+    "desc": "CYCL DEF 441 のサイクル名称。定義と引数は gcode.json の G441 を参照。",
+    "title": "高速プロービング"
+  },
+  "FAUTO": {
+    "desc": "TOOL CALLブロックで定義した送り速度で移動する送り指定。",
+    "title": "工具呼出し送り"
+  },
+  "FC": {
+    "desc": "FKプログラミングの円弧要素。",
+    "title": "FK円弧"
+  },
+  "FCT": {
+    "desc": "前の要素に接線接続するFK円弧要素。",
+    "title": "FK円弧・接線"
+  },
+  "FL": {
+    "desc": "FK（自由輪郭）プログラミングの直線要素。",
+    "title": "FK直線"
+  },
+  "FLOOR FINISHING": {
+    "desc": "CYCL DEF 123 のサイクル名称。定義と引数は gcode.json の G123 を参照。",
+    "title": "底面仕上げ"
+  },
+  "FLT": {
+    "desc": "前の要素に接線接続するFK直線要素。",
+    "title": "FK直線・接線"
+  },
+  "FLUTED DEEP-HOLE DRILLING": {
+    "desc": "CYCL DEF 241 のサイクル名称。定義と引数は gcode.json の G241 を参照。",
+    "title": "単刃深穴ドリル"
+  },
+  "FMAX": {
+    "desc": "位置決めを早送りで行う送り指定。",
+    "title": "早送り"
+  },
+  "FPOL": {
+    "desc": "FKプログラミング用の極を定義する。",
+    "title": "FKの極"
+  },
+  "FSELECT": {
+    "desc": "FKで複数の解がある場合に意図する解を選択する。",
+    "title": "FK解の選択"
+  },
+  "FU": {
+    "title": "回転送り速度",
+    "desc": "回転送り速度を定義する（単位mm/回転またはinch/回転）。位置決めブロックで代替送り速度として定義できる。"
+  },
+  "FUNCTION RESET TCPM": {
+    "desc": "FUNCTION TCPMをリセットする（M129に相当）。",
+    "title": "工具先端点制御リセット"
+  },
+  "FUNCTION TCPM": {
+    "desc": "傾斜軸位置決め時に工具先端点の位置を保持する機能（M128に相当）。解釈方法と経路制御を指定する。",
+    "title": "工具先端点制御"
+  },
+  "FZ": {
+    "title": "切歯送り速度",
+    "desc": "切歯送り速度を定義する（単位mm/歯またはinch/歯）。位置決めブロックで代替送り速度として定義できる。"
+  },
+  "GLOBAL DEF": {
+    "desc": "全サイクルに共通するパラメータをプログラム先頭で定義する。サイクル側ではPREDEFで参照する。",
+    "title": "共通パラメータ定義"
+  },
+  "HELICAL THREAD DRILLING/MILLING": {
+    "desc": "CYCL DEF 265 のサイクル名称。定義と引数は gcode.json の G265 を参照。",
+    "title": "ヘリカルねじドリル/フライス"
+  },
+  "IAN": {
+    "title": "インクリメンタル傾斜角度",
+    "desc": "FKの傾斜角度をインクリメンタルに定義する。",
+    "example": "FL IAN+220"
+  },
+  "ICCX": {
+    "title": "インクリメンタル円中心点X座標",
+    "desc": "FK円中心点X座標のインクリメンタル入力。",
+    "example": "ICCX+20 ICCY-15"
+  },
+  "ICCY": {
+    "title": "インクリメンタル円中心点Y座標",
+    "desc": "FK円中心点Y座標のインクリメンタル入力。",
+    "example": "ICCX+20 ICCY-15"
+  },
+  "INCH": {
+    "desc": "BEGIN PGM／END PGMで指定する寸法単位（インチ）。",
+    "title": "単位インチ"
+  },
+  "INTERPOLATION TURNING": {
+    "desc": "CYCL DEF 290 のサイクル名称。定義と引数は gcode.json の G290 を参照。",
+    "title": "補間旋削"
+  },
+  "L": {
+    "title": "直線",
+    "desc": "工具は現在位置から直線終点まで直線上を移動する。始点は前ブロックの終点。終点座標、半径補正RL/RR/R0、送りF、追加機能Mを指定する。"
+  },
+  "LBL": {
+    "desc": "サブプログラムとプログラムセクション反復の開始を示す。ラベル番号は1〜999、またはラベル名。プログラム内で同じ番号／名前は1度だけ設定できる。",
+    "title": "ラベル設定"
+  },
+  "LBL 0": {
+    "desc": "サブプログラムの終わりを示す。任意の回数使用できる。",
+    "title": "サブプログラム終了"
+  },
+  "LINEAR PATTERN": {
+    "desc": "CYCL DEF 221 のサイクル名称。定義と引数は gcode.json の G221 を参照。",
+    "title": "直線パターン"
+  },
+  "LP": {
+    "desc": "極座標の直線。極半径PRと極角度PAで終点を指定する。",
+    "title": "直線・極座標"
+  },
+  "MEAS. BOLT HOLE CIRC.": {
+    "desc": "CYCL DEF 430 のサイクル名称。定義と引数は gcode.json の G430 を参照。",
+    "title": "ボルト穴円測定"
+  },
+  "MEAS. CIRCLE OUTSIDE": {
+    "desc": "CYCL DEF 422 のサイクル名称。定義と引数は gcode.json の G422 を参照。",
+    "title": "円外側測定"
+  },
+  "MEAS. RECTAN. INSIDE": {
+    "desc": "CYCL DEF 423 のサイクル名称。定義と引数は gcode.json の G423 を参照。",
+    "title": "矩形内側測定"
+  },
+  "MEAS. RECTAN. OUTSIDE": {
+    "desc": "CYCL DEF 424 のサイクル名称。定義と引数は gcode.json の G424 を参照。",
+    "title": "矩形外側測定"
+  },
+  "MEASURE ANGLE": {
+    "desc": "CYCL DEF 420 のサイクル名称。定義と引数は gcode.json の G420 を参照。",
+    "title": "角度測定"
+  },
+  "MEASURE AXIS SHIFT": {
+    "desc": "CYCL DEF 440 のサイクル名称。定義と引数は gcode.json の G440 を参照。",
+    "title": "軸シフト測定"
+  },
+  "MEASURE COORDINATE": {
+    "desc": "CYCL DEF 427 のサイクル名称。定義と引数は gcode.json の G427 を参照。",
+    "title": "座標測定"
+  },
+  "MEASURE HOLE": {
+    "desc": "CYCL DEF 421 のサイクル名称。定義と引数は gcode.json の G421 を参照。",
+    "title": "穴測定"
+  },
+  "MEASURE INSIDE WIDTH": {
+    "desc": "CYCL DEF 425 のサイクル名称。定義と引数は gcode.json の G425 を参照。",
+    "title": "内幅測定"
+  },
+  "MEASURE KINEMATICS": {
+    "desc": "CYCL DEF 451 のサイクル名称。定義と引数は gcode.json の G451 を参照。",
+    "title": "キネマティクス測定"
+  },
+  "MEASURE PLANE": {
+    "desc": "CYCL DEF 431 のサイクル名称。定義と引数は gcode.json の G431 を参照。",
+    "title": "平面測定"
+  },
+  "MEASURE RIDGE WIDTH": {
+    "desc": "CYCL DEF 426 のサイクル名称。定義と引数は gcode.json の G426 を参照。",
+    "title": "リッジ幅測定"
+  },
+  "MEASURE TOOL": {
+    "desc": "CYCL DEF 483 のサイクル名称。定義と引数は gcode.json の G483 を参照。",
+    "title": "工具長・径測定"
+  },
+  "MIRROR IMAGE": {
+    "desc": "CYCL DEF 28 のサイクル名称。定義と引数は gcode.json の G28 を参照。",
+    "title": "ミラーイメージ"
+  },
+  "MM": {
+    "desc": "BEGIN PGM／END PGMで指定する寸法単位（ミリ）。",
+    "title": "単位ミリ"
+  },
+  "MOVE": {
+    "desc": "PLANE傾斜時に回転軸の位置決めと直線軸の補正移動を行う。",
+    "title": "傾斜・補正移動あり"
+  },
+  "MULTIPASS MILLING": {
+    "desc": "CYCL DEF 230 のサイクル名称。定義と引数は gcode.json の G230 を参照。",
+    "title": "マルチパスミーリング（平面）"
+  },
+  "NX": {
+    "desc": "PLANE VECTORの法線ベクトルのX成分。",
+    "title": "法線ベクトルX成分"
+  },
+  "NY": {
+    "desc": "PLANE VECTORの法線ベクトルのY成分。",
+    "title": "法線ベクトルY成分"
+  },
+  "NZ": {
+    "desc": "PLANE VECTORの法線ベクトルのZ成分。",
+    "title": "法線ベクトルZ成分"
+  },
+  "ORIENTED SPINDLE STOP": {
+    "desc": "CYCL DEF 36 のサイクル名称。定義と引数は gcode.json の G36 を参照。",
+    "title": "主軸オリエンテーション"
+  },
+  "OUTSIDE THREAD MILLING": {
+    "desc": "CYCL DEF 267 のサイクル名称。定義と引数は gcode.json の G267 を参照。",
+    "title": "外径ねじ切りフライス"
+  },
+  "P1X": {
+    "title": "補助点P1のX座標",
+    "desc": "FK輪郭上補助点P1のX座標。",
+    "example": "P1X+42.929 P1Y+60.071"
+  },
+  "P1Y": {
+    "title": "補助点P1のY座標",
+    "desc": "FK輪郭上補助点P1のY座標。",
+    "example": "P1X+42.929 P1Y+60.071"
+  },
+  "P1Z": {
+    "title": "平面点P1のZ座標",
+    "desc": "PLANE POINTSで加工面を定義する第1点のZ座標。"
+  },
+  "P2X": {
+    "title": "補助点P2のX座標",
+    "desc": "FK輪郭上補助点P2のX座標。"
+  },
+  "P2Y": {
+    "title": "補助点P2のY座標",
+    "desc": "FK輪郭上補助点P2のY座標。"
+  },
+  "P2Z": {
+    "title": "平面点P2のZ座標",
+    "desc": "PLANE POINTSで加工面を定義する第2点のZ座標。"
+  },
+  "P3X": {
+    "title": "補助点P3のX座標",
+    "desc": "FK輪郭上補助点P3のX座標。"
+  },
+  "P3Y": {
+    "title": "補助点P3のY座標",
+    "desc": "FK輪郭上補助点P3のY座標。"
+  },
+  "P3Z": {
+    "title": "平面点P3のZ座標",
+    "desc": "PLANE POINTSで加工面を定義する第3点のZ座標。"
+  },
+  "PAR": {
+    "title": "平行基準ブロック番号",
+    "desc": "FK相対的基準。他の輪郭要素に平行な直線の基準ブロック番号。",
+    "example": "FL PAR 17 DP 12.5"
+  },
+  "PATHCTRL AXIS": {
+    "desc": "回転軸を軸別に補間する経路制御。",
+    "title": "TCPM・軸別経路制御"
+  },
+  "PATHCTRL VECTOR": {
+    "desc": "工具方向ベクトルを補間する経路制御。",
+    "title": "TCPM・ベクトル経路制御"
+  },
+  "PATTERN DEF": {
+    "desc": "規則的な加工位置パターン（点・列・パターン・枠・円・円弧）を定義する。",
+    "title": "パターン定義"
+  },
+  "PILOT DRILLING": {
+    "desc": "CYCL DEF 121 のサイクル名称。定義と引数は gcode.json の G121 を参照。",
+    "title": "下穴ドリル"
+  },
+  "PLANE": {
+    "desc": "PLANE機能による加工平面の傾斜定義の見出し。形式語と組み合わせて使う。",
+    "title": "加工面傾斜"
+  },
+  "PLANE AXIAL": {
+    "desc": "回転軸の軸角度そのもので加工平面を定義する。",
+    "title": "PLANE・軸角度"
+  },
+  "PLANE EULER": {
+    "desc": "オイラー角EULPR/EULNU/EULROTで加工平面を定義する。",
+    "title": "PLANE・オイラー角"
+  },
+  "PLANE POINTS": {
+    "desc": "3点の座標で加工平面を定義する。",
+    "title": "PLANE・3点"
+  },
+  "PLANE PROJECTED": {
+    "desc": "投影角PROPR/PROMINと回転角ROTで加工平面を定義する。",
+    "title": "PLANE・投影角"
+  },
+  "PLANE RELATIV": {
+    "desc": "現在の加工平面から相対的な空間角でさらに傾斜させる。",
+    "title": "PLANE・相対空間角"
+  },
+  "PLANE RESET": {
+    "desc": "PLANE機能をリセットし、回転軸を基本位置へ戻す。",
+    "title": "PLANE・リセット"
+  },
+  "PLANE SPATIAL": {
+    "desc": "空間角SPA/SPB/SPCで加工平面を定義する。",
+    "title": "PLANE・空間角"
+  },
+  "PLANE VECTOR": {
+    "desc": "基底ベクトル（BX/BY/BZ）と法線ベクトル（NX/NY/NZ）で加工平面を定義する。",
+    "title": "PLANE・ベクトル"
+  },
+  "PRESET COMPENSATION": {
+    "desc": "CYCL DEF 452 のサイクル名称。定義と引数は gcode.json の G452 を参照。",
+    "title": "プリセット補正"
+  },
+  "PROGRAM CALL": {
+    "desc": "CYCL DEF 39 のサイクル名称。定義と引数は gcode.json の G39 を参照。",
+    "title": "プログラム呼出し"
+  },
+  "PROMIN": {
+    "desc": "PLANE PROJECTEDの第2座標平面への投影角。",
+    "title": "投影角・第2平面"
+  },
+  "PROPR": {
+    "desc": "PLANE PROJECTEDの第1座標平面への投影角。",
+    "title": "投影角・第1平面"
+  },
+  "R0": {
+    "desc": "工具径補正を行わない。",
+    "title": "工具径補正なし"
+  },
+  "RAN": {
+    "title": "相対的基準 角度",
+    "desc": "FK相対的基準。他の輪郭要素との角度の基準ブロック番号。",
+    "example": "FL IAN+220 RAN 18"
+  },
+  "RCCX": {
+    "title": "相対的基準 円中心点X座標",
+    "desc": "FK相対的基準。ブロックNを基準とした円中心点の直交座標X。",
+    "example": "RCCX12 RCCY14"
+  },
+  "RCCY": {
+    "title": "相対的基準 円中心点Y座標",
+    "desc": "FK相対的基準。ブロックNを基準とした円中心点の直交座標Y。",
+    "example": "RCCX12 RCCY14"
+  },
+  "REAMING": {
+    "desc": "CYCL DEF 201 のサイクル名称。定義と引数は gcode.json の G201 を参照。",
+    "title": "リーマ"
+  },
+  "RECTANGULAR POCKET": {
+    "desc": "CYCL DEF 251 のサイクル名称。定義と引数は gcode.json の G251 を参照。",
+    "title": "矩形ポケット"
+  },
+  "RECTANGULAR STUD": {
+    "desc": "CYCL DEF 256 のサイクル名称。定義と引数は gcode.json の G256 を参照。",
+    "title": "矩形ボス"
+  },
+  "REF. PLANE": {
+    "desc": "CYCL DEF 55 のサイクル名称。定義と引数は gcode.json の G55 を参照。",
+    "title": "基準面（座標測定）"
+  },
+  "REP": {
+    "desc": "CALL LBLでのプログラムセクション反復の反復回数を指定する。",
+    "title": "反復回数"
+  },
+  "RIDGE CENTER REF PT": {
+    "desc": "CYCL DEF 409 のサイクル名称。定義と引数は gcode.json の G409 を参照。",
+    "title": "原点・リッジ中心"
+  },
+  "RIGID TAPPING NEW": {
+    "desc": "CYCL DEF 207 のサイクル名称。定義と引数は gcode.json の G207 を参照。",
+    "title": "リジッドタッピング"
+  },
+  "RL": {
+    "desc": "進行方向に対して輪郭の左側に工具径補正する。",
+    "title": "工具径補正・輪郭の左"
+  },
+  "RND": {
+    "desc": "コーナーに丸み（半径）を挿入する。",
+    "title": "コーナー丸み"
+  },
+  "ROT IN C AXIS": {
+    "desc": "CYCL DEF 405 のサイクル名称。定義と引数は gcode.json の G405 を参照。",
+    "title": "傾き補正（C軸）"
+  },
+  "ROT IN ROTARY AXIS": {
+    "desc": "CYCL DEF 403 のサイクル名称。定義と引数は gcode.json の G403 を参照。",
+    "title": "ベーシックローテーション補正（回転軸）"
+  },
+  "ROT OF 2 HOLES": {
+    "desc": "CYCL DEF 401 のサイクル名称。定義と引数は gcode.json の G401 を参照。",
+    "title": "ベーシックローテーション（2穴）"
+  },
+  "ROT OF 2 STUDS": {
+    "desc": "CYCL DEF 402 のサイクル名称。定義と引数は gcode.json の G402 を参照。",
+    "title": "ベーシックローテーション（2ボス）"
+  },
+  "ROTATION": {
+    "desc": "CYCL DEF 73 のサイクル名称。定義と引数は gcode.json の G73 を参照。",
+    "title": "ローテーション"
+  },
+  "ROUGH-OUT": {
+    "desc": "CYCL DEF 122 のサイクル名称。定義と引数は gcode.json の G122 を参照。",
+    "title": "荒加工"
+  },
+  "RPR": {
+    "title": "相対的基準 極座標半径",
+    "desc": "FK相対的基準。ブロックNを基準とした終点の極座標半径。",
+    "example": "FL RPR 13"
+  },
+  "RR": {
+    "desc": "進行方向に対して輪郭の右側に工具径補正する。",
+    "title": "工具径補正・輪郭の右"
+  },
+  "RULED SURFACE": {
+    "desc": "CYCL DEF 231 のサイクル名称。定義と引数は gcode.json の G231 を参照。",
+    "title": "線織面（傾斜面のマルチパス）"
+  },
+  "RUN 3-D DATA": {
+    "desc": "CYCL DEF 60 のサイクル名称。定義と引数は gcode.json の G60 を参照。",
+    "title": "3Dデータ実行"
+  },
+  "SAVE KINEMATICS": {
+    "desc": "CYCL DEF 450 のサイクル名称。定義と引数は gcode.json の G450 を参照。",
+    "title": "キネマティクス保存"
+  },
+  "SCALING": {
+    "desc": "CYCL DEF 72 のサイクル名称。定義と引数は gcode.json の G72 を参照。",
+    "title": "拡大縮小"
+  },
+  "SEL CONTOUR": {
+    "desc": "SLサイクル用に輪郭を記述したプログラムを選択する。",
+    "title": "輪郭プログラム選択"
+  },
+  "SEL PATTERN": {
+    "desc": "加工位置のポイントテーブル（.PNT）を選択する。CYCL CALL PATと組み合わせて使う。",
+    "title": "ポイントテーブル選択"
+  },
+  "SEL PGM": {
+    "desc": "QSパラメータで可変のプログラム名を割り当て、CALL SELECTED PGMで呼び出すための事前選択。それ自体は実行しない。",
+    "title": "プログラム選択"
+  },
+  "SEL TABLE": {
+    "desc": "プログラム内で原点テーブル（.D）を選択する。",
+    "title": "原点テーブル選択"
+  },
+  "SEQ": {
+    "desc": "PLANE傾斜時の回転軸位置の解の選択（SEQ+/SEQ-）。",
+    "title": "傾斜方法選択"
+  },
+  "SET BASIC ROTATION": {
+    "desc": "CYCL DEF 404 のサイクル名称。定義と引数は gcode.json の G404 を参照。",
+    "title": "ベーシックローテーション設定"
+  },
+  "SIDE FINISHING": {
+    "desc": "CYCL DEF 124 のサイクル名称。定義と引数は gcode.json の G124 を参照。",
+    "title": "側面仕上げ"
+  },
+  "SINGLE-FLUTED DEEP-HOLE DRILLING": {
+    "desc": "CYCL DEF 241 のサイクル名称。定義と引数は gcode.json の G241 を参照。",
+    "title": "単刃深穴ドリル"
+  },
+  "SLOT CENTER REF PT": {
+    "desc": "CYCL DEF 408 のサイクル名称。定義と引数は gcode.json の G408 を参照。",
+    "title": "原点・スロット中心"
+  },
+  "SLOT MILLING": {
+    "desc": "CYCL DEF 253 のサイクル名称。定義と引数は gcode.json の G253 を参照。",
+    "title": "直線スロット"
+  },
+  "SPA": {
+    "desc": "PLANE SPATIALのA軸回りの空間角。",
+    "title": "空間角A"
+  },
+  "SPB": {
+    "desc": "PLANE SPATIALのB軸回りの空間角。",
+    "title": "空間角B"
+  },
+  "SPC": {
+    "desc": "PLANE SPATIALのC軸回りの空間角。",
+    "title": "空間角C"
+  },
+  "SPL": {
+    "title": "スプライン補間",
+    "desc": "CAMでスプライン作成した輪郭をそのまま実行するスプラインブロック（オプション2）。終点座標と各軸パラメータK3/K2/K1による3次多項式で補間。SPLブロックは送りFと追加機能M以外編集不可。"
+  },
+  "STAY": {
+    "desc": "PLANE傾斜時に軸を移動しない（内部的にのみ傾斜させる）。",
+    "title": "傾斜・軸移動なし"
+  },
+  "STOP": {
+    "desc": "プログラム実行を停止するブロック。",
+    "title": "プログラム停止"
+  },
+  "TABLE ROT": {
+    "desc": "PLANE AXIALでテーブルを回転させる位置決め方法。",
+    "title": "テーブル回転"
+  },
+  "TABLINE": {
+    "title": "ゼロ点表の行番号",
+    "desc": "TRANS DATUM TABLEで有効にするゼロ点表の行番号。",
+    "example": "TRANS DATUM TABLE TABLINE25"
+  },
+  "TAPPING NEW": {
+    "desc": "CYCL DEF 206 のサイクル名称。定義と引数は gcode.json の G206 を参照。",
+    "title": "タップ（フローティングタップホルダ）"
+  },
+  "TAPPING WITH CHIP BREAKING": {
+    "desc": "CYCL DEF 209 のサイクル名称。定義と引数は gcode.json の G209 を参照。",
+    "title": "切り屑切断タップ"
+  },
+  "TCH PROBE": {
+    "desc": "タッチプローブサイクル（CYCL DEF 400番台）の見出し。",
+    "title": "タッチプローブサイクル"
+  },
+  "THREAD DRILLING/MILLING": {
+    "desc": "CYCL DEF 264 のサイクル名称。定義と引数は gcode.json の G264 を参照。",
+    "title": "ねじドリル/フライス"
+  },
+  "THREAD MILLING": {
+    "desc": "CYCL DEF 262 のサイクル名称。定義と引数は gcode.json の G262 を参照。",
+    "title": "ねじ切りフライス"
+  },
+  "THREAD MILLING/ COUNTERSINKING": {
+    "desc": "CYCL DEF 263 のサイクル名称。定義と引数は gcode.json の G263 を参照。",
+    "title": "ねじ切りフライス/面取り"
+  },
+  "THREE-D CONTOUR TRAIN": {
+    "desc": "CYCL DEF 276 のサイクル名称。定義と引数は gcode.json の G276 を参照。",
+    "title": "3次元輪郭列"
+  },
+  "TOLERANCE": {
+    "desc": "CYCL DEF 62 のサイクル名称。定義と引数は gcode.json の G62 を参照。",
+    "title": "タレランス"
+  },
+  "TOOL CALL": {
+    "desc": "工具番号または工具名で工具を呼び出す。スピンドル軸、回転数S、送りF、補正値DL/DR/DR2を指定できる。",
+    "title": "工具呼出し"
+  },
+  "TOOL DEF": {
+    "desc": "ツールテーブルにない工具をプログラム内で定義する（工具番号、長さL、半径R）。",
+    "title": "工具定義"
+  },
+  "TOOL LENGTH": {
+    "desc": "CYCL DEF 481 のサイクル名称。定義と引数は gcode.json の G481 を参照。",
+    "title": "工具長測定"
+  },
+  "TOOL RADIUS": {
+    "desc": "CYCL DEF 482 のサイクル名称。定義と引数は gcode.json の G482 を参照。",
+    "title": "工具径測定"
+  },
+  "TRANS DATUM AXIS": {
+    "title": "ゼロ点シフト（軸値指定）",
+    "desc": "各軸の値を入力してゼロ点シフトを定義する。1ブロックで最大9座標、インクリメンタル入力可能。絶対値はワークゼロ点基準、インクリメンタル値は最後に有効だったゼロ点基準。"
+  },
+  "TRANS DATUM RESET": {
+    "title": "ゼロ点シフトリセット",
+    "desc": "ゼロ点シフトを取り消す。ゼロ点を以前どのように定義したかは問わない。"
+  },
+  "TRANS DATUM TABLE": {
+    "title": "ゼロ点シフト（ゼロ点表）",
+    "desc": "ゼロ点表のゼロ点番号を選択してゼロ点シフトを定義する。行番号TABLINEと、必要に応じて有効にするゼロ点表名を指定する。"
+  },
+  "TROCHOIDAL SLOT": {
+    "desc": "CYCL DEF 275 のサイクル名称。定義と引数は gcode.json の G275 を参照。",
+    "title": "トロコイドスロット"
+  },
+  "TURN": {
+    "desc": "PLANE傾斜時に回転軸のみを位置決めする。",
+    "title": "傾斜・回転軸のみ"
+  },
+  "UNIVERSAL DRILLING": {
+    "desc": "CYCL DEF 203 のサイクル名称。定義と引数は gcode.json の G203 を参照。",
+    "title": "ユニバーサルドリル"
+  },
+  "UNIVERSAL PECKING": {
+    "desc": "CYCL DEF 205 のサイクル名称。定義と引数は gcode.json の G205 を参照。",
+    "title": "ユニバーサルペッキング"
+  },
+  "WORKING PLANE": {
+    "desc": "CYCL DEF 80 のサイクル名称。定義と引数は gcode.json の G80 を参照。",
+    "title": "座標傾斜回転"
+  }
+}

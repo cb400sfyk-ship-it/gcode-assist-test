@@ -1,0 +1,388 @@
+{
+  "ABS": {
+    "desc": "数式関数。値の絶対値を計算する。",
+    "title": "絶対値"
+  },
+  "ACOS": {
+    "desc": "数式関数。逆余弦（度）を計算する。",
+    "title": "逆余弦"
+  },
+  "ANG": {
+    "desc": "FN形式の中置語。FN 13で使う（arctan(X/Y)）。",
+    "title": "角度"
+  },
+  "ASIN": {
+    "desc": "数式関数。逆正弦（度）を計算する。",
+    "title": "逆正弦"
+  },
+  "ATAN": {
+    "desc": "数式関数。逆正接（度）を計算する。",
+    "title": "逆正接"
+  },
+  "CDATA": {
+    "desc": "FN形式の語。FN 23（3点）/FN 24（4点）で円の中心と半径を求める。",
+    "title": "円データ"
+  },
+  "COS": {
+    "desc": "数式関数。角度（度）の余弦を計算する。",
+    "title": "余弦"
+  },
+  "D00": {
+    "desc": "Qパラメータに数値を割り当てる（ISO形式）。P01/P02は値の指定位置を示す。",
+    "example": "D00 Q5 P01 +60 *",
+    "format": "D00 {target} P01 {value} *",
+    "title": "割当て（ISO）"
+  },
+  "D01": {
+    "desc": "2つの値の和を計算して割り当てる（ISO形式）。",
+    "example": "D01 Q1 P01 -Q2 P02 -5 *",
+    "format": "D01 {target} P01 {value} P02 {value} *",
+    "title": "加算（ISO）"
+  },
+  "D02": {
+    "desc": "2つの値の差を計算して割り当てる（ISO形式）。",
+    "example": "D02 Q1 P01 +10 P02 +5 *",
+    "format": "D02 {target} P01 {value} P02 {value} *",
+    "title": "減算（ISO）"
+  },
+  "D03": {
+    "desc": "2つの値の積を計算して割り当てる（ISO形式）。",
+    "example": "D03 Q2 P01 +3 P02 +3 *",
+    "format": "D03 {target} P01 {value} P02 {value} *",
+    "title": "乗算（ISO）"
+  },
+  "D04": {
+    "desc": "2つの値の商を計算して割り当てる（ISO形式）。0による除算は不可。",
+    "example": "D04 Q4 P01 +8 P02 +Q2 *",
+    "format": "D04 {target} P01 {value} P02 {value} *",
+    "title": "除算（ISO）"
+  },
+  "D05": {
+    "desc": "数値の平方根を計算して割り当てる（ISO形式）。負の値の平方根は不可。",
+    "example": "D05 Q50 P01 4 *",
+    "format": "D05 {target} P01 {value} *",
+    "title": "平方根（ISO）"
+  },
+  "D06": {
+    "desc": "角度の正弦を計算して割り当てる（ISO形式）。",
+    "example": "D06 Q20 P01 -Q5 *",
+    "format": "D06 {target} P01 {value} *",
+    "title": "正弦（ISO）"
+  },
+  "D07": {
+    "desc": "角度の余弦を計算して割り当てる（ISO形式）。",
+    "example": "D07 Q21 P01 -Q5 *",
+    "format": "D07 {target} P01 {value} *",
+    "title": "余弦（ISO）"
+  },
+  "D08": {
+    "desc": "2つの値から √(a²+b²) を計算して割り当てる（ISO形式）。",
+    "example": "D08 Q10 P01 +5 P02 +4 *",
+    "format": "D08 {target} P01 {value} P02 {value} *",
+    "title": "二乗和の平方根（ISO）"
+  },
+  "D09": {
+    "desc": "2つの値が等しければ指定ラベルへジャンプする（ISO形式）。ジャンプ先はラベル番号、ラベル名、またはQSパラメータで指定する。無条件ジャンプは条件が常に真になる条件分岐でプログラムする。",
+    "example": "D09 P01 +Q1 P02 +Q3 P03 \"SPCAN25\" *",
+    "format": "D09 P01 {value} P02 {value} P03 {label} *",
+    "title": "条件分岐・等しい（ISO）"
+  },
+  "D10": {
+    "desc": "2つの値が等しくなければ指定ラベルへジャンプする（ISO形式）。",
+    "example": "D10 P01 +10 P02 -Q5 P03 10 *",
+    "format": "D10 P01 {value} P02 {value} P03 {label} *",
+    "title": "条件分岐・等しくない（ISO）"
+  },
+  "D11": {
+    "desc": "第1の値が第2の値より大きければ指定ラベルへジャンプする（ISO形式）。",
+    "example": "D11 P01 +Q1 P02 +10 P03 QS5 *",
+    "format": "D11 P01 {value} P02 {value} P03 {label} *",
+    "title": "条件分岐・大きい（ISO）"
+  },
+  "D12": {
+    "desc": "第1の値が第2の値より小さければ指定ラベルへジャンプする（ISO形式）。",
+    "example": "D12 P01 +Q5 P02 +0 P03 \"ANYNAME\" *",
+    "format": "D12 P01 {value} P02 {value} P03 {label} *",
+    "title": "条件分岐・小さい（ISO）"
+  },
+  "D13": {
+    "desc": "2つの値から角度を計算して割り当てる（ISO形式）。",
+    "example": "D13 Q20 P01 +10 P02 -Q1 *",
+    "format": "D13 {target} P01 {value} P02 {value} *",
+    "title": "角度（ISO）"
+  },
+  "D14": {
+    "desc": "定義済みのエラー番号でメッセージを表示する（ISO形式）。プログラム実行・テスト実行でこのブロックに来ると実行を中断する。",
+    "example": "D14 P01 254 *",
+    "format": "D14 P01 {number} *",
+    "title": "エラー表示（ISO）"
+  },
+  "D15": {
+    "desc": "テキストまたはQパラメータ値を出力する（ISO形式）。",
+    "format": "D15 {value} *",
+    "title": "プリント（ISO）"
+  },
+  "D19": {
+    "desc": "値をPLCへ転送する（ISO形式）。割当て形式。",
+    "format": "D19 {value} *",
+    "title": "PLCへ転送（ISO）"
+  },
+  "DECLARE STRING": {
+    "desc": "QSパラメータに文字列を割り当てる宣言。文字列パラメータには最大256文字まで割り当てできる。QSパラメータは合計2000個まで使える。",
+    "format": "DECLARE STRING {target} = \"{text}\"",
+    "title": "文字列パラメータ宣言"
+  },
+  "DIV": {
+    "desc": "FN形式の除算語。FN 4で使う。",
+    "title": "除算"
+  },
+  "EQU": {
+    "desc": "比較語。FN 9（IF EQU）で使う。",
+    "title": "等しい"
+  },
+  "EXP": {
+    "desc": "数式関数。指数関数を計算する。",
+    "title": "指数"
+  },
+  "FN 0": {
+    "desc": "Qパラメータに数値を直接割り当てる。計算要素が2つ以内の場合はFN形式を使い、3つ以上は数式（FORMULA）を使う。",
+    "example": "FN 0: Q1601 =+1",
+    "format": "FN 0: {target} = {value}",
+    "title": "割当て"
+  },
+  "FN 1": {
+    "desc": "2つの値の和を計算して割り当てる。",
+    "example": "FN 1: Q1 = +10 + +5",
+    "format": "FN 1: {target} = {value} + {value}",
+    "title": "加算"
+  },
+  "FN 10": {
+    "desc": "2つの値が等しくなければ指定ラベルへジャンプする。ジャンプ先はラベル番号（0〜999）、ラベル名、またはQSパラメータ。",
+    "example": "FN 10: IF +10 NE -Q5 GOTO LBL 10",
+    "format": "FN 10: IF {value} NE {value} GOTO LBL {label}",
+    "title": "条件分岐（等しくない）"
+  },
+  "FN 11": {
+    "desc": "第1の値が第2の値より大きければ指定ラベルへジャンプする。ジャンプ先はラベル番号（0〜999）、ラベル名、またはQSパラメータ。",
+    "example": "FN 11: IF +Q1 GT +10 GOTO LBL 10",
+    "format": "FN 11: IF {value} GT {value} GOTO LBL {label}",
+    "title": "条件分岐（大きい）"
+  },
+  "FN 12": {
+    "desc": "第1の値が第2の値より小さければ指定ラベルへジャンプする。ジャンプ先はラベル番号（0〜999）、ラベル名、またはQSパラメータ。",
+    "example": "FN 12: IF +Q5 LT +0 GOTO LBL 10",
+    "format": "FN 12: IF {value} LT {value} GOTO LBL {label}",
+    "title": "条件分岐（小さい）"
+  },
+  "FN 13": {
+    "desc": "2つの値から角度 arctan(X/Y) を計算して割り当てる（中置形式）。",
+    "example": "FN 13: Q20 = +10 ANG -Q1",
+    "format": "FN 13: {target} = {value} ANG {value}",
+    "title": "角度"
+  },
+  "FN 14": {
+    "desc": "定義済みのエラー番号でアラームを表示し、そのブロックで停止してプログラムを終了する。エラー番号はHEIDENHAINと機械メーカーが定義する。",
+    "example": "FN 14: ERROR = 254",
+    "format": "FN 14: ERROR = {number}",
+    "title": "エラー表示"
+  },
+  "FN 15": {
+    "desc": "Qパラメータ値やテキストをファイルへ出力する（書式なし）。実行時は%FN 15RUN.A、テスト時は%FN 15SIM.Aに出力される。値は最大6個まで「/」で区切って指定できる。",
+    "example": "FN 15: PRINT 20",
+    "format": "FN 15: PRINT {value}",
+    "title": "プリント"
+  },
+  "FN 16": {
+    "desc": "書式ファイル（*.A）に従いテキストとQパラメータ値を書式付き出力。書式ファイルはフルパス指定、「/」後にファイル名やSCREEN:（画面表示）を指定。書式:%9.3LF（数値）、%S（文字列）、改行は/;、定型句にCALL_PATH、M_CLOSE、HOUR、MIN、SEC、DAY、MONTH、STR_MONTH、YEAR2、YEAR4可。",
+    "example": "FN 16: F-PRINT TNC:\\MASK\\MASK1.A/ TNC:\\PROTO1.A",
+    "format": "FN 16: F-PRINT {file} / {target}",
+    "title": "書式付きプリント"
+  },
+  "FN 17": {
+    "desc": "ID/NR/IDX指定のシステム変数へ書込み。ソフトキーはコード番号555343入力後に表示。IDは対象グループ指定（プログラム情報、機械状態、サイクルパラメータ、ツールテーブル、ポケットテーブル、ファイル情報、原点シフト、プリセットテーブル等）。",
+    "format": "FN 17: SYSWRITE ID {id} NR {nr} IDX {idx} = {value}",
+    "title": "システムデータ書込み"
+  },
+  "FN 18": {
+    "desc": "ID/NR/IDXで指定するシステムデータを読み取ってQパラメータに割り当てる。ID表はFN 17と同じ体系（ID10 プログラム情報、\nID20 機械の状態、\nID30 サイクルパラメータ、\nID50 ツールテーブルデータ、\nID200 有効な工具長値/径補正値、\nID210 有効な座標変換機能、\nID220 原点シフト、\nID240 機械座標系での現在位置、\nID270 ワーク座標系での現在位置、\nID280 先端点制御（M128）、\nID320 TNCシステム時間、\nID500 データムテーブルの値、\nID503 プリセットテーブルの座標値 等）。",
+    "example": "FN 18: SYSREAD Q10 = ID240 NR1 IDX1",
+    "format": "FN 18: SYSREAD {target} = ID {id} NR {nr} IDX {idx}",
+    "title": "システムデータ読取り"
+  },
+  "FN 19": {
+    "desc": "2つの数値またはQパラメータをPLCへ転送する。MORI機の指令値の例:\n+8=プログラマブルクーラントノズル角度（0〜120°）、\n+30=センタースルークーラント圧力切替（0=無効、1=低圧40bar、2=高圧40bar）、\n+50=熱変位補正（0=無効、1=有効）、\n+60=パレット交換時の洗浄クーラント（1=パレット洗浄OFF、2=シャワーOFF）、\n+61=パレット認識（62=有効、63=無効）。",
+    "example": "FN 19: PLC =+8/+30",
+    "format": "FN 19: PLC = {value} / {value}",
+    "title": "PLCへ転送"
+  },
+  "FN 2": {
+    "desc": "2つの値の差を計算して割り当てる。",
+    "example": "FN 2: Q1 = +10 - +5",
+    "format": "FN 2: {target} = {value} - {value}",
+    "title": "減算"
+  },
+  "FN 20": {
+    "desc": "NCとPLCを同期させる。指定したマーカー等の状態になるまで待つ。",
+    "format": "FN 20: WAIT FOR {condition}",
+    "title": "同期待ち"
+  },
+  "FN 23": {
+    "desc": "3点の座標から円弧の中心と半径を求める。事前に連続する6パラメータへ3点座標を保存。結果は指定パラメータと続く3パラメータへ書込み（工具軸Z:中心X、中心Y、半径）。",
+    "example": "FN 23: Q20 = CDATA Q30",
+    "format": "FN 23: {target} = CDATA {source}",
+    "title": "円データ（3点）"
+  },
+  "FN 24": {
+    "desc": "4点の座標から円弧の中心と半径を求める。事前に連続する8パラメータへ4点座標を保存。結果は指定パラメータと続くパラメータへ書込み。FN 23/FN 24は結果パラメータを自動上書き。",
+    "example": "FN 24: Q20 = CDATA Q30",
+    "format": "FN 24: {target} = CDATA {source}",
+    "title": "円データ（4点）"
+  },
+  "FN 25": {
+    "desc": "プログラム実行中に原点（プリセット）を設定する。サイクル7と違い、有効な座標系での座標値と新しい座標系での座標値を設定する。プリセットテーブルの値は変わらない。キャンセルするコマンドは存在しない。",
+    "format": "FN 25: PRESET {axis} = {value}",
+    "title": "プリセット"
+  },
+  "FN 26": {
+    "desc": "自由定義テーブル（*.TAB）を開く。同時に開けるのは1ファイルのみ。",
+    "format": "FN 26: TABOPEN {file}",
+    "title": "テーブルを開く"
+  },
+  "FN 27": {
+    "desc": "自由定義テーブルへ書き込む。行番号と列名（最大8列、カンマ区切り、引用符付き）で指定する。書き込めるのは数値のみ。",
+    "format": "FN 27: TABWRITE {row} / {columns} = {values}",
+    "title": "テーブル書込み"
+  },
+  "FN 28": {
+    "desc": "自由定義テーブルから読み取る。行番号と列名で指定する。読み取れるのは数値のみ。",
+    "format": "FN 28: TABREAD {target} = {row} / {columns}",
+    "title": "テーブル読取り"
+  },
+  "FN 3": {
+    "desc": "2つの値の積を計算して割り当てる。",
+    "example": "FN 3: Q2 = +3 * +3",
+    "format": "FN 3: {target} = {value} * {value}",
+    "title": "乗算"
+  },
+  "FN 4": {
+    "desc": "2つの値の商を計算して割り当てる。0による除算は不可。",
+    "example": "FN 4: Q4 = +8 DIV +2",
+    "format": "FN 4: {target} = {value} DIV {value}",
+    "title": "除算"
+  },
+  "FN 5": {
+    "desc": "数値の平方根を計算して割り当てる。負の値の平方根は不可。",
+    "example": "FN 5: Q50 = SQRT 4",
+    "format": "FN 5: {target} = SQRT {value}",
+    "title": "平方根"
+  },
+  "FN 6": {
+    "desc": "角度（度）の正弦を計算して割り当てる。",
+    "example": "FN 6: Q20 = SIN -Q5",
+    "format": "FN 6: {target} = SIN {value}",
+    "title": "正弦"
+  },
+  "FN 7": {
+    "desc": "角度（度）の余弦を計算して割り当てる。",
+    "example": "FN 7: Q21 = COS -Q5",
+    "format": "FN 7: {target} = COS {value}",
+    "title": "余弦"
+  },
+  "FN 8": {
+    "desc": "2つの値から弦の長さ √(X²+Y²) を計算して割り当てる（中置形式）。",
+    "example": "FN 8: Q10 = +5 LEN +4",
+    "format": "FN 8: {target} = {value} LEN {value}",
+    "title": "弦の長さ"
+  },
+  "FN 9": {
+    "desc": "2値が等しければ指定ラベルへジャンプ。ジャンプ先はラベル番号（0〜999）、ラベル名、QSパラメータで指定。≧≦相当機能なし（FN 9とFN 11/FN 12の組合せで代用）。",
+    "example": "FN 9: IF +Q1 EQU +Q3 GOTO LBL 10",
+    "format": "FN 9: IF {value} EQU {value} GOTO LBL {label}",
+    "title": "条件分岐（等しい）"
+  },
+  "FRAC": {
+    "desc": "数式関数。値の小数部分を取り出す。",
+    "title": "小数部分"
+  },
+  "GT": {
+    "desc": "比較語。FN 11（IF GT）で使う。",
+    "title": "大きい"
+  },
+  "INT": {
+    "desc": "数式関数。値の整数部分を取り出す（小数部分を切り捨てる）。",
+    "title": "整数部分"
+  },
+  "LEN": {
+    "desc": "FN形式の中置語。FN 8で使う（√(X²+Y²)）。",
+    "title": "弦の長さ"
+  },
+  "LN": {
+    "desc": "数式関数。自然対数を計算する。",
+    "title": "自然対数"
+  },
+  "LOG": {
+    "desc": "数式関数。常用対数（底10）を計算する。",
+    "title": "常用対数"
+  },
+  "LT": {
+    "desc": "比較語。FN 12（IF LT）で使う。",
+    "title": "小さい"
+  },
+  "NE": {
+    "desc": "比較語。FN 10（IF NE）で使う。",
+    "title": "等しくない"
+  },
+  "NEG": {
+    "desc": "数式関数。値の符号を反転する。",
+    "title": "符号反転"
+  },
+  "PI": {
+    "desc": "数式関数。円周率πの定数。",
+    "title": "円周率"
+  },
+  "SGN": {
+    "desc": "数式関数。値の符号を判定する（0以上で1、0未満で-1）。",
+    "title": "符号判定"
+  },
+  "SIN": {
+    "desc": "数式関数。角度（度）の正弦を計算する。",
+    "title": "正弦"
+  },
+  "SQ": {
+    "desc": "数式関数。値の二乗を計算する。",
+    "title": "二乗"
+  },
+  "SQRT": {
+    "desc": "数式関数。値の平方根を計算する。",
+    "title": "平方根"
+  },
+  "STRCOMP": {
+    "desc": "2つの文字列パラメータのアルファベット順の優先順位を比較する。",
+    "title": "文字列の優先順位比較"
+  },
+  "STRLEN": {
+    "desc": "文字列パラメータの長さを求める。",
+    "title": "文字列の長さ"
+  },
+  "SUBSTR": {
+    "desc": "文字列パラメータから部分文字列を取り出す。",
+    "title": "部分文字列"
+  },
+  "SYSSTR": {
+    "desc": "システムデータを文字列パラメータへコピーする。例: システム時間の割当て（ID321 NR0）。",
+    "example": "QS7 = SYSSTR( ID321 NR0)",
+    "title": "システム文字列"
+  },
+  "TAN": {
+    "desc": "数式関数。角度（度）の正接を計算する。",
+    "title": "正接"
+  },
+  "TONUMB": {
+    "desc": "文字列パラメータを数値に変換する。FORMULAで使うと結果は数値になる。",
+    "title": "文字列から数値へ変換"
+  },
+  "||": {
+    "desc": "文字列パラメータ同士を連結する演算子。STRING FORMULAで使う。",
+    "title": "文字列連結"
+  }
+}

@@ -1,0 +1,248 @@
+{
+ "categories": [
+  {
+   "access": "readWrite",
+   "band": [
+    0,
+    99
+   ],
+   "id": "qUserLow",
+   "note": "Q0〜Q99：ユーザー用パラメータ（SLサイクルと重ならない場合）。全プログラムに全般的に有効。プログラム終了後も値は維持されるが、電源遮断後は0になる。",
+   "patterns": [
+    "^Q([0-9]|[1-9][0-9])$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "band": [
+    100,
+    199
+   ],
+   "id": "reservedSystem",
+   "note": "Q100〜Q199：TNCが定義する特殊機能用パラメータ（個別定義はvars.json）。サイクル等でも使用されるため、計算用パラメータとして使用してはならない。",
+   "patterns": [
+    "^Q1[0-9][0-9]$"
+   ],
+   "persistence": "na",
+   "scope": "system"
+  },
+  {
+   "band": [
+    200,
+    1199
+   ],
+   "id": "qHeidenhainCycle",
+   "note": "Q200〜Q1199：ハイデンハインサイクルで優先的に使用するパラメータ。",
+   "patterns": [
+    "^Q([2-9][0-9][0-9]|1[01][0-9][0-9])$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "band": [
+    1200,
+    1399
+   ],
+   "id": "qMakerCycle",
+   "note": "Q1200〜Q1399：OEMサイクルで優先的に使用するパラメータ（機械メーカーとの調整が必要な場合がある）。",
+   "patterns": [
+    "^Q1[23][0-9][0-9]$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "band": [
+    1400,
+    1499
+   ],
+   "id": "qMakerCycleCallActive",
+   "note": "Q1400〜Q1499：コールアクティブなOEMサイクルで優先的に使用するパラメータ。",
+   "patterns": [
+    "^Q14[0-9][0-9]$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "band": [
+    1500,
+    1599
+   ],
+   "id": "qMakerCycleDefActive",
+   "note": "Q1500〜Q1599：デフアクティブなOEMサイクルで優先的に使用するパラメータ。",
+   "patterns": [
+    "^Q15[0-9][0-9]$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "access": "readWrite",
+   "band": [
+    1600,
+    1999
+   ],
+   "id": "qUserHigh",
+   "note": "Q1600〜Q1999：ユーザー用パラメータ。全プログラムに全般的に有効。",
+   "patterns": [
+    "^Q1[6-9][0-9][0-9]$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "access": "readWrite",
+   "band": [
+    0,
+    499
+   ],
+   "id": "localNumeric",
+   "note": "QL0〜QL499：定義されたプログラム内でのみ有効なローカルパラメータ（プログラム終了時には0になる）。NCソフトウェア 430.49x.05以降の機能。",
+   "patterns": [
+    "^QL([0-9]|[1-9][0-9]|[1-4][0-9][0-9])$"
+   ],
+   "persistence": "volatile",
+   "scope": "program"
+  },
+  {
+   "access": "readWrite",
+   "band": [
+    0,
+    499
+   ],
+   "id": "retainedNumeric",
+   "note": "QR0〜QR499：電源を遮断しても値が維持されるリメインパラメータ。NCソフトウェア 430.49x.05以降の機能。",
+   "patterns": [
+    "^QR([0-9]|[1-9][0-9]|[1-4][0-9][0-9])$"
+   ],
+   "persistence": "retained",
+   "scope": "global"
+  },
+  {
+   "access": "readWrite",
+   "band": [
+    0,
+    99
+   ],
+   "id": "qsUserLow",
+   "note": "QS0〜QS99：ユーザー用文字列パラメータ（SLサイクルと重ならない場合）。",
+   "patterns": [
+    "^QS([0-9]|[1-9][0-9])$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "band": [
+    100,
+    199
+   ],
+   "id": "qsReservedSystem",
+   "note": "QS100〜QS199：内部テキスト用に予約された文字列パラメータ。",
+   "patterns": [
+    "^QS1[0-9][0-9]$"
+   ],
+   "persistence": "na",
+   "scope": "system"
+  },
+  {
+   "band": [
+    200,
+    1199
+   ],
+   "id": "qsHeidenhainCycle",
+   "note": "QS200〜QS1199：ハイデンハインサイクルで優先的に使用する文字列パラメータ。",
+   "patterns": [
+    "^QS([2-9][0-9][0-9]|1[01][0-9][0-9])$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "band": [
+    1200,
+    1399
+   ],
+   "id": "qsMakerCycle",
+   "note": "QS1200〜QS1399：OEMサイクルで優先的に使用する文字列パラメータ。",
+   "patterns": [
+    "^QS1[23][0-9][0-9]$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "band": [
+    1400,
+    1499
+   ],
+   "id": "qsMakerCycleCallActive",
+   "note": "QS1400〜QS1499：コールアクティブなOEMサイクルで優先的に使用する文字列パラメータ。",
+   "patterns": [
+    "^QS14[0-9][0-9]$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "band": [
+    1500,
+    1599
+   ],
+   "id": "qsMakerCycleDefActive",
+   "note": "QS1500〜QS1599：デフアクティブなOEMサイクルで優先的に使用する文字列パラメータ。",
+   "patterns": [
+    "^QS15[0-9][0-9]$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "access": "readWrite",
+   "band": [
+    1600,
+    1999
+   ],
+   "id": "qsUserHigh",
+   "note": "QS1600〜QS1999：ユーザー用文字列パラメータ。",
+   "patterns": [
+    "^QS1[6-9][0-9][0-9]$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  }
+ ],
+ "limits": {
+  "assignmentRange": [
+   -999999999,
+   999999999
+  ],
+  "globalNumericRange": [
+   0,
+   1999
+  ],
+  "inputIntegerDigitsMax": 9,
+  "localNumericRange": [
+   0,
+   499
+  ],
+  "retainedNumericRange": [
+   0,
+   499
+  ],
+  "stringMaxLength": 254,
+  "stringRange": [
+   0,
+   1999
+  ]
+ },
+ "meta": {
+  "controller": "Heidenhain Klartext",
+  "notes": "ユーザ変数（Q / QL / QR / QS パラメータ）の定義データのみを持つ別辞書。評価意味論は macro_rules.json 側が正。主出典: iTNC530 平文マニュアル (34049x-08) 9.1節の帯域表と、Qパラメータ資料 (430.49x、Version 3.0) 1章。Qパラメータには -999,999,999〜+999,999,999 の数値を割り当てることができ、小数点は任意の位置に置ける。TNCは内部で小数点前57ビット・小数点後7ビットまで計算する。QSパラメータには最大254文字を割り当てることができる。Q100〜Q1599およびQS100〜QS199はサイクル等で使用されており使用しないこと（Qパラメータ資料の注意）。QL/QRは NCソフトウェア 430.49x.05以降、QSは 430.49x.03以降の機能。帯域の数値範囲はbandに持ち、rangeキーは使わない。",
+  "schemaVersion": 2,
+  "scope": "HEIDENHAIN/iTNC530-08/MORI/default"
+ }
+}

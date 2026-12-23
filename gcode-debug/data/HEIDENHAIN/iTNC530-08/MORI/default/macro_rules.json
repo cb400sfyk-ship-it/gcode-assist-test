@@ -1,0 +1,1736 @@
+{
+ "addresses": {
+  "entries": [
+   {
+    "form": "both",
+    "letter": "X",
+    "note": "X軸。会話形式は X+10 / X-Q1 / IX+20 (I接頭辞=インクリメンタル)。"
+   },
+   {
+    "form": "both",
+    "letter": "Y",
+    "note": "Y軸。"
+   },
+   {
+    "form": "both",
+    "letter": "Z",
+    "note": "Z軸。"
+   },
+   {
+    "form": "both",
+    "letter": "A",
+    "note": "X軸回りの回転軸。"
+   },
+   {
+    "form": "both",
+    "letter": "B",
+    "note": "Y軸回りの回転軸。"
+   },
+   {
+    "form": "both",
+    "letter": "C",
+    "note": "Z軸回りの回転軸。"
+   },
+   {
+    "form": "both",
+    "letter": "U",
+    "note": "Xに平行な直線軸。"
+   },
+   {
+    "form": "both",
+    "letter": "V",
+    "note": "Yに平行な直線軸。"
+   },
+   {
+    "form": "both",
+    "letter": "W",
+    "note": "Zに平行な直線軸。"
+   },
+   {
+    "form": "both",
+    "letter": "F",
+    "note": "送り速度。会話形式は F100 / FMAX / F AUTO / FQ10 (Qパラメータ)。ISOでは G04 滞留時間等にも使う。"
+   },
+   {
+    "form": "both",
+    "letter": "S",
+    "note": "スピンドル回転数。TOOL CALL 1 Z S5000。"
+   },
+   {
+    "form": "both",
+    "letter": "R",
+    "note": "会話形式: 半径 (CR R+20)・半径補正 R0/RL/RR。ISO: 円半径・極座標半径・工具半径等。"
+   },
+   {
+    "form": "both",
+    "letter": "M",
+    "note": "追加機能 M。コード表は mcode.json。"
+   },
+   {
+    "form": "iso",
+    "letter": "G",
+    "note": "G機能。コード表は gcode.json。会話形式では使わない。"
+   },
+   {
+    "form": "iso",
+    "letter": "N",
+    "note": "ブロック番号。会話形式のブロック番号は数字のみ。"
+   },
+   {
+    "form": "iso",
+    "letter": "D",
+    "note": "Qパラメータ定義 D00〜D19 (FN形式の対応)。コード表は funcs.json。"
+   },
+   {
+    "form": "iso",
+    "letter": "P",
+    "note": "サイクルパラメータの引数 P01・P02・P03。"
+   },
+   {
+    "form": "both",
+    "letter": "Q",
+    "note": "パラメータ Q。会話形式は Q/QL/QR/QS パラメータ (平文9章)。"
+   },
+   {
+    "form": "iso",
+    "letter": "T",
+    "note": "工具呼出し/工具定義。会話形式は TOOL CALL / TOOL DEF。"
+   },
+   {
+    "form": "iso",
+    "letter": "I",
+    "note": "円中心点/極のX座標。会話形式では軸名の前の I がインクリメンタル接頭辞 (IX+20) で単独アドレスではない。"
+   },
+   {
+    "form": "iso",
+    "letter": "J",
+    "note": "円中心点/極のY座標。"
+   },
+   {
+    "form": "iso",
+    "letter": "K",
+    "note": "円中心点/極のZ座標。"
+   },
+   {
+    "form": "iso",
+    "letter": "H",
+    "note": "極座標角 / G73 回転角等。会話形式の極座標角は PA。"
+   },
+   {
+    "form": "iso",
+    "letter": "E",
+    "note": "M112/M124 の公差等。"
+   },
+   {
+    "form": "iso",
+    "letter": "L",
+    "note": "G98 ラベル設定 / G99 工具長さ等。会話形式の L は直線経路機能でアドレスではない。"
+   },
+   {
+    "form": "iso",
+    "letter": "#",
+    "note": "原点表番号の指定形式。"
+   },
+   {
+    "form": "both",
+    "name": "DL",
+    "note": "工具長さ補正値 (TOOL CALL)。"
+   },
+   {
+    "form": "both",
+    "name": "DR",
+    "note": "工具半径補正値 (TOOL CALL)。"
+   }
+  ],
+  "note": "会話形式 (Klartext) の行は「経路機能ワード+アドレスワード列」で、アドレスは軸文字+符号付き数値/Qパラメータ (L X+10 Y+40 RL F200 M3)。ISO形式のアドレスは DIN/ISO冊子による。アドレス文字の宣言はこの節が正で、エンジンstrict照合が読む。"
+ },
+ "calls": {
+  "argumentSchemes": [
+   {
+    "id": "none",
+    "note": "引数リストによる引数渡しの機構は存在しない。CALL PGM では Qパラメータは原則として全般的に有効で、被呼側の変更が呼出側に作用する。隔離には QL (プログラム内ローカル、平文9.1) を使う。本世代に FN 37 EXPORT は無い。",
+    "type": "none"
+   }
+  ],
+  "commands": [
+   {
+    "argumentScheme": "none",
+    "kind": "subprogram",
+    "localNesting": true,
+    "maxRepeat": 65534,
+    "name": "CALL LBL",
+    "note": "CALL LBL n (サブプログラム呼出し、平文8.2) / CALL LBL n REPm (プログラムセクション反復、8.3)。宛先はラベル番号 (1〜999)・ラベル名・QSパラメータ。CALL LBL 0 は使用不可。サブプログラムは M2/M30 を含むブロックの後ろに置く。ネスティングはサブプログラム最大8段 (8.5)。",
+    "repeat": true,
+    "target": "section"
+   },
+   {
+    "argumentScheme": "none",
+    "kind": "subprogram",
+    "localNesting": true,
+    "name": "CALL PGM",
+    "note": "別プログラムを名前/パスで呼ぶ (平文8.4)。被呼側に M2/M30 を含んではならない。呼出側への再帰呼出し禁止。DIN/ISOプログラムは拡張子 .I を付ける。サイクル12 PGM CALL でも呼べる。メインプログラム呼出しのネスティングは最大30段 (8.5)。",
+    "target": "program"
+   },
+   {
+    "argumentScheme": "none",
+    "kind": "subprogram",
+    "localNesting": true,
+    "name": "SEL PGM",
+    "note": "CALL SELECTED PGM で呼ぶプログラムを事前に選択する。QSパラメータで可変のプログラム名を割り当てられる。それ自体は実行しない。",
+    "target": "program"
+   },
+   {
+    "argumentScheme": "none",
+    "kind": "subprogram",
+    "localNesting": true,
+    "name": "CALL SELECTED PGM",
+    "note": "SEL PGM で選択したプログラムを呼ぶ (冊子の新機能一覧では CALL SELECTED と略記)。",
+    "target": "program"
+   }
+  ],
+  "endCommands": [
+   {
+    "kind": "end",
+    "name": "M02",
+    "note": "メインプログラム終了。M2 とも書く。"
+   },
+   {
+    "kind": "end",
+    "name": "M30",
+    "note": "メインプログラム終了。"
+   }
+  ],
+  "returnCommands": [
+   {
+    "kind": "return",
+    "name": "LBL 0",
+    "note": "LBL 0 がサブプログラムの終端 (平文8.1/8.2)。任意の頻度で使用可。"
+   }
+  ]
+ },
+ "controlFlow": {
+  "goto": {
+   "commands": [
+    "FN 9",
+    "FN 10",
+    "FN 11",
+    "FN 12"
+   ],
+   "note": "条件ジャンプは FN 9〜12 のみ (平文9章)。FN 9=EQU/IS UNDEFINED/IS DEFINED、FN 10=NE、FN 11=GT、FN 12=LT。GE/LE 相当形式は無い。ジャンプ先 GOTO LBL はラベル番号 (1〜999)・ラベル名・QSパラメータの3形式。無条件ジャンプは FN 9: IF +0 EQU +0 GOTO LBL n で作る。",
+   "operators": [
+    {
+     "fn": 9,
+     "kind": "eq",
+     "symbol": "EQU"
+    },
+    {
+     "fn": 10,
+     "kind": "ne",
+     "symbol": "NE"
+    },
+    {
+     "fn": 11,
+     "kind": "gt",
+     "symbol": "GT"
+    },
+    {
+     "fn": 12,
+     "kind": "lt",
+     "symbol": "LT"
+    }
+   ],
+   "targetForms": [
+    "label",
+    "labelName",
+    "qsParameter"
+   ],
+   "undefinedForms": [
+    {
+     "fn": 9,
+     "kind": "isUndefined",
+     "symbol": "IS UNDEFINED"
+    },
+    {
+     "fn": 9,
+     "kind": "isDefined",
+     "symbol": "IS DEFINED"
+    }
+   ]
+  },
+  "if": {
+   "forms": [
+    "fnJump"
+   ],
+   "note": "構造化 IF 文はなく、条件付きジャンプ (FN 9〜12) で構成する。"
+  },
+  "label": {
+   "forms": [
+    "lblSection",
+    "lblName"
+   ],
+   "note": "LBL でサブプログラム/プログラムセクション反復を開始する (平文8.1)。ラベルは1〜999の番号またはユーザー定義名。各番号/名前はプログラム内で1度だけ割当て可。LBL 0 はサブプログラム終了で任意回数使用可。",
+   "prefix": "LBL"
+  },
+  "while": {
+   "note": "構造化ループ構文は Klartext に存在しない。ループはカウンタ用Qパラメータ+後方への条件ジャンプ (FN 9〜12) で構成する。"
+  }
+ },
+ "expressions": {
+  "assignment": {
+   "form": "FN 0",
+   "note": "代入は FN 0 (FN 0: Q5 = +60)。数式直接入力の Qn = 式と、サイクル定義内の Q200=2 形式も併存する。FN 0 は未定義値の転送もサポートする。座標等で数値の代わりにQパラメータを使える (L X +Q10)。",
+   "statementForm": true
+  },
+  "brackets": {
+   "comment": [
+    ";",
+    ""
+   ],
+   "expression": [
+    "(",
+    ")"
+   ],
+   "note": "コメントは ; から行末まで。式括弧は () のみ。# 記法は存在しない。"
+  },
+  "fnOperations": [
+   {
+    "fn": 0,
+    "kind": "assign",
+    "note": "割当て。FN 0: Q5 SET UNDEFINED で未定義状態へリセット。",
+    "symbol": "FN 0"
+   },
+   {
+    "fn": 1,
+    "kind": "add",
+    "note": "加算。FN 1: Q1 = -Q2 + -5。",
+    "symbol": "FN 1"
+   },
+   {
+    "fn": 2,
+    "kind": "subtract",
+    "note": "減算。FN 2: Q1 = +10 - +5。",
+    "symbol": "FN 2"
+   },
+   {
+    "fn": 3,
+    "kind": "multiply",
+    "note": "乗算。FN 3: Q1 = +3 * +3。",
+    "symbol": "FN 3"
+   },
+   {
+    "fn": 4,
+    "kind": "divide",
+    "note": "除算。FN 4: Q4 = +8 DIV +Q2。0除算禁止。",
+    "symbol": "FN 4",
+    "word": "DIV"
+   },
+   {
+    "fn": 5,
+    "kind": "sqrt",
+    "note": "根。FN 5: Q20 = SQRT 4。負値の根は禁止。",
+    "symbol": "FN 5",
+    "word": "SQRT"
+   },
+   {
+    "fn": 6,
+    "kind": "trigDeg",
+    "note": "角度 (度) のサイン。FN 6: Q20 = SIN-Q5。",
+    "symbol": "FN 6",
+    "word": "SIN"
+   },
+   {
+    "fn": 7,
+    "kind": "trigDeg",
+    "note": "角度 (度) のコサイン。FN 7: Q20 = COS-Q5。",
+    "symbol": "FN 7",
+    "word": "COS"
+   },
+   {
+    "fn": 8,
+    "kind": "hypot",
+    "note": "2数の二乗和の根 (LEN)。FN 8: Q20 = LEN +25 +20。",
+    "symbol": "FN 8",
+    "word": "LEN"
+   },
+   {
+    "fn": 13,
+    "kind": "angleDeg",
+    "note": "arctan(a/b)。値域 0〜360°。",
+    "symbol": "FN 13",
+    "word": "ANG"
+   },
+   {
+    "fn": 23,
+    "kind": "circle3Point",
+    "note": "3点を通る円のデータ (CDATA)。",
+    "symbol": "FN 23",
+    "word": "CDATA"
+   },
+   {
+    "fn": 24,
+    "kind": "circle4Point",
+    "note": "4点を通る円のデータ (CDATA)。",
+    "symbol": "FN 24",
+    "word": "CDATA"
+   }
+  ],
+  "formula": {
+   "evaluationOrder": "partiallySpecified",
+   "form": "direct",
+   "note": "数式直接入力 (Q12 = Q1 * (Q2 + Q3)) が FN形式と併存する。計算規則は四則演算の優先順位の例示のみで、演算子の優先順位表はマニュアルに無い。% の段位・^ の結合性は未記載 (マニュアル未記載)。現行の precedence 数値と powerAssociativity=right はエンジン側の足場値を保持したもので未確認。",
+   "powerAssociativity": "right",
+   "powerAssociativityProvenance": "unverified (マニュアル未記載)"
+  },
+  "functions": [
+   {
+    "arity": 2,
+    "form": "formula",
+    "kind": "mod",
+    "name": "%",
+    "note": "モジュロ (除算の余り)。"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "abs",
+    "name": "ABS"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "inverseTrigDeg",
+    "name": "ACOS"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "inverseTrigDeg",
+    "name": "ASIN"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "inverseTrigDeg",
+    "name": "ATAN"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "trigDeg",
+    "name": "COS"
+   },
+   {
+    "arity": 1,
+    "form": "fn",
+    "kind": "trigDeg",
+    "name": "COS",
+    "number": 7
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "exp",
+    "name": "EXP"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "frac",
+    "name": "FRAC"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "int",
+    "name": "INT"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "ln",
+    "name": "LN"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "log",
+    "name": "LOG"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "neg",
+    "name": "NEG"
+   },
+   {
+    "arity": 0,
+    "form": "formula",
+    "kind": "constant",
+    "name": "PI"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "sign",
+    "name": "SGN"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "trigDeg",
+    "name": "SIN"
+   },
+   {
+    "arity": 1,
+    "form": "fn",
+    "kind": "trigDeg",
+    "name": "SIN",
+    "number": 6
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "square",
+    "name": "SQ"
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "sqrt",
+    "name": "SQRT"
+   },
+   {
+    "arity": 1,
+    "form": "fn",
+    "kind": "sqrt",
+    "name": "SQRT",
+    "number": 5
+   },
+   {
+    "arity": 1,
+    "form": "formula",
+    "kind": "trigDeg",
+    "name": "TAN"
+   },
+   {
+    "arity": 2,
+    "form": "fn",
+    "kind": "angleDeg",
+    "name": "ANG",
+    "note": "arctan(a/b)。値域 0〜360°。",
+    "number": 13
+   },
+   {
+    "arity": 2,
+    "form": "fn",
+    "kind": "hypot",
+    "name": "LEN",
+    "number": 8
+   },
+   {
+    "arity": 3,
+    "form": "fn",
+    "kind": "circle3Point",
+    "name": "CDATA",
+    "number": 23
+   },
+   {
+    "arity": 4,
+    "form": "fn",
+    "kind": "circle4Point",
+    "name": "CDATA",
+    "number": 24
+   }
+  ],
+  "note": "数式直接入力の関数は平文9章の一覧 (+ - * / 括弧 SQ SQRT SIN COS TAN ASIN ACOS ATAN ^ PI LN LOG EXP NEG INT ABS FRAC SGN %) で全て。FN形式の関数は FN 6 SIN / FN 7 COS / FN 8 LEN / FN 13 ANG / FN 23・24 CDATA。ストリング関数は stringFunctions 宣言 (TOCHAR は本世代に無い)。",
+  "operators": [
+   {
+    "kind": "add",
+    "notation": "symbol",
+    "precedence": 4,
+    "symbol": "+"
+   },
+   {
+    "kind": "subtract",
+    "notation": "symbol",
+    "precedence": 4,
+    "symbol": "-"
+   },
+   {
+    "kind": "multiply",
+    "notation": "symbol",
+    "precedence": 5,
+    "symbol": "*"
+   },
+   {
+    "kind": "divide",
+    "notation": "symbol",
+    "precedence": 5,
+    "symbol": "/"
+   },
+   {
+    "kind": "power",
+    "notation": "symbol",
+    "precedence": 6,
+    "symbol": "^"
+   },
+   {
+    "kind": "mod",
+    "notation": "symbol",
+    "precedence": 5,
+    "symbol": "%"
+   },
+   {
+    "kind": "concat",
+    "notation": "symbol",
+    "precedence": 4,
+    "symbol": "||"
+   }
+  ],
+  "predefinedValue": {
+   "definitionCommand": "GLOBAL DEF",
+   "kind": "globalDefReference",
+   "name": "PREDEF",
+   "note": "サイクルパラメータの事前定義値参照 (サイクル冊子2章)。Q200=PREDEF はプログラム先頭の GLOBAL DEF ブロックで定義した該当パラメータへのリンク。GLOBAL DEF の定義がプログラム内に無い場合は値を確定できない。"
+  },
+  "stringFunctions": [
+   {
+    "form": "declare",
+    "kind": "declareString",
+    "name": "DECLARE STRING",
+    "note": "DECLARE STRING QS10 = \"...\" でストリングパラメータを割り当てる。使用前に割当て必須。"
+   },
+   {
+    "form": "formula",
+    "kind": "concat",
+    "name": "||",
+    "note": "結合演算子。QS10 = QS12 || QS13。優先順位はマニュアル未記載 (precedence 4 は未確認の仮置き)。"
+   },
+   {
+    "arguments": [
+     {
+      "kind": "stringVar",
+      "prefix": "SRC_"
+     },
+     {
+      "kind": "number",
+      "prefix": "BEG"
+     },
+     {
+      "kind": "number",
+      "prefix": "LEN"
+     }
+    ],
+    "form": "stringFormula",
+    "kind": "subString",
+    "name": "SUBSTR",
+    "note": "部分ストリングのコピー。"
+   },
+   {
+    "arguments": [
+     {
+      "kind": "number",
+      "prefix": "ID"
+     },
+     {
+      "kind": "number",
+      "prefix": "NR"
+     }
+    ],
+    "form": "stringFormula",
+    "kind": "sysReadString",
+    "name": "SYSSTR",
+    "note": "システム情報を文字列として読み取る。"
+   },
+   {
+    "form": "stringFormula",
+    "kind": "toNumber",
+    "name": "TONUMB",
+    "note": "文字列を数値へ変換する。"
+   },
+   {
+    "form": "stringFormula",
+    "kind": "stringLength",
+    "name": "STRLEN",
+    "note": "文字列の長さを求める。"
+   },
+   {
+    "form": "stringFormula",
+    "kind": "stringCompare",
+    "name": "STRCOMP",
+    "note": "文字列同士を比較する。"
+   }
+  ],
+  "surfaceForms": [
+   "fnPrefix",
+   "formula"
+  ],
+  "termsPerOperation": {
+   "max": 2,
+   "note": "FN形式では1ブロック=1演算。「=」の右側に入力できるのは数字2つ/Qパラメータ2つ/数字1つ+Qパラメータ1つ。Qパラメータと数値には符号を付けることができる。"
+  }
+ },
+ "io": {
+  "commands": [
+   {
+    "kind": "error",
+    "name": "FN 14",
+    "note": "ERROR。FN 14: ERROR = 1000。到達すると中断してメッセージ表示、再スタート必要。エラー番号0〜999機械固有、1000〜1199内部。",
+    "word": "ERROR"
+   },
+   {
+    "kind": "print",
+    "name": "FN 15",
+    "note": "PRINT。Qパラメータ値やテキストを外部機器/ファイルへ出力する。",
+    "word": "PRINT"
+   },
+   {
+    "kind": "print",
+    "name": "FN 16",
+    "note": "F-PRINT。書式ファイルに従った書式付き出力、画面ポップアップ出力も可。",
+    "word": "F-PRINT"
+   },
+   {
+    "arguments": [
+     {
+      "kind": "unsignedInteger",
+      "prefix": "ID"
+     },
+     {
+      "kind": "unsignedInteger",
+      "prefix": "NR"
+     },
+     {
+      "kind": "unsignedInteger",
+      "optional": true,
+      "prefix": "IDX"
+     }
+    ],
+    "kind": "sysWrite",
+    "name": "FN 17",
+    "note": "SYSWRITE。FN 17: SYSWRITE ID<数> NR<数> [IDX<数>] = <値>。ID/NR/IDXの指定先表はQパラメータ資料 (430.49x) にある。形式を照合し、システム状態への書込みはシミュレーション対象外のため動作行として記録のみ。",
+    "word": "SYSWRITE"
+   },
+   {
+    "arguments": [
+     {
+      "kind": "unsignedInteger",
+      "prefix": "ID"
+     },
+     {
+      "kind": "unsignedInteger",
+      "prefix": "NR"
+     },
+     {
+      "kind": "unsignedInteger",
+      "optional": true,
+      "prefix": "IDX"
+     }
+    ],
+    "kind": "sysRead",
+    "name": "FN 18",
+    "note": "SYSREAD。FN 18: SYSREAD Q25 = ID210 NR4 IDX3。読取値は単位設定によらず常にメートル系。ID/NR/IDXの指定先表はQパラメータ資料 (430.49x) にある。",
+    "targetCategories": [
+     "qUserLow",
+     "qHeidenhainCycle",
+     "qMakerCycle",
+     "qMakerCycleCallActive",
+     "qMakerCycleDefActive",
+     "qUserHigh",
+     "localNumeric",
+     "retainedNumeric"
+    ],
+    "word": "SYSREAD"
+   },
+   {
+    "kind": "plcPass",
+    "name": "FN 19",
+    "note": "PLC へ数値/Qパラメータを2つまで転送。",
+    "word": "PLC"
+   },
+   {
+    "kind": "waitSync",
+    "name": "FN 20",
+    "note": "WAIT FOR SYNC。NCとPLCの同期化、先読み (内部前計算) の停止。",
+    "word": "WAIT FOR"
+   },
+   {
+    "kind": "tableOpen",
+    "name": "FN 26",
+    "note": "TABOPEN。自由に定義可能な表を開く。",
+    "word": "TABOPEN"
+   },
+   {
+    "kind": "tableWrite",
+    "name": "FN 27",
+    "note": "TABWRITE。表へ書き込む。形式を照合し、表への書込みはシミュレーション対象外のため動作行として記録のみ。",
+    "word": "TABWRITE"
+   },
+   {
+    "kind": "tableRead",
+    "name": "FN 28",
+    "note": "TABREAD。表から読み取る。代入先は targetCategories 宣言で照合する。値は外部の表のため、列の数だけ代入先と後続の連続パラメータへ unknown を入れる。",
+    "targetCategories": [
+     "qUserLow",
+     "qHeidenhainCycle",
+     "qMakerCycle",
+     "qMakerCycleCallActive",
+     "qMakerCycleDefActive",
+     "qUserHigh",
+     "localNumeric",
+     "retainedNumeric"
+    ],
+    "word": "TABREAD"
+   }
+  ],
+  "note": "FN 14〜28 の入出力・システム系機能 (平文9章)。FN 29/37/38 は本世代の冊子に定義が無いため宣言しない。"
+ },
+ "meta": {
+  "controller": "Heidenhain Klartext",
+  "notes": "主出典: iTNC 530 ユーザーマニュアル 平文プログラミング (34049x-08) 第3・5・6・8・9・10・11章、DIN/ISOプログラミング (34049x-08)、サイクルプログラミング (34049x-07)、Qパラメータ資料 (430.49x Version 3.0)。世代は iTNC530 (34049x系、最終版-08) を正とする。Qパラメータ帯域 (平文9.1): Q/QS 0〜99 ユーザー、100〜199 TNC定義 (QS100〜199は内部テキスト)、200〜1199 ハイデンハインサイクル優先、1200〜1399 OEMサイクル優先、1400〜1499 コールアクティブOEM優先、1500〜1599 デフアクティブOEM優先、1600〜1999 ユーザー。QL 0〜499 プログラム内ローカル、QR 0〜499 電源遮断後も保持 (いずれも430.49x.05以降)。QSは最大254文字 (平文9.1)。FN は FN 28 までが本世代の定義範囲で、FN 29/31/32/37/38 は本世代の冊子に定義が無い。ラベル番号は1〜999 (平文8.1)。ネスティングはサブプログラム最大8段、メインプログラム呼出し最大30段 (平文8.5)。演算子優先順位の数値と ^ の結合性はマニュアルに記載が無く、エンジン側の足場値として保持する (expressions.formula参照)。DIN/ISO形式 (.I、Nブロック番号、D00〜形式、*ブロック末尾) は宣言のみで前端未対応 (programs.isoForm)。",
+  "provenance": "manual:iTNC530-conversational-34049x-08 + iTNC530-diniso-34049x-08 + iTNC530-cycles-34049x-07 + Q-parameter-430.49x; 演算子優先順位の数値・^結合性のみ未確認",
+  "schemaVersion": 2,
+  "scope": "HEIDENHAIN/iTNC530-08/MORI/default"
+ },
+ "operationLines": {
+  "note": "会話形式の動作行の行形式宣言。先頭ワード (経路機能等) + アドレスワード列。ワード一覧は平文冊子3・5・6・8・9・11章とサイクル冊子 (サイクル名・CYCL DEF/CALL・TCH PROBE・GLOBAL DEF・PATTERN DEF) の定義に基づく。サイクル定義 (CYCL DEF n) のパラメータ行 (Q200=2 形式) は代入行として解釈する。照合は入口語の順序照合: 行頭トークンが mnemonics の複数語キー (全トークン英字のもの) の先頭語である行は、そのキーを最長一致で順序どおりに一致させなければならず、一致しない並びや入口語の入替は明示エラー。CYCL DEF の直後のトークンはサイクル番号として照合し、gcode.json の G<番号> に無ければ明示エラー。それ以外のトークンは宣言語・mnemonicsキー・アドレス・G/Mコード表・tokenFormsのいずれかに一致しなければ明示エラーになる。ヘルプ表示用の語彙は mnemonics.json が正で、本節は実行可否の行形式宣言。Q200=PREDEF (GLOBAL DEF参照) とストリング関数の代入式内形式は expressions.predefinedValue / stringFunctions 宣言で解釈する。",
+  "tokenForms": [
+   {
+    "note": "インクリメンタル軸ワード IX+20（平文3章）。",
+    "pattern": "^I[XYZABCUVW][+-]?(\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "半径補正 RL/RR/R0（平文6章）。",
+    "pattern": "^R[LR0]$"
+   },
+   {
+    "note": "早送り FMAX / TOOL CALL送り F AUTO（平文5・6章）。",
+    "pattern": "^F(MAX|AUTO)$"
+   },
+   {
+    "note": "送り速度のQパラメータ指定 FQ10。",
+    "pattern": "^FQ[SLR]?\\d+$"
+   },
+   {
+    "note": "円動作の回転方向 DR+/DR-。",
+    "pattern": "^DR[+-]$"
+   },
+   {
+    "note": "極座標の半径 PR・角度 PA・インクリメンタル角度 IPA（平文6章）。",
+    "pattern": "^(PR|PA|IPA)[+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "接近/退去の中心角 CCA。Qパラメータ指定可。",
+    "pattern": "^CCA[+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "回転角 ROT+35（サイクル10、PATTERN DEF）。Qパラメータ指定可。",
+    "pattern": "^ROT[+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "単独数値（CYCL DEFのサイクル番号、TOOL CALLの工具番号、BLK FORM 0.1等）。",
+    "pattern": "^[+-]?(\\d+\\.?\\d*|\\.\\d+)$"
+   },
+   {
+    "note": "引用符付き文字列（ラベル名・プログラム名）。",
+    "pattern": "^\\\"[^\\\"]*\\\"$"
+   },
+   {
+    "note": "値なし軸文字（TOOL CALL 1 Zの工具軸、BLK FORM 0.1 Zのスピンドル軸）。",
+    "pattern": "^[XYZABCUVW]$"
+   },
+   {
+    "note": "FK/極座標の引数。LEN5、AN+35、PDX+50、CCX+20等の形式。",
+    "pattern": "^(?:LEN|AN|IAN|IPR|PDX|PDY|CCX|CCY|CCPR|CCPA|ICCX|ICCY|RCCX|RCCY|RCCPR|RCCPA|RX|RY|RPR|RPA|RAN|DP|PAR)[+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "FK閉じた輪郭のマーク CLSD+ / CLSD-。",
+    "pattern": "^CLSD[+-]$"
+   },
+   {
+    "note": "PLANE/LNの引数。SPA+27、PROPR+24、EULPR45、BX0.8等の形式。",
+    "pattern": "^(?:SPA|SPB|SPC|PROPR|PROMIN|PROROT|EULPR|EULNU|EULROT|BX|BY|BZ|NX|NY|NZ|TX|TY|TZ)[+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "補助点/PLANE POINTSの点座標 P1X+0 P1Y+0 P1Z+20。",
+    "pattern": "^P[123][XYZ][+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "PLANE MOVE/TURNの距離 DIST。",
+    "pattern": "^DIST[+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "送り速度の前置単独F（FUNCTION TCPM F TCP）。値は続く語/数値が担う。",
+    "pattern": "^F$"
+   },
+   {
+    "note": "ID210 NR4 IDX3（FN 17 SYSWRITE / FN 18 SYSREAD）。",
+    "pattern": "^(?:ID|NR|IDX)[+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "SRC_QS10（SUBSTRの対象文字列、平文9章）。",
+    "pattern": "^SRC_QS\\d+$"
+   },
+   {
+    "note": "BEG2（SUBSTRの開始位置、平文9章）。",
+    "pattern": "^BEG[+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "SEQ+ / SEQ- 代替傾斜方法（PLANE）。",
+    "pattern": "^SEQ[+-]$"
+   },
+   {
+    "note": "Qパラメータ単独トークン。",
+    "pattern": "^Q[SLR]?\\d+$"
+   },
+   {
+    "note": "PATTERN DEF引数 NUM5/NUMX5/DX+8/ROT+0等（サイクル冊子2.3）。",
+    "pattern": "^(?:NUM|NUMX|NUMY|START|STEP|DX|DY|ROTX|ROTY|D)[+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "PATTERN DEFの括弧付き軸座標開始トークン (X+25（サイクル冊子2.3）。",
+    "pattern": "^\\([XYZABCUVW][+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "PATTERN DEFの括弧付き軸座標終了トークン Z+0)（サイクル冊子2.3）。",
+    "pattern": "^[XYZABCUVW][+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)\\)$"
+   },
+   {
+    "note": "PATTERN DEF POS1( 形式（サイクル冊子2.3例文）。",
+    "pattern": "^(?:POS[1-9]|ROW1|PAT1|FRAME1|CIRC1|PITCHCIRC1)\\($"
+   },
+   {
+    "note": "CHF1の面取り値・RND1の角取り半径。",
+    "pattern": "^(?:CHF|RND)[+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "FN 16 F-PRINTのSCREEN:/SCLR:出力先。",
+    "pattern": "^(?:SCREEN|SCLR):$"
+   },
+   {
+    "note": "回転送りFU/歯当たり送りFZの値付き形式（平文5章）。",
+    "pattern": "^(?:FU|FZ)[+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "TOOL CALLの工具補正値 DL/DR/DR2。",
+    "pattern": "^(?:DL|DR|DR2)[+-]?(?:\\d+\\.?\\d*|\\.\\d+|Q[SLR]?\\d+)$"
+   },
+   {
+    "note": "LBL1のような空白なしラベル表記。",
+    "pattern": "^LBL\\d+$"
+   },
+   {
+    "note": "CALL LBL 2 REP15形式（平文8章）。",
+    "pattern": "^REP\\d+$"
+   }
+  ],
+  "words": [
+   {
+    "name": "L",
+    "note": "直線（平文6章）。L X+10 Y+40 RL F200 M3。"
+   },
+   {
+    "name": "CHF",
+    "note": "面取り（平文6章）。"
+   },
+   {
+    "name": "RND",
+    "note": "角取り（平文6章）。"
+   },
+   {
+    "name": "CC",
+    "note": "円中心点/極（平文6章）。"
+   },
+   {
+    "name": "C",
+    "note": "円中心点CCを中心とした円経路（平文6章）。"
+   },
+   {
+    "name": "CR",
+    "note": "半径指定の円経路（平文6章）。"
+   },
+   {
+    "name": "CT",
+    "note": "接線接続の円経路（平文6章）。"
+   },
+   {
+    "name": "LP",
+    "note": "極座標の直線（平文6章）。"
+   },
+   {
+    "name": "CP",
+    "note": "極CCを中心とした円経路（平文6章）。"
+   },
+   {
+    "name": "CTP",
+    "note": "極座標の接線接続円経路（平文6章）。"
+   },
+   {
+    "name": "APPR",
+    "note": "輪郭への接近 APPR LT/LN/CT/LCT、極形式 PLT/PLN/PCT/PLCT（平文6章）。"
+   },
+   {
+    "name": "DEP",
+    "note": "輪郭からの退去 DEP LT/LN/CT/LCT、極形式 PLCT（平文6章）。"
+   },
+   {
+    "name": "LT",
+    "note": "APPR/DEPの直線接線形式。"
+   },
+   {
+    "name": "LN",
+    "note": "APPR/DEPの垂直直線形式。"
+   },
+   {
+    "name": "LCT",
+    "note": "APPR/DEPの直線+円接線形式。"
+   },
+   {
+    "name": "TOOL",
+    "note": "TOOL CALL（工具呼出し）/ TOOL DEF（工具定義）（平文5章）。"
+   },
+   {
+    "name": "CALL",
+    "note": "TOOL CALL / CYCL CALL / CALL LBL / CALL PGMの後半ワード。単独の呼出しは calls 宣言が正。"
+   },
+   {
+    "name": "DEF",
+    "note": "TOOL DEF / CYCL DEFの後半ワード。"
+   },
+   {
+    "name": "CYCL",
+    "note": "CYCL DEF（サイクル定義）/ CYCL CALL（サイクル呼出し）。"
+   },
+   {
+    "name": "BLK",
+    "note": "BLK FORM 未加工ワークピース定義（平文3章）。"
+   },
+   {
+    "name": "FORM",
+    "note": "BLK FORMの後半ワード（平文3章）。"
+   },
+   {
+    "name": "STOP",
+    "note": "プログラム停止（平文10章）。"
+   },
+   {
+    "name": "PLANE",
+    "note": "加工面の傾斜 PLANE機能（平文11章）。引数形式は未整備。"
+   },
+   {
+    "name": "FUNCTION",
+    "note": "FUNCTION TCPM等（平文11章）。引数形式は未整備。"
+   },
+   {
+    "name": "DECLARE",
+    "note": "DECLARE STRING（平文9章）。"
+   },
+   {
+    "name": "STRING",
+    "note": "DECLARE STRINGの後半ワード（平文9章）。"
+   },
+   {
+    "name": "BEGIN",
+    "note": "BEGIN PGM（平文3章）。"
+   },
+   {
+    "name": "END",
+    "note": "END PGM（平文3章）。"
+   },
+   {
+    "name": "PGM",
+    "note": "BEGIN/END PGM、CALL PGM、SEL PGMのワード。"
+   },
+   {
+    "name": "SEL",
+    "note": "SEL PGM / SEL TABLE / SEL PATTERN / SEL CONTOURの先頭ワード。"
+   },
+   {
+    "name": "TCH",
+    "note": "TCH PROBEの先頭ワード。"
+   },
+   {
+    "name": "PROBE",
+    "note": "TCH PROBEの後半ワード。"
+   },
+   {
+    "name": "GLOBAL",
+    "note": "GLOBAL DEFの先頭ワード。"
+   },
+   {
+    "name": "PATTERN",
+    "note": "PATTERN DEFの先頭ワード。"
+   },
+   {
+    "name": "LBL",
+    "note": "ラベル設定/呼出しのワード（平文8章）。"
+   },
+   {
+    "name": "REP",
+    "note": "CALL LBLの反復指定（平文8章）。"
+   },
+   {
+    "name": "MM",
+    "note": "mnemonics「MM」の構成語。"
+   },
+   {
+    "name": "INCH",
+    "note": "mnemonics「INCH」の構成語。"
+   },
+   {
+    "name": "FMAX",
+    "note": "mnemonics「FMAX」の構成語。"
+   },
+   {
+    "name": "FAUTO",
+    "note": "mnemonics「FAUTO」の構成語。"
+   },
+   {
+    "name": "RL",
+    "note": "mnemonics「RL」の構成語。"
+   },
+   {
+    "name": "RR",
+    "note": "mnemonics「RR」の構成語。"
+   },
+   {
+    "name": "R0",
+    "note": "mnemonics「R0」の構成語。"
+   },
+   {
+    "name": "PLT",
+    "note": "mnemonics「APPR PLT」の構成語。"
+   },
+   {
+    "name": "PLN",
+    "note": "mnemonics「APPR PLN」の構成語。"
+   },
+   {
+    "name": "PCT",
+    "note": "mnemonics「APPR PCT」の構成語。"
+   },
+   {
+    "name": "PLCT",
+    "note": "mnemonics「APPR PLCT」の構成語。"
+   },
+   {
+    "name": "FPOL",
+    "note": "mnemonics「FPOL」の構成語。"
+   },
+   {
+    "name": "FL",
+    "note": "mnemonics「FL」の構成語。"
+   },
+   {
+    "name": "FLT",
+    "note": "mnemonics「FLT」の構成語。"
+   },
+   {
+    "name": "FC",
+    "note": "mnemonics「FC」の構成語。"
+   },
+   {
+    "name": "FCT",
+    "note": "mnemonics「FCT」の構成語。"
+   },
+   {
+    "name": "FSELECT",
+    "note": "mnemonics「FSELECT」の構成語。"
+   },
+   {
+    "name": "CLSD",
+    "note": "mnemonics「CLSD」の構成語。"
+   },
+   {
+    "name": "SELECTED",
+    "note": "mnemonics「CALL SELECTED PGM」の構成語。"
+   },
+   {
+    "name": "TABLE",
+    "note": "mnemonics「SEL TABLE」の構成語。"
+   },
+   {
+    "name": "CONTOUR",
+    "note": "mnemonics「SEL CONTOUR」の構成語。"
+   },
+   {
+    "name": "PAT",
+    "note": "mnemonics「CYCL CALL PAT」の構成語。"
+   },
+   {
+    "name": "POS",
+    "note": "mnemonics「CYCL CALL POS」の構成語。"
+   },
+   {
+    "name": "SPATIAL",
+    "note": "mnemonics「PLANE SPATIAL」の構成語。"
+   },
+   {
+    "name": "PROJECTED",
+    "note": "mnemonics「PLANE PROJECTED」の構成語。"
+   },
+   {
+    "name": "EULER",
+    "note": "mnemonics「PLANE EULER」の構成語。"
+   },
+   {
+    "name": "VECTOR",
+    "note": "mnemonics「PLANE VECTOR」の構成語。"
+   },
+   {
+    "name": "POINTS",
+    "note": "mnemonics「PLANE POINTS」の構成語。"
+   },
+   {
+    "name": "RELATIV",
+    "note": "mnemonics「PLANE RELATIV」の構成語。"
+   },
+   {
+    "name": "AXIAL",
+    "note": "mnemonics「PLANE AXIAL」の構成語。"
+   },
+   {
+    "name": "RESET",
+    "note": "mnemonics「PLANE RESET」の構成語。"
+   },
+   {
+    "name": "SPA",
+    "note": "mnemonics「SPA」の構成語。"
+   },
+   {
+    "name": "SPB",
+    "note": "mnemonics「SPB」の構成語。"
+   },
+   {
+    "name": "SPC",
+    "note": "mnemonics「SPC」の構成語。"
+   },
+   {
+    "name": "SEQ",
+    "note": "mnemonics「SEQ」の構成語。"
+   },
+   {
+    "name": "MOVE",
+    "note": "mnemonics「MOVE」の構成語。"
+   },
+   {
+    "name": "TURN",
+    "note": "mnemonics「TURN」の構成語。"
+   },
+   {
+    "name": "STAY",
+    "note": "mnemonics「STAY」の構成語。"
+   },
+   {
+    "name": "COORD",
+    "note": "mnemonics「COORD ROT」の構成語。"
+   },
+   {
+    "name": "ROT",
+    "note": "mnemonics「COORD ROT」の構成語。"
+   },
+   {
+    "name": "PROPR",
+    "note": "mnemonics「PROPR」の構成語。"
+   },
+   {
+    "name": "PROMIN",
+    "note": "mnemonics「PROMIN」の構成語。"
+   },
+   {
+    "name": "EULPR",
+    "note": "mnemonics「EULPR」の構成語。"
+   },
+   {
+    "name": "EULNU",
+    "note": "mnemonics「EULNU」の構成語。"
+   },
+   {
+    "name": "EULROT",
+    "note": "mnemonics「EULROT」の構成語。"
+   },
+   {
+    "name": "BX",
+    "note": "mnemonics「BX」の構成語。"
+   },
+   {
+    "name": "BY",
+    "note": "mnemonics「BY」の構成語。"
+   },
+   {
+    "name": "BZ",
+    "note": "mnemonics「BZ」の構成語。"
+   },
+   {
+    "name": "NX",
+    "note": "mnemonics「NX」の構成語。"
+   },
+   {
+    "name": "NY",
+    "note": "mnemonics「NY」の構成語。"
+   },
+   {
+    "name": "NZ",
+    "note": "mnemonics「NZ」の構成語。"
+   },
+   {
+    "name": "TCPM",
+    "note": "mnemonics「FUNCTION TCPM」の構成語。"
+   },
+   {
+    "name": "AXIS",
+    "note": "mnemonics「AXIS POS」の構成語。"
+   },
+   {
+    "name": "SPAT",
+    "note": "mnemonics「AXIS SPAT」の構成語。"
+   },
+   {
+    "name": "PATHCTRL",
+    "note": "mnemonics「PATHCTRL AXIS」の構成語。"
+   },
+   {
+    "name": "DRILLING",
+    "note": "mnemonics「DRILLING」の構成語。"
+   },
+   {
+    "name": "REAMING",
+    "note": "mnemonics「REAMING」の構成語。"
+   },
+   {
+    "name": "BORING",
+    "note": "mnemonics「BORING」の構成語。"
+   },
+   {
+    "name": "UNIVERSAL",
+    "note": "mnemonics「UNIVERSAL DRILLING」の構成語。"
+   },
+   {
+    "name": "BACK",
+    "note": "mnemonics「BACK BORING」の構成語。"
+   },
+   {
+    "name": "PECKING",
+    "note": "mnemonics「UNIVERSAL PECKING」の構成語。"
+   },
+   {
+    "name": "BORE",
+    "note": "mnemonics「BORE MILLING」の構成語。"
+   },
+   {
+    "name": "MILLING",
+    "note": "mnemonics「BORE MILLING」の構成語。"
+   },
+   {
+    "name": "TAPPING",
+    "note": "mnemonics「TAPPING WITH CHIP BREAKING」の構成語。"
+   },
+   {
+    "name": "WITH",
+    "note": "mnemonics「TAPPING WITH CHIP BREAKING」の構成語。"
+   },
+   {
+    "name": "CHIP",
+    "note": "mnemonics「TAPPING WITH CHIP BREAKING」の構成語。"
+   },
+   {
+    "name": "BREAKING",
+    "note": "mnemonics「TAPPING WITH CHIP BREAKING」の構成語。"
+   },
+   {
+    "name": "CIRCULAR",
+    "note": "mnemonics「CIRCULAR PATTERN」の構成語。"
+   },
+   {
+    "name": "LINEAR",
+    "note": "mnemonics「LINEAR PATTERN」の構成語。"
+   },
+   {
+    "name": "ENGRAVING",
+    "note": "mnemonics「ENGRAVING」の構成語。"
+   },
+   {
+    "name": "MULTIPASS",
+    "note": "mnemonics「MULTIPASS MILLING」の構成語。"
+   },
+   {
+    "name": "RULED",
+    "note": "mnemonics「RULED SURFACE」の構成語。"
+   },
+   {
+    "name": "SURFACE",
+    "note": "mnemonics「RULED SURFACE」の構成語。"
+   },
+   {
+    "name": "FACE",
+    "note": "mnemonics「FACE MILLING」の構成語。"
+   },
+   {
+    "name": "CENTERING",
+    "note": "mnemonics「CENTERING」の構成語。"
+   },
+   {
+    "name": "SINGLE-FLUTED",
+    "note": "mnemonics「SINGLE-FLUTED DEEP-HOLE DRILLING」の構成語。"
+   },
+   {
+    "name": "DEEP-HOLE",
+    "note": "mnemonics「SINGLE-FLUTED DEEP-HOLE DRILLING」の構成語。"
+   },
+   {
+    "name": "DATUM",
+    "note": "mnemonics「DATUM SETTING」の構成語。"
+   },
+   {
+    "name": "SETTING",
+    "note": "mnemonics「DATUM SETTING」の構成語。"
+   },
+   {
+    "name": "RECTANGULAR",
+    "note": "mnemonics「RECTANGULAR POCKET」の構成語。"
+   },
+   {
+    "name": "POCKET",
+    "note": "mnemonics「RECTANGULAR POCKET」の構成語。"
+   },
+   {
+    "name": "SLOT",
+    "note": "mnemonics「SLOT MILLING」の構成語。"
+   },
+   {
+    "name": "STUD",
+    "note": "mnemonics「RECTANGULAR STUD」の構成語。"
+   },
+   {
+    "name": "THREAD",
+    "note": "mnemonics「THREAD MILLING」の構成語。"
+   },
+   {
+    "name": "COUNTERSINKING",
+    "note": "mnemonics「THREAD MILLING/ COUNTERSINKING」の構成語。"
+   },
+   {
+    "name": "HELICAL",
+    "note": "mnemonics「HELICAL THREAD DRILLING/MILLING」の構成語。"
+   },
+   {
+    "name": "OUTSIDE",
+    "note": "mnemonics「OUTSIDE THREAD MILLING」の構成語。"
+   },
+   {
+    "name": "TRAIN",
+    "note": "mnemonics「CONTOUR TRAIN DATA」の構成語。"
+   },
+   {
+    "name": "DATA",
+    "note": "mnemonics「CONTOUR TRAIN DATA」の構成語。"
+   },
+   {
+    "name": "TROCHOIDAL",
+    "note": "mnemonics「TROCHOIDAL SLOT」の構成語。"
+   },
+   {
+    "name": "THREE-D",
+    "note": "mnemonics「THREE-D CONTOUR TRAIN」の構成語。"
+   },
+   {
+    "name": "BASIC",
+    "note": "mnemonics「BASIC ROTATION」の構成語。"
+   },
+   {
+    "name": "ROTATION",
+    "note": "mnemonics「BASIC ROTATION」の構成語。"
+   },
+   {
+    "name": "SET",
+    "note": "mnemonics「SET BASIC ROTATION」の構成語。"
+   },
+   {
+    "name": "CENTER",
+    "note": "mnemonics「SLOT CENTER REF PT」の構成語。"
+   },
+   {
+    "name": "REF",
+    "note": "mnemonics「SLOT CENTER REF PT」の構成語。"
+   },
+   {
+    "name": "PT",
+    "note": "mnemonics「SLOT CENTER REF PT」の構成語。"
+   },
+   {
+    "name": "RIDGE",
+    "note": "mnemonics「RIDGE CENTER REF PT」の構成語。"
+   },
+   {
+    "name": "FROM",
+    "note": "mnemonics「DATUM FROM INSIDE OF RECTANGLE」の構成語。"
+   },
+   {
+    "name": "INSIDE",
+    "note": "mnemonics「DATUM FROM INSIDE OF RECTANGLE」の構成語。"
+   },
+   {
+    "name": "OF",
+    "note": "mnemonics「DATUM FROM INSIDE OF RECTANGLE」の構成語。"
+   },
+   {
+    "name": "RECTANGLE",
+    "note": "mnemonics「DATUM FROM INSIDE OF RECTANGLE」の構成語。"
+   },
+   {
+    "name": "CIRCLE",
+    "note": "mnemonics「DATUM FROM INSIDE OF CIRCLE」の構成語。"
+   },
+   {
+    "name": "CORNER",
+    "note": "mnemonics「DATUM FROM OUTSIDE OF CORNER」の構成語。"
+   },
+   {
+    "name": "IN",
+    "note": "mnemonics「DATUM IN TOUCH PROBE AXIS」の構成語。"
+   },
+   {
+    "name": "TOUCH",
+    "note": "mnemonics「DATUM IN TOUCH PROBE AXIS」の構成語。"
+   },
+   {
+    "name": "AT",
+    "note": "mnemonics「DATUM AT CENTER OF 4 HOLES」の構成語。"
+   },
+   {
+    "name": "HOLES",
+    "note": "mnemonics「DATUM AT CENTER OF 4 HOLES」の構成語。"
+   },
+   {
+    "name": "ONE",
+    "note": "mnemonics「DATUM IN ONE AXIS」の構成語。"
+   },
+   {
+    "name": "MEASURE",
+    "note": "mnemonics「MEASURE ANGLE」の構成語。"
+   },
+   {
+    "name": "ANGLE",
+    "note": "mnemonics「MEASURE ANGLE」の構成語。"
+   },
+   {
+    "name": "HOLE",
+    "note": "mnemonics「MEASURE HOLE」の構成語。"
+   },
+   {
+    "name": "WIDTH",
+    "note": "mnemonics「MEASURE INSIDE WIDTH」の構成語。"
+   },
+   {
+    "name": "COORDINATE",
+    "note": "mnemonics「MEASURE COORDINATE」の構成語。"
+   },
+   {
+    "name": "FAST",
+    "note": "mnemonics「FAST PROBING」の構成語。"
+   },
+   {
+    "name": "PROBING",
+    "note": "mnemonics「FAST PROBING」の構成語。"
+   },
+   {
+    "name": "SAVE",
+    "note": "mnemonics「SAVE KINEMATICS」の構成語。"
+   },
+   {
+    "name": "KINEMATICS",
+    "note": "mnemonics「SAVE KINEMATICS」の構成語。"
+   },
+   {
+    "name": "PRESET",
+    "note": "mnemonics「PRESET COMPENSATION」の構成語。"
+   },
+   {
+    "name": "COMPENSATION",
+    "note": "mnemonics「PRESET COMPENSATION」の構成語。"
+   },
+   {
+    "name": "CALIBRATE",
+    "note": "mnemonics「CALIBRATE TS」の構成語。"
+   },
+   {
+    "name": "TS",
+    "note": "mnemonics「CALIBRATE TS」の構成語。"
+   },
+   {
+    "name": "CALIBRATING",
+    "note": "mnemonics「CALIBRATING THE WIRELESS TT 449」の構成語。"
+   },
+   {
+    "name": "THE",
+    "note": "mnemonics「CALIBRATING THE WIRELESS TT 449」の構成語。"
+   },
+   {
+    "name": "WIRELESS",
+    "note": "mnemonics「CALIBRATING THE WIRELESS TT 449」の構成語。"
+   },
+   {
+    "name": "TT",
+    "note": "mnemonics「CALIBRATING THE WIRELESS TT 449」の構成語。"
+   }
+  ]
+ },
+ "programs": {
+  "identification": "name",
+  "isoForm": {
+   "blockEnd": "*",
+   "note": "DIN/ISO形式。D00〜形式は前端未対応。",
+   "programMarker": "%",
+   "unitCodes": [
+    "G70",
+    "G71"
+   ]
+  },
+  "note": "プログラムは BEGIN PGM 名前 単位 (MM/INCH) で始まり END PGM 名前 単位で終わる。ブロックには昇順番号が付く。CALL PGM はプログラム名/パスで識別する。ファイル名は .H 拡張子 (平文)、DIN/ISOは .I。"
+ },
+ "retention": {
+  "note": "操作行アドレス値の保持。どの指令がどの読み名の値を決めるかの対応表。根拠は各制御盤のマニュアル定義文と辞書の発生源で、確認できた分だけ入れてある。",
+  "rules": [
+   {
+    "codes": [
+     3,
+     4
+    ],
+    "kind": "modal",
+    "letter": "M",
+    "target": "Q110",
+    "transitions": [
+     {
+      "code": 5,
+      "from": 0,
+      "to": 2
+     },
+     {
+      "code": 5,
+      "from": 1,
+      "to": 3
+     }
+    ],
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "codes": [
+     8,
+     9
+    ],
+    "kind": "modal",
+    "letter": "M",
+    "target": "Q111",
+    "values": [
+     1,
+     0
+    ]
+   },
+   {
+    "kind": "axisSelect",
+    "linePattern": "^TOOL CALL",
+    "target": "Q109",
+    "values": {
+     "U": 6,
+     "V": 7,
+     "W": 8,
+     "X": 0,
+     "Y": 1,
+     "Z": 2
+    }
+   }
+  ]
+ },
+ "variables": {
+  "categories": {
+   "note": "ユーザ変数のカテゴリ定義データは user_variables.json へ移行した。本ファイルでは二重持ちをやめ、user_variables.json を正とする",
+   "reference": "user_variables.json"
+  },
+  "systemVariables": {
+   "entries": [
+    {
+     "name": "Q108",
+     "note": "現在の工具半径 (工具表/TOOL DEF の R+デルタ値 DR)。電源遮断後も保存。",
+     "source": "tool",
+     "type": "number"
+    },
+    {
+     "name": "Q109",
+     "note": "工具軸。-1=未定義、0=X、1=Y、2=Z、6=U、7=V、8=W。",
+     "source": "tool",
+     "type": "number"
+    },
+    {
+     "name": "Q110",
+     "note": "主軸状態。-1=未定義、0=M3、1=M4、2=M3後M5、3=M4後M5。",
+     "source": "spindle",
+     "type": "number"
+    },
+    {
+     "name": "Q111",
+     "note": "クーラント供給。1=M8オン、0=M9オフ。",
+     "source": "coolant",
+     "type": "number"
+    },
+    {
+     "name": "Q112",
+     "note": "ポケットミリング時のオーバーラップ率。",
+     "source": "cycle",
+     "type": "number"
+    },
+    {
+     "name": "Q113",
+     "note": "メインプログラムの寸法指定。0=メートル法(mm)、1=インチ法(inch)。",
+     "source": "program",
+     "type": "number"
+    },
+    {
+     "name": "Q114",
+     "note": "現在の工具長さ。電源遮断後も保存。",
+     "source": "tool",
+     "type": "number"
+    },
+    {
+     "name": "Q115",
+     "note": "プロービング後のスピンドル位置座標 (主軸)。",
+     "source": "probe",
+     "type": "number"
+    },
+    {
+     "name": "Q116",
+     "note": "プロービング後の座標。",
+     "source": "probe",
+     "type": "number"
+    },
+    {
+     "name": "Q117",
+     "note": "プロービング後の座標。",
+     "source": "probe",
+     "type": "number"
+    },
+    {
+     "name": "Q118",
+     "note": "プロービング後の座標 (第4軸、MP100に依存)。",
+     "source": "probe",
+     "type": "number"
+    },
+    {
+     "name": "Q119",
+     "note": "プロービング後の座標 (第5軸、MP100に依存)。",
+     "source": "probe",
+     "type": "number"
+    }
+   ],
+   "note": "Q100〜Q199 は TNC が値を設定する定義済みQパラメータ (平文9章)。Q101〜Q107 は PLC からの値 (Qパラメータ資料)。Q108/Q114/Q115〜Q117 は現在のプログラムの寸法単位で指定される。Q100〜Q199 (QS100〜QS199) は NCプログラム内で計算パラメータとして使用してはいけない。タッチプローブ測定結果 Q150〜Q199 の個別定義は vars.json 側の分担。システム値へのアクセスは定義済みQと FN 18 SYSREAD (ID/NR/IDX、常にメートル系) の2経路。",
+   "patterns": []
+  },
+  "vacant": {
+   "note": "UNDEFINED 状態が存在する (平文9章)。FN 0: Q5 SET UNDEFINED で設定し、FN 9 の IS UNDEFINED / IS DEFINED で判定する。位置を未定義のQパラメータでプログラムすると制御装置はその動作を無視する。FN 0 は未定義値の転送をサポートする。",
+   "state": "undefined",
+   "token": "UNDEFINED"
+  }
+ }
+}
