@@ -93,7 +93,7 @@ async function saveProfile(context: vscode.ExtensionContext, langId: string, pro
 }
 
 /**
- * フォルダパス単位のプロファイル（階層判別用）を取得する。
+ * フォルダパス単位のプロファイル（フォルダ判別用）を取得する。
  */
 function getPathProfile(context: vscode.ExtensionContext, folderPath: string): StateProfile {
     const raw = context.globalState.get<unknown>(`path_profile_${folderPath}`);
@@ -107,29 +107,30 @@ async function savePathProfile(context: vscode.ExtensionContext, folderPath: str
     await context.globalState.update(`path_profile_${folderPath}`, profile);
 }
 
-/** 判別候補となるフォルダパス（深さ2以上で、実際に解決先になった祖先フォルダ） */
+/** 学習済みフォルダプロファイルのある辞書フォルダ（フォルダ判別の候補） */
 function getKnownFolderPaths(context: vscode.ExtensionContext): string[] {
     return context.globalState.get<string[]>('known_folder_paths') || [];
 }
 
-/** 実際に辞書として指してよいフォルダ（解決先になったことのあるフォルダ） */
+/** 実際に辞書として指してよいフォルダ（解決先になったことのある辞書フォルダ） */
 function getKnownTargetFolders(context: vscode.ExtensionContext): string[] {
     return context.globalState.get<string[]>('known_target_folders') || [];
 }
 
-async function registerFolderPaths(context: vscode.ExtensionContext, paths: string[], targetPath?: string): Promise<void> {
+/**
+ * 解決先になった辞書フォルダを、判別候補と固定可能な対象の両方に登録する。
+ * 登録するのは辞書の存在するフォルダだけ（呼び出し側で判定済みの前提）。
+ */
+async function registerFolderPaths(context: vscode.ExtensionContext, folderPath: string): Promise<void> {
     const known = getKnownFolderPaths(context);
-    let changed = false;
-    for (const p of paths) {
-        if (!known.includes(p)) { known.push(p); changed = true; }
+    if (!known.includes(folderPath)) {
+        known.push(folderPath);
+        await context.globalState.update('known_folder_paths', known);
     }
-    if (changed) { await context.globalState.update('known_folder_paths', known); }
-    if (targetPath) {
-        const targets = getKnownTargetFolders(context);
-        if (!targets.includes(targetPath)) {
-            targets.push(targetPath);
-            await context.globalState.update('known_target_folders', targets);
-        }
+    const targets = getKnownTargetFolders(context);
+    if (!targets.includes(folderPath)) {
+        targets.push(folderPath);
+        await context.globalState.update('known_target_folders', targets);
     }
 }
 
@@ -140,7 +141,7 @@ function globalStateKeys(context: vscode.ExtensionContext): string[] {
 }
 
 /**
- * 学習データ全体のリセット。制御盤プロファイル・フォルダ階層プロファイル・
+ * 学習データ全体のリセット。制御盤プロファイル・辞書フォルダプロファイル・
  * 候補リスト・global_blacklist をすべて消し、使いながら育て直す状態に戻す。
  */
 async function resetAllLearningData(context: vscode.ExtensionContext): Promise<void> {
@@ -203,22 +204,76 @@ function resolvedDictionaryPath(coreApi: any, document: vscode.TextDocument): st
 }
 
 /**
- * 解決先フォルダの全祖先（自身を含む）を返す。default は identity ではないので、
- * default セグメントに当たった時点で打ち切る（'OSP/OSP300/MULTI LATHE/default' -> ['OSP', 'OSP/OSP300', 'OSP/OSP300/MULTI LATHE']）。
+ * 本体の data ルートの実パス。取れない場合は undefined。
  */
-function ancestorPaths(resolvedPath: string): string[] {
-    const segments = resolvedPath.split('/');
-    const result: string[] = [];
-    for (let i = 1; i <= segments.length; i++) {
-        if (segments[i - 1] === 'default') { break; }
-        result.push(segments.slice(0, i).join('/'));
-    }
-    return result;
+function coreDataRoot(): string | undefined {
+    const coreExtension = vscode.extensions.getExtension('ykid.gcode-debug');
+    const corePath = coreExtension?.extensionUri?.fsPath || coreExtension?.extensionPath;
+    return corePath ? path.join(corePath, 'data') : undefined;
 }
 
-function parentPathOf(folderPath: string): string {
-    const idx = folderPath.lastIndexOf('/');
-    return idx < 0 ? '' : folderPath.slice(0, idx);
+/**
+ * 辞書フォルダの判定に使う辞書本体ファイル（本体の辞書署名対象から
+ * settings.json を除いたもの）。settings.json は OSP300/OSP500 のような
+ * 継承用の中間フォルダにも単独で置かれるため、辞書の証拠にはしない。
+ */
+const DICTIONARY_CONTENT_FILES = [
+    'gcode.json', 'mcode.json', 'vars.json', 'funcs.json', 'mnemonics.json',
+    'blocks.json', 'macro_rules.json', 'user_variables.json'
+];
+
+/**
+ * data ルート相対パスが「実際に辞書の存在するフォルダ」かを返す。
+ * 現行本体は独立辞書構成で、解決先・固定先になり得るのは辞書ファイル一式を
+ * 自前で持つ単位フォルダだけ。中間フォルダ（世代・メーカー・ライン等）は
+ * 辞書を持たないため対象にしない。'default' という名前の単位フォルダは
+ * 実在する独立辞書なので、名前で除外はしない。
+ */
+function isDictionaryFolder(relativePath: string): boolean {
+    if (typeof relativePath !== 'string' || path.isAbsolute(relativePath)) { return false; }
+    const segments = relativePath.split(/[\\/]/).filter(segment => segment.length > 0);
+    if (segments.length < 2 || segments.includes('..')) { return false; }
+    const dataRoot = coreDataRoot();
+    if (!dataRoot) { return false; }
+    const dir = path.join(dataRoot, ...segments);
+    try {
+        if (!fs.statSync(dir).isDirectory()) { return false; }
+    } catch { return false; }
+    return DICTIONARY_CONTENT_FILES.some(fileName => fs.existsSync(path.join(dir, fileName)));
+}
+
+/**
+ * ファイル名・拡張子から作る指紋。内容の指紋（[...] 形式）とは接頭辞 'name:'
+ * で区別し、衝突しない。制御盤名・拡張子・名前の規則は一切埋め込まず、
+ * そのファイルの名前そのものから機械的に作る:
+ * - 拡張子（大文字小文字を区別する。.nc と .NC は別の指紋）
+ * - ベース名の先頭1文字・先頭2文字
+ * - ベース名の文字種の形（英字=L / 数字=D / 記号=S、連続は1つに圧縮。
+ *   例: O1234 → LD、OPLZ → L、MU-6300V → LDSD）
+ * - 区切り記号（- と _）の有無
+ * ファイルとして実在しない文書（untitled 等）からは作らない。
+ * 遷移には混ぜない（名前は並びの意味を持たないため、数えるのは指紋だけ）。
+ */
+function fileNameFingerprints(document: vscode.TextDocument): string[] {
+    if (document.uri.scheme !== 'file') { return []; }
+    const fileName = path.basename(document.fileName);
+    const ext = path.extname(fileName);
+    const base = ext ? fileName.slice(0, fileName.length - ext.length) : fileName;
+    if (!base && !ext) { return []; }
+    const tokens: string[] = [];
+    if (ext) { tokens.push(`name:ext:${ext}`); }
+    if (base.length >= 1) { tokens.push(`name:lead1:${base.charAt(0)}`); }
+    if (base.length >= 2) { tokens.push(`name:lead2:${base.slice(0, 2)}`); }
+    let shape = '';
+    let prevClass = '';
+    for (const ch of base) {
+        const cls = /[A-Za-z]/.test(ch) ? 'L' : /[0-9]/.test(ch) ? 'D' : 'S';
+        if (cls !== prevClass) { shape += cls; prevClass = cls; }
+    }
+    if (shape) { tokens.push(`name:shape:${shape}`); }
+    if (base.includes('-')) { tokens.push('name:sep:-'); }
+    if (base.includes('_')) { tokens.push('name:sep:_'); }
+    return tokens;
 }
 
 /** プロファイルにドキュメント1件分の指紋・遷移を数える */
@@ -233,7 +288,7 @@ function countIntoProfile(profile: StateProfile, fingerprints: string[], transit
 }
 
 /**
- * 階層の深さごとの判定閾値・マージン。package.json 設定 scoreThresholds で
+ * 辞書フォルダの深さごとの判定閾値・マージン。package.json 設定 scoreThresholds で
  * 深さごとに上書きでき、未設定の深さはデフォルト（0.3 / 0.1）を使う。
  */
 function getLevelThresholds(depth: number): { threshold: number; margin: number } {
@@ -325,8 +380,58 @@ async function cleanupStaleProfiles(context: vscode.ExtensionContext): Promise<v
 }
 
 /**
+ * 旧キーイングのフォルダプロファイル掃除（本体構成への適合）。
+ * 中間フォルダや旧ツリー前提のパスで記録された path_profile と候補リストを、
+ * 現行の data ツリーで「辞書の存在するフォルダ」として成立するものだけに
+ * 絞って一度だけ削除する。本体が見つからない間は保留し、フラグを立てない
+ * （言語プロファイル掃除と同じ扱い）。
+ */
+async function cleanupStaleFolderProfiles(context: vscode.ExtensionContext): Promise<void> {
+    if (context.globalState.get<boolean>('folderKeyCleanupV1')) { return; }
+
+    const coreExtension = vscode.extensions.getExtension('ykid.gcode-debug');
+    if (!coreExtension) { return; }
+    if (!coreDataRoot()) { return; }
+
+    const removed: string[] = [];
+    for (const key of globalStateKeys(context)) {
+        if (!key.startsWith('path_profile_')) { continue; }
+        const folderPath = key.slice('path_profile_'.length);
+        if (!isDictionaryFolder(folderPath)) {
+            await context.globalState.update(key, undefined);
+            removed.push(folderPath);
+        }
+    }
+    const filterList = async (stateKey: string): Promise<void> => {
+        const list = context.globalState.get<string[]>(stateKey) || [];
+        const kept = list.filter(p => isDictionaryFolder(p));
+        if (kept.length !== list.length) {
+            await context.globalState.update(stateKey, kept.length > 0 ? kept : undefined);
+        }
+    };
+    await filterList('known_folder_paths');
+    await filterList('known_target_folders');
+
+    if (removed.length > 0) {
+        console.log(`[Fingerprint Engine] フォルダプロファイル掃除: 辞書の存在しないフォルダの記録を削除しました: ${removed.join(', ')}`);
+        if (dataManagementProvider) { dataManagementProvider.refresh(); }
+    }
+    await context.globalState.update('folderKeyCleanupV1', true);
+}
+
+/**
  * 全プロファイルの指紋に対する IDF (Inverse Document Frequency) を計算する。
- * IDF(fp) = log(totalProfiles / (1 + 出現するプロファイル数))
+ * IDF(fp) = log(1 + totalProfiles / 出現するプロファイル数)（平滑化形式）
+ *
+ * 旧形式 log((N+1)/(1+df)) は、プロファイルが1つだけのとき全指紋で
+ * df = N = 1 となり IDF が 0 に潰れ、コサイン項が消えて遷移スコア
+ * （重み 0.2）だけで最大でも約20%しか出なかった。平滑化形式では
+ * N = 1 でも IDF = log(2) > 0 が残り、内容の一致がそのままスコアに
+ * 効く。df が小さいほど大きいという順序は旧形式と同じ。
+ * どのプロファイルにも無い指紋の重み (unseenIdf) は呼び出し側が
+ * log(N+1) を渡しており、これは新形式の df=1 の値 log(1+N) と一致する
+ * （＝最もレアな既知指紋と同じ重み。未知要素は内積に入らず文書ノルム
+ * だけを大きくするので、不一致な文書が通りやすくなることはない）。
  */
 function computeIdf(profiles: Map<string, StateProfile>): Map<string, number> {
     const totalProfiles = profiles.size;
@@ -340,7 +445,7 @@ function computeIdf(profiles: Map<string, StateProfile>): Map<string, number> {
 
     const idfMap = new Map<string, number>();
     for (const [fp, df] of documentFrequency) {
-        idfMap.set(fp, Math.log((totalProfiles + 1) / (1 + df)));
+        idfMap.set(fp, Math.log(1 + totalProfiles / df));
     }
     return idfMap;
 }
@@ -418,12 +523,38 @@ function computeTfIdfScore(
 // メンテナンス処理
 // ==========================================
 
+/** 2つのプロファイルの中身（文書数・指紋・遷移）が完全一致するか。プリセットのみの判定に使う。 */
+function isSameProfileContents(a: StateProfile, b: StateProfile): boolean {
+    if (a.totalDocuments !== b.totalDocuments) { return false; }
+    const aFps = Object.keys(a.fingerprints);
+    if (aFps.length !== Object.keys(b.fingerprints).length) { return false; }
+    for (const fp of aFps) {
+        if (b.fingerprints[fp] !== a.fingerprints[fp]) { return false; }
+    }
+    const aTrans = Object.keys(a.transitions);
+    if (aTrans.length !== Object.keys(b.transitions).length) { return false; }
+    for (const key of aTrans) {
+        if (b.transitions[key] !== a.transitions[key]) { return false; }
+    }
+    return true;
+}
+
 /**
  * 全プロファイルを横断評価し、すべてのプロファイルに出現する（＝分類価値がない）
  * 指紋を特定して global_blacklist に登録する。
  * 🔧 BUG-3修正: カテゴライズはせず文字列として判断。全プロファイルに同じ表記がある場合のみ削除。
+ *
+ * 共通判定はプリセット（蒸留）を除いて行う（雄一の裁定 2026-12-23）:
+ * - カテゴリーの参加は「実学習があること」が条件。中身が同梱バックアップの
+ *   自分の項目と完全一致するプロファイルはプリセットのみとみなし、参加しない
+ *   （バックアップに項目が無い言語は空プロファイルが基準）。
+ * - 項目の存在は学習によるものだけを数える。そのプロファイルのプリセットに
+ *   無い項目か、プリセットの回数を超えて数えられた項目だけが存在扱いになる。
+ *   プリセットだけの存在は共通判定に数えない。
+ * 削除そのもの（全プロファイルからのハードデリート）と、その後のプリセット
+ * 補完は従来どおり。
  */
-async function runMaintenance(context: vscode.ExtensionContext): Promise<void> {
+async function runBlacklistMaintenance(context: vscode.ExtensionContext): Promise<void> {
     const knownLanguages = context.globalState.get<string[]>('known_languages') || [];
     if (knownLanguages.length < 2) { return; } // 2言語以上ないとメンテナンス不要
 
@@ -432,15 +563,34 @@ async function runMaintenance(context: vscode.ExtensionContext): Promise<void> {
         profiles.set(langId, getProfile(context, langId));
     }
 
-    // 各指紋が何個のプロファイルに存在するかを集計
+    // プリセット参照（同梱バックアップ）。無い言語は空プロファイルが基準になる。
+    const backup = loadPresetBackup(context);
+    const presetProfiles = new Map<string, StateProfile>();
+    const participating: string[] = [];
+    for (const langId of knownLanguages) {
+        const rawPreset = backup?.profiles[langId];
+        const preset = rawPreset ? migrateProfile(rawPreset) : { totalDocuments: 0, fingerprints: {}, transitions: {} };
+        presetProfiles.set(langId, preset);
+        if (!isSameProfileContents(profiles.get(langId)!, preset)) {
+            participating.push(langId);
+        }
+    }
+    if (participating.length < 2) { return; } // 実学習のあるカテゴリーが2件以上ないと共通判定はしない
+
+    // 各指紋が何個の参加プロファイルに「学習によって」存在するかを集計
     const fpPresence = new Map<string, number>();
-    for (const [, profile] of profiles) {
-        for (const fp of Object.keys(profile.fingerprints)) {
-            fpPresence.set(fp, (fpPresence.get(fp) || 0) + 1);
+    for (const langId of participating) {
+        const profile = profiles.get(langId)!;
+        const preset = presetProfiles.get(langId)!;
+        for (const [fp, count] of Object.entries(profile.fingerprints)) {
+            const presetCount = preset.fingerprints[fp];
+            if (presetCount === undefined || count > presetCount) {
+                fpPresence.set(fp, (fpPresence.get(fp) || 0) + 1);
+            }
         }
     }
 
-    const totalProfiles = knownLanguages.length;
+    const totalProfiles = participating.length;
     const globalBlacklist = context.globalState.get<string[]>('global_blacklist') || [];
     const blacklistSet = new Set(globalBlacklist);
     let changed = false;
@@ -488,7 +638,7 @@ async function runMaintenance(context: vscode.ExtensionContext): Promise<void> {
             }
         }
 
-        // フォルダ階層のプロファイルからも、ブラックリスト指紋とその遷移を除去する
+        // 辞書フォルダのプロファイルからも、ブラックリスト指紋とその遷移を除去する
         // （共通判定そのものは制御盤プロファイルだけで行う）
         for (const folderPath of getKnownFolderPaths(context)) {
             const prof = getPathProfile(context, folderPath);
@@ -505,6 +655,141 @@ async function runMaintenance(context: vscode.ExtensionContext): Promise<void> {
         }
 
         console.log(`[Fingerprint Engine] メンテナンス完了: ブラックリストに ${blacklistSet.size} 件の指紋を登録済み。`);
+    }
+}
+
+/**
+ * メンテナンスの入口。ブラックリスト処理の後に、プリセット（蒸留）の
+ * バックアップからの補完を行う。
+ */
+async function runMaintenance(context: vscode.ExtensionContext): Promise<void> {
+    await runBlacklistMaintenance(context);
+    await restorePresetFromBackup(context);
+}
+
+// ==========================================
+// プリセット（蒸留）バックアップからの補完
+// ==========================================
+
+/** 同梱プリセットのバックアップ。実行時にエンジンが書き換えない読み取り専用のデータ。 */
+const PRESET_BACKUP_PATH = path.join('presets', 'fingerprint-preset.json');
+
+interface PresetBackupData {
+    knownLanguages: string[];
+    profiles: { [langId: string]: unknown };
+    folderProfiles?: { [folderPath: string]: unknown };
+}
+
+let presetBackupCache: PresetBackupData | null | undefined;
+
+/** バックアップを一度だけ読み込む。無い・壊れている場合は null（補完しない）。 */
+function loadPresetBackup(context: vscode.ExtensionContext): PresetBackupData | null {
+    if (presetBackupCache !== undefined) { return presetBackupCache; }
+    try {
+        const raw = fs.readFileSync(path.join(context.extensionPath, PRESET_BACKUP_PATH), 'utf8');
+        const data = JSON.parse(raw) as PresetBackupData;
+        presetBackupCache = (data && Array.isArray(data.knownLanguages) && data.profiles && typeof data.profiles === 'object')
+            ? data
+            : null;
+    } catch {
+        presetBackupCache = null;
+    }
+    return presetBackupCache;
+}
+
+/**
+ * プリセット補完: 学習データ内に無いプリセット項目を、バックアップから
+ * （リセット済みの回数で）コピーして補う。既にある項目は学習側の回数を
+ * 優先し、上書きしない。対象は制御盤プロファイルとフォルダプロファイルの
+ * 両方。プロファイル自体が無い場合はバックアップの写しをそのまま作る
+ * （フォルダは現行ツリーで辞書フォルダとして成立するものだけ）。
+ * ブラックリスト処理の後に呼ぶため、ブラックリストで消えたプリセット項目も
+ * ここで戻る（プリセットはメンテナンス削除の対象外という扱い）。
+ */
+async function restorePresetFromBackup(context: vscode.ExtensionContext): Promise<void> {
+    const backup = loadPresetBackup(context);
+    if (!backup) { return; }
+
+    let createdProfiles = 0;
+    let filledItems = 0;
+
+    const fillMissing = (target: StateProfile, source: StateProfile): boolean => {
+        let changed = false;
+        for (const [fp, count] of Object.entries(source.fingerprints)) {
+            if (target.fingerprints[fp] === undefined) {
+                target.fingerprints[fp] = count;
+                filledItems++;
+                changed = true;
+            }
+        }
+        for (const [key, count] of Object.entries(source.transitions)) {
+            if (target.transitions[key] === undefined) {
+                target.transitions[key] = count;
+                changed = true;
+            }
+        }
+        return changed;
+    };
+
+    // 制御盤プロファイル
+    const knownLanguages = context.globalState.get<string[]>('known_languages') || [];
+    let knownChanged = false;
+    for (const langId of backup.knownLanguages) {
+        const rawSource = backup.profiles[langId];
+        if (!rawSource) { continue; }
+        const source = migrateProfile(rawSource);
+        const current = getProfile(context, langId);
+        if (Object.keys(current.fingerprints).length === 0 && current.totalDocuments === 0) {
+            await saveProfile(context, langId, source);
+            createdProfiles++;
+            if (!knownLanguages.includes(langId)) {
+                knownLanguages.push(langId);
+                knownChanged = true;
+            }
+        } else if (fillMissing(current, source)) {
+            await saveProfile(context, langId, current);
+        }
+    }
+    if (knownChanged) {
+        await context.globalState.update('known_languages', knownLanguages);
+    }
+
+    // 辞書フォルダプロファイル
+    const restoredFolders: string[] = [];
+    for (const [folderPath, rawSource] of Object.entries(backup.folderProfiles || {})) {
+        if (!isDictionaryFolder(folderPath)) { continue; }
+        const source = migrateProfile(rawSource);
+        const current = getPathProfile(context, folderPath);
+        if (Object.keys(current.fingerprints).length === 0 && current.totalDocuments === 0) {
+            await savePathProfile(context, folderPath, source);
+            createdProfiles++;
+            restoredFolders.push(folderPath);
+        } else if (fillMissing(current, source)) {
+            await savePathProfile(context, folderPath, current);
+            restoredFolders.push(folderPath);
+        }
+    }
+    if (restoredFolders.length > 0) {
+        for (const stateKey of ['known_folder_paths', 'known_target_folders']) {
+            const merged = [...(context.globalState.get<string[]>(stateKey) || [])];
+            let listChanged = false;
+            for (const folderPath of restoredFolders) {
+                if (!merged.includes(folderPath)) {
+                    merged.push(folderPath);
+                    listChanged = true;
+                }
+            }
+            if (listChanged) {
+                await context.globalState.update(stateKey, merged);
+            }
+        }
+    }
+
+    if (createdProfiles > 0 || filledItems > 0) {
+        console.log(`[Fingerprint Engine] プリセット補完: バックアップからプロファイル ${createdProfiles} 件を作成し、既存プロファイルへ ${filledItems} 項目を補いました。`);
+        if (dataManagementProvider) {
+            dataManagementProvider.refresh();
+        }
     }
 }
 
@@ -540,6 +825,9 @@ export function activate(context: vscode.ExtensionContext) {
 
     // 💡 旧プロファイル掃除（設計書 3.3 / 案B）: 本体登録言語でないプロファイルを初回のみ削除
     cleanupStaleProfiles(context);
+
+    // 💡 旧キーイング掃除: 辞書の存在しないフォルダのプロファイル・候補を初回のみ削除
+    cleanupStaleFolderProfiles(context);
 
     let scanTimeout: NodeJS.Timeout | undefined;
 
@@ -606,7 +894,7 @@ export function activate(context: vscode.ExtensionContext) {
             // プロファイルを消去
             await context.globalState.update(`profile_${item.langId}`, undefined);
 
-            // その言語配下のフォルダ階層プロファイルと候補リストも消去
+            // その言語配下の辞書フォルダプロファイルと候補リストも消去
             const prefix = `${item.langId}/`;
             const folderPaths = new Set<string>([
                 ...getKnownFolderPaths(context), ...getKnownTargetFolders(context)
@@ -667,14 +955,41 @@ export function activate(context: vscode.ExtensionContext) {
 
     context.subscriptions.push(vscode.commands.registerCommand('gcode-fingerprint-engine.exportFingerprints', async () => {
         const knownLanguages = context.globalState.get<string[]>('known_languages') || [];
-        const exportData: { knownLanguages: string[], profiles: { [key: string]: StateProfile } } = {
+        const exportData: {
+            knownLanguages: string[],
+            profiles: { [key: string]: StateProfile },
+            folderProfiles: { [key: string]: StateProfile },
+            knownFolderPaths: string[],
+            knownTargetFolders: string[]
+        } = {
             knownLanguages,
-            profiles: {}
+            profiles: {},
+            folderProfiles: {},
+            knownFolderPaths: [],
+            knownTargetFolders: []
         };
-        
+
         for (const langId of knownLanguages) {
             exportData.profiles[langId] = getProfile(context, langId);
         }
+
+        // 辞書フォルダ別プロファイルも一緒に持ち運ぶ（制御盤分だけでは
+        // フォルダ判別の学習が移行先で失われるため）。候補リストに載って
+        // いるフォルダに加え、リストから漏れた path_profile_* も拾う。
+        const folderPaths = new Set<string>([...getKnownFolderPaths(context), ...getKnownTargetFolders(context)]);
+        for (const key of globalStateKeys(context)) {
+            if (key.startsWith('path_profile_')) {
+                folderPaths.add(key.slice('path_profile_'.length));
+            }
+        }
+        for (const folderPath of folderPaths) {
+            const prof = getPathProfile(context, folderPath);
+            if (prof.totalDocuments > 0 || Object.keys(prof.fingerprints).length > 0) {
+                exportData.folderProfiles[folderPath] = prof;
+            }
+        }
+        exportData.knownFolderPaths = getKnownFolderPaths(context);
+        exportData.knownTargetFolders = getKnownTargetFolders(context);
         
         const uri = await vscode.window.showSaveDialog({
             filters: { 'JSON Files': ['json'] },
@@ -733,6 +1048,49 @@ export function activate(context: vscode.ExtensionContext) {
                     // 💡 新規言語の追加（設計書 3.7）: ブラックリストをリセットし、再学習を許可する
                     await context.globalState.update('global_blacklist', undefined);
                 }
+
+                // 辞書フォルダ別プロファイルの取り込み（新形式ファイルのみ。
+                // 旧形式にはキーが無いので、その場合は何もしない）。
+                // 復元先の現行 data ツリーで辞書フォルダとして成立するもの
+                // だけを復元し、辞書の無いフォルダの記録は持ち込まない
+                // （旧キーイング掃除と同じ規則）。
+                const importedFolderProfiles = (importData.folderProfiles && typeof importData.folderProfiles === 'object')
+                    ? importData.folderProfiles as { [key: string]: unknown }
+                    : {};
+                const restoredFolders: string[] = [];
+                const skippedFolders: string[] = [];
+                for (const [folderPath, rawProfile] of Object.entries(importedFolderProfiles)) {
+                    if (!isDictionaryFolder(folderPath)) {
+                        skippedFolders.push(folderPath);
+                        continue;
+                    }
+                    await savePathProfile(context, folderPath, migrateProfile(rawProfile));
+                    restoredFolders.push(folderPath);
+                }
+                if (restoredFolders.length > 0 || Array.isArray(importData.knownFolderPaths) || Array.isArray(importData.knownTargetFolders)) {
+                    const mergeFolderList = async (stateKey: string, imported: unknown): Promise<void> => {
+                        const merged = [...(context.globalState.get<string[]>(stateKey) || [])];
+                        if (Array.isArray(imported)) {
+                            for (const p of imported) {
+                                if (typeof p === 'string' && isDictionaryFolder(p) && !merged.includes(p)) {
+                                    merged.push(p);
+                                }
+                            }
+                        }
+                        for (const p of restoredFolders) {
+                            if (!merged.includes(p)) { merged.push(p); }
+                        }
+                        await context.globalState.update(stateKey, merged.length > 0 ? merged : undefined);
+                    };
+                    await mergeFolderList('known_folder_paths', importData.knownFolderPaths);
+                    await mergeFolderList('known_target_folders', importData.knownTargetFolders);
+                }
+                if (restoredFolders.length > 0) {
+                    console.log(`[Fingerprint Engine] インポート: フォルダプロファイル ${restoredFolders.length} 件を復元しました: ${restoredFolders.join(', ')}`);
+                }
+                if (skippedFolders.length > 0) {
+                    console.log(`[Fingerprint Engine] インポート: 辞書の存在しないフォルダのプロファイル ${skippedFolders.length} 件を取り込みませんでした: ${skippedFolders.join(', ')}`);
+                }
                 vscode.window.showInformationMessage('指紋データをインポート（上書き）しました。');
                 
                 if (dataManagementProvider) {
@@ -773,7 +1131,7 @@ async function forgetFromProfile(context: vscode.ExtensionContext, uri: vscode.U
     const fileKey = uri.toString();
     const record = learnedRecords.get(fileKey);
 
-    // 学習記録があれば、そのファイルが数えられた全プロファイル（制御盤＋フォルダ階層）から減算する。
+    // 学習記録があれば、そのファイルが数えられた全プロファイル（制御盤＋辞書フォルダ）から減算する。
     // 記録が無い場合は従来通り、指定された言語のプロファイルだけを対象にする
     const keys = (record && record.profileKeys.length > 0) ? record.profileKeys : [langId];
 
@@ -835,7 +1193,7 @@ async function analyzeDocumentWithWorker(document: vscode.TextDocument, context:
         return;
     }
 
-    // 現在の解決先フォルダ（階層学習・訂正検出に使う）。取れない場合は undefined
+    // 現在の解決先フォルダ（フォルダ学習・訂正検出に使う）。取れない場合は undefined
     let resolvedPath: string | undefined = undefined;
     try {
         resolvedPath = resolvedDictionaryPath(coreApi, document);
@@ -850,8 +1208,16 @@ async function analyzeDocumentWithWorker(document: vscode.TextDocument, context:
         // Workerからの抽出結果を受信
         worker.on('message', async (message) => {
             if (message.type === 'result') {
-                const fingerprints: string[] = message.fingerprints;
                 const transitions: { [sequence: string]: number } = message.transitions || {};
+
+                // ファイル名・拡張子由来の指紋を、内容の指紋と同じ数え方で混ぜる
+                // （学習・推論の両経路ともこの合流済みリストを使う。中身が空の
+                // ファイルでも名前の指紋だけで学習・推論が成立する）。
+                // 学習で育ったブラックリストにある指紋は、内容側（Worker）が
+                // 除くのと同じくここでも除く。
+                const blacklistSet = new Set(context.globalState.get<string[]>('global_blacklist') || []);
+                const nameFingerprints = fileNameFingerprints(document).filter(fp => !blacklistSet.has(fp));
+                const fingerprints: string[] = [...message.fingerprints, ...nameFingerprints];
 
                 if (fingerprints.length === 0) {
                     worker.terminate();
@@ -897,34 +1263,35 @@ async function analyzeDocumentWithWorker(document: vscode.TextDocument, context:
                     // （メモリ内のみで記録するため、VS Code再起動時にクリアされ再学習が可能）
                     if (!learnedRecords.has(fileKey)) {
 
-                        // 解決先フォルダの全祖先に学習する（深さ1 = 制御盤プロファイル）。
-                        // 解決先の第1要素が現在の言語と一致しない場合は、従来通り制御盤だけに学ぶ
-                        const ancestors = (resolvedPath && resolvedPath.split('/')[0] === currentLangId)
-                            ? ancestorPaths(resolvedPath)
-                            : [currentLangId];
+                        // 学習先は制御盤プロファイルと、解決先の辞書フォルダそのもの。
+                        // 現行本体は独立辞書構成で、辞書は単位フォルダにだけ存在する
+                        // ため、中間フォルダ（世代・メーカー・ライン）には記録しない。
+                        // 'default' の単位フォルダも実在する独立辞書として記録する。
+                        // 解決先の第1要素が現在の言語と一致しない場合や、解決先が
+                        // 辞書フォルダとして成立しない場合は、従来通り制御盤だけに学ぶ
+                        const folderKey = (resolvedPath && resolvedPath.split('/')[0] === currentLangId && isDictionaryFolder(resolvedPath))
+                            ? resolvedPath
+                            : undefined;
                         const profileKeys: string[] = [];
                         let previousFpCount = 0;
                         let newFpCount = 0;
 
-                        for (const ancestor of ancestors) {
-                            const isController = !ancestor.includes('/');
-                            const prof = isController ? getProfile(context, ancestor) : getPathProfile(context, ancestor);
-                            if (isController) { previousFpCount = Object.keys(prof.fingerprints).length; }
+                        {
+                            const prof = getProfile(context, currentLangId);
+                            previousFpCount = Object.keys(prof.fingerprints).length;
                             countIntoProfile(prof, fingerprints, transitions);
-                            if (isController) {
-                                await saveProfile(context, ancestor, prof);
-                                newFpCount = Object.keys(prof.fingerprints).length;
-                            } else {
-                                await savePathProfile(context, ancestor, prof);
-                            }
-                            profileKeys.push(ancestor);
+                            await saveProfile(context, currentLangId, prof);
+                            newFpCount = Object.keys(prof.fingerprints).length;
+                            profileKeys.push(currentLangId);
                         }
+                        if (folderKey) {
+                            const prof = getPathProfile(context, folderKey);
+                            countIntoProfile(prof, fingerprints, transitions);
+                            await savePathProfile(context, folderKey, prof);
+                            profileKeys.push(folderKey);
 
-                        // フォルダパスの登録（階層判別の候補と、実際に指してよいフォルダ）
-                        const deepAncestors = ancestors.filter(a => a.includes('/'));
-                        const targetPath = (resolvedPath && resolvedPath.includes('/') && !resolvedPath.endsWith('/default')) ? resolvedPath : undefined;
-                        if (deepAncestors.length > 0 || targetPath) {
-                            await registerFolderPaths(context, deepAncestors, targetPath);
+                            // フォルダパスの登録（フォルダ判別の候補と、実際に指してよいフォルダ）
+                            await registerFolderPaths(context, folderKey);
                         }
 
                         // 忘却時の正確な減算のため、学習した指紋と学習先を記録しておく
@@ -1001,13 +1368,13 @@ async function analyzeDocumentWithWorker(document: vscode.TextDocument, context:
                                 "はい", "いいえ"
                             ).then(async selection => {
                                 if (selection === "はい") {
-                                    // まず言語だけ適用し、続いて階層判別で辞書フォルダを決める
+                                    // まず言語だけ適用し、続いてフォルダ判別で辞書フォルダを決める
                                     await applyLanguageOnlyViaCoreApi(document.uri, bestMatch.langId);
-                                    const finalPath = await descendHierarchy(context, fingerprints, transitions, bestMatch.langId);
+                                    const finalPath = await chooseDictionaryFolder(context, fingerprints, transitions, bestMatch.langId);
                                     if (finalPath !== undefined) {
                                         await pinDictionaryViaCoreApi(document.uri, bestMatch.langId, finalPath);
                                     } else {
-                                        // 階層で決まらなければ従来動作（解決先の制御盤が違うときだけ、実在する default を指す）
+                                        // フォルダが決まらなければ従来動作（解決先の制御盤が違うときだけ、実在する default を指す）
                                         await applyLanguageViaCoreApi(document.uri, bestMatch.langId);
                                     }
                                     vscode.window.showInformationMessage(`言語モードを ${bestMatch.langId} に変更しました。`);
@@ -1058,6 +1425,8 @@ function rootControllerFromResolvedPath(resolvedPath: string | undefined): strin
 /**
  * 本体の実配置で、同じ制御盤配下に実在する辞書フォルダだけを返す。
  * 学習後に消えたフォルダ、ファイル、別制御盤や範囲外のパスは固定先にしない。
+ * 実在しても辞書ファイルを持たない中間フォルダは、固定すると本体が空の
+ * 辞書を読むため、辞書フォルダとして成立するものだけを通す。
  */
 function existingDictionaryPath(dictPath: string, controllerLangId: string): string | undefined {
     if (typeof dictPath !== 'string' || path.isAbsolute(dictPath)) { return undefined; }
@@ -1065,16 +1434,8 @@ function existingDictionaryPath(dictPath: string, controllerLangId: string): str
     if (segments.length === 0 || segments[0] !== controllerLangId || segments.includes('..')) {
         return undefined;
     }
-    const coreExtension = vscode.extensions.getExtension('ykid.gcode-debug');
-    const corePath = coreExtension?.extensionUri?.fsPath || coreExtension?.extensionPath;
-    if (!corePath) { return undefined; }
-    try {
-        return fs.statSync(path.join(corePath, 'data', ...segments)).isDirectory()
-            ? segments.join('/')
-            : undefined;
-    } catch {
-        return undefined;
-    }
+    const normalized = segments.join('/');
+    return isDictionaryFolder(normalized) ? normalized : undefined;
 }
 
 /**
@@ -1098,7 +1459,7 @@ async function updateLanguageWithDictionary(
 }
 
 /**
- * 言語だけを適用する（辞書には触らない）。階層判別の前に使う。
+ * 言語だけを適用する（辞書には触らない）。フォルダ判別の前に使う。
  */
 async function applyLanguageOnlyViaCoreApi(uri: vscode.Uri, newLanguageId: string): Promise<void> {
     const api = await getCoreApi();
@@ -1111,7 +1472,7 @@ async function applyLanguageOnlyViaCoreApi(uri: vscode.Uri, newLanguageId: strin
 }
 
 /**
- * 言語と辞書フォルダをセットで適用する（階層判別の到達先を指す）。
+ * 言語と辞書フォルダをセットで適用する（フォルダ判別の到達先を指す）。
  * null は辞書を固定せず、本体の通常解決へ任せる明示の選択。
  */
 async function pinDictionaryViaCoreApi(uri: vscode.Uri, newLanguageId: string, dictPath: string | null): Promise<void> {
@@ -1130,15 +1491,16 @@ async function pinDictionaryViaCoreApi(uri: vscode.Uri, newLanguageId: string, d
 }
 
 /**
- * 階層判別: 制御盤が確定した文書について、フォルダツリーを1段ずつ判別して降りる。
- * 各階層では兄弟プロファイル同士を比較し、確定できれば降り、確定できなければ
- * 上位N個と、実在する default（無ければ辞書を固定しない選択肢）の提案を出す。
- * 学習後に消えたフォルダは候補にしない。到達したフォルダが「実際に指してよい
- * フォルダ」（解決先になったことのあるフォルダ）ならそのパスを、葉の祖先
- * フォルダ（世代・ライン等）まで確定した場合は実在する配下 default を返す。
- * 固定しない選択は null、決まらなければ undefined（呼び出し側が従来動作に落とす）。
+ * フォルダ判別: 制御盤が確定した文書について、その制御盤配下の辞書フォルダ
+ * （学習済みプロファイルのあるもの）同士を直接比較して1つに決める。
+ * 現行本体は独立辞書構成で、中間フォルダ（世代・メーカー・ライン）は辞書を
+ * 持たないため、段ごとの降下はせず辞書フォルダ同士の比較だけを行う。
+ * 確定できなければ上位N個と、実在する制御盤の default（無ければ辞書を
+ * 固定しない選択肢）の提案を出す。学習後に消えた・辞書でなくなったフォルダは
+ * 候補にしない。固定しない選択は null、決まらなければ undefined
+ * （呼び出し側が従来動作に落とす）。
  */
-async function descendHierarchy(
+async function chooseDictionaryFolder(
     context: vscode.ExtensionContext,
     fingerprints: string[],
     transitions: { [sequence: string]: number },
@@ -1146,67 +1508,51 @@ async function descendHierarchy(
 ): Promise<string | null | undefined> {
     const config = vscode.workspace.getConfiguration('gcode-fingerprint-engine');
     const topN = Math.max(1, config.get<number>('suggestionTopN', 3));
-    const existingPaths = (paths: string[]) => paths
+    const candidatePaths = [...new Set([...getKnownFolderPaths(context), ...getKnownTargetFolders(context)])]
         .map(folderPath => existingDictionaryPath(folderPath, controllerLangId))
         .filter((folderPath): folderPath is string => folderPath !== undefined);
-    const knownPaths = existingPaths(getKnownFolderPaths(context));
-    const targetFolders = existingPaths(getKnownTargetFolders(context));
-    let node = controllerLangId;
 
-    for (let guard = 0; guard < 16; guard++) {
-        const children = knownPaths.filter(p => parentPathOf(p) === node);
-        if (children.length === 0) { break; }
+    const folderProfiles = new Map<string, StateProfile>();
+    for (const folderPath of candidatePaths) {
+        const prof = getPathProfile(context, folderPath);
+        if (Object.keys(prof.fingerprints).length > 0) { folderProfiles.set(folderPath, prof); }
+    }
+    if (folderProfiles.size === 0) { return undefined; }
 
-        const siblingProfiles = new Map<string, StateProfile>();
-        for (const child of children) {
-            const prof = getPathProfile(context, child);
-            if (Object.keys(prof.fingerprints).length > 0) { siblingProfiles.set(child, prof); }
-        }
-        if (siblingProfiles.size === 0) { break; }
+    const idfMap = computeIdf(folderProfiles);
+    const unseenIdf = Math.log(folderProfiles.size + 1);
+    const scores = [...folderProfiles.entries()]
+        .map(([p, prof]) => ({ path: p, score: computeTfIdfScore(fingerprints, transitions, prof, idfMap, unseenIdf) }))
+        .filter(s => s.score > 0)
+        .sort((a, b) => b.score - a.score);
+    if (scores.length === 0) { return undefined; }
 
-        const idfMap = computeIdf(siblingProfiles);
-        const unseenIdf = Math.log(siblingProfiles.size + 1);
-        const scores = [...siblingProfiles.entries()]
-            .map(([p, prof]) => ({ path: p, score: computeTfIdfScore(fingerprints, transitions, prof, idfMap, unseenIdf) }))
-            .filter(s => s.score > 0)
-            .sort((a, b) => b.score - a.score);
-        if (scores.length === 0) { break; }
-
-        const depth = node.split('/').length + 1;
-        const { threshold, margin } = getLevelThresholds(depth);
-        const secondScore = scores.length > 1 ? scores[1].score : 0;
-        if (scores[0].score >= threshold && (scores[0].score - secondScore) >= margin) {
-            node = scores[0].path;
-            continue;
-        }
-
-        // 確定できない階層では提案を出す（上位N個 + 実在する default、無ければ固定しない）
-        type PickItem = vscode.QuickPickItem & { folderPath?: string; isDefault?: boolean; isLanguageOnly?: boolean };
-        const items: PickItem[] = scores.slice(0, topN).map(s => ({
-            label: s.path,
-            description: `適合率 ${Math.round(s.score * 100)}%`,
-            folderPath: s.path
-        }));
-        const rootDefault = existingDictionaryPath(`${controllerLangId}/default`, controllerLangId);
-        items.push(rootDefault
-            ? { label: rootDefault, description: 'どれでもない（制御盤の標準辞書）', isDefault: true }
-            : { label: '辞書を固定しない', description: 'どれでもない（本体の通常解決）', isLanguageOnly: true });
-        const choice = await vscode.window.showQuickPick(items, {
-            placeHolder: `${node} の下のフォルダを特定できませんでした。辞書フォルダを選んでください`
-        });
-        if (!choice) { break; }
-        if (choice.isLanguageOnly) { return null; }
-        if (choice.isDefault) { return rootDefault; }
-        if (choice.folderPath) { node = choice.folderPath; continue; }
-        break;
+    // 閾値の深さは、比較の対象である辞書フォルダ自身の段数で引く
+    const { threshold, margin } = getLevelThresholds(scores[0].path.split('/').length);
+    const secondScore = scores.length > 1 ? scores[1].score : 0;
+    if (scores[0].score >= threshold && (scores[0].score - secondScore) >= margin) {
+        return scores[0].path;
     }
 
-    if (node === controllerLangId) { return undefined; }
-    if (targetFolders.includes(node)) { return node; }
-    // 葉の祖先フォルダ（世代・ライン等）まで確定した場合は、実在する配下の
-    // default ユニットだけを指す。無ければ固定先を作らず従来動作へ落とす。
-    const hasKnownChildren = knownPaths.some(p => parentPathOf(p) === node);
-    return hasKnownChildren ? undefined : existingDictionaryPath(`${node}/default`, controllerLangId);
+    // 確定できない場合は提案を出す（上位N個 + 実在する default、無ければ固定しない）
+    type PickItem = vscode.QuickPickItem & { folderPath?: string; isDefault?: boolean; isLanguageOnly?: boolean };
+    const items: PickItem[] = scores.slice(0, topN).map(s => ({
+        label: s.path,
+        description: `適合率 ${Math.round(s.score * 100)}%`,
+        folderPath: s.path
+    }));
+    const rootDefault = existingDictionaryPath(`${controllerLangId}/default`, controllerLangId);
+    items.push(rootDefault
+        ? { label: rootDefault, description: 'どれでもない（制御盤の標準辞書）', isDefault: true }
+        : { label: '辞書を固定しない', description: 'どれでもない（本体の通常解決）', isLanguageOnly: true });
+    const choice = await vscode.window.showQuickPick(items, {
+        placeHolder: `${controllerLangId} の辞書フォルダを特定できませんでした。辞書フォルダを選んでください`
+    });
+    if (!choice) { return undefined; }
+    if (choice.isLanguageOnly) { return null; }
+    if (choice.isDefault) { return rootDefault; }
+    if (choice.folderPath) { return choice.folderPath; }
+    return undefined;
 }
 
 /**

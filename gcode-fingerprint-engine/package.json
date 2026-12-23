@@ -119,12 +119,12 @@
           "type": "number",
           "default": 3,
           "minimum": 1,
-          "description": "階層判別でフォルダを確定できなかったときに提案リストへ出す候補の最大数（実在する default、無ければ辞書を固定しない選択肢が別枠で含まれます）。"
+          "description": "フォルダ判別で辞書フォルダを確定できなかったときに提案リストへ出す候補の最大数（実在する default、無ければ辞書を固定しない選択肢が別枠で含まれます）。"
         },
         "gcode-fingerprint-engine.scoreThresholds": {
           "type": "object",
           "default": {},
-          "description": "階層の深さごとの判定閾値とマージン。例: { \"2\": { \"threshold\": 0.25, \"margin\": 0.08 } }。未設定の深さは threshold 0.3 / margin 0.1 を使います（深さ1 = 制御盤）。"
+          "description": "深さごとの判定閾値とマージン。フォルダ判別では候補の辞書フォルダのパスの深さで引きます。例: { \"2\": { \"threshold\": 0.25, \"margin\": 0.08 } }。未設定の深さは threshold 0.3 / margin 0.1 を使います（深さ1 = 制御盤）。"
         },
         "gcode-fingerprint-engine.exportData": {
           "type": "boolean",
