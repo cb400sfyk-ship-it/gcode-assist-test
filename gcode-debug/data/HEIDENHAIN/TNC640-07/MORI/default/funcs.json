@@ -1,0 +1,648 @@
+{
+  "ABS": {
+    "desc": "数式入力。ある数の絶対値を求める。",
+    "title": "絶対値",
+    "example": "Q4 = ABS Q22"
+  },
+  "ACOS": {
+    "desc": "数式入力。コサインの逆関数、隣辺／斜辺の比から角度を求める。",
+    "title": "逆余弦",
+    "example": "Q11 = ACOS Q40"
+  },
+  "ANG": {
+    "desc": "FN 13形式で角度計算を表す語。",
+    "title": "角度（FN 13の語）",
+    "example": "FN 13: Q20 = +25 ANG-Q1"
+  },
+  "ASIN": {
+    "desc": "数式入力。サインの逆関数、対辺／斜辺の比から角度を求める。",
+    "title": "逆正弦",
+    "example": "Q10 = ASIN 0.75"
+  },
+  "ATAN": {
+    "desc": "数式入力。タンジェントの逆関数、対辺／隣辺の比から角度を求める。",
+    "title": "逆正接",
+    "example": "Q12 = ATAN Q50\nQ25 = ATAN (Q12/Q13)"
+  },
+  "BIND": {
+    "desc": "Qパラメータを表列にバインド。Fetch/Update/Insertの転送時に評価。表名・列名なしSQL BINDで解除、NC/サブ終了で終了。数制限なし、各文より前要。コード555343時のみ、メートル法。",
+    "title": "SQL BIND",
+    "example": "SQL BIND Q881\"TAB_EXAMPLE.MESS_NR\""
+  },
+  "CDATA": {
+    "desc": "FN 23/FN 24形式で、円の点の座標ペアが保存されている先頭パラメータを指定する語。",
+    "title": "円データ（FN 23/FN 24の語）",
+    "example": "FN 23: Q20 = CDATA Q30"
+  },
+  "CFGREAD": {
+    "desc": "TNC機械パラメータを数値/ストリングで読出、常時メートル法。指定:KEY_QS(グループ名),TAG_QS(オブジェクト名),ATR_QS(属性名),IDX(インデックス)。属性・エンティティ・キーでQS事前設定要。",
+    "title": "機械パラメータを読み取る",
+    "example": "QS1 = CFGREAD( KEY_QS11 TAG_QS12 ATR_QS13 IDX3 )\nQ50 = CFGREAD( KEY_QS11 TAG_QS12 ATR_QS13 )"
+  },
+  "COMMIT": {
+    "desc": "結果セット全行を表へ返しトランザクション終了。SELECT...FOR UPDATEのロック解除、ハンドル無効。結果0=正常、1=エラー。コード555343時のみ、メートル法。",
+    "title": "SQL COMMIT",
+    "example": "SQL COMMIT Q1 HANDLE Q5"
+  },
+  "COS": {
+    "desc": "数式入力。角度の余弦。FN形式はFN 7（度単位）。",
+    "title": "余弦",
+    "example": "Q45 = COS 45"
+  },
+  "D00": {
+    "desc": "DIN/ISO。割当て。値を直接割り当てる。平文 FN 0。",
+    "title": "割当て（D00）",
+    "example": "D00 Q5 P01 +60 *"
+  },
+  "D01": {
+    "desc": "DIN/ISO。加算。2つの値の和を割り当てる。平文 FN 1。",
+    "title": "加算（D01）",
+    "example": "D01 Q1 P01 -Q2 P02 -5 *"
+  },
+  "D02": {
+    "desc": "DIN/ISO。減算。2つの値の差を割り当てる。平文 FN 2。",
+    "title": "減算（D02）",
+    "example": "D02 Q1 P01 +10 P02 +5 *"
+  },
+  "D03": {
+    "desc": "DIN/ISO。乗算。2つの値の積を割り当てる。平文 FN 3。",
+    "title": "乗算（D03）",
+    "example": "D03 Q2 P01 +3 P02 +3 *"
+  },
+  "D04": {
+    "desc": "DIN/ISO。除算。2つの値の商を割り当てる。禁止:0による除算。平文 FN 4。",
+    "title": "除算（D04）",
+    "example": "D04 Q4 P01 +8 P02 +Q2 *"
+  },
+  "D05": {
+    "desc": "DIN/ISO。根。1つの値の根（平方根）を割り当てる。禁止:負の値の根。平文 FN 5。",
+    "title": "根（D05）",
+    "example": "D05 Q50 P01 4 *"
+  },
+  "D06": {
+    "desc": "DIN/ISO。ある角度（単位：度、°）のサインの値を求めて割り当てる。平文 FN 6。",
+    "title": "SINUS（D06）",
+    "example": "D06 Q20 P01 -Q5 *"
+  },
+  "D07": {
+    "desc": "DIN/ISO。ある角度（単位：度、°）のコサインの値を求めて割り当てる。平文 FN 7。",
+    "title": "COSINUS（D07）",
+    "example": "D07 Q21 P01 -Q5 *"
+  },
+  "D08": {
+    "desc": "DIN/ISO。2つの値から長さ（二乗数の和の平方根）を求めて割り当てる。平文 FN 8。",
+    "title": "二乗数の和の平方根（D08）",
+    "example": "D08 Q10 P01 +5 P02 +4 *"
+  },
+  "D09": {
+    "desc": "DIN/ISO。等しければラベルへジャンプ。同値比較で無条件ジャンプ可。平文 FN 9。",
+    "title": "等しい場合はジャンプ（D09）",
+    "example": "D09 P01 +Q1 P02 +Q3 P03 \"UPCAN25\" *\nD09 P01 +10 P02 +10 P03 1 *"
+  },
+  "D10": {
+    "desc": "DIN/ISO。両方の値またはパラメータが等しくない場合は指定のラベルにジャンプする。平文 FN 10。",
+    "title": "等しくない場合はジャンプ（D10）",
+    "example": "D10 P01 +10 P02 -Q5 P03 10 *"
+  },
+  "D11": {
+    "desc": "DIN/ISO。最初の値またはパラメータが2番目の値またはパラメータより大きい場合は指定のラベルにジャンプする。平文 FN 11。",
+    "title": "より大きい場合はジャンプ（D11）",
+    "example": "D11 P01 +Q1 P02 +10 P03 QS5 *"
+  },
+  "D12": {
+    "desc": "DIN/ISO。最初の値またはパラメータが2番目の値またはパラメータより小さい場合は指定のラベルにジャンプする。平文 FN 12。",
+    "title": "より小さい場合はジャンプ（D12）"
+  },
+  "D13": {
+    "desc": "DIN/ISO。2つの辺のアークタンジェント/角度（0 < 角度 < 360°）のサインとコサインの値から角度を求めて割り当てる。平文 FN 13。",
+    "title": "角度（D13）",
+    "example": "D13 Q20 P01 +10 P02 -Q1 *"
+  },
+  "D14": {
+    "desc": "DIN/ISO。機械メーカーもしくはハイデンハインが指定したプログラム制御のエラーメッセージを出力させる。平文 FN 14。",
+    "title": "エラーメッセージの出力（D14）",
+    "example": "N180 D14 P01 1000*"
+  },
+  "D15": {
+    "desc": "Qパラメータをファイルへ出力（FN15のISO形、530のみ）",
+    "title": "PRINT（D15）"
+  },
+  "D16": {
+    "desc": "DIN/ISO。テキストおよびQパラメータ値を書式設定して出力する。平文 FN 16。",
+    "title": "テキストおよびQパラメータ値を書式設定して出力（D16）"
+  },
+  "D18": {
+    "desc": "DIN/ISO。システムデータを読み取ってQパラメータに保存する。選択はID番号、NR、場合によってはIDXで行う。読み取られた値は常にメートル法の単位で出力される。平文 FN 18。",
+    "title": "システムデータを読み取る（D18）"
+  },
+  "D19": {
+    "desc": "DIN/ISO。数値またはQパラメータを2つまでPLCに転送できる。平文 FN 19。",
+    "title": "値をPLCに転送（D19）"
+  },
+  "D20": {
+    "desc": "DIN/ISO。プログラムラン中にNCとPLCの同期化を実行する。平文 FN 20。",
+    "title": "NCとPLCの同期化（D20）",
+    "example": "N32 D20 SYNC"
+  },
+  "D23": {
+    "desc": "DIN/ISO。円の3つの点から円中心点と円の半径を計算する。結果パラメータの他に続く2つのパラメータも自動的に上書きする。平文 FN 23。",
+    "title": "円の3つの点から円データを算出（D23）",
+    "example": "D23 Q20 P01 Q30"
+  },
+  "D24": {
+    "desc": "DIN/ISO。円の4つの点から円中心点と円の半径を計算する。結果パラメータの他に続く2つのパラメータも自動的に上書きする。平文 FN 24。",
+    "title": "円の4つの点から円データを算出（D24）",
+    "example": "D24 Q20 P01 Q30"
+  },
+  "D26": {
+    "desc": "DIN/ISO。自由に定義可能な表を開く。平文 FN 26。",
+    "title": "自由に定義可能な表を開く（D26）"
+  },
+  "D27": {
+    "desc": "DIN/ISO。開いた表に書き込む。平文 FN 27。",
+    "title": "自由に定義可能な表に書き込む（D27）"
+  },
+  "D28": {
+    "desc": "DIN/ISO。開いた表から読み取る。平文 FN 28。",
+    "title": "自由に定義可能な表の読取り（D28）"
+  },
+  "D29": {
+    "desc": "DIN/ISO。数値またはQパラメータを8つまでPLCに転送できる。平文 FN 29。",
+    "title": "値をPLCに転送（D29）"
+  },
+  "D31": {
+    "desc": "FN31のISO形。定義なし（530のみ）",
+    "title": "RANGE SELECT（D31）"
+  },
+  "D32": {
+    "desc": "FN32のISO形。定義なし（530のみ）",
+    "title": "PLC PRESET（D32）"
+  },
+  "D37": {
+    "desc": "DIN/ISO。ローカルのQパラメータまたはQSパラメータを呼び出すプログラムにエクスポートする。平文 FN 37。",
+    "title": "EXPORT（D37）"
+  },
+  "D38": {
+    "desc": "DIN/ISO。NCプログラムからテキストおよびQパラメータ値をログブックに書き込み、DNCアプリケーションに送信できる。平文 FN 38。",
+    "title": "NCプログラムから情報を送信（D38）"
+  },
+  "DECLARE": {
+    "desc": "ストリング変数を使用する前に割り当てるDECLARE STRINGコマンド。",
+    "title": "ストリングパラメータの割当て（DECLARE STRING）",
+    "example": "DECLARE STRING QS10 = \"ワークピース\""
+  },
+  "DEFINED": {
+    "desc": "If/then決定の略語。defined（定義済み）。FN 9のIS DEFINED形式で、指定されたパラメータが定義されている場合にジャンプする。",
+    "title": "定義済み"
+  },
+  "DIV": {
+    "desc": "FN 4形式で除算を表す語。",
+    "title": "除算（FN 4の語）",
+    "example": "FN 4: Q4 = +8 DIV +Q2"
+  },
+  "EQU": {
+    "desc": "If/then決定の略語。equal（等しい）。FN 9で使う。",
+    "title": "等しい（FN 9の比較語）",
+    "example": "FN 9: IF +Q1 EQU +Q3 GOTO LBL …"
+  },
+  "ERROR": {
+    "desc": "FN 14: ERROR形式でエラーメッセージ出力を表す語。",
+    "title": "エラーメッセージの出力（FN 14の語）"
+  },
+  "EXP": {
+    "desc": "数式入力。指数関数、2.7183のn乗。",
+    "title": "指数関数",
+    "example": "Q1 = EXP Q12"
+  },
+  "EXPORT": {
+    "desc": "FN 37: EXPORT形式でローカルのQ/QSパラメータのエクスポートを表す語。",
+    "title": "エクスポート（FN 37の語）"
+  },
+  "F-PRINT": {
+    "desc": "FN 16: F-PRINT形式でテキストおよびQパラメータ値の書式設定出力を表す語。",
+    "title": "書式設定して出力（FN 16の語）"
+  },
+  "FETCH": {
+    "desc": "インデックス行を結果セットから読取り表エントリをバインドQへ。結果0=エラーなし,1=エラー(不正ハンドル/過大インデックス)。なし=最初の行(n=0)。コード555343時のみ、メートル法。",
+    "title": "SQL FETCH",
+    "example": "SQL FETCH Q1 HANDLE Q5 INDEX+Q2"
+  },
+  "FN 0": {
+    "desc": "値を直接割当て。未定義値の転送可（FN 0なしの未定義Q転送は「無効な値」エラー）。DIN/ISO D00。",
+    "title": "割当て（FN 0）",
+    "example": "FN 0: Q5 = +60\nFN 0: Q5 SET UNDEFINED"
+  },
+  "FN 1": {
+    "desc": "2つの値の和を割り当てる。DIN/ISO D01。",
+    "title": "加算（FN 1）",
+    "example": "FN 1: Q1 = -Q2 + -5"
+  },
+  "FN 10": {
+    "desc": "両方の値またはパラメータが等しくない場合は指定のラベルにジャンプする。DIN/ISO D10。",
+    "title": "等しくない場合はジャンプ（FN 10）",
+    "example": "FN 10: IF +10 NE -Q5 GOTO LBL 10",
+    "format": {
+      "postRequired": "IF,NE,LBL,:"
+    },
+    "macroArgs": {
+      "required": "GOTO",
+      "optional": "IF,NE,LBL,Q,QL,QR,QS,+Q,-Q,+QL,-QL,+QR,-QR"
+    }
+  },
+  "FN 11": {
+    "desc": "最初の値またはパラメータが2番目の値またはパラメータより大きい場合は指定のラベルにジャンプする。DIN/ISO D11。",
+    "title": "より大きい場合はジャンプ（FN 11）",
+    "example": "FN 11: IF+Q1 GT+10 GOTO LBL QS5",
+    "format": {
+      "postRequired": "IF,GT,LBL,:"
+    },
+    "macroArgs": {
+      "required": "GOTO",
+      "optional": "IF,GT,LBL,Q,QL,QR,QS,+Q,-Q,+QL,-QL,+QR,-QR"
+    }
+  },
+  "FN 12": {
+    "desc": "最初の値またはパラメータが2番目の値またはパラメータより小さい場合は指定のラベルにジャンプする。DIN/ISO D12。",
+    "title": "より小さい場合はジャンプ（FN 12）",
+    "example": "FN 12: IF+Q5 LT+0 GOTO LBL \"ANYNAME\"",
+    "format": {
+      "postRequired": "IF,LT,LBL,:"
+    },
+    "macroArgs": {
+      "required": "GOTO",
+      "optional": "IF,LT,LBL,Q,QL,QR,QS,+Q,-Q,+QL,-QL,+QR,-QR"
+    }
+  },
+  "FN 13": {
+    "desc": "2つの辺のアークタンジェント/角度（0 < 角度 < 360°）のサインとコサインの値から角度を求めて割り当てる。DIN/ISO D13。",
+    "title": "角度（FN 13）",
+    "example": "FN 13: Q20 = +25 ANG-Q1",
+    "format": {
+      "postRequired": "ANG"
+    }
+  },
+  "FN 14": {
+    "desc": "プログラム制御エラー出力。実行/テストで到達時中断・表示、再スタート要。0〜999=機械固有,1000〜1199=内部(個別定義1000〜1109)。iTNC530は1000〜1090・1100〜1102。DIN/ISO D14。",
+    "title": "ERROR（FN 14）",
+    "example": "FN 14: ERROR = 1000",
+    "format": {
+      "postRequired": "ERROR"
+    }
+  },
+  "FN 15": {
+    "desc": "iTNC530のみ（TNC640 SW07に無い、未検証）。Qパラメータをファイル出力。実行=%FN15RUN.A、テスト=%FN15SIM.A。/区切りで最大6個。",
+    "title": "PRINT（FN 15）",
+    "example": "FN 15: PRINT Q1611 / Q1612 / Q1613"
+  },
+  "FN 16": {
+    "desc": "テキストおよびQパラメータ値を書式設定して出力する。出力書式を指定するテキストファイル（拡張子.A）を別にプログラミングし、FN16ブロックで書式ファイルと出力先ファイルを指定する。出力されるファイルの最大サイズは20 KB。出力先にSCREEN:を指定するとスクリーン上のポップアップウィンドウに出力でき、SCLR:でプログラム制御によりウィンドウを閉じる。書式ファイルでは二重引用符の間にテキストと変数の出力書式を指定し、%9.3F（全部で9桁・小数位3桁の浮動小数点、Q/QL/QR用）、%+7.3F（右揃え）、%S（テキスト変数QS用）、%Dまたは%I（整数形式）、,（書式とパラメータの区切り）、;（ブロック末尾・行の終了）、\\n（改行）、+（右揃え）、-（左揃え）を使う。プロトコルファイル出力用のキーワードはCALL_PATH、M_CLOSE、M_APPEND、M_APPEND_MAX、M_TRUNCATE、ダイアログ言語別のL_ENGLISH、L_GERMAN、L_CZECH、L_FRENCH、L_ITALIAN、L_SPANISH、L_PORTUGUE、L_SWEDISH、L_DANISH、L_FINNISH、L_DUTCH、L_POLISH、L_HUNGARIA、L_CHINESE、L_CHINESE_TRAD、L_SLOVENIAN、L_NORWEGIAN、L_ROMANIAN、L_SLOVAK、L_TURKISH、L_ALL、リアルタイムのHOUR、MIN、SEC、DAY、MONTH、STR_MONTH、YEAR2、YEAR4。DIN/ISO D16。",
+    "title": "F-PRINT（FN 16）",
+    "example": "FN 16: F-PRINT TNC:\\MASKE\\MASKE1.A/ TNC:\\PROT1.TXT",
+    "format": {
+      "postRequired": "F-PRINT"
+    }
+  },
+  "FN 17": {
+    "desc": "Q値をID/NR/IDX指定システム変数へ書込。TNC640常時メートル法、iTNC530はプログラム単位。ID/NR/IDX表は世代間流用不可。ソフトキーはコード555343で表示(電源遮断で非表示、実行可)。D17未確定。ID50工具表(NR4=DL,NR5=DR,IDX=工具番号)、ID990 NR6=サイクル3プローブ入力X12/X13(値対応未確定)。M150相当ID/NR未確定。",
+    "title": "SYSWRITE（FN 17）",
+    "example": "FN 17: SYSWRITE ID270 NR1 IDX1 = Q1661"
+  },
+  "FN 18": {
+    "desc": "システムデータを読み取ってQパラメータに保存する。システムデータの選択はグループ番号（ID番号）、番号（NR）、さらに場合によってはインデックス（IDX）を使って行う。読み取られた値は常にメートル法の単位で出力される（iTNC530では有効なNCプログラムの単位で出力される）。IDグループは\n10プログラム情報、\n13システムジャンプアドレス、\n20機械の状態、\n25チャネルデータ、\n30サイクルパラメータ、\n35モーダルステータス、\n40 SQL表のデータ、\n50工具表のデータ、\n51ポケット表のデータ、\n52工具ポケット、\n56ファイル情報、\n60工具呼出し直後にプログラミングした値、\n61工具定義TOOL DEF直後にプログラミングした値、\n200有効な工具補正、\n210アクティブな変換、\n220有効なゼロ点シフト、\n230移動範囲、\n240機械座標系での目標位置、\n270アクティブな座標系での現在位置、\n310旋削加工モードでの座標の解釈、\n320加工時間、\n350切換タッチプローブTS／テーブルタッチプローブTT、\n360タッチプローブサイクルの基準点、\n500有効な座標系の有効なゼロ点表の値、\n507基本変換、\n508軸オフセット、\n530アクティブなプリセット、\n630 SIK、\n950現在の工具のデータの読み取り、\n951現在の旋削工具のデータの読み取り、\n975工具使用テスト、\n990タッチプローブサイクル／工具番号、\n992処理ステータス（計33グループ）。各グループ内のNR/IDXの意味は個別に定義されている。DIN/ISO D18。",
+    "title": "SYSREAD（FN 18）",
+    "example": "FN 18: SYSREAD Q25 = ID210 NR4 IDX3",
+    "format": {
+      "postRequired": "SYSREAD,ID,NR,:,="
+    },
+    "macroArgs": {
+      "optional": "ID,NR,IDX,Q,QL,QR"
+    }
+  },
+  "FN 19": {
+    "desc": "数値またはQパラメータを2つまでPLCに転送できる。機械メーカーと相談の上で使用。DIN/ISO D19。",
+    "title": "PLC（FN 19）",
+    "format": {
+      "postRequired": "PLC"
+    }
+  },
+  "FN 2": {
+    "desc": "2つの値の差を割り当てる。DIN/ISO D02。",
+    "title": "減算（FN 2）",
+    "example": "FN 2: Q1 = +10 - +5"
+  },
+  "FN 20": {
+    "desc": "NCとPLCの同期化。条件成立まで処理中止。SYNCは前計算を止め、実到達後に次ブロック実行。機械メーカーと相談の上で使用。DIN/ISO D20。",
+    "title": "WAIT FOR（FN 20）",
+    "example": "FN 20: WAIT FOR SYNC",
+    "format": {
+      "postRequired": "WAIT FOR"
+    }
+  },
+  "FN 23": {
+    "desc": "円の3点から中心・半径を計算。座標ペアはCDATA指定パラメータと後続5つに保存要。主軸中心=結果、副軸中心=次、半径=その次。結果の他後続2つも自動上書き。DIN/ISO D23。",
+    "title": "円の3つの点から円データを算出（FN 23）",
+    "example": "FN 23: Q20 = CDATA Q30",
+    "format": {
+      "postRequired": "CDATA"
+    }
+  },
+  "FN 24": {
+    "desc": "円の4点から中心・半径を計算(4点が正確)。座標ペアはCDATA指定パラメータと後続7つに保存要。主軸中心=結果、副軸中心=次、半径=その次。結果の他後続2つも自動上書き。DIN/ISO D24。",
+    "title": "円の4つの点から円データを算出（FN 24）",
+    "example": "FN 24: Q20 = CDATA Q30",
+    "format": {
+      "postRequired": "CDATA"
+    }
+  },
+  "FN 25": {
+    "desc": "iTNC530のみ（TNC640 SW07に無い、未検証）。原点シフト。シフト量でなく現座標系の座標値と新座標系の座標値を設定。プリセット表は不変。取消は無く、逆値で再実行。",
+    "title": "PRESET（FN 25）",
+    "example": "FN 25: PRESET X= /+20 / +10"
+  },
+  "FN 26": {
+    "desc": "自由定義可能な表を開きFN27書込/FN28読取に使用。NCで開ける表は常時1つ、新しいFN26は最後に開いた表を自動で閉じる。表名末尾は拡張子.TAB要。DIN/ISO D26。",
+    "title": "TABOPEN（FN 26）",
+    "example": "FN 26: TABOPEN TNC:\\DIR1\\TAB1.TAB",
+    "format": {
+      "postRequired": "TABOPEN"
+    }
+  },
+  "FN 27": {
+    "desc": "FN26で開いた表へ書込。列名は引用符・コンマ区切り、各列値はQで定義。数字フィールドのみ。複数列は値を連続Q番号に保存要。通常テストランでも現在の表へ書込。DIN/ISO D27。",
+    "title": "TABWRITE（FN 27）",
+    "example": "FN 27: TABWRITE 5/\"半径,深さ,D\" = Q5",
+    "format": {
+      "postRequired": "TABWRITE"
+    }
+  },
+  "FN 28": {
+    "desc": "FN26で開いた表から読取。複数列名は引用符で括りコンマ区切り、最初に読取る値のQ番号をブロックで定義。読取は数字フィールドのみ。1ブロックで複数列は読取値が連続Q番号に保存。DIN/ISO D28。",
+    "title": "TABREAD（FN 28）",
+    "example": "FN 28: TABREAD Q10 = 6/\"半径,深さ,D\"",
+    "format": {
+      "postRequired": "TABREAD"
+    }
+  },
+  "FN 29": {
+    "desc": "TNC640世代の追加（iTNC530には無い）。数値またはQパラメータを8つまでPLCに転送できる。機械メーカーと相談の上で使用。DIN/ISO D29。",
+    "title": "PLC（FN 29）",
+    "format": {
+      "postRequired": "PLC"
+    }
+  },
+  "FN 3": {
+    "desc": "2つの値の積を割り当てる。DIN/ISO D03。",
+    "title": "乗算（FN 3）",
+    "example": "FN 3: Q1 = +3 * +3"
+  },
+  "FN 31": {
+    "desc": "iTNC530名称のみ(TNC640 SW07に無い)。DIN/ISO D31。TNC640はインポート時ERRORブロック生成せず、シミュレーション/処理時に中断・エラー表示。引数・作用未確定。",
+    "title": "RANGE SELECT（FN 31）"
+  },
+  "FN 32": {
+    "desc": "iTNC530名称のみ(TNC640 SW07に無い)。DIN/ISO D32。TNC640はインポート時ERRORブロック生成せず、シミュレーション/処理時に中断・エラー表示。引数・作用未確定。",
+    "title": "PLC PRESET（FN 32）"
+  },
+  "FN 37": {
+    "desc": "TNC640のみ（iTNC530に無い）。ローカルQ/QSを呼出し元へエクスポート。独自サイクル統合に必要。機械メーカーと相談の上で使用。DIN/ISO D37。",
+    "title": "EXPORT（FN 37）",
+    "format": {
+      "postRequired": "EXPORT"
+    }
+  },
+  "FN 38": {
+    "desc": "NCからテキスト・Qパラメータ値をログブックへ書込み、DNCアプリケーションへ送信可。転送は従来TCP/IPネットワーク経由。DIN/ISO D38。",
+    "title": "SEND（FN 38）",
+    "example": "FN 38: SEND /\"Q-PARAMETER Q1: %F Q23: %F\" / +Q1 / +Q23",
+    "format": {
+      "postRequired": "SEND"
+    }
+  },
+  "FN 4": {
+    "desc": "2つの値の商を割り当てる。禁止:0による除算。DIN/ISO D04。",
+    "title": "除算（FN 4）",
+    "example": "FN 4: Q4 = +8 DIV +Q2",
+    "format": {
+      "postRequired": "DIV"
+    }
+  },
+  "FN 5": {
+    "desc": "1つの値の根（平方根）を割り当てる。禁止:負の値の根。DIN/ISO D05。",
+    "title": "根（FN 5）",
+    "example": "FN 5: Q20 = SQRT 4",
+    "format": {
+      "postRequired": "SQRT"
+    }
+  },
+  "FN 6": {
+    "desc": "ある角度（単位：度、°）のサインの値を求めて割り当てる。DIN/ISO D06。",
+    "title": "SINUS（FN 6）",
+    "example": "FN 6: Q20 = SIN-Q5",
+    "format": {
+      "postRequired": "SIN"
+    }
+  },
+  "FN 7": {
+    "desc": "ある角度（単位：度、°）のコサインの値を求めて割り当てる。DIN/ISO D07。",
+    "title": "COSINUS（FN 7）",
+    "example": "FN 7: Q21 = COS-Q5",
+    "format": {
+      "postRequired": "COS"
+    }
+  },
+  "FN 8": {
+    "desc": "2つの値から長さ（二乗数の和の平方根 √(a²+b²)）を求めて割り当てる。DIN/ISO D08。",
+    "title": "二乗数の和の平方根（FN 8）",
+    "example": "FN 8: Q10 = +5 LEN +4",
+    "format": {
+      "postRequired": "LEN"
+    }
+  },
+  "FN 9": {
+    "desc": "等しければラベルへジャンプ。条件=数字・テキスト・Q/QL/QR・QS、宛先=ラベル名/番号・QS。不成立は次ブロック。DIN/ISO D09。",
+    "title": "等しい場合はジャンプ（FN 9）",
+    "example": "FN 9: IF +Q1 EQU +Q3 GOTO LBL \"UPCAN25\"\nFN 9: IF +Q1 IS UNDEFINED GOTO LBL …\nFN 9: IF +Q1 IS DEFINED GOTO LBL …",
+    "format": {
+      "postRequired": "IF,LBL,:",
+      "requireOneOf": "EQU,IS"
+    },
+    "macroArgs": {
+      "required": "GOTO",
+      "optional": "IF,IS,EQU,UNDEFINED,DEFINED,LBL,Q,QL,QR,QS,+Q,-Q,+QL,-QL,+QR,-QR"
+    }
+  },
+  "FRAC": {
+    "desc": "数式入力。ある数の整数部を切捨てて分数化する。",
+    "title": "小数部（整数部切捨て）",
+    "example": "Q5 = FRAC Q23"
+  },
+  "GT": {
+    "desc": "If/then決定の略語。greater than（より大きい）。FN 11で使う。",
+    "title": "より大きい（FN 11の比較語）"
+  },
+  "INSERT": {
+    "desc": "結果セットに新しい行を生成し、Qで用意したデータを新行へ転送。Selectで考慮されなかった列にはデフォルト値。結果0=正常,1=エラー。コード555343時のみ、メートル法。",
+    "title": "SQL INSERT",
+    "example": "SQL INSERT Q1 HANDLE Q5"
+  },
+  "INSTR": {
+    "desc": "ストリングが別ストリングに含まれるかと位置をチェック。最初の文字は0番目。見つからない場合は検索ストリング全長(カウント1開始)が結果へ、複数は最初の場所を報告。",
+    "title": "ストリングパラメータをチェック",
+    "example": "Q50 = INSTR ( SRC_QS10 SEA_QS13 BEG2 )"
+  },
+  "INT": {
+    "desc": "数式入力。小数位を切捨てて整数にする。",
+    "title": "整数化（小数位切捨て）",
+    "example": "Q3 = INT Q42"
+  },
+  "LOG": {
+    "desc": "数式入力。ある数の対数を求める。基数10。",
+    "title": "常用対数",
+    "example": "Q33 = LOG Q22"
+  },
+  "LT": {
+    "desc": "If/then決定の略語。less than（より小さい）。FN 12で使う。",
+    "title": "より小さい（FN 12の比較語）"
+  },
+  "NE": {
+    "desc": "If/then決定の略語。not equal（等しくない）。FN 10で使う。",
+    "title": "等しくない（FN 10の比較語）"
+  },
+  "NEG": {
+    "desc": "数式入力。値を否定する（-1を掛ける）。",
+    "title": "符号反転",
+    "example": "Q2 = NEG Q1"
+  },
+  "PI": {
+    "desc": "数式入力。円周率PI。",
+    "title": "円周率",
+    "example": "Q15 = PI"
+  },
+  "PLC": {
+    "desc": "FN 19: PLC（最大2値）／FN 29: PLC（最大8値）形式でPLCへの値の転送を表す語。",
+    "title": "PLCへの転送（FN 19/FN 29の語）"
+  },
+  "PRESET": {
+    "desc": "iTNC530世代のみ。FN 25: PRESET形式で原点シフトを表す語。",
+    "title": "原点シフト（FN 25の語）"
+  },
+  "PRINT": {
+    "desc": "iTNC530世代のみ。FN 15: PRINT形式でQパラメータのファイル出力を表す語。",
+    "title": "Qパラメータの出力（FN 15の語）"
+  },
+  "ROLLBACK": {
+    "desc": "インデックスなし:表へ書込まれず(変更/補完喪失)トランザクション終了、ハンドル無効。あり:その行保持、他全行削除、終了しない。結果0=エラーなし,1=エラー(不正ハンドル)。コード555343時のみ、メートル法。",
+    "title": "SQL ROLLBACK",
+    "example": "SQL ROLLBACK Q1 HANDLE Q5"
+  },
+  "SELECT": {
+    "desc": "表の行を選択し、結果セットに転送する。行には0から始まる連続した番号（インデックス）が付けられる。WHEREで選択基準を指定でき、ORDER BY列の名称ASC（昇順）／DESC（降順）でソートでき（どちらも指定しなければ昇順）、FOR UPDATEで選択した行を他のアプリケーションに対してロックする。結果用パラメータにはハンドルが渡され、エラーの場合は1、0は無効なハンドルを表す。WHEREの条件は等しい（=、==）、等しくない（!=、<>）、より小さい（<）、以下（<=）、より大きい（>）、以上（>=）で、複数の条件は論理演算子AND／ORで結合する。コード555343時のみ。単位はメートル法。",
+    "title": "SQL SELECT",
+    "example": "SQL Q5 \"SELECT MESS_NR,MESS_X,MESS_Y,MESS_Z FROM TAB_EXAMPLE\""
+  },
+  "SEND": {
+    "desc": "FN 38: SEND形式でNCプログラムからの情報送信を表す語。",
+    "title": "情報を送信（FN 38の語）"
+  },
+  "SGN": {
+    "desc": "数式入力。ある数の符号をチェックする。戻り値が1であれば対象は0以上、-1であれば対象は0未満。",
+    "title": "符号のチェック",
+    "example": "Q12 = SGN Q50"
+  },
+  "SIN": {
+    "desc": "数式入力。角度の正弦。FN形式はFN 6（度単位）。",
+    "title": "正弦",
+    "example": "Q44 = SIN 45"
+  },
+  "SQ": {
+    "desc": "数式入力。値を2乗する（square）。",
+    "title": "2乗",
+    "example": "Q15 = SQ 5"
+  },
+  "SQL": {
+    "desc": "トランザクション範囲内にSQL文を持つ表へのアクセス。表は機械メーカー設定。ソフトキー:SQL BIND,SQL SELECT,SQL EXECUTE(Select文),SQL FETCH,SQL ROLLBACK,SQL COMMIT,SQL UPDATE,SQL INSERT。開始したトランザクションは読取のみでも必ず終了要。コード555343時のみ、メートル法。",
+    "title": "SQL文による表へのアクセス"
+  },
+  "SQRT": {
+    "desc": "数式入力。平方根を求める（square root）。FN形式はFN 5。",
+    "title": "平方根",
+    "example": "Q22 = SQRT 25"
+  },
+  "STRCOMP": {
+    "desc": "ストリングパラメータのアルファベット順を比較する。結果は同一=0、1つ目が2つ目より前=-1、1つ目が2つ目より後=+1。",
+    "title": "アルファベット順序の比較",
+    "example": "Q52 = STRCOMP ( SRC_QS12 SEA_QS14 )"
+  },
+  "STRLEN": {
+    "desc": "選択可能なストリングパラメータに保存されているテキストの長さを報告する。選択されたストリングパラメータが定義されていない場合は結果-1が送られる。",
+    "title": "ストリングパラメータの長さ",
+    "example": "Q52 = STRLEN ( SRC_QS15 )"
+  },
+  "SUBSTR": {
+    "desc": "ストリングパラメータから指定可能な範囲をコピーする。テキストストリングの最初の文字は内部的には0番目の位置で始まる。",
+    "title": "部分ストリングをコピー",
+    "example": "QS13 = SUBSTR ( SRC_QS10 BEG2 LEN4 )"
+  },
+  "SYNC": {
+    "desc": "FN 20: WAIT FOR SYNC形式で、前計算を停止してリアルタイムと同期化する指定。",
+    "title": "同期化（FN 20の語）"
+  },
+  "SYSREAD": {
+    "desc": "FN 18: SYSREAD形式でシステムデータ読取りを表す語。",
+    "title": "システムデータの読取り（FN 18の語）"
+  },
+  "SYSSTR": {
+    "desc": "システムデータを読み取ってストリングパラメータに保存する。選択はグループ番号（ID）および番号（NR）で行い、IDXおよびDATの入力は不要。IDグループは\n10010プログラム情報（\nNR1現在のメインプログラムのパス、\nNR3 CYCL DEF 12 PGM CALLで選択されたサイクルのパス、\nNR10 SEL PGMで選択されたプログラムのパス）、\n10025チャネルデータ（\nNR1チャネル名）、\n10060工具呼出しでプログラミングした値（\nNR1工具名）、\n10290キネマティクス（\nNR10最後のFUNCTION MODEブロックでプログラミングしたキネマティクス）、\n10350タッチプローブのデータ（\nNR50アクティブなタッチプローブTSのプローブタイプ、\nNR70アクティブなタッチプローブTTのプローブタイプ、\nNR73 MP activeTTからのアクティブなタッチプローブTTのキー名）、\n10510パレット加工のデータ（\nNR1パレットの名前、\nNR2現在選択されているパレット表のパス）、\n10630 NCソフトウェアバージョン（\nNR10バージョン識別）、\n10855アンバランスサイクルに関する情報（\nNR1アクティブなキネマティクスに属するアンバランス較正表のパス）、\n10950工具データ（\nNR1工具名、\nNR2工具のDOC入力、\nNR3 AFC制御設定、\nNR4工具運搬機の運動学）の計9グループ17件。iTNC530: システム時間の割当てにSYSSTR( ID321 NR0 )の例がある。",
+    "title": "システムデータを読み取る（ストリング）"
+  },
+  "SYSWRITE": {
+    "desc": "FN 17: SYSWRITEの語。",
+    "title": "システムデータの書込み（FN 17の語）"
+  },
+  "TABOPEN": {
+    "desc": "FN 26: TABOPEN形式で自由に定義可能な表を開くことを表す語。",
+    "title": "表を開く（FN 26の語）"
+  },
+  "TABREAD": {
+    "desc": "FN 28: TABREAD形式で開いた表からの読取りを表す語。",
+    "title": "表から読み取る（FN 28の語）"
+  },
+  "TABWRITE": {
+    "desc": "FN 27: TABWRITE形式で開いた表への書込みを表す語。",
+    "title": "表に書き込む（FN 27の語）"
+  },
+  "TAN": {
+    "desc": "数式入力。角度の正接。FN形式の単独TANは無い。",
+    "title": "正接",
+    "example": "Q46 = TAN 45"
+  },
+  "TOCHAR": {
+    "desc": "数値をストリングパラメータに変換する。一緒に変換する小数点以下の桁数を指定できる。",
+    "title": "数値をストリングパラメータに変換",
+    "example": "QS11 = TOCHAR ( DAT+Q50 DECIMALS3 )"
+  },
+  "TONUMB": {
+    "desc": "ストリングパラメータを数値に変換する。変換する値は数値だけで構成されている必要があり、含まれる数値は1つだけでなければならない。",
+    "title": "ストリングパラメータを数値に変換",
+    "example": "Q82 = TONUMB ( SRC_QS11 )"
+  },
+  "UNDEFINED": {
+    "desc": "Qパラメータをリセットした状態。位置を未定義のQパラメータでプログラムすると、制御装置ではその動作を無視する。FN 9のIS UNDEFINED形式で判定できる。",
+    "title": "未定義",
+    "example": "FN 0: Q5 SET UNDEFINED"
+  },
+  "UPDATE": {
+    "desc": "Qで用意したデータを、インデックス指定した結果セット行へ転送。既存行は全て上書き。結果0=正常,1=エラー。インデックスなし=最初の行(n=0)。コード555343時のみ、メートル法。",
+    "title": "SQL UPDATE",
+    "example": "SQL UPDATE Q1 HANDLE Q5 INDEX5"
+  },
+  "WAIT": {
+    "desc": "FN 20: WAIT FOR形式でNCとPLCの同期化を表す語。",
+    "title": "WAIT FOR（FN 20の語）"
+  },
+  "||": {
+    "desc": "複数のストリングパラメータを結合させる結合演算子。",
+    "title": "ストリング結合演算子",
+    "example": "QS10 = QS12 || QS13 || QS14"
+  }
+}
