@@ -7,12 +7,12 @@ exports.parseExcel = parseExcel;
 //importParser.ts
 const ExcelJS = require("exceljs");
 const util_1 = require("util");
-const varsDictionary_1 = require("./varsDictionary");
-const userVariables_1 = require("./userVariables");
-const namePatterns_1 = require("./namePatterns");
+const varsDictionary_1 = require("../parts/varsDictionary");
+const userVariables_1 = require("../parts/userVariables");
+const namePatterns_1 = require("../parts/namePatterns");
 const forbiddenField_1 = require("./forbiddenField");
-const dictTypes_1 = require("./dictTypes");
-const exampleFormat_1 = require("./exampleFormat");
+const dictTypes_1 = require("../parts/dictTypes");
+const exampleFormat_1 = require("../parts/exampleFormat");
 // commentOnly / customColor は取込で扱う欄、vars は二層varsの生成宣言。
 // exampleStyle を含む既知キーと合わせ、未知キー保持の対象から除く。
 const JSON_HANDLED_ENTRY_KEYS = new Set([...dictTypes_1.KNOWN_ENTRY_KEYS, 'commentOnly', 'customColor', 'vars']);

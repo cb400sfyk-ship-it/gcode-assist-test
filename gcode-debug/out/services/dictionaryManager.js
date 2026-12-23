@@ -1,20 +1,31 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DictionaryManager = void 0;
+exports.setCacheInvalidationHandler = setCacheInvalidationHandler;
+exports.parseImportExcel = parseImportExcel;
+exports.exportDictionaryTemplate = exportDictionaryTemplate;
+exports.saveDictionaryBackupFile = saveDictionaryBackupFile;
+exports.promptOldDictionaryBackupRestore = promptOldDictionaryBackupRestore;
 // dictionaryManager.ts
 const vscode = require("vscode");
 const fs = require("fs");
 const path = require("path");
-const memoryCache_1 = require("./memoryCache");
-const dictionaryJson_1 = require("./dictionaryJson");
-const dictTypes_1 = require("./dictTypes");
-const varsDictionary_1 = require("./varsDictionary");
-const userVariables_1 = require("./userVariables");
-const labelCheck_1 = require("../coreModule/errorChecker/labelCheck");
-const namePatterns_1 = require("./namePatterns");
+// 保存後のキャッシュ消去は、入口が登録した依頼先へ頼む（読込の実体を import しない）
+let cacheInvalidationHandler;
+function setCacheInvalidationHandler(handler) {
+    cacheInvalidationHandler = handler;
+}
+const dictionaryJson_1 = require("../parts/dictionaryJson");
+const dictTypes_1 = require("../parts/dictTypes");
+const varsDictionary_1 = require("../parts/varsDictionary");
+const userVariables_1 = require("../parts/userVariables");
+const labelCheck_1 = require("../parts/labelCheck");
+const namePatterns_1 = require("../parts/namePatterns");
 const dictionaryBackup_1 = require("./dictionaryBackup");
 const forbiddenField_1 = require("./forbiddenField");
 const importParser_1 = require("./importParser");
+const importParser_2 = require("./importParser");
+const templateExporter_1 = require("./templateExporter");
 class DictionaryManager {
     _context;
     constructor(_context) {
@@ -484,7 +495,7 @@ class DictionaryManager {
             await (0, dictionaryBackup_1.writeFileAtomic)(settingsToSave.settingsPath, JSON.stringify(settingsToSave.settings, null, 4));
         }
         vscode.window.showInformationMessage(`[${machineName}]へ保存済み。`);
-        (0, memoryCache_1.clearDictionaryCache)();
+        cacheInvalidationHandler?.();
         onSaveComplete();
     }
     applyNamePatterns(dict, declarations) {
@@ -865,4 +876,18 @@ class DictionaryManager {
     }
 }
 exports.DictionaryManager = DictionaryManager;
+// 編集の枝の入口。入口（extension）はこの枝の内部（取込の変換・雛形の出力・控え）へ
+// 直接触れず、ここを通す。
+async function parseImportExcel(base64Data, fileName) {
+    return (0, importParser_2.parseExcel)(base64Data, fileName);
+}
+async function exportDictionaryTemplate() {
+    return (0, templateExporter_1.exportExcelTemplate)();
+}
+async function saveDictionaryBackupFile(context) {
+    return (0, dictionaryBackup_1.saveDictionaryBackup)(context);
+}
+async function promptOldDictionaryBackupRestore(context, onRestored) {
+    return (0, dictionaryBackup_1.promptRestoreOldDictionaryBackups)(context, onRestored);
+}
 //# sourceMappingURL=dictionaryManager.js.map

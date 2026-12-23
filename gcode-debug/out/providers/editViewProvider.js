@@ -6,7 +6,7 @@ const vscode = require("vscode");
 const path = require("path");
 const editViewHtml_1 = require("../views/editViewHtml");
 const dictionaryManager_1 = require("../services/dictionaryManager");
-const syntaxHighlighter_1 = require("../syntax/syntaxHighlighter"); // 💡 追加: スタイルマップのインポート
+const exampleFormat_1 = require("../parts/exampleFormat");
 class EditViewProvider {
     _context;
     _onSaveComplete;
@@ -34,7 +34,7 @@ class EditViewProvider {
         const dataDir = path.join(this._context.extensionUri.fsPath, 'data');
         const machineDirs = this._manager.getDirectories(dataDir);
         // 💡 変更: マスターデータ(exampleStyleMap)をHTMLジェネレータに渡す
-        webviewView.webview.html = (0, editViewHtml_1.getHtmlContent)(machineDirs, syntaxHighlighter_1.exampleStyleMap, dataDir);
+        webviewView.webview.html = (0, editViewHtml_1.getHtmlContent)(machineDirs, exampleFormat_1.exampleStyleMap, dataDir);
         webviewView.webview.onDidReceiveMessage(async (message) => {
             switch (message.command) {
                 case 'updatePending': {

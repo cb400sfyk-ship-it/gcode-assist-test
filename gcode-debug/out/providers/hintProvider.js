@@ -1,28 +1,60 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.GCodeHintProvider = void 0;
+exports.setDictionaryService = setDictionaryService;
+exports.setEditViewOpener = setEditViewOpener;
+exports.setDiagnosticsReader = setDiagnosticsReader;
+exports.setCheckRefreshHandler = setCheckRefreshHandler;
 exports.clearEncodingCheckCache = clearEncodingCheckCache;
 exports.rangeContainsCursorOrSelection = rangeContainsCursorOrSelection;
 exports.lookupExternalHintDetail = lookupExternalHintDetail;
 exports.updateHint = updateHint;
 // hintProvider.ts
 const vscode = require("vscode");
-const errorCheckerManager_1 = require("../coreModule/errorChecker/errorCheckerManager");
-const extension_1 = require("../extension");
-const syntaxHighlighter_1 = require("../syntax/syntaxHighlighter");
-const memoryCache_1 = require("../services/memoryCache");
-const userVariables_1 = require("../services/userVariables");
-const syntaxHighlighter_2 = require("../syntax/syntaxHighlighter");
-const commentSpec_1 = require("../coreModule/commentSpec");
+let dictionaryService;
+function setDictionaryService(service) {
+    dictionaryService = service;
+}
+function loadDictionary(document, context) {
+    return dictionaryService ? dictionaryService.loadDictionary(document, context) : {};
+}
+function isDictionaryLoadPending() {
+    return dictionaryService ? dictionaryService.isDictionaryLoadPending() : false;
+}
+function getExtensionConfig() {
+    return dictionaryService ? dictionaryService.getExtensionConfig() : {};
+}
+function getManualDictionaryPath(uri) {
+    return dictionaryService ? dictionaryService.getManualDictionaryPath(uri) : undefined;
+}
+function peekDictionaryTarget(document, context) {
+    return dictionaryService ? dictionaryService.peekDictionaryTarget(document, context) : { name: '', cached: false };
+}
+const userVariables_1 = require("../parts/userVariables");
+const commentSpec_1 = require("../parts/commentSpec");
 const environmentResolver_1 = require("../coreModule/environmentResolver");
-const languageEncoding_1 = require("../coreModule/languageEncoding");
-const dictTypes_1 = require("../services/dictTypes");
-const keyTrie_1 = require("../coreModule/keyTrie");
-const namePatterns_1 = require("../services/namePatterns");
-const exampleFormat_1 = require("../services/exampleFormat");
+const dictTypes_1 = require("../parts/dictTypes");
+const keyTrie_1 = require("../parts/keyTrie");
+const namePatterns_1 = require("../parts/namePatterns");
+const exampleFormat_1 = require("../parts/exampleFormat");
 // 文字化け判定は文書実体と版で持つ。同じ版では正常・文字化けとも
 // 全文を読み直さず、閉じて再開した文書や再利用URIへ判定を引き継がない。
 let encodingCheckCache = new WeakMap();
+// 編集画面を開く依頼先は入口が起動時に登録する（編集画面の実体を import しない）
+let editViewOpener;
+function setEditViewOpener(opener) {
+    editViewOpener = opener;
+}
+// 現在の診断を読む関数は入口が起動時に登録する（検査の実行監督を import しない）
+let diagnosticsReader;
+function setDiagnosticsReader(reader) {
+    diagnosticsReader = reader;
+}
+// 再検査・再色付けは入口が登録したコールバックへ依頼する（検査と色付けを直接呼ばない）
+let checkRefreshHandler;
+function setCheckRefreshHandler(handler) {
+    checkRefreshHandler = handler;
+}
 function clearEncodingCheckCache() {
     encodingCheckCache = new WeakMap();
 }
@@ -225,7 +257,7 @@ function dictionaryHintCacheEntry(loaded, cache) {
             mnemonicsList: buildDictList(mnemonicsKeys, dictFiles.mnemonics, dictTypesFor),
             userVariablesList: buildUserVariablesList(userVariables, dictTypesFor)
         };
-        if (!(0, memoryCache_1.getExtensionConfig)().useMemoryCache) {
+        if (!getExtensionConfig().useMemoryCache) {
             cache.clear();
         }
         cache.delete(dictData);
@@ -434,9 +466,9 @@ function updateHint(editor, provider, context, sendToEditView = true) {
     }
     const doc = editor.document;
     // 辞書データを読み込む（ここで空になっていないかを後でチェック）
-    const { dict: dictData, dictFiles, dbPath, settings, cmdTrie, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, userVariablesKeys, userVariables, varsDictionary } = (0, memoryCache_1.loadDictionary)(doc, context);
+    const { dict: dictData, dictFiles, dbPath, settings, cmdTrie, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, userVariablesKeys, userVariables, varsDictionary } = loadDictionary(doc, context);
     if (!dbPath) {
-        provider.updateHint('', null, [], '', settings.theme || { backgroundColor: "#333333", textColor: "#ffffff" }, [], [], (0, memoryCache_1.getExtensionConfig)().checkMode, 0, undefined, [], [], [], []);
+        provider.updateHint('', null, [], '', settings.theme || { backgroundColor: "#333333", textColor: "#ffffff" }, [], [], getExtensionConfig().checkMode, 0, undefined, [], [], [], []);
         return;
     }
     // 同じ文書・同じ版の判定だけ再利用し、編集で版が変わったら全文を見る。
@@ -454,7 +486,7 @@ function updateHint(editor, provider, context, sendToEditView = true) {
         encodingCheckCache.set(doc, encodingCheck);
     }
     if (encodingCheck.garbled) {
-        provider.showEncodingWarning((0, languageEncoding_1.encodingDisplayName)((0, environmentResolver_1.getLanguageEncoding)(doc.languageId)));
+        provider.showEncodingWarning((0, environmentResolver_1.encodingDisplayName)((0, environmentResolver_1.getLanguageEncoding)(doc.languageId)));
         return;
     }
     const line = editor.selection.active.line;
@@ -477,17 +509,17 @@ function updateHint(editor, provider, context, sendToEditView = true) {
         }
     }
     const theme = settings.theme || { backgroundColor: "#333333", textColor: "#ffffff" };
-    const { checkMode } = (0, memoryCache_1.getExtensionConfig)();
+    const { checkMode } = getExtensionConfig();
     const loaded = { dict: dictData, dictFiles, dbPath, settings, cmdTrie, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, userVariablesKeys, userVariables, varsDictionary };
     const cacheEntry = dictionaryHintCacheEntry(loaded, dictListCache);
     const { gcodeList, mcodeList, varsList, funcsList, mnemonicsList, userVariablesList } = cacheEntry;
-    const diags = extension_1.diagnosticCollection.get(doc.uri) || [];
+    const diags = diagnosticsReader ? diagnosticsReader(doc.uri) : [];
     const lineDiags = diags.filter(d => d.range.start.line === line);
     const errorMessages = lineDiags.map(d => d.message);
     const result = lookupHintDetail(loaded, cacheEntry, currentLineText, charIdx, selectedRange);
     const hintData = result.exact?.data;
     const targetCommand = result.exact?.targetCommand ?? "";
-    if (hintData && extension_1.editViewProvider && sendToEditView) {
+    if (hintData && editViewOpener && sendToEditView) {
         // dictType: 辞書の実カテゴリを優先し、なければ表示と同じ数え方
         // (登録されている辞書を全て数える dictTypesFor) の先頭で決める。
         // どの辞書にも無ければ未確定のまま渡す。
@@ -504,7 +536,7 @@ function updateHint(editor, provider, context, sendToEditView = true) {
         };
         // machineName: dbPath は '\n' 区切りの階層パスなので、最後のセグメントをフォルダ名として渡す
         const machineNameForEdit = dbPath.split('\n').filter((s) => s.length > 0).join('/');
-        extension_1.editViewProvider.sendExistingDefinition(payload, machineNameForEdit);
+        editViewOpener(payload, machineNameForEdit);
     }
     provider.updateHint(result.detail.command, result.detail.hint, errorMessages, dbPath, theme, gcodeList, mcodeList, checkMode, diags.length, varsList, funcsList, mnemonicsList, userVariablesList, result.detail.dictTypes);
 }
@@ -566,11 +598,10 @@ class GCodeHintProvider {
                     const forceFull = (message.command === 'triggerCheckFull');
                     const ranges = forceFull ? undefined : editor.visibleRanges;
                     const work = () => {
-                        (0, errorCheckerManager_1.updateDiagnostics)(editor.document, this._context, ranges, forceFull);
-                        (0, syntaxHighlighter_1.updateDecorations)(editor, this._context);
+                        checkRefreshHandler?.(editor, ranges, forceFull);
                     };
-                    if ((0, memoryCache_1.isDictionaryLoadPending)()) {
-                        const name = (0, memoryCache_1.getManualDictionaryPath)(editor.document.uri.toString()) ?? editor.document.languageId;
+                    if (isDictionaryLoadPending()) {
+                        const name = getManualDictionaryPath(editor.document.uri.toString()) ?? editor.document.languageId;
                         void this.runWithDictionaryLoading(name, work);
                     }
                     else {
@@ -591,7 +622,7 @@ class GCodeHintProvider {
                 this._sendListItem(message);
             }
         });
-        const styleMapJson = JSON.stringify(syntaxHighlighter_2.exampleStyleMap);
+        const styleMapJson = JSON.stringify(exampleFormat_1.exampleStyleMap);
         const savedListOptions = this._context.globalState.get('hintListDisplayOptions', { title: true, desc: false, example: false, format: false, checkSpace: false });
         const listOptionsJson = JSON.stringify(savedListOptions);
         webviewView.webview.html = `
@@ -630,7 +661,7 @@ class GCodeHintProvider {
                     .dict-names { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
                     .dict-name { font-size: 0.72em; line-height: 1.4; padding: 0 5px; border: 1px solid var(--vscode-panel-border); border-radius: 3px; opacity: 0.8; }
                     h3 { margin-top: 0; margin-bottom: 5px; font-size: 1.1em; }
-                    p { margin: 0; font-size: 0.95em; line-height: 1.4; color: var(--vscode-sideBar-foreground); }
+                    p { margin: 0; font-size: 0.95em; line-height: 1.4; color: var(--vscode-sideBar-foreground); white-space: pre-line; }
                     
                     .example-container { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--vscode-panel-border); }
                     .example-title { font-size: 0.85em; opacity: 0.8; font-weight: bold; margin-bottom: 6px; letter-spacing: 0.3px; display: flex; align-items: center; }
@@ -1192,7 +1223,7 @@ class GCodeHintProvider {
                 updateHint(editor, this, this._context);
             }
         };
-        const peek = (0, memoryCache_1.peekDictionaryTarget)(editor.document, this._context);
+        const peek = peekDictionaryTarget(editor.document, this._context);
         if (peek.cached) {
             work();
         }

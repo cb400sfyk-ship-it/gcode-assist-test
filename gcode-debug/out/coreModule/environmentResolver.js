@@ -7,11 +7,12 @@ exports.getEnabledLanguages = getEnabledLanguages;
 exports.resolveLanguageId = resolveLanguageId;
 exports.enforceCorrectLanguageId = enforceCorrectLanguageId;
 exports.getLanguageEncoding = getLanguageEncoding;
+exports.declaredEncodingFromPackage = declaredEncodingFromPackage;
+exports.encodingDisplayName = encodingDisplayName;
 //environmentResolver.ts
 const vscode = require("vscode");
 const path = require("path");
 const fs = require("fs");
-const languageEncoding_1 = require("./languageEncoding");
 function packageJsonPath() {
     return path.join(__dirname, '..', '..', 'package.json');
 }
@@ -118,7 +119,7 @@ function getLanguageEncoding(languageId) {
     }
     catch { /* 設定が引けない環境では宣言へ落とす */ }
     try {
-        const declared = (0, languageEncoding_1.declaredEncodingFromPackage)(readPackageJson(), languageId);
+        const declared = declaredEncodingFromPackage(readPackageJson(), languageId);
         if (declared) {
             return declared;
         }
@@ -127,5 +128,23 @@ function getLanguageEncoding(languageId) {
         console.error('Failed to read declared encoding:', error);
     }
     return 'utf8';
+}
+/** package.json の configurationDefaults から言語の宣言 encoding を引く */
+function declaredEncodingFromPackage(packageJson, languageId) {
+    const defaults = packageJson?.contributes?.configurationDefaults;
+    if (!defaults || typeof defaults !== 'object') {
+        return undefined;
+    }
+    const enc = defaults[`[${languageId}]`]?.['files.encoding'];
+    return typeof enc === 'string' && enc ? enc : undefined;
+}
+/** VS Code のエンコード選択画面での表示名。未知の encoding はそのまま返す */
+function encodingDisplayName(encoding) {
+    const names = {
+        'shiftjis': 'Japanese (Shift JIS)',
+        'utf8': 'UTF-8',
+        'windows1252': 'Western (Windows 1252)'
+    };
+    return names[encoding.toLowerCase()] ?? encoding;
 }
 //# sourceMappingURL=environmentResolver.js.map

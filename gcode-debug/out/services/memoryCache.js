@@ -16,14 +16,13 @@ exports.getDictionaryFiles = getDictionaryFiles;
 const vscode = require("vscode");
 const path = require("path");
 const fs = require("fs");
-const dictionaryResolver_1 = require("./dictionaryResolver");
 const environmentResolver_1 = require("../coreModule/environmentResolver");
-const dictionaryJson_1 = require("./dictionaryJson");
-const commentSpec_1 = require("../coreModule/commentSpec");
-const operatorSpec_1 = require("../coreModule/operatorSpec");
-const userVariables_1 = require("./userVariables");
-const keyTrie_1 = require("../coreModule/keyTrie");
-const varsDictionary_1 = require("./varsDictionary");
+const dictionaryJson_1 = require("../parts/dictionaryJson");
+const commentSpec_1 = require("../parts/commentSpec");
+const operatorSpec_1 = require("../parts/operatorSpec");
+const userVariables_1 = require("../parts/userVariables");
+const keyTrie_1 = require("../parts/keyTrie");
+const varsDictionary_1 = require("../parts/varsDictionary");
 // gcode.useMemoryCache が ON のとき、辞書切り替え (clearDictionaryCache) で
 // 重いキャッシュを消さず辞書ごとに保持する。無効化は mtime+size 署名で行うため、
 // 外部編集・辞書編集保存は次回ロードで反映される。OFF のときは従来通り
@@ -43,6 +42,20 @@ function touchLru(map, key, value, maxEntries) {
         const oldest = map.keys().next().value;
         map.delete(oldest);
     }
+}
+// 辞書解決用パス生成（langIdベース）。旧 dictionaryResolver から移転
+// 💡 辞書解決用パス生成（langIdベース）
+function buildDictPath(langId, baseDir, machineDir) {
+    // 💡 修正箇所1：無意味なディレクトリ名取得を廃止し、常に langId (osp等) をルートとする
+    const topFolder = langId;
+    if (!machineDir) {
+        return topFolder;
+    }
+    const relativePath = path.relative(baseDir, machineDir);
+    const segments = relativePath.split(path.sep).filter((segment) => segment.length > 0);
+    const resolvedPath = [topFolder, ...segments].join('\n');
+    // 💡 【追跡用ログ】デバッグコンソールに出力
+    return resolvedPath;
 }
 const parsedJsonCache = new Map();
 // loadDictionary 結果のキャッシュ。候補ファイル群の mtime+size 署名が
@@ -197,7 +210,7 @@ function findMachineFolder(baseDir, machineModel) {
 // ドキュメントに適用される辞書フォルダを解決する。
 // 優先順位: 手動割当 > 機種名コメント検索 > 制御盤汎用 (segments は [langId] のみ)。
 function resolveTarget(document, context) {
-    const langId = (0, dictionaryResolver_1.resolveLanguageId)(document);
+    const langId = (0, environmentResolver_1.resolveLanguageId)(document);
     const jsonEncodings = (0, dictionaryJson_1.dictionaryJsonEncodings)(langId);
     const dataDir = path.join(context.extensionPath, 'data');
     const baseDir = path.join(dataDir, langId);
@@ -317,7 +330,7 @@ function resolveTarget(document, context) {
             return {
                 langId,
                 segments,
-                dbPath: (0, dictionaryResolver_1.buildDictPath)(langId, baseDir, foundDir),
+                dbPath: buildDictPath(langId, baseDir, foundDir),
                 jsonEncodings,
                 dataDir
             };

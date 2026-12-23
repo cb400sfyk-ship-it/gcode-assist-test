@@ -1,6 +1,5 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.editViewProvider = exports.diagnosticCollection = void 0;
 exports.activate = activate;
 exports.deactivate = deactivate;
 //extension.ts
@@ -11,15 +10,14 @@ const hintProvider_1 = require("./providers/hintProvider");
 const configViewProvider_1 = require("./providers/configViewProvider");
 const environmentResolver_1 = require("./coreModule/environmentResolver");
 const editViewProvider_1 = require("./providers/editViewProvider");
-const importParser_1 = require("./services/importParser");
-const templateExporter_1 = require("./services/templateExporter");
 const importViewProvider_1 = require("./providers/importViewProvider");
 const memoryCache_1 = require("./services/memoryCache");
-const dictionaryJson_1 = require("./services/dictionaryJson");
-const dictionaryBackup_1 = require("./services/dictionaryBackup");
-const errorCheckerManager_1 = require("./coreModule/errorChecker/errorCheckerManager");
+const dictionaryManager_1 = require("./services/dictionaryManager");
+const dictionaryJson_1 = require("./parts/dictionaryJson");
+const errorCheckerManager_1 = require("./errorChecker/errorCheckerManager");
 const hintProvider_2 = require("./providers/hintProvider");
 const syntaxHighlighter_1 = require("./syntax/syntaxHighlighter");
+let editViewProvider;
 // =========================================================================
 // 🚀 拡張機能の起動（activate）
 // =========================================================================
@@ -179,8 +177,19 @@ function activate(context) {
     }
     terminal.show();
     vscode.commands.executeCommand('gcode.hintView.focus');
-    exports.diagnosticCollection = vscode.languages.createDiagnosticCollection('gcode');
+    context.subscriptions.push((0, errorCheckerManager_1.initDiagnosticCollection)());
+    // 辞書の供給と、保存後のキャッシュ消去の依頼先を各枝へ登録する
+    (0, errorCheckerManager_1.setDictionaryLoader)(memoryCache_1.loadDictionary);
+    (0, errorCheckerManager_1.setDictionaryTargetPeeker)(memoryCache_1.peekDictionaryTarget);
+    (0, syntaxHighlighter_1.setDictionaryLoader)(memoryCache_1.loadDictionary);
+    (0, hintProvider_1.setDictionaryService)({ loadDictionary: memoryCache_1.loadDictionary, isDictionaryLoadPending: memoryCache_1.isDictionaryLoadPending, getExtensionConfig: memoryCache_1.getExtensionConfig, getManualDictionaryPath: memoryCache_1.getManualDictionaryPath, peekDictionaryTarget: memoryCache_1.peekDictionaryTarget });
+    (0, dictionaryManager_1.setCacheInvalidationHandler)(() => (0, memoryCache_1.clearDictionaryCache)());
     const provider = new hintProvider_1.GCodeHintProvider(context);
+    (0, hintProvider_1.setDiagnosticsReader)((uri) => (0, errorCheckerManager_1.getDocumentDiagnostics)(uri));
+    (0, hintProvider_1.setCheckRefreshHandler)((editor, ranges, forceFull) => {
+        (0, errorCheckerManager_1.updateDiagnostics)(editor.document, context, ranges, forceFull);
+        (0, syntaxHighlighter_1.updateDecorations)(editor, context);
+    });
     context.subscriptions.push(vscode.window.registerWebviewViewProvider('gcode.hintView', provider));
     refreshWithDictionaryLoading = async (document, work, options) => {
         // 辞書解決を伴う再描画のたびに、プルダウン表示を解決先へ追随させる
@@ -288,13 +297,13 @@ function activate(context) {
     // 起動時の保存はしない。失敗は握り潰さず表示する (辞書自体の保存は
     // 完了しているため、その旨を文面で分ける)。
     const backupDictionaryAfterSave = () => {
-        void (0, dictionaryBackup_1.saveDictionaryBackup)(context).catch(error => {
+        void (0, dictionaryManager_1.saveDictionaryBackupFile)(context).catch(error => {
             console.error('[GCode] 辞書バックアップの保存に失敗しました:', error);
             void vscode.window.showErrorMessage(`辞書は保存済み。バックアップ失敗: ${error instanceof Error ? error.message : String(error)}`);
         });
     };
     // 💡 辞書マネージャーの登録
-    exports.editViewProvider = new editViewProvider_1.EditViewProvider(context, () => {
+    editViewProvider = new editViewProvider_1.EditViewProvider(context, () => {
         backupDictionaryAfterSave();
         (0, memoryCache_1.clearDictionaryCache)();
         // アクティブなエディタがあれば、即座に画面を再描画する
@@ -308,7 +317,8 @@ function activate(context) {
             }, { force: true });
         }
     });
-    context.subscriptions.push(vscode.window.registerWebviewViewProvider("gcode.editView", exports.editViewProvider, {
+    (0, hintProvider_1.setEditViewOpener)((data, machineName) => editViewProvider.sendExistingDefinition(data, machineName));
+    context.subscriptions.push(vscode.window.registerWebviewViewProvider("gcode.editView", editViewProvider, {
         webviewOptions: { retainContextWhenHidden: true }
     }));
     // 💡 エンコーディング設定変更の監視イベント
@@ -538,7 +548,7 @@ function activate(context) {
     }));
     // 💡 雛形出力コマンドの登録
     context.subscriptions.push(vscode.commands.registerCommand('gcode.exportTemplate', async () => {
-        await (0, templateExporter_1.exportExcelTemplate)();
+        await (0, dictionaryManager_1.exportDictionaryTemplate)();
     }));
     // 💡 マクロエンジン起動の委譲コマンド
     // 本体側ではエンジン側コマンドID（gcodeMacroEngine.openPanel）を宣言・登録しない
@@ -564,7 +574,7 @@ function activate(context) {
                 title: "読込中…",
                 cancellable: false
             }, async () => {
-                const parsedItems = await (0, importParser_1.parseExcel)(base64Data, fileName);
+                const parsedItems = await (0, dictionaryManager_1.parseImportExcel)(base64Data, fileName);
                 if (parsedItems.length > 0) {
                     // ⭕ 修正箇所：editViewProvider ではなく、自分自身の画面(importProvider)にデータを送る
                     importProvider.addImportedItems(parsedItems);
@@ -708,7 +718,7 @@ function activate(context) {
          * 失敗時は例外を投げる (表示は呼び出し側の責務)。
          */
         saveDictionaryBackup: async () => {
-            return (0, dictionaryBackup_1.saveDictionaryBackup)(context);
+            return (0, dictionaryManager_1.saveDictionaryBackupFile)(context);
         },
         /**
          * アドオンが指定した独立辞書・原文1行・桁で、ヒント詳細だけを追従させる。
@@ -758,14 +768,14 @@ function activate(context) {
     // その後そのバックアップを削除するか聞く (無ければ何も聞かない)。
     // activate をブロックしないよう待たずに実行する (公開APIの取得を
     // ダイアログ応答待ちにしない)。
-    void (0, dictionaryBackup_1.promptRestoreOldDictionaryBackups)(context, async () => {
+    void (0, dictionaryManager_1.promptOldDictionaryBackupRestore)(context, async () => {
         (0, memoryCache_1.clearDictionaryCache)();
         (0, errorCheckerManager_1.clearAllInitialScanStates)();
         (0, hintProvider_2.clearEncodingCheckCache)();
         // 復旧でフォルダ構成が変わり得るため辞書一覧を取り直す
         dictPaths = scanDictionaries(dataDir);
         refreshDictionaryDropdown();
-        await exports.editViewProvider.refreshDictionaryData();
+        await editViewProvider.refreshDictionaryData();
         if (vscode.window.activeTextEditor) {
             const editor = vscode.window.activeTextEditor;
             await refreshWithDictionaryLoading(editor.document, () => {
@@ -784,9 +794,7 @@ function activate(context) {
 // 🧩 独立した機能群（activateの外側）
 // =========================================================================
 function deactivate() {
-    if (exports.diagnosticCollection) {
-        exports.diagnosticCollection.dispose();
-    }
+    (0, errorCheckerManager_1.disposeDiagnosticCollection)();
     (0, syntaxHighlighter_1.disposeDecorations)();
 }
 //# sourceMappingURL=extension.js.map

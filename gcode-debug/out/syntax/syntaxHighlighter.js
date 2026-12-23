@@ -1,17 +1,24 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.exampleStyleMap = void 0;
+exports.setDictionaryLoader = setDictionaryLoader;
 exports.applyDecorationRangeEdits = applyDecorationRangeEdits;
 exports.updateDecorations = updateDecorations;
 exports.disposeDecorations = disposeDecorations;
 //syntaxHighlighter.ts
 const vscode = require("vscode");
-const memoryCache_1 = require("../services/memoryCache");
-const commentSpec_1 = require("../coreModule/commentSpec");
-const operatorSpec_1 = require("../coreModule/operatorSpec");
-const keyTrie_1 = require("../coreModule/keyTrie");
-const namePatterns_1 = require("../services/namePatterns");
-const userVariables_1 = require("../services/userVariables");
+// 辞書の供給は入口が起動時に登録する（読込の実体を import しない）。
+let registeredDictionaryLoader;
+function setDictionaryLoader(loader) {
+    registeredDictionaryLoader = loader;
+}
+function loadDictionary(document, context) {
+    return registeredDictionaryLoader ? registeredDictionaryLoader(document, context) : {};
+}
+const commentSpec_1 = require("../parts/commentSpec");
+const operatorSpec_1 = require("../parts/operatorSpec");
+const keyTrie_1 = require("../parts/keyTrie");
+const namePatterns_1 = require("../parts/namePatterns");
+const userVariables_1 = require("../parts/userVariables");
 const MAX_CACHED_DECORATION_SETS = 8;
 const decorationSets = new Map();
 // 文書URI -> 最後に適用した組のキー。可視文書の分だけ残す。
@@ -229,7 +236,7 @@ function updateDecorations(editor, context, visibleRanges) {
     } // 💡 波括弧を追加
     const document = editor.document;
     const uriString = document.uri ? document.uri.toString() : '';
-    const { dict, dbPath, settings, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, varsDictionary, cmdTrie, userVariables } = (0, memoryCache_1.loadDictionary)(document, context);
+    const { dict, dbPath, settings, gcodeKeys, mcodeKeys, varsKeys, funcsKeys, mnemonicsKeys, varsDictionary, cmdTrie, userVariables } = loadDictionary(document, context);
     if (!dbPath) {
         // どの色の組で塗られていたかによらず、このエディタ分だけ消す。
         for (const set of decorationSets.values()) {
@@ -717,50 +724,4 @@ function disposeDecorations() {
     appliedDecorationSets.clear();
     decorationRangeCache.clear();
 }
-exports.exampleStyleMap = {
-    "0": {
-        color: "auto",
-        name: ""
-    },
-    "1": {
-        color: "#ffffff",
-        name: ""
-    },
-    "2": {
-        color: "#b80000",
-        name: ""
-    },
-    "3": {
-        color: "#b86800",
-        name: ""
-    },
-    "4": {
-        color: "#b8b800",
-        name: ""
-    },
-    "5": {
-        color: "#06b800",
-        name: ""
-    },
-    "6": {
-        color: "#009cb8",
-        name: ""
-    },
-    "7": {
-        color: "#0025b8",
-        name: ""
-    },
-    "8": {
-        color: "#7500b8",
-        name: ""
-    },
-    "9": {
-        color: "#000000",
-        name: ""
-    },
-    "A": {
-        color: "#000000",
-        name: ""
-    }
-};
 //# sourceMappingURL=syntaxHighlighter.js.map
