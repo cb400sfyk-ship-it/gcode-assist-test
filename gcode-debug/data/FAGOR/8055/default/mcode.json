@@ -37,7 +37,7 @@
     },
     "M19": {
         "title": "主軸オリエンテーション",
-        "desc": "Spindle orientation。主軸を閉ループで位置決め。S=±角度",
+        "desc": "主軸オリエンテーション。主軸を閉ループで位置決め。S=±角度",
         "example": "M19 S_"
     },
     "M30": {
@@ -46,23 +46,23 @@
     },
     "M41": {
         "title": "主軸ギア1選択",
-        "desc": "【8060/8065系】Spindle gear change。gear 1（M41〜M44）"
+        "desc": "【8060/8065系】主軸ギア切替。gear 1（M41〜M44）"
     },
     "M42": {
         "title": "主軸ギア2選択",
-        "desc": "【8060/8065系】Spindle gear change。gear 2（M41〜M44）"
+        "desc": "【8060/8065系】主軸ギア切替。gear 2（M41〜M44）"
     },
     "M43": {
         "title": "主軸ギア3選択",
-        "desc": "【8060/8065系】Spindle gear change。gear 3（M41〜M44）"
+        "desc": "【8060/8065系】主軸ギア切替。gear 3（M41〜M44）"
     },
     "M44": {
         "title": "主軸ギア4選択",
-        "desc": "【8060/8065系】Spindle gear change。gear 4（M41〜M44）"
+        "desc": "【8060/8065系】主軸ギア切替。gear 4（M41〜M44）"
     },
     "M45": {
         "title": "補助主軸／回転工具",
-        "desc": "【8055系M/T】Auxiliary spindle / Live tool。S=±回転数で起動、S0で停止",
+        "desc": "【8055系M/T】補助主軸 / 回転工具。S=±回転数で起動、S0で停止",
         "example": "M45 S_\nM45 S0"
     }
 }

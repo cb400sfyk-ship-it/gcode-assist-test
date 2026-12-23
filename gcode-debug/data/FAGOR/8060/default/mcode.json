@@ -37,15 +37,15 @@
     },
     "M17": {
         "title": "サブルーチン終了",
-        "desc": "【8060/8065系】End of a global or local subroutine"
+        "desc": "【8060/8065系】グローバルまたはローカルサブルーチンの終了"
     },
     "M19": {
         "title": "主軸オリエンテーション",
-        "desc": "Spindle orientation。主軸を閉ループで位置決め"
+        "desc": "主軸オリエンテーション。主軸を閉ループで位置決め"
     },
     "M29": {
         "title": "サブルーチン終了",
-        "desc": "【8060/8065系】End of a global or local subroutine"
+        "desc": "【8060/8065系】グローバルまたはローカルサブルーチンの終了"
     },
     "M30": {
         "title": "プログラム終了",
@@ -53,18 +53,18 @@
     },
     "M41": {
         "title": "主軸ギア1選択",
-        "desc": "【8060/8065系】Spindle gear change。gear 1（M41〜M44）"
+        "desc": "【8060/8065系】主軸ギア切替。gear 1（M41〜M44）"
     },
     "M42": {
         "title": "主軸ギア2選択",
-        "desc": "【8060/8065系】Spindle gear change。gear 2（M41〜M44）"
+        "desc": "【8060/8065系】主軸ギア切替。gear 2（M41〜M44）"
     },
     "M43": {
         "title": "主軸ギア3選択",
-        "desc": "【8060/8065系】Spindle gear change。gear 3（M41〜M44）"
+        "desc": "【8060/8065系】主軸ギア切替。gear 3（M41〜M44）"
     },
     "M44": {
         "title": "主軸ギア4選択",
-        "desc": "【8060/8065系】Spindle gear change。gear 4（M41〜M44）"
+        "desc": "【8060/8065系】主軸ギア切替。gear 4（M41〜M44）"
     }
 }

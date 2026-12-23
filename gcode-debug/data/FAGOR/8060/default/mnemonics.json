@@ -1,597 +1,597 @@
 {
-    "#ABORT": {
-        "title": "Abort program execution",
-        "desc": "【8060/8065系】プログラム実行の中断"
-    },
-    "#ACS": {
-        "title": "Fixture coordinate system",
-        "desc": "【8060/8065系】治具座標系"
-    },
-    "#ANGAX OFF": {
-        "title": "Turn angular transformation off",
-        "desc": "【8060/8065系】角度変換OFF"
-    },
-    "#ANGAX ON": {
-        "title": "Turn angular transformation on",
-        "desc": "【8060/8065系】角度変換ON"
-    },
-    "#ANGAX SUSP": {
-        "title": "Freeze angular transformation",
-        "desc": "【8060/8065系】角度変換の凍結"
-    },
-    "#ASPLINE ENDTANG": {
-        "title": "Akima spline end tangent",
-        "desc": "【8060/8065系】Akimaスプライン終端接線"
-    },
-    "#ASPLINE MODE": {
-        "title": "Akima spline mode",
-        "desc": "【8060/8065系】Akimaスプラインのモード"
-    },
-    "#ASPLINE STARTTANG": {
-        "title": "Akima spline start tangent",
-        "desc": "【8060/8065系】Akimaスプライン始端接線"
-    },
-    "#AXIS": {
-        "title": "Axis for manual intervention",
-        "desc": "【8060/8065系】手動介入を適用する軸"
-    },
-    "#CALL": {
-        "title": "Call subroutine",
-        "desc": "【8060/8065系】サブルーチン呼出"
-    },
-    "#CALL AX": {
-        "title": "Add axis to configuration",
-        "desc": "【8060/8065系】構成へ軸を追加"
-    },
-    "#CALL SP": {
-        "title": "Add spindle to configuration",
-        "desc": "【8060/8065系】構成へ主軸を追加"
-    },
-    "#CAM OFF": {
-        "title": "Deactivate electronic cam",
-        "desc": "【8060/8065系】電子カムの無効化"
-    },
-    "#CAM ON": {
-        "title": "Activate electronic cam",
-        "desc": "【8060/8065系】電子カムの有効化"
-    },
-    "#CAX": {
-        "title": "Spindle as C axis",
-        "desc": "【8060/8065系】主軸をC軸として有効化"
-    },
-    "#CD OFF": {
-        "title": "Deactivate collision detection",
-        "desc": "【8060/8065系】衝突検出の無効化"
-    },
-    "#CD ON": {
-        "title": "Activate collision detection",
-        "desc": "【8060/8065系】衝突検出の有効化"
-    },
-    "#CLEAR": {
-        "title": "Clear channel synchronism marks",
-        "desc": "【8060/8065系】チャンネルの同期マークをクリア"
-    },
-    "#CLOSE": {
-        "title": "Close a file",
-        "desc": "【8060/8065系】ファイルを閉じる"
-    },
-    "#COMMENT BEGIN": {
-        "title": "Begin comment",
-        "desc": "【8060/8065系】コメント開始"
-    },
-    "#COMMENT END": {
-        "title": "End comment",
-        "desc": "【8060/8065系】コメント終了"
-    },
-    "#CONTJOG": {
-        "title": "Continuous jog feedrate",
-        "desc": "【8060/8065系】手動介入：連続ジョグ送り"
-    },
-    "#CS": {
-        "title": "Machining coordinate system",
-        "desc": "【8060/8065系】加工座標系"
-    },
-    "#CSROT OFF": {
-        "title": "Tool orientation in part coordinate system OFF",
-        "desc": "【8060/8065系】部品座標系での工具オリエンテーションキャンセル"
-    },
-    "#CSROT ON": {
-        "title": "Tool orientation in part coordinate system ON",
-        "desc": "【8060/8065系】部品座標系での工具オリエンテーション有効化"
-    },
-    "#CYL": {
-        "title": "C axis side machining",
-        "desc": "【8060/8065系】C軸：部品側面（旋削側）の加工"
-    },
-    "#DEF": {
-        "title": "Define macros",
-        "desc": "【8060/8065系】マクロ定義"
-    },
-    "#DEFROT": {
-        "title": "Rotary axis orientation discontinuities",
-        "desc": "【8060/8065系】回転軸オリエンテーション不連続の扱い"
-    },
-    "#DELETE": {
-        "title": "Initialize global user variables",
-        "desc": "【8060/8065系】グローバルユーザ変数の初期化"
-    },
-    "#DFHOLD": {
-        "title": "Disable feed hold",
-        "desc": "【8060/8065系】フィードホールド無効化"
-    },
-    "#DGWZ": {
-        "title": "Define graphic display area",
-        "desc": "【8060/8065系】グラフィック表示領域の定義"
-    },
-    "#DMC OFF": {
-        "title": "Deactivate DMC",
-        "desc": "【8060/8065系】DMC無効化"
-    },
-    "#DMC ON": {
-        "title": "Activate DMC",
-        "desc": "【8060/8065系】DMC有効化"
-    },
-    "#DSBLK": {
-        "title": "End of single-block treatment",
-        "desc": "【8060/8065系】シングルブロック処理の終了"
-    },
-    "#DSTOP": {
-        "title": "Disable stop",
-        "desc": "【8060/8065系】STOPキー無効化"
-    },
-    "#EFHOLD": {
-        "title": "Enable feed-hold signal",
-        "desc": "【8060/8065系】フィードホールド信号の有効化。未確定"
-    },
-    "#ERROR": {
-        "title": "Error message",
-        "desc": "【8060/8065系】エラーメッセージ表示"
-    },
-    "#ESBLK": {
-        "title": "Beginning of single-block treatment",
-        "desc": "【8060/8065系】シングルブロック処理の開始"
-    },
-    "#ESTOP": {
-        "title": "Enable stop",
-        "desc": "【8060/8065系】STOPキー有効化"
-    },
-    "#EXBLK": {
-        "title": "Execute block in channel",
-        "desc": "【8060/8065系】指定チャンネルでブロックを実行"
-    },
-    "#EXEC": {
-        "title": "Execute program in channel",
-        "desc": "【8060/8065系】指定チャンネルでプログラムを実行"
-    },
-    "#FACE": {
-        "title": "C axis face machining",
-        "desc": "【8060/8065系】C軸：部品端面の加工"
-    },
-    "#FEEDND": {
-        "title": "Smooth path and feedrate",
-        "desc": "【8060/8065系】経路と送りの平滑化"
-    },
-    "#FLUSH": {
-        "title": "Interrupt block preparation",
-        "desc": "【8060/8065系】ブロック準備の割込み"
-    },
-    "#FOLLOW OFF": {
-        "title": "Independent axis: end synchronization",
-        "desc": "【8060/8065系】独立軸：同期移動の終了"
-    },
-    "#FOLLOW ON": {
-        "title": "Independent axis: begin synchronization",
-        "desc": "【8060/8065系】独立軸：同期移動の開始（実座標）"
-    },
-    "#FREE AX": {
-        "title": "Free axis from configuration",
-        "desc": "【8060/8065系】構成から軸を解放"
-    },
-    "#FREE SP": {
-        "title": "Free spindle from configuration",
-        "desc": "【8060/8065系】構成から主軸を解放"
-    },
-    "#HSC OFF": {
-        "title": "Cancel HSC mode",
-        "desc": "【8060/8065系】HSCモードのキャンセル"
-    },
-    "#HSC ON": {
-        "title": "HSC mode (contouring error)",
-        "desc": "【8060/8065系】HSCモード：輪郭誤差の最適化"
-    },
-    "#HSC ON [FAST]": {
-        "title": "HSC mode (machining speed)",
-        "desc": "【8060/8065系】HSCモード：加工速度の最適化"
-    },
-    "#INCJOG": {
-        "title": "Incremental jog feedrate",
-        "desc": "【8060/8065系】手動介入：インクレメンタルジョグ送り"
-    },
-    "#INIT MACROTAB": {
-        "title": "Initialize macro table",
-        "desc": "【8060/8065系】マクロテーブルの初期化"
-    },
-    "#ISO": {
-        "title": "ISO generation",
-        "desc": "【8060/8065系】ISO生成"
-    },
-    "#KIN ID": {
-        "title": "Select kinematics",
-        "desc": "【8060/8065系】キネマティクスの選択"
-    },
-    "#KINORG": {
-        "title": "Transform part zero by table kinematics",
-        "desc": "【8060/8065系】テーブルキネマティクス位置を考慮した部品原点の変換"
-    },
-    "#LINK": {
-        "title": "Electronic coupling of axes",
-        "desc": "【8060/8065系】軸の電子結合有効化"
-    },
-    "#MASTER": {
-        "title": "Select master spindle",
-        "desc": "【8060/8065系】チャンネルのマスター主軸選択"
-    },
-    "#MCALL": {
-        "title": "Modal subroutine call with parameters",
-        "desc": "【8060/8065系】パラメータ初期化付きモーダルサブルーチン呼出"
-    },
-    "#MCS": {
-        "title": "Movement referred to machine zero",
-        "desc": "【8060/8065系】機械原点基準の移動指令"
-    },
-    "#MCS OFF": {
-        "title": "Deactivate MCS",
-        "desc": "【8060/8065系】機械座標系モード無効化"
-    },
-    "#MCS ON": {
-        "title": "Activate MCS",
-        "desc": "【8060/8065系】機械座標系モード有効化"
-    },
-    "#MDOFF": {
-        "title": "Make subroutine non-modal",
-        "desc": "【8060/8065系】サブルーチンを非モーダル化"
-    },
-    "#MEET": {
-        "title": "Activate mark in channel",
-        "desc": "【8060/8065系】指定チャンネルのマークを有効化"
-    },
-    "#MOVE": {
-        "title": "Independent axis positioning",
-        "desc": "【8060/8065系】独立軸の位置決め移動"
-    },
-    "#MPG": {
-        "title": "Handwheel resolution",
-        "desc": "【8060/8065系】手動介入：手輪の分解能"
-    },
-    "#MSG": {
-        "title": "Message",
-        "desc": "【8060/8065系】メッセージ表示"
-    },
-    "#OPEN": {
-        "title": "Open file for writing",
-        "desc": "【8060/8065系】書込み用にファイルを開く"
-    },
-    "#PARK": {
-        "title": "Park axis",
-        "desc": "【8060/8065系】軸のパーク"
-    },
-    "#PATH": {
-        "title": "Location of global subroutines",
-        "desc": "【8060/8065系】グローバルサブルーチンの所在定義"
-    },
-    "#PATHND": {
-        "title": "Smooth the path",
-        "desc": "【8060/8065系】経路の平滑化"
-    },
-    "#PCALL": {
-        "title": "Call subroutine with parameters",
-        "desc": "【8060/8065系】パラメータ付きサブルーチン呼出"
-    },
-    "#POLY": {
-        "title": "Polynomial interpolation",
-        "desc": "【8060/8065系】多項式補間"
-    },
-    "#PROBE 1": {
-        "title": "Tool calibration",
-        "desc": "【8060/8065系】工具校正サイクル"
-    },
-    "#PROBE 10": {
-        "title": "Rectangular center measurement",
-        "desc": "【8060/8065系】矩形中心測定（M）"
-    },
-    "#PROBE 11": {
-        "title": "Circle center measurement",
-        "desc": "【8060/8065系】円中心測定（M）"
-    },
-    "#PROBE 12": {
-        "title": "Table probe calibration",
-        "desc": "【8060/8065系】テーブルプローブ校正（M）"
-    },
-    "#PROBE 2": {
-        "title": "Probe calibration",
-        "desc": "【8060/8065系】プローブ校正（M）／テーブルプローブ校正（T）"
-    },
-    "#PROBE 3": {
-        "title": "Surface measurement",
-        "desc": "【8060/8065系】面測定（M）／縦軸方向の部品測定（T）"
-    },
-    "#PROBE 4": {
-        "title": "Outside corner measurement",
-        "desc": "【8060/8065系】外側角測定（M）／横軸方向の部品測定（T）"
-    },
-    "#PROBE 5": {
-        "title": "Inside corner measurement",
-        "desc": "【8060/8065系】内側角測定（M）"
-    },
-    "#PROBE 6": {
-        "title": "Angle measurement",
-        "desc": "【8060/8065系】角度測定（M）"
-    },
-    "#PROBE 7": {
-        "title": "Outside corner and angle measurement",
-        "desc": "【8060/8065系】外側角＋角度測定（M）"
-    },
-    "#PROBE 8": {
-        "title": "Hole measurement",
-        "desc": "【8060/8065系】穴測定（M）"
-    },
-    "#PROBE 9": {
-        "title": "Circular boss measurement",
-        "desc": "【8060/8065系】円形ボス測定（M）"
-    },
-    "#RENAME AX": {
-        "title": "Rename axis",
-        "desc": "【8060/8065系】軸名の変更"
-    },
-    "#RENAME SP": {
-        "title": "Rename spindle",
-        "desc": "【8060/8065系】主軸名の変更"
-    },
-    "#REPOS": {
-        "title": "Repositioning",
-        "desc": "【8060/8065系】再位置決め"
-    },
-    "#RET": {
-        "title": "Return from subroutine",
-        "desc": "【8060/8065系】サブルーチン終了。M17/M29でも可"
-    },
-    "#RETDSBLK": {
-        "title": "Execute subroutine as single block",
-        "desc": "【8060/8065系】サブルーチンをシングルブロックとして実行"
-    },
-    "#ROTATEMZ": {
-        "title": "Positioning a turret magazine",
-        "desc": "【8060/8065系】タレットマガジンの位置決め"
-    },
-    "#ROUNDPAR": {
-        "title": "Type of corner rounding",
-        "desc": "【8060/8065系】コーナー丸めの種類"
-    },
-    "#RPT": {
-        "title": "Repeat block section",
-        "desc": "【8060/8065系】区間繰返し"
-    },
-    "#RTCP": {
-        "title": "RTCP transformation",
-        "desc": "【8060/8065系】RTCP変換"
-    },
-    "#SCALE": {
-        "title": "Scaling",
-        "desc": "【8060/8065系】スケーリング"
-    },
-    "#SELECT ORI": {
-        "title": "Select rotary axes for tool orientation",
-        "desc": "【8060/8065系】工具オリエンテーション計算対象の回転軸選択"
-    },
-    "#SELECT PROBE": {
-        "title": "Select probe",
-        "desc": "【8060/8065系】プローブ選択"
-    },
-    "#SERVO OFF": {
-        "title": "Open loop mode",
-        "desc": "【8060/8065系】開ループモード有効化"
-    },
-    "#SERVO ON": {
-        "title": "Closed loop mode",
-        "desc": "【8060/8065系】閉ループモード有効化"
-    },
-    "#SET AX": {
-        "title": "Set axis configuration",
-        "desc": "【8060/8065系】軸構成の設定"
-    },
-    "#SET OFFSET": {
-        "title": "Manual path movement limits",
-        "desc": "【8060/8065系】手動介入：手動経路移動の制限"
-    },
-    "#SET SP": {
-        "title": "Set spindle configuration",
-        "desc": "【8060/8065系】主軸構成の設定"
-    },
-    "#SIGNAL": {
-        "title": "Activate mark in own channel",
-        "desc": "【8060/8065系】自チャンネルのマークを有効化"
-    },
-    "#SLOPE": {
-        "title": "Acceleration control",
-        "desc": "【8060/8065系】加速度制御"
-    },
-    "#SPLINE OFF": {
-        "title": "Deactivate spline",
-        "desc": "【8060/8065系】スプライン無効化"
-    },
-    "#SPLINE ON": {
-        "title": "Activate spline",
-        "desc": "【8060/8065系】スプライン有効化"
-    },
-    "#SYNC": {
-        "title": "Spindle synchronization (real coordinate)",
-        "desc": "【8060/8065系】主軸同期：実座標の同期"
-    },
-    "#SYNC POS": {
-        "title": "Manual intervention coordinate synchronization",
-        "desc": "【8060/8065系】手動介入：座標同期と加算手動オフセット"
-    },
-    "#TANGCTRL OFF": {
-        "title": "Deactivate tangential control",
-        "desc": "【8060/8065系】接線制御無効化"
-    },
-    "#TANGCTRL ON": {
-        "title": "Activate tangential control",
-        "desc": "【8060/8065系】接線制御有効化"
-    },
-    "#TANGCTRL SUSP": {
-        "title": "Suspend tangential control",
-        "desc": "【8060/8065系】接線制御一時停止"
-    },
-    "#TANGFEED RMIN": {
-        "title": "Minimum radius for constant feedrate",
-        "desc": "【8060/8065系】定送り適用の最小輪郭半径"
-    },
-    "#TCAM ON": {
-        "title": "Electronic cam (theoretical coordinates)",
-        "desc": "【8060/8065系】電子カム有効化（理論座標）"
-    },
-    "#TFOLLOW ON": {
-        "title": "Independent axis synchronization (theoretical)",
-        "desc": "【8060/8065系】独立軸：同期移動の開始（理論座標）"
-    },
-    "#TIME": {
-        "title": "Dwell",
-        "desc": "【8060/8065系】ドウェル（時間指定）"
-    },
-    "#TLC": {
-        "title": "Correct implicit tool length compensation",
-        "desc": "【8060/8065系】プログラムの暗黙の工具長補正の修正"
-    },
-    "#TOOL AX": {
-        "title": "Tool axis selection",
-        "desc": "【8060/8065系】工具軸（縦軸）選択"
-    },
-    "#TOOL ORI": {
-        "title": "Tool perpendicular to inclined plane",
-        "desc": "【8060/8065系】工具を傾斜面に垂直にする"
-    },
-    "#TSYNC": {
-        "title": "Spindle synchronization (theoretical coordinate)",
-        "desc": "【8060/8065系】主軸同期：理論座標の同期"
-    },
-    "#UNLINK": {
-        "title": "Unlink axes",
-        "desc": "【8060/8065系】軸結合解除"
-    },
-    "#UNPARK": {
-        "title": "Unpark axis",
-        "desc": "【8060/8065系】軸のパーク解除"
-    },
-    "#UNSYNC": {
-        "title": "Cancel synchronization",
-        "desc": "【8060/8065系】同期解除"
-    },
-    "#VIRTAX OFF": {
-        "title": "Cancel virtual tool axis",
-        "desc": "【8060/8065系】仮想工具軸のキャンセル"
-    },
-    "#VIRTAX ON": {
-        "title": "Activate virtual tool axis",
-        "desc": "【8060/8065系】仮想工具軸の有効化"
-    },
-    "#WAIT": {
-        "title": "Wait for channel mark",
-        "desc": "【8060/8065系】指定チャンネルのマーク有効化待ち"
-    },
-    "#WAIT FOR": {
-        "title": "Wait for condition",
-        "desc": "【8060/8065系】条件成立待ち"
-    },
-    "#WARNING": {
-        "title": "Warning message",
-        "desc": "【8060/8065系】警告メッセージ"
-    },
-    "#WARNINGSTOP": {
-        "title": "Warning and stop",
-        "desc": "【8060/8065系】警告表示して停止"
-    },
-    "#WRITE": {
-        "title": "Writing in a file",
-        "desc": "【8060/8065系】ファイルへの書込み"
-    },
-    "$BREAK": {
-        "title": "Break loop/switch",
-        "desc": "【8060/8065系】$FOR/$WHILE/$DOループまたは$SWITCHを抜ける"
-    },
-    "$CASE": {
-        "title": "Switch case",
-        "desc": "【8060/8065系】$SWITCHのケース"
-    },
-    "$CONTINUE": {
-        "title": "Continue loop",
-        "desc": "【8060/8065系】ループの次の繰返しへ進む"
-    },
-    "$DEFAULT": {
-        "title": "Switch default",
-        "desc": "【8060/8065系】$SWITCHのデフォルトケース"
-    },
-    "$DO": {
-        "title": "Conditional block repetition",
-        "desc": "【8060/8065系】条件付きブロック繰返し",
-        "example": "$DO\n…\n$ENDDO <condition>"
-    },
-    "$ELSE": {
-        "title": "Conditional execution (else)",
-        "desc": "【8060/8065系】$IFの条件不成立時の分岐"
-    },
-    "$ELSEIF": {
-        "title": "Conditional execution (else if)",
-        "desc": "【8060/8065系】$IFの追加条件分岐"
-    },
-    "$ENDDO": {
-        "title": "End of do loop",
-        "desc": "【8060/8065系】$DO繰返しの終了（条件判定）"
-    },
-    "$ENDFOR": {
-        "title": "End of for loop",
-        "desc": "【8060/8065系】$FOR繰返しの終了"
-    },
-    "$ENDIF": {
-        "title": "End of conditional execution",
-        "desc": "【8060/8065系】$IF条件付き実行の終了"
-    },
-    "$ENDSWITCH": {
-        "title": "End of switch",
-        "desc": "【8060/8065系】$SWITCH多分岐の終了"
-    },
-    "$ENDWHILE": {
-        "title": "End of while loop",
-        "desc": "【8060/8065系】$WHILE繰返しの終了"
-    },
-    "$FOR": {
-        "title": "Block repetition (for)",
-        "desc": "【8060/8065系】ブロック繰返し",
-        "example": "$FOR <var>=<initial>,<final>,<step>\n…\n$ENDFOR"
-    },
-    "$GOTO": {
-        "title": "Block skip / jump",
-        "desc": "【8060/8065系】ラベルへジャンプ",
-        "example": "$GOTO <label>"
-    },
-    "$IF": {
-        "title": "Conditional execution",
-        "desc": "【8060/8065系】条件付き実行",
-        "example": "$IF <condition>\n…\n$ENDIF"
-    },
-    "$SWITCH": {
-        "title": "Switch conditional",
-        "desc": "【8060/8065系】多分岐",
-        "example": "$SWITCH <expression>\n…\n$ENDSWITCH"
-    },
-    "$WHILE": {
-        "title": "Conditional repetition (while)",
-        "desc": "【8060/8065系】条件成立中の繰返し",
-        "example": "$WHILE <condition>\n…\n$ENDWHILE"
-    },
-    "LL": {
-        "title": "Call local subroutine",
-        "desc": "【8060/8065系】ローカルサブルーチン呼出",
-        "example": "LL <subroutine>"
-    }
+  "#ABORT": {
+    "title": "プログラム実行の中止",
+    "desc": "【8060/8065系】プログラム実行の中断"
+  },
+  "#ACS": {
+    "title": "治具座標系",
+    "desc": "【8060/8065系】治具座標系"
+  },
+  "#ANGAX OFF": {
+    "title": "角度変換をオフにする",
+    "desc": "【8060/8065系】角度変換OFF"
+  },
+  "#ANGAX ON": {
+    "title": "角度変換をオンにする",
+    "desc": "【8060/8065系】角度変換ON"
+  },
+  "#ANGAX SUSP": {
+    "title": "角度変換の凍結",
+    "desc": "【8060/8065系】角度変換の凍結"
+  },
+  "#ASPLINE ENDTANG": {
+    "title": "Akimaスプライン終端接線",
+    "desc": "【8060/8065系】Akimaスプライン終端接線"
+  },
+  "#ASPLINE MODE": {
+    "title": "Akimaスプラインモード",
+    "desc": "【8060/8065系】Akimaスプラインのモード"
+  },
+  "#ASPLINE STARTTANG": {
+    "title": "Akimaスプライン始端接線",
+    "desc": "【8060/8065系】Akimaスプライン始端接線"
+  },
+  "#AXIS": {
+    "title": "手動介入用軸",
+    "desc": "【8060/8065系】手動介入を適用する軸"
+  },
+  "#CALL": {
+    "title": "サブルーチンを呼び出す",
+    "desc": "【8060/8065系】サブルーチン呼出"
+  },
+  "#CALL AX": {
+    "title": "構成に軸を追加",
+    "desc": "【8060/8065系】構成へ軸を追加"
+  },
+  "#CALL SP": {
+    "title": "構成にスピンドルを追加",
+    "desc": "【8060/8065系】構成へ主軸を追加"
+  },
+  "#CAM OFF": {
+    "title": "電子カムの無効化",
+    "desc": "【8060/8065系】電子カムの無効化"
+  },
+  "#CAM ON": {
+    "title": "電子カムを有効化",
+    "desc": "【8060/8065系】電子カムの有効化"
+  },
+  "#CAX": {
+    "title": "C軸としての主軸",
+    "desc": "【8060/8065系】主軸をC軸として有効化"
+  },
+  "#CD OFF": {
+    "title": "干渉検出の無効化",
+    "desc": "【8060/8065系】衝突検出の無効化"
+  },
+  "#CD ON": {
+    "title": "衝突検出を有効化",
+    "desc": "【8060/8065系】衝突検出の有効化"
+  },
+  "#CLEAR": {
+    "title": "チャンネル同期マークをクリア",
+    "desc": "【8060/8065系】チャンネルの同期マークをクリア"
+  },
+  "#CLOSE": {
+    "title": "ファイルを閉じる",
+    "desc": "【8060/8065系】ファイルを閉じる"
+  },
+  "#COMMENT BEGIN": {
+    "title": "コメント開始",
+    "desc": "【8060/8065系】コメント開始"
+  },
+  "#COMMENT END": {
+    "title": "コメント終了",
+    "desc": "【8060/8065系】コメント終了"
+  },
+  "#CONTJOG": {
+    "title": "連続ジョグ送り速度",
+    "desc": "【8060/8065系】手動介入：連続ジョグ送り"
+  },
+  "#CS": {
+    "title": "加工座標系",
+    "desc": "【8060/8065系】加工座標系"
+  },
+  "#CSROT OFF": {
+    "title": "ワーク座標系での工具姿勢 OFF",
+    "desc": "【8060/8065系】部品座標系での工具オリエンテーションキャンセル"
+  },
+  "#CSROT ON": {
+    "title": "ワーク座標系での工具姿勢 ON",
+    "desc": "【8060/8065系】部品座標系での工具オリエンテーション有効化"
+  },
+  "#CYL": {
+    "title": "C軸側面加工",
+    "desc": "【8060/8065系】C軸：部品側面（旋削側）の加工"
+  },
+  "#DEF": {
+    "title": "マクロの定義",
+    "desc": "【8060/8065系】マクロ定義"
+  },
+  "#DEFROT": {
+    "title": "回転軸方向付けの不連続",
+    "desc": "【8060/8065系】回転軸オリエンテーション不連続の扱い"
+  },
+  "#DELETE": {
+    "title": "グローバルユーザ変数の初期化",
+    "desc": "【8060/8065系】グローバルユーザ変数の初期化"
+  },
+  "#DFHOLD": {
+    "title": "フィードホールドの無効化",
+    "desc": "【8060/8065系】フィードホールド無効化"
+  },
+  "#DGWZ": {
+    "title": "グラフィック表示エリアの定義",
+    "desc": "【8060/8065系】グラフィック表示領域の定義"
+  },
+  "#DMC OFF": {
+    "title": "DMC の無効化",
+    "desc": "【8060/8065系】DMC無効化"
+  },
+  "#DMC ON": {
+    "title": "DMCを有効化",
+    "desc": "【8060/8065系】DMC有効化"
+  },
+  "#DSBLK": {
+    "title": "シングルブロック処理の終了",
+    "desc": "【8060/8065系】シングルブロック処理の終了"
+  },
+  "#DSTOP": {
+    "title": "ストップの無効化",
+    "desc": "【8060/8065系】STOPキー無効化"
+  },
+  "#EFHOLD": {
+    "title": "フィードホールド信号の有効化",
+    "desc": "【8060/8065系】フィードホールド信号の有効化。未確定"
+  },
+  "#ERROR": {
+    "title": "エラーメッセージ",
+    "desc": "【8060/8065系】エラーメッセージ表示"
+  },
+  "#ESBLK": {
+    "title": "シングルブロック処理の開始",
+    "desc": "【8060/8065系】シングルブロック処理の開始"
+  },
+  "#ESTOP": {
+    "title": "ストップの有効化",
+    "desc": "【8060/8065系】STOPキー有効化"
+  },
+  "#EXBLK": {
+    "title": "チャンネルでのブロック実行",
+    "desc": "【8060/8065系】指定チャンネルでブロックを実行"
+  },
+  "#EXEC": {
+    "title": "チャンネルでのプログラム実行",
+    "desc": "【8060/8065系】指定チャンネルでプログラムを実行"
+  },
+  "#FACE": {
+    "title": "C軸端面加工",
+    "desc": "【8060/8065系】C軸：部品端面の加工"
+  },
+  "#FEEDND": {
+    "title": "滑らかな経路と送り速度",
+    "desc": "【8060/8065系】経路と送りの平滑化"
+  },
+  "#FLUSH": {
+    "title": "ブロック準備の中断",
+    "desc": "【8060/8065系】ブロック準備の割込み"
+  },
+  "#FOLLOW OFF": {
+    "title": "独立軸: 同期終了",
+    "desc": "【8060/8065系】独立軸：同期移動の終了"
+  },
+  "#FOLLOW ON": {
+    "title": "独立軸: 同期開始",
+    "desc": "【8060/8065系】独立軸：同期移動の開始（実座標）"
+  },
+  "#FREE AX": {
+    "title": "構成から軸を解放",
+    "desc": "【8060/8065系】構成から軸を解放"
+  },
+  "#FREE SP": {
+    "title": "構成から主軸を解放",
+    "desc": "【8060/8065系】構成から主軸を解放"
+  },
+  "#HSC OFF": {
+    "title": "HSCモードをキャンセル",
+    "desc": "【8060/8065系】HSCモードのキャンセル"
+  },
+  "#HSC ON": {
+    "title": "HSC モード (輪郭誤差)",
+    "desc": "【8060/8065系】HSCモード：輪郭誤差の最適化"
+  },
+  "#HSC ON [FAST]": {
+    "title": "HSC モード (加工速度)",
+    "desc": "【8060/8065系】HSCモード：加工速度の最適化"
+  },
+  "#INCJOG": {
+    "title": "インクリメンタルジョグ送り速度",
+    "desc": "【8060/8065系】手動介入：インクレメンタルジョグ送り"
+  },
+  "#INIT MACROTAB": {
+    "title": "マクロテーブルの初期化",
+    "desc": "【8060/8065系】マクロテーブルの初期化"
+  },
+  "#ISO": {
+    "title": "ISO 生成",
+    "desc": "【8060/8065系】ISO生成"
+  },
+  "#KIN ID": {
+    "title": "キネマティクスを選択",
+    "desc": "【8060/8065系】キネマティクスの選択"
+  },
+  "#KINORG": {
+    "title": "テーブルキネマティクスによるワーク原点変換",
+    "desc": "【8060/8065系】テーブルキネマティクス位置を考慮した部品原点の変換"
+  },
+  "#LINK": {
+    "title": "軸の電子カップリング",
+    "desc": "【8060/8065系】軸の電子結合有効化"
+  },
+  "#MASTER": {
+    "title": "マスタ主軸を選択",
+    "desc": "【8060/8065系】チャンネルのマスター主軸選択"
+  },
+  "#MCALL": {
+    "title": "パラメータ付きモーダルサブルーチン呼び出し",
+    "desc": "【8060/8065系】パラメータ初期化付きモーダルサブルーチン呼出"
+  },
+  "#MCS": {
+    "title": "機械原点を基準とする移動",
+    "desc": "【8060/8065系】機械原点基準の移動指令"
+  },
+  "#MCS OFF": {
+    "title": "MCS の無効化",
+    "desc": "【8060/8065系】機械座標系モード無効化"
+  },
+  "#MCS ON": {
+    "title": "MCSを有効化",
+    "desc": "【8060/8065系】機械座標系モード有効化"
+  },
+  "#MDOFF": {
+    "title": "サブルーチンをノンモーダルにする",
+    "desc": "【8060/8065系】サブルーチンを非モーダル化"
+  },
+  "#MEET": {
+    "title": "チャンネル内のマークを有効化",
+    "desc": "【8060/8065系】指定チャンネルのマークを有効化"
+  },
+  "#MOVE": {
+    "title": "独立軸位置決め",
+    "desc": "【8060/8065系】独立軸の位置決め移動"
+  },
+  "#MPG": {
+    "title": "ハンドル分解能",
+    "desc": "【8060/8065系】手動介入：手輪の分解能"
+  },
+  "#MSG": {
+    "title": "メッセージ",
+    "desc": "【8060/8065系】メッセージ表示"
+  },
+  "#OPEN": {
+    "title": "書き込み用にファイルを開く",
+    "desc": "【8060/8065系】書込み用にファイルを開く"
+  },
+  "#PARK": {
+    "title": "パーク軸",
+    "desc": "【8060/8065系】軸のパーク"
+  },
+  "#PATH": {
+    "title": "グローバルサブルーチンの場所",
+    "desc": "【8060/8065系】グローバルサブルーチンの所在定義"
+  },
+  "#PATHND": {
+    "title": "経路を滑らかにする",
+    "desc": "【8060/8065系】経路の平滑化"
+  },
+  "#PCALL": {
+    "title": "パラメータ付きでサブルーチンを呼び出す",
+    "desc": "【8060/8065系】パラメータ付きサブルーチン呼出"
+  },
+  "#POLY": {
+    "title": "多項式補間",
+    "desc": "【8060/8065系】多項式補間"
+  },
+  "#PROBE 1": {
+    "title": "工具校正",
+    "desc": "【8060/8065系】工具校正サイクル"
+  },
+  "#PROBE 10": {
+    "title": "矩形中心測定",
+    "desc": "【8060/8065系】矩形中心測定（M）"
+  },
+  "#PROBE 11": {
+    "title": "円中心測定",
+    "desc": "【8060/8065系】円中心測定（M）"
+  },
+  "#PROBE 12": {
+    "title": "テーブルプローブ校正",
+    "desc": "【8060/8065系】テーブルプローブ校正（M）"
+  },
+  "#PROBE 2": {
+    "title": "プローブ校正",
+    "desc": "【8060/8065系】プローブ校正（M）／テーブルプローブ校正（T）"
+  },
+  "#PROBE 3": {
+    "title": "面測定",
+    "desc": "【8060/8065系】面測定（M）／縦軸方向の部品測定（T）"
+  },
+  "#PROBE 4": {
+    "title": "外側コーナー測定",
+    "desc": "【8060/8065系】外側角測定（M）／横軸方向の部品測定（T）"
+  },
+  "#PROBE 5": {
+    "title": "内側コーナー測定",
+    "desc": "【8060/8065系】内側角測定（M）"
+  },
+  "#PROBE 6": {
+    "title": "角度測定",
+    "desc": "【8060/8065系】角度測定（M）"
+  },
+  "#PROBE 7": {
+    "title": "外側コーナーおよび角度測定",
+    "desc": "【8060/8065系】外側角＋角度測定（M）"
+  },
+  "#PROBE 8": {
+    "title": "穴測定",
+    "desc": "【8060/8065系】穴測定（M）"
+  },
+  "#PROBE 9": {
+    "title": "円形ボス測定",
+    "desc": "【8060/8065系】円形ボス測定（M）"
+  },
+  "#RENAME AX": {
+    "title": "軸の名前変更",
+    "desc": "【8060/8065系】軸名の変更"
+  },
+  "#RENAME SP": {
+    "title": "主軸の名前変更",
+    "desc": "【8060/8065系】主軸名の変更"
+  },
+  "#REPOS": {
+    "title": "再位置決め",
+    "desc": "【8060/8065系】再位置決め"
+  },
+  "#RET": {
+    "title": "サブルーチンからの復帰",
+    "desc": "【8060/8065系】サブルーチン終了。M17/M29でも可"
+  },
+  "#RETDSBLK": {
+    "title": "サブルーチンをシングルブロックとして実行",
+    "desc": "【8060/8065系】サブルーチンをシングルブロックとして実行"
+  },
+  "#ROTATEMZ": {
+    "title": "タレットマガジンの位置決め",
+    "desc": "【8060/8065系】タレットマガジンの位置決め"
+  },
+  "#ROUNDPAR": {
+    "title": "コーナー丸みの種類",
+    "desc": "【8060/8065系】コーナー丸めの種類"
+  },
+  "#RPT": {
+    "title": "ブロック区間の繰り返し",
+    "desc": "【8060/8065系】区間繰返し"
+  },
+  "#RTCP": {
+    "title": "RTCP変換",
+    "desc": "【8060/8065系】RTCP変換"
+  },
+  "#SCALE": {
+    "title": "スケーリング",
+    "desc": "【8060/8065系】スケーリング"
+  },
+  "#SELECT ORI": {
+    "title": "工具方向付け用の回転軸を選択",
+    "desc": "【8060/8065系】工具オリエンテーション計算対象の回転軸選択"
+  },
+  "#SELECT PROBE": {
+    "title": "プローブを選択",
+    "desc": "【8060/8065系】プローブ選択"
+  },
+  "#SERVO OFF": {
+    "title": "オープンループモード",
+    "desc": "【8060/8065系】開ループモード有効化"
+  },
+  "#SERVO ON": {
+    "title": "閉ループモード",
+    "desc": "【8060/8065系】閉ループモード有効化"
+  },
+  "#SET AX": {
+    "title": "軸構成を設定",
+    "desc": "【8060/8065系】軸構成の設定"
+  },
+  "#SET OFFSET": {
+    "title": "手動経路移動限界",
+    "desc": "【8060/8065系】手動介入：手動経路移動の制限"
+  },
+  "#SET SP": {
+    "title": "主軸構成を設定",
+    "desc": "【8060/8065系】主軸構成の設定"
+  },
+  "#SIGNAL": {
+    "title": "自チャンネル内のマークを有効化",
+    "desc": "【8060/8065系】自チャンネルのマークを有効化"
+  },
+  "#SLOPE": {
+    "title": "加速度制御",
+    "desc": "【8060/8065系】加速度制御"
+  },
+  "#SPLINE OFF": {
+    "title": "スプラインの無効化",
+    "desc": "【8060/8065系】スプライン無効化"
+  },
+  "#SPLINE ON": {
+    "title": "スプラインを有効化",
+    "desc": "【8060/8065系】スプライン有効化"
+  },
+  "#SYNC": {
+    "title": "主軸同期 (実座標)",
+    "desc": "【8060/8065系】主軸同期：実座標の同期"
+  },
+  "#SYNC POS": {
+    "title": "手動介入座標同期",
+    "desc": "【8060/8065系】手動介入：座標同期と加算手動オフセット"
+  },
+  "#TANGCTRL OFF": {
+    "title": "接線制御の無効化",
+    "desc": "【8060/8065系】接線制御無効化"
+  },
+  "#TANGCTRL ON": {
+    "title": "接線制御を有効化",
+    "desc": "【8060/8065系】接線制御有効化"
+  },
+  "#TANGCTRL SUSP": {
+    "title": "接線制御の一時停止",
+    "desc": "【8060/8065系】接線制御一時停止"
+  },
+  "#TANGFEED RMIN": {
+    "title": "一定送り速度の最小半径",
+    "desc": "【8060/8065系】定送り適用の最小輪郭半径"
+  },
+  "#TCAM ON": {
+    "title": "電子カム (理論座標)",
+    "desc": "【8060/8065系】電子カム有効化（理論座標）"
+  },
+  "#TFOLLOW ON": {
+    "title": "独立軸同期 (理論)",
+    "desc": "【8060/8065系】独立軸：同期移動の開始（理論座標）"
+  },
+  "#TIME": {
+    "title": "ドウェル",
+    "desc": "【8060/8065系】ドウェル（時間指定）"
+  },
+  "#TLC": {
+    "title": "暗黙の工具長補償を補正",
+    "desc": "【8060/8065系】プログラムの暗黙の工具長補正の修正"
+  },
+  "#TOOL AX": {
+    "title": "工具軸選択",
+    "desc": "【8060/8065系】工具軸（縦軸）選択"
+  },
+  "#TOOL ORI": {
+    "title": "傾斜面に垂直な工具",
+    "desc": "【8060/8065系】工具を傾斜面に垂直にする"
+  },
+  "#TSYNC": {
+    "title": "主軸同期 (理論座標)",
+    "desc": "【8060/8065系】主軸同期：理論座標の同期"
+  },
+  "#UNLINK": {
+    "title": "軸のリンク解除",
+    "desc": "【8060/8065系】軸結合解除"
+  },
+  "#UNPARK": {
+    "title": "軸のパーク解除",
+    "desc": "【8060/8065系】軸のパーク解除"
+  },
+  "#UNSYNC": {
+    "title": "同期をキャンセル",
+    "desc": "【8060/8065系】同期解除"
+  },
+  "#VIRTAX OFF": {
+    "title": "仮想工具軸をキャンセル",
+    "desc": "【8060/8065系】仮想工具軸のキャンセル"
+  },
+  "#VIRTAX ON": {
+    "title": "仮想工具軸を有効化",
+    "desc": "【8060/8065系】仮想工具軸の有効化"
+  },
+  "#WAIT": {
+    "title": "チャネルマーク待ち",
+    "desc": "【8060/8065系】指定チャンネルのマーク有効化待ち"
+  },
+  "#WAIT FOR": {
+    "title": "条件待ち",
+    "desc": "【8060/8065系】条件成立待ち"
+  },
+  "#WARNING": {
+    "title": "警告メッセージ",
+    "desc": "【8060/8065系】警告メッセージ"
+  },
+  "#WARNINGSTOP": {
+    "title": "警告と停止",
+    "desc": "【8060/8065系】警告表示して停止"
+  },
+  "#WRITE": {
+    "title": "ファイルへの書き込み",
+    "desc": "【8060/8065系】ファイルへの書込み"
+  },
+  "$BREAK": {
+    "title": "ループ／スイッチを抜ける",
+    "desc": "【8060/8065系】$FOR/$WHILE/$DOループまたは$SWITCHを抜ける"
+  },
+  "$CASE": {
+    "title": "スイッチ case",
+    "desc": "【8060/8065系】$SWITCHのケース"
+  },
+  "$CONTINUE": {
+    "title": "ループを継続",
+    "desc": "【8060/8065系】ループの次の繰返しへ進む"
+  },
+  "$DEFAULT": {
+    "title": "スイッチ default",
+    "desc": "【8060/8065系】$SWITCHのデフォルトケース"
+  },
+  "$DO": {
+    "title": "条件付きブロック繰り返し",
+    "desc": "【8060/8065系】条件付きブロック繰返し",
+    "example": "$DO\n…\n$ENDDO <condition>"
+  },
+  "$ELSE": {
+    "title": "条件付き実行（else）",
+    "desc": "【8060/8065系】$IFの条件不成立時の分岐"
+  },
+  "$ELSEIF": {
+    "title": "条件付き実行（else if）",
+    "desc": "【8060/8065系】$IFの追加条件分岐"
+  },
+  "$ENDDO": {
+    "title": "do ループの終了",
+    "desc": "【8060/8065系】$DO繰返しの終了（条件判定）"
+  },
+  "$ENDFOR": {
+    "title": "for ループの終了",
+    "desc": "【8060/8065系】$FOR繰返しの終了"
+  },
+  "$ENDIF": {
+    "title": "条件付き実行の終了",
+    "desc": "【8060/8065系】$IF条件付き実行の終了"
+  },
+  "$ENDSWITCH": {
+    "title": "switch の終了",
+    "desc": "【8060/8065系】$SWITCH多分岐の終了"
+  },
+  "$ENDWHILE": {
+    "title": "while ループの終了",
+    "desc": "【8060/8065系】$WHILE繰返しの終了"
+  },
+  "$FOR": {
+    "title": "ブロック繰り返し（for）",
+    "desc": "【8060/8065系】ブロック繰返し",
+    "example": "$FOR <var>=<initial>,<final>,<step>\n…\n$ENDFOR"
+  },
+  "$GOTO": {
+    "title": "ブロックスキップ／ジャンプ",
+    "desc": "【8060/8065系】ラベルへジャンプ",
+    "example": "$GOTO <label>"
+  },
+  "$IF": {
+    "title": "条件付き実行",
+    "desc": "【8060/8065系】条件付き実行",
+    "example": "$IF <condition>\n…\n$ENDIF"
+  },
+  "$SWITCH": {
+    "title": "スイッチ条件",
+    "desc": "【8060/8065系】多分岐",
+    "example": "$SWITCH <expression>\n…\n$ENDSWITCH"
+  },
+  "$WHILE": {
+    "title": "条件付き繰り返し（while）",
+    "desc": "【8060/8065系】条件成立中の繰返し",
+    "example": "$WHILE <condition>\n…\n$ENDWHILE"
+  },
+  "LL": {
+    "title": "ローカルサブルーチンを呼び出す",
+    "desc": "【8060/8065系】ローカルサブルーチン呼出",
+    "example": "LL <subroutine>"
+  }
 }

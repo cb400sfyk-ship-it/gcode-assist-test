@@ -1,177 +1,177 @@
 {
-    "CALL": {
-        "title": "Call subroutine",
-        "desc": "【8055系】サブルーチン呼出",
-        "example": "(CALL <number> [.<回数>])"
-    },
-    "DFHOLD": {
-        "title": "Disable feed hold",
-        "desc": "【8055系】フィードホールドキー無効化",
-        "example": "(DFHOLD)"
-    },
-    "DGWZ": {
-        "title": "Disable work zones",
-        "desc": "【8055系】ワークゾーン無効化",
-        "example": "(DGWZ)"
-    },
-    "DSBLK": {
-        "title": "Disable single block",
-        "desc": "【8055系】シングルブロックモード無効化",
-        "example": "(DSBLK)"
-    },
-    "DSTOP": {
-        "title": "Disable stop",
-        "desc": "【8055系】STOPキー無効化",
-        "example": "(DSTOP)"
-    },
-    "DW": {
-        "title": "Dialog window",
-        "desc": "【8055系】画面カスタマイズ用ダイアログ",
-        "example": "(DW …)"
-    },
-    "EFHOLD": {
-        "title": "Enable feed hold",
-        "desc": "【8055系】フィードホールドキー有効化",
-        "example": "(EFHOLD)"
-    },
-    "ELSE": {
-        "title": "Conditional else",
-        "desc": "【8055系】IFの条件不成立時の命令",
-        "example": "(IF <condition> <命令> ELSE <命令>)"
-    },
-    "ERROR": {
-        "title": "Error message",
-        "desc": "【8055系】指定番号のエラー表示・実行停止",
-        "example": "(ERROR <error number>)"
-    },
-    "ESBLK": {
-        "title": "Enable single block",
-        "desc": "【8055系】シングルブロックモード有効化",
-        "example": "(ESBLK)"
-    },
-    "ESTOP": {
-        "title": "Enable stop",
-        "desc": "【8055系】STOPキー有効化",
-        "example": "(ESTOP)"
-    },
-    "EXEC": {
-        "title": "Execute program",
-        "desc": "【8055系】別プログラムの実行",
-        "example": "(EXEC P<program number>)"
-    },
-    "GOTO": {
-        "title": "Jump to label",
-        "desc": "【8055系】同一プログラム内のNラベルへジャンプ。条件付き可",
-        "example": "(GOTO N<label>)"
-    },
-    "IB": {
-        "title": "Input buffer assignment",
-        "desc": "【8055系】入力バッファ変数IBnへの代入",
-        "example": "(IB<n>=<value>)"
-    },
-    "IF": {
-        "title": "Conditional jump",
-        "desc": "【8055系】条件付きジャンプ・命令実行",
-        "example": "(IF <condition> GOTO N<label>)\n(IF <condition> <命令>)"
-    },
-    "INIPAR": {
-        "title": "Activate machine parameters",
-        "desc": "【8055系】機械パラメータの有効化",
-        "example": "(INIPAR P<...>)"
-    },
-    "MCALL": {
-        "title": "Modal subroutine call",
-        "desc": "【8055系】モーダルサブルーチン呼出",
-        "example": "(MCALL <number>,<parameter>=<value>,…)"
-    },
-    "MDOFF": {
-        "title": "Cancel modal subroutine",
-        "desc": "【8055系】モーダルサブルーチンのキャンセル",
-        "example": "(MDOFF)"
-    },
-    "MEXEC": {
-        "title": "Modal program execution",
-        "desc": "【8055系】プログラムのモーダル実行",
-        "example": "(MEXEC P<program number>)"
-    },
-    "MSG": {
-        "title": "Message",
-        "desc": "【8055系】画面へメッセージ表示",
-        "example": "(MSG \"<text>\")"
-    },
-    "ODW": {
-        "title": "Operator dialog window",
-        "desc": "【8055系】画面カスタマイズ用ダイアログウィンドウ",
-        "example": "(ODW …)"
-    },
-    "OPEN": {
-        "title": "Open program for editing",
-        "desc": "【8055系】プログラム編集の開始。P0=全プログラム削除",
-        "example": "(OPEN P<program number>)"
-    },
-    "PAGE": {
-        "title": "Screen page (customization)",
-        "desc": "【8055系】画面カスタマイズ用ページ定義",
-        "example": "(PAGE …)"
-    },
-    "PCALL": {
-        "title": "Call subroutine with parameters",
-        "desc": "【8055系】ローカルパラメータ最大26個を初期化して呼出",
-        "example": "(PCALL <number> [.<回数>],<parameter>=<value>,…)"
-    },
-    "PROBE": {
-        "title": "Probing cycle",
-        "desc": "【8055系】プロービングサイクル実行",
-        "example": "(PROBE <cycle>,<parameter>=<value>,…)"
-    },
-    "REPOS": {
-        "title": "Repositioning",
-        "desc": "【8055系】割込みサブルーチン内での再位置決め",
-        "example": "(REPOS)"
-    },
-    "RET": {
-        "title": "Return from subroutine",
-        "desc": "【8055系】サブルーチン終了・呼出元へ戻る",
-        "example": "(RET)"
-    },
-    "RPT": {
-        "title": "Repeat block section",
-        "desc": "【8055系】指定区間の繰返し",
-        "example": "(RPT N<label1>,N<label2> [,<回数>])"
-    },
-    "SK": {
-        "title": "Softkey (customization)",
-        "desc": "【8055系】画面カスタマイズ用ソフトキー定義",
-        "example": "(SK …)"
-    },
-    "SUB": {
-        "title": "Subroutine definition",
-        "desc": "【8055系】サブルーチン定義の開始",
-        "example": "(SUB <number>)\n…\n(RET)"
-    },
-    "SYMBOL": {
-        "title": "Screen symbol (customization)",
-        "desc": "【8055系】画面カスタマイズ用シンボル定義",
-        "example": "(SYMBOL …)"
-    },
-    "SYSTEM": {
-        "title": "System instruction",
-        "desc": "【8055系】システム命令（画面カスタマイズ用）",
-        "example": "(SYSTEM …)"
-    },
-    "WBUF": {
-        "title": "Write buffer",
-        "desc": "【8055系】バッファ書込み（画面カスタマイズ用）",
-        "example": "(WBUF …)"
-    },
-    "WKEY": {
-        "title": "Wait for key",
-        "desc": "【8055系】キー入力待ち（画面カスタマイズ用）",
-        "example": "(WKEY …)"
-    },
-    "WRITE": {
-        "title": "Write block to program",
-        "desc": "【8055系】編集中プログラムへブロック追加",
-        "example": "(WRITE <block>)"
-    }
+  "CALL": {
+    "title": "サブルーチンを呼び出す",
+    "desc": "【8055系】サブルーチン呼出",
+    "example": "(CALL <number> [.<回数>])"
+  },
+  "DFHOLD": {
+    "title": "フィードホールドの無効化",
+    "desc": "【8055系】フィードホールドキー無効化",
+    "example": "(DFHOLD)"
+  },
+  "DGWZ": {
+    "title": "作業ゾーンの無効化",
+    "desc": "【8055系】ワークゾーン無効化",
+    "example": "(DGWZ)"
+  },
+  "DSBLK": {
+    "title": "シングルブロックの無効化",
+    "desc": "【8055系】シングルブロックモード無効化",
+    "example": "(DSBLK)"
+  },
+  "DSTOP": {
+    "title": "ストップの無効化",
+    "desc": "【8055系】STOPキー無効化",
+    "example": "(DSTOP)"
+  },
+  "DW": {
+    "title": "ダイアログウィンドウ",
+    "desc": "【8055系】画面カスタマイズ用ダイアログ",
+    "example": "(DW …)"
+  },
+  "EFHOLD": {
+    "title": "フィードホールドの有効化",
+    "desc": "【8055系】フィードホールドキー有効化",
+    "example": "(EFHOLD)"
+  },
+  "ELSE": {
+    "title": "条件付きelse",
+    "desc": "【8055系】IFの条件不成立時の命令",
+    "example": "(IF <condition> <命令> ELSE <命令>)"
+  },
+  "ERROR": {
+    "title": "エラーメッセージ",
+    "desc": "【8055系】指定番号のエラー表示・実行停止",
+    "example": "(ERROR <error number>)"
+  },
+  "ESBLK": {
+    "title": "シングルブロックの有効化",
+    "desc": "【8055系】シングルブロックモード有効化",
+    "example": "(ESBLK)"
+  },
+  "ESTOP": {
+    "title": "ストップの有効化",
+    "desc": "【8055系】STOPキー有効化",
+    "example": "(ESTOP)"
+  },
+  "EXEC": {
+    "title": "プログラム実行",
+    "desc": "【8055系】別プログラムの実行",
+    "example": "(EXEC P<program number>)"
+  },
+  "GOTO": {
+    "title": "ラベルへのジャンプ",
+    "desc": "【8055系】同一プログラム内のNラベルへジャンプ。条件付き可",
+    "example": "(GOTO N<label>)"
+  },
+  "IB": {
+    "title": "入力バッファ割当て",
+    "desc": "【8055系】入力バッファ変数IBnへの代入",
+    "example": "(IB<n>=<value>)"
+  },
+  "IF": {
+    "title": "条件付きジャンプ",
+    "desc": "【8055系】条件付きジャンプ・命令実行",
+    "example": "(IF <condition> GOTO N<label>)\n(IF <condition> <命令>)"
+  },
+  "INIPAR": {
+    "title": "機械パラメータを有効化",
+    "desc": "【8055系】機械パラメータの有効化",
+    "example": "(INIPAR P<...>)"
+  },
+  "MCALL": {
+    "title": "モーダルサブルーチン呼び出し",
+    "desc": "【8055系】モーダルサブルーチン呼出",
+    "example": "(MCALL <number>,<parameter>=<value>,…)"
+  },
+  "MDOFF": {
+    "title": "モーダルサブルーチンをキャンセル",
+    "desc": "【8055系】モーダルサブルーチンのキャンセル",
+    "example": "(MDOFF)"
+  },
+  "MEXEC": {
+    "title": "モーダルプログラム実行",
+    "desc": "【8055系】プログラムのモーダル実行",
+    "example": "(MEXEC P<program number>)"
+  },
+  "MSG": {
+    "title": "メッセージ",
+    "desc": "【8055系】画面へメッセージ表示",
+    "example": "(MSG \"<text>\")"
+  },
+  "ODW": {
+    "title": "オペレータダイアログウィンドウ",
+    "desc": "【8055系】画面カスタマイズ用ダイアログウィンドウ",
+    "example": "(ODW …)"
+  },
+  "OPEN": {
+    "title": "編集用にプログラムを開く",
+    "desc": "【8055系】プログラム編集の開始。P0=全プログラム削除",
+    "example": "(OPEN P<program number>)"
+  },
+  "PAGE": {
+    "title": "画面ページ (カスタマイズ)",
+    "desc": "【8055系】画面カスタマイズ用ページ定義",
+    "example": "(PAGE …)"
+  },
+  "PCALL": {
+    "title": "パラメータ付きでサブルーチンを呼び出す",
+    "desc": "【8055系】ローカルパラメータ最大26個を初期化して呼出",
+    "example": "(PCALL <number> [.<回数>],<parameter>=<value>,…)"
+  },
+  "PROBE": {
+    "title": "プロービングサイクル",
+    "desc": "【8055系】プロービングサイクル実行",
+    "example": "(PROBE <cycle>,<parameter>=<value>,…)"
+  },
+  "REPOS": {
+    "title": "再位置決め",
+    "desc": "【8055系】割込みサブルーチン内での再位置決め",
+    "example": "(REPOS)"
+  },
+  "RET": {
+    "title": "サブルーチンからの復帰",
+    "desc": "【8055系】サブルーチン終了・呼出元へ戻る",
+    "example": "(RET)"
+  },
+  "RPT": {
+    "title": "ブロック区間の繰り返し",
+    "desc": "【8055系】指定区間の繰返し",
+    "example": "(RPT N<label1>,N<label2> [,<回数>])"
+  },
+  "SK": {
+    "title": "ソフトキー (カスタマイズ)",
+    "desc": "【8055系】画面カスタマイズ用ソフトキー定義",
+    "example": "(SK …)"
+  },
+  "SUB": {
+    "title": "サブルーチン定義",
+    "desc": "【8055系】サブルーチン定義の開始",
+    "example": "(SUB <number>)\n…\n(RET)"
+  },
+  "SYMBOL": {
+    "title": "画面シンボル (カスタマイズ)",
+    "desc": "【8055系】画面カスタマイズ用シンボル定義",
+    "example": "(SYMBOL …)"
+  },
+  "SYSTEM": {
+    "title": "システム命令",
+    "desc": "【8055系】システム命令（画面カスタマイズ用）",
+    "example": "(SYSTEM …)"
+  },
+  "WBUF": {
+    "title": "書き込みバッファ",
+    "desc": "【8055系】バッファ書込み（画面カスタマイズ用）",
+    "example": "(WBUF …)"
+  },
+  "WKEY": {
+    "title": "キー入力待ち",
+    "desc": "【8055系】キー入力待ち（画面カスタマイズ用）",
+    "example": "(WKEY …)"
+  },
+  "WRITE": {
+    "title": "プログラムへのブロック書き込み",
+    "desc": "【8055系】編集中プログラムへブロック追加",
+    "example": "(WRITE <block>)"
+  }
 }

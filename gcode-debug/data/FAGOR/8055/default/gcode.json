@@ -1,543 +1,543 @@
 {
-    "G00": {
-        "title": "早送り位置決め",
-        "desc": "早送りでの移動"
-    },
-    "G01": {
-        "title": "直線補間",
-        "desc": "指定送り速度による直線移動"
-    },
-    "G02": {
-        "title": "円弧補間CW",
-        "desc": "時計回りの円弧移動"
-    },
-    "G03": {
-        "title": "円弧補間CCW",
-        "desc": "反時計回りの円弧移動"
-    },
-    "G04": {
-        "title": "ドウェル",
-        "desc": "一時休止"
-    },
-    "G05": {
-        "title": "制御コーナー丸め",
-        "desc": "【8055系M/T】Round corner（モーダル）（未確定）"
-    },
-    "G06": {
-        "title": "円弧中心絶対座標",
-        "desc": "【8055系M/T】Circle center in absolute coordinates（未確定）"
-    },
-    "G07": {
-        "title": "角コーナー",
-        "desc": "【8055系M/T】Square corner（未確定）"
-    },
-    "G08": {
-        "title": "接線円弧",
-        "desc": "Arc tangent to previous path（未確定）"
-    },
-    "G09": {
-        "title": "3点円弧",
-        "desc": "Arc defined by three points（未確定）"
-    },
-    "G10": {
-        "title": "ミラーキャンセル",
-        "desc": "Mirror image cancellation（未確定）"
-    },
-    "G11": {
-        "title": "X軸ミラー",
-        "desc": "Mirror image on X（未確定）"
-    },
-    "G12": {
-        "title": "Y軸ミラー",
-        "desc": "Mirror image on Y（未確定）"
-    },
-    "G13": {
-        "title": "Z軸ミラー",
-        "desc": "Mirror image on Z（未確定）"
-    },
-    "G14": {
-        "title": "指令方向ミラー",
-        "desc": "Mirror image in the programmed directions（未確定）"
-    },
-    "G15": {
-        "title": "縦軸選択／C軸有効化",
-        "desc": "【8055M】Longitudinal axis selection。【8055T】C axis"
-    },
-    "G16": {
-        "title": "主平面2軸指定",
-        "desc": "【8055系M/T】Main plane selection by two addresses（Mは縦軸も指定）"
-    },
-    "G17": {
-        "title": "XY主平面",
-        "desc": "Main plane X-Y, longitudinal axis Z（未確定）"
-    },
-    "G18": {
-        "title": "ZX主平面",
-        "desc": "Main plane Z-X, longitudinal axis Y（未確定）"
-    },
-    "G19": {
-        "title": "YZ主平面",
-        "desc": "Main plane Y-Z, longitudinal axis X（未確定）"
-    },
-    "G20": {
-        "title": "ワークゾーン下限",
-        "desc": "【8055系M/T】Definition of lower work zone limits（未確定）"
-    },
-    "G21": {
-        "title": "ワークゾーン上限定義",
-        "desc": "【8055系M/T】Definition of upper work zone limits"
-    },
-    "G22": {
-        "title": "ワークゾーン有効／無効",
-        "desc": "【8055系M/T】Enable/disable work zones"
-    },
-    "G28": {
-        "title": "第2主軸選択／軸切替",
-        "desc": "【8055M】Second spindle selection。【8055T】第2主軸選択または軸切替（toggle）"
-    },
-    "G28-G29": {
-        "title": "軸切替",
-        "desc": "【8055M】Axis toggle。G28・G29の組合せ"
-    },
-    "G29": {
-        "title": "主軸選択／軸切替",
-        "desc": "【8055M】Main spindle selection。【8055T】主軸選択または軸切替（toggle）"
-    },
-    "G30": {
-        "title": "主軸同期",
-        "desc": "【8055系M/T】Spindle synchronization (offset)（未確定）"
-    },
-    "G32": {
-        "title": "送り逆時間指令",
-        "desc": "【8055系M/T】Feedrate F as an inverted function of time"
-    },
-    "G33": {
-        "title": "電子ねじ切り",
-        "desc": "【8055系M/T】Electronic threading（未確定）"
-    },
-    "G34": {
-        "title": "可変ピッチねじ切り",
-        "desc": "Electronic threading with variable pitch / Variable-pitch threading（未確定）"
-    },
-    "G36": {
-        "title": "コーナー丸め",
-        "desc": "【8055M】Corner rounding。【8055T】Controlled corner rounding（未確定）"
-    },
-    "G37": {
-        "title": "接線進入",
-        "desc": "Tangential entry（未確定）"
-    },
-    "G38": {
-        "title": "接線退出",
-        "desc": "Tangential exit（未確定）"
-    },
-    "G39": {
-        "title": "自動面取り",
-        "desc": "【8055系M/T】Chamfer（未確定）"
-    },
-    "G40": {
-        "title": "工具径補正キャンセル",
-        "desc": "工具径補正のキャンセル"
-    },
-    "G41": {
-        "title": "工具径補正 左",
-        "desc": "左側工具径補正"
-    },
-    "G41N": {
-        "title": "工具径補正左・衝突検出",
-        "desc": "【8055系M/T】Collision detection"
-    },
-    "G42": {
-        "title": "工具径補正 右",
-        "desc": "右側工具径補正"
-    },
-    "G42N": {
-        "title": "工具径補正右・衝突検出",
-        "desc": "【8055系M/T】Collision detection"
-    },
-    "G43": {
-        "title": "工具長補正",
-        "desc": "【8055M】Tool length compensation。8055Tは未確定"
-    },
-    "G44": {
-        "title": "工具長補正キャンセル",
-        "desc": "【8055M】Cancellation of tool length compensation。8055Tは未確定"
-    },
-    "G45": {
-        "title": "接線制御ON/OFF",
-        "desc": "【8055系M/T】Tangential control（未確定）"
-    },
-    "G47": {
-        "title": "工具座標系移動",
-        "desc": "【8055M】Tool movement according to the tool coordinate system"
-    },
-    "G48": {
-        "title": "TCP変換",
-        "desc": "【8055M】TCP transformation"
-    },
-    "G49": {
-        "title": "傾斜面定義",
-        "desc": "【8055M】Inclined plane definition"
-    },
-    "G50": {
-        "title": "制御コーナー丸め",
-        "desc": "【8055系M/T】Controlled corner rounding（未確定）"
-    },
-    "G51": {
-        "title": "ルックアヘッド",
-        "desc": "【8055系M/T】Look-Ahead"
-    },
-    "G52": {
-        "title": "接触まで移動",
-        "desc": "【8055系M/T】Movement until making contact（hardstopへの移動）"
-    },
-    "G53": {
-        "title": "機械原点基準",
-        "desc": "【8055系M/T】Programming with respect to machine zero（未確定）"
-    },
-    "G54": {
-        "title": "ワーク座標系1",
-        "desc": "ワーク座標系1の選択"
-    },
-    "G55": {
-        "title": "絶対原点オフセット2",
-        "desc": "Absolute zero offset 2（未確定）"
-    },
-    "G56": {
-        "title": "絶対原点オフセット3",
-        "desc": "Absolute zero offset 3（未確定）"
-    },
-    "G57": {
-        "title": "絶対原点オフセット4",
-        "desc": "Absolute zero offset 4（未確定）"
-    },
-    "G58": {
-        "title": "加算原点1",
-        "desc": "【8055系M/T】Additive zero offset 1（未確定）"
-    },
-    "G59": {
-        "title": "加算原点2",
-        "desc": "【8055系M/T】Additive zero offset 2（未確定）"
-    },
-    "G60": {
-        "title": "多点直線／端面穴あけ",
-        "desc": "【8055M】Multiple machining in a straight line。【8055T】Face drilling/tapping canned cycle（未確定）"
-    },
-    "G61": {
-        "title": "多点矩形／側面穴あけ",
-        "desc": "【8055M】Multiple machining in rectangular pattern。【8055T】Drilling/tapping canned cycle on the side of the part（未確定）"
-    },
-    "G62": {
-        "title": "多点格子／側面溝フライス",
-        "desc": "【8055M】Grid pattern canned cycle。【8055T】Slot milling canned cycle on the side of the part"
-    },
-    "G63": {
-        "title": "多点円／端面溝フライス",
-        "desc": "【8055M】Multiple machining in a circular pattern。【8055T】Slot milling canned cycle on the face of the part（未確定）"
-    },
-    "G64": {
-        "title": "多点円弧加工",
-        "desc": "【8055M】Multiple machining in an arc"
-    },
-    "G65": {
-        "title": "円弧弦加工",
-        "desc": "【8055M】Machining programmed with an arc-chord"
-    },
-    "G66": {
-        "title": "不規則ポケット／パターン繰返し",
-        "desc": "【8055M】Irregular pocket canned cycle。【8055T】Pattern repeat canned cycle（未確定）"
-    },
-    "G67": {
-        "title": "不規則ポケット荒加工",
-        "desc": "【8055M】Irregular pocket roughing"
-    },
-    "G68": {
-        "title": "不規則ポケット仕上げ／X軸荒加工",
-        "desc": "【8055M】Irregular pocket finishing。【8055T】Stock removal cycle along X axis（未確定）"
-    },
-    "G69": {
-        "title": "可変ペック穴あけ／Z軸荒加工",
-        "desc": "【8055M】Drilling canned cycle with variable peck。【8055T】Stock removal canned cycle along Z axis（未確定）"
-    },
-    "G70": {
-        "title": "インチ入力",
-        "desc": "インチ単位プログラム"
-    },
-    "G71": {
-        "title": "ミリ入力",
-        "desc": "ミリ単位プログラム"
-    },
-    "G72": {
-        "title": "スケーリング",
-        "desc": "【8055系M/T】General and specific scaling factor（未確定）"
-    },
-    "G73": {
-        "title": "座標系回転",
-        "desc": "Rotation of the coordinate system（8055Mはパターン回転を含む）。8055Tは未確定"
-    },
-    "G74": {
-        "title": "原点復帰",
-        "desc": "Machine reference zero (home) search（未確定）"
-    },
-    "G75": {
-        "title": "プロービング（接触まで）",
-        "desc": "【8055系M/T】Probing move until touching"
-    },
-    "G76": {
-        "title": "プロービング（接触中）",
-        "desc": "【8055系M/T】Probing move while touching"
-    },
-    "G77": {
-        "title": "軸結合",
-        "desc": "【8055系M/T】Axis coupling (slaving)"
-    },
-    "G77S": {
-        "title": "主軸同期",
-        "desc": "【8055系M/T】Spindle synchronization"
-    },
-    "G78": {
-        "title": "軸結合キャンセル",
-        "desc": "【8055系M/T】Cancellation of axis coupling (slaving)"
-    },
-    "G78S": {
-        "title": "主軸同期キャンセル",
-        "desc": "【8055系M/T】Cancellation of spindle synchronization"
-    },
-    "G79": {
-        "title": "固定サイクルパラメータ変更",
-        "desc": "【8055M】Canned cycle parameter modification"
-    },
-    "G80": {
-        "title": "固定サイクルキャンセル",
-        "desc": "【Mモデル】Canned cycle cancellation。Tは未確定"
-    },
-    "G81": {
-        "title": "穴あけ／直線旋削サイクル",
-        "desc": "【M】Drilling canned cycle。【T】Turning canned cycle for straight sections（未確定）"
-    },
-    "G82": {
-        "title": "穴あけ／直線端面サイクル",
-        "desc": "【8055M】Drilling canned cycle with dwell。【T】Facing canned cycle for straight sections（未確定）"
-    },
-    "G83": {
-        "title": "深穴あけ／穴あけ・タップ",
-        "desc": "【M】Deep-hole drilling canned cycle with constant peck。【8055T】Drilling canned cycle（未確定）"
-    },
-    "G84": {
-        "title": "タップ／円弧旋削サイクル",
-        "desc": "【M】Tapping canned cycle。【T】Turning canned cycle for curved sections（未確定）"
-    },
-    "G85": {
-        "title": "リーマ／円弧端面サイクル",
-        "desc": "【M】Reaming canned cycle。【T】Facing canned cycle for curved sections（未確定）"
-    },
-    "G86": {
-        "title": "ボーリング／縦ねじ切りサイクル",
-        "desc": "【M】Boring canned cycle（G00で戻る）。【T】Longitudinal threading canned cycle（未確定）"
-    },
-    "G87": {
-        "title": "矩形ポケット／端面ねじ切り",
-        "desc": "【M】Rectangular pocket canned cycle。【T】Face threading canned cycle（未確定）"
-    },
-    "G88": {
-        "title": "円形ポケット／X軸溝入れ",
-        "desc": "【M】Circular pocket canned cycle。【T】Grooving canned cycle along the X axis（未確定）"
-    },
-    "G89": {
-        "title": "ボーリング(G01戻り)／Z軸溝入れ",
-        "desc": "【8055M】Boring canned cycle with withdrawal in G01。【T】Grooving canned cycle along the Z axis（未確定）"
-    },
-    "G90": {
-        "title": "アブソリュート指令",
-        "desc": "絶対値での座標指定"
-    },
-    "G91": {
-        "title": "インクレメンタル指令",
-        "desc": "相対値での座標指定"
-    },
-    "G92": {
-        "title": "座標プリセット",
-        "desc": "【8055系M/T】Coordinate preset / spindle speed limit（主軸速度制限も兼ねる）（未確定）"
-    },
-    "G93": {
-        "title": "極原点プリセット",
-        "desc": "【8055系M/T】Polar origin preset（未確定）"
-    },
-    "G94": {
-        "title": "分送り",
-        "desc": "Feedrate in millimeters/minute (inches/minute)（未確定）"
-    },
-    "G95": {
-        "title": "回転送り",
-        "desc": "Feedrate in millimeters/revolution (inches/revolution)（未確定）"
-    },
-    "G96": {
-        "title": "周速一定",
-        "desc": "【8055T】Constant surface speed。【8055M】Constant cutting point speed（未確定）"
-    },
-    "G97": {
-        "title": "定回転／工具中心速度一定",
-        "desc": "【8055T】Spindle speed in RPM。【8055M】Constant tool center speed（未確定）"
-    },
-    "G98": {
-        "title": "初期平面戻り",
-        "desc": "【Mモデル】Withdrawal to the starting plane at the end of the canned cycle（未確定）"
-    },
-    "G99": {
-        "title": "R平面戻り",
-        "desc": "【Mモデル】Withdrawal to the reference plane at the end of the canned cycle（未確定）"
-    },
-    "G145": {
-        "title": "接線制御凍結／一時キャンセル",
-        "desc": "【8055系M/T】Temporary cancellation of tangential control（未確定）"
-    },
-    "G151": {
-        "title": "直径指令",
-        "desc": "Programming in diameters（8055TはX axis in diameter）。8055Mは未確定"
-    },
-    "G152": {
-        "title": "半径指令",
-        "desc": "Programming in radius（8055TはX axis in radius）。8055Mは未確定"
-    },
-    "G159": {
-        "title": "追加絶対原点オフセット",
-        "desc": "【8055系M/T】Absolute zero offsets。N1〜N20（未確定）",
-        "example": "G159 N_"
-    },
-    "G180": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G181": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G182": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G183": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G184": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G185": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G186": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G187": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G188": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G189": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G210": {
-        "title": "ボアフライスサイクル",
-        "desc": "【Mモデル】Bore milling canned cycle（未確定）"
-    },
-    "G211": {
-        "title": "内ねじフライスサイクル",
-        "desc": "【Mモデル】Inside thread milling cycle（未確定）"
-    },
-    "G212": {
-        "title": "外ねじフライスサイクル",
-        "desc": "【Mモデル】Outside thread milling cycle（未確定）"
-    },
-    "G233": {
-        "title": "ねじ切り中断時軸退避",
-        "desc": "Withdraw the axes after interrupting an electronic threading（8055T: Withdrawal of axes when interrupting a threading operation）（未確定）"
-    },
-    "G380": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G381": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G382": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G383": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G384": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G385": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G386": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G387": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G388": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G389": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G390": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G391": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G392": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G393": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G394": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G395": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G396": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G397": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G398": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    },
-    "G399": {
-        "title": "OEMサブルーチン実行",
-        "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
-    }
+  "G00": {
+    "title": "早送り位置決め",
+    "desc": "早送りでの移動"
+  },
+  "G01": {
+    "title": "直線補間",
+    "desc": "指定送り速度による直線移動"
+  },
+  "G02": {
+    "title": "円弧補間CW",
+    "desc": "時計回りの円弧移動"
+  },
+  "G03": {
+    "title": "円弧補間CCW",
+    "desc": "反時計回りの円弧移動"
+  },
+  "G04": {
+    "title": "ドウェル",
+    "desc": "一時休止"
+  },
+  "G05": {
+    "title": "制御コーナー丸め",
+    "desc": "【8055系M/T】丸コーナー（モーダル）（未確定）"
+  },
+  "G06": {
+    "title": "円弧中心絶対座標",
+    "desc": "【8055系M/T】円中心の絶対座標（未確定）"
+  },
+  "G07": {
+    "title": "角コーナー",
+    "desc": "【8055系M/T】角コーナー（未確定）"
+  },
+  "G08": {
+    "title": "接線円弧",
+    "desc": "前経路に接する円弧（未確定）"
+  },
+  "G09": {
+    "title": "3点円弧",
+    "desc": "3点で定義する円弧（未確定）"
+  },
+  "G10": {
+    "title": "ミラーキャンセル",
+    "desc": "ミラーイメージキャンセル（未確定）"
+  },
+  "G11": {
+    "title": "X軸ミラー",
+    "desc": "X軸ミラーイメージ（未確定）"
+  },
+  "G12": {
+    "title": "Y軸ミラー",
+    "desc": "Y軸ミラーイメージ（未確定）"
+  },
+  "G13": {
+    "title": "Z軸ミラー",
+    "desc": "Z軸ミラーイメージ（未確定）"
+  },
+  "G14": {
+    "title": "指令方向ミラー",
+    "desc": "指令方向のミラーイメージ（未確定）"
+  },
+  "G15": {
+    "title": "縦軸選択／C軸有効化",
+    "desc": "【8055M】縦軸選択。【8055T】C軸"
+  },
+  "G16": {
+    "title": "主平面2軸指定",
+    "desc": "【8055系M/T】2アドレスによる主平面選択（Mは縦軸も指定）"
+  },
+  "G17": {
+    "title": "XY主平面",
+    "desc": "主平面X-Y、縦軸Z（未確定）"
+  },
+  "G18": {
+    "title": "ZX主平面",
+    "desc": "主平面Z-X、縦軸Y（未確定）"
+  },
+  "G19": {
+    "title": "YZ主平面",
+    "desc": "主平面Y-Z、縦軸X（未確定）"
+  },
+  "G20": {
+    "title": "ワークゾーン下限",
+    "desc": "【8055系M/T】ワークゾーン下限の定義（未確定）"
+  },
+  "G21": {
+    "title": "ワークゾーン上限定義",
+    "desc": "【8055系M/T】ワークゾーン上限の定義"
+  },
+  "G22": {
+    "title": "ワークゾーン有効／無効",
+    "desc": "【8055系M/T】ワークゾーン有効／無効"
+  },
+  "G28": {
+    "title": "第2主軸選択／軸切替",
+    "desc": "【8055M】第2主軸選択。【8055T】第2主軸選択または軸切替（toggle）"
+  },
+  "G28-G29": {
+    "title": "軸切替",
+    "desc": "【8055M】軸切替。G28・G29の組合せ"
+  },
+  "G29": {
+    "title": "主軸選択／軸切替",
+    "desc": "【8055M】主主軸選択。【8055T】主軸選択または軸切替（toggle）"
+  },
+  "G30": {
+    "title": "主軸同期",
+    "desc": "【8055系M/T】主軸同期（オフセット）（未確定）"
+  },
+  "G32": {
+    "title": "送り逆時間指令",
+    "desc": "【8055系M/T】送り速度Fを時間の逆数で指令"
+  },
+  "G33": {
+    "title": "電子ねじ切り",
+    "desc": "【8055系M/T】電子ねじ切り（未確定）"
+  },
+  "G34": {
+    "title": "可変ピッチねじ切り",
+    "desc": "可変ピッチの電子ねじ切り / 可変ピッチねじ切り（未確定）"
+  },
+  "G36": {
+    "title": "コーナー丸め",
+    "desc": "【8055M】コーナー丸め。【8055T】制御コーナー丸め（未確定）"
+  },
+  "G37": {
+    "title": "接線進入",
+    "desc": "接線進入（未確定）"
+  },
+  "G38": {
+    "title": "接線退出",
+    "desc": "接線退出（未確定）"
+  },
+  "G39": {
+    "title": "自動面取り",
+    "desc": "【8055系M/T】面取り（未確定）"
+  },
+  "G40": {
+    "title": "工具径補正キャンセル",
+    "desc": "工具径補正のキャンセル"
+  },
+  "G41": {
+    "title": "工具径補正 左",
+    "desc": "左側工具径補正"
+  },
+  "G41N": {
+    "title": "工具径補正左・衝突検出",
+    "desc": "【8055系M/T】衝突検出"
+  },
+  "G42": {
+    "title": "工具径補正 右",
+    "desc": "右側工具径補正"
+  },
+  "G42N": {
+    "title": "工具径補正右・衝突検出",
+    "desc": "【8055系M/T】衝突検出"
+  },
+  "G43": {
+    "title": "工具長補正",
+    "desc": "【8055M】工具長補正。8055Tは未確定"
+  },
+  "G44": {
+    "title": "工具長補正キャンセル",
+    "desc": "【8055M】工具長補正のキャンセル。8055Tは未確定"
+  },
+  "G45": {
+    "title": "接線制御ON/OFF",
+    "desc": "【8055系M/T】接線制御（未確定）"
+  },
+  "G47": {
+    "title": "工具座標系移動",
+    "desc": "【8055M】工具座標系に従う工具移動"
+  },
+  "G48": {
+    "title": "TCP変換",
+    "desc": "【8055M】TCP変換"
+  },
+  "G49": {
+    "title": "傾斜面定義",
+    "desc": "【8055M】傾斜面定義"
+  },
+  "G50": {
+    "title": "制御コーナー丸め",
+    "desc": "【8055系M/T】制御コーナー丸め（未確定）"
+  },
+  "G51": {
+    "title": "ルックアヘッド",
+    "desc": "【8055系M/T】ルックアヘッド"
+  },
+  "G52": {
+    "title": "接触まで移動",
+    "desc": "【8055系M/T】接触するまでの移動（hardstopへの移動）"
+  },
+  "G53": {
+    "title": "機械原点基準",
+    "desc": "【8055系M/T】機械原点基準の指令（未確定）"
+  },
+  "G54": {
+    "title": "ワーク座標系1",
+    "desc": "ワーク座標系1の選択"
+  },
+  "G55": {
+    "title": "絶対原点オフセット2",
+    "desc": "絶対原点オフセット2（未確定）"
+  },
+  "G56": {
+    "title": "絶対原点オフセット3",
+    "desc": "絶対原点オフセット3（未確定）"
+  },
+  "G57": {
+    "title": "絶対原点オフセット4",
+    "desc": "絶対原点オフセット4（未確定）"
+  },
+  "G58": {
+    "title": "加算原点1",
+    "desc": "【8055系M/T】加算原点オフセット1（未確定）"
+  },
+  "G59": {
+    "title": "加算原点2",
+    "desc": "【8055系M/T】加算原点オフセット2（未確定）"
+  },
+  "G60": {
+    "title": "多点直線／端面穴あけ",
+    "desc": "【8055M】直線状の多点加工。【8055T】端面穴あけ／タップ固定サイクル（未確定）"
+  },
+  "G61": {
+    "title": "多点矩形／側面穴あけ",
+    "desc": "【8055M】矩形パターンの多点加工。【8055T】ワーク側面の穴あけ／タップ固定サイクル（未確定）"
+  },
+  "G62": {
+    "title": "多点格子／側面溝フライス",
+    "desc": "【8055M】格子パターン固定サイクル。【8055T】ワーク側面の溝フライス固定サイクル"
+  },
+  "G63": {
+    "title": "多点円／端面溝フライス",
+    "desc": "【8055M】円パターンの多点加工。【8055T】ワーク端面の溝フライス固定サイクル（未確定）"
+  },
+  "G64": {
+    "title": "多点円弧加工",
+    "desc": "【8055M】円弧状の多点加工"
+  },
+  "G65": {
+    "title": "円弧弦加工",
+    "desc": "【8055M】円弧弦で指令する加工"
+  },
+  "G66": {
+    "title": "不規則ポケット／パターン繰返し",
+    "desc": "【8055M】不規則ポケット固定サイクル。【8055T】パターン繰返し固定サイクル（未確定）"
+  },
+  "G67": {
+    "title": "不規則ポケット荒加工",
+    "desc": "【8055M】不規則ポケット荒加工"
+  },
+  "G68": {
+    "title": "不規則ポケット仕上げ／X軸荒加工",
+    "desc": "【8055M】不規則ポケット仕上げ。【8055T】X軸方向の荒加工サイクル（未確定）"
+  },
+  "G69": {
+    "title": "可変ペック穴あけ／Z軸荒加工",
+    "desc": "【8055M】可変ペック穴あけ固定サイクル。【8055T】Z軸方向の荒加工固定サイクル（未確定）"
+  },
+  "G70": {
+    "title": "インチ入力",
+    "desc": "インチ単位プログラム"
+  },
+  "G71": {
+    "title": "ミリ入力",
+    "desc": "ミリ単位プログラム"
+  },
+  "G72": {
+    "title": "スケーリング",
+    "desc": "【8055系M/T】全体および個別のスケーリング係数（未確定）"
+  },
+  "G73": {
+    "title": "座標系回転",
+    "desc": "座標系の回転（8055Mはパターン回転を含む）。8055Tは未確定"
+  },
+  "G74": {
+    "title": "原点復帰",
+    "desc": "機械基準原点（ホーム）探索（未確定）"
+  },
+  "G75": {
+    "title": "プロービング（接触まで）",
+    "desc": "【8055系M/T】接触までのプロービング移動"
+  },
+  "G76": {
+    "title": "プロービング（接触中）",
+    "desc": "【8055系M/T】接触中のプロービング移動"
+  },
+  "G77": {
+    "title": "軸結合",
+    "desc": "【8055系M/T】軸結合（スレービング）"
+  },
+  "G77S": {
+    "title": "主軸同期",
+    "desc": "【8055系M/T】主軸同期"
+  },
+  "G78": {
+    "title": "軸結合キャンセル",
+    "desc": "【8055系M/T】軸結合（スレービング）のキャンセル"
+  },
+  "G78S": {
+    "title": "主軸同期キャンセル",
+    "desc": "【8055系M/T】主軸同期のキャンセル"
+  },
+  "G79": {
+    "title": "固定サイクルパラメータ変更",
+    "desc": "【8055M】固定サイクルパラメータ変更"
+  },
+  "G80": {
+    "title": "固定サイクルキャンセル",
+    "desc": "【Mモデル】固定サイクルキャンセル。Tは未確定"
+  },
+  "G81": {
+    "title": "穴あけ／直線旋削サイクル",
+    "desc": "【M】穴あけ固定サイクル。【T】直線部の旋削固定サイクル（未確定）"
+  },
+  "G82": {
+    "title": "穴あけ／直線端面サイクル",
+    "desc": "【8055M】ドウェル付き穴あけ固定サイクル。【T】直線部の端面固定サイクル（未確定）"
+  },
+  "G83": {
+    "title": "深穴あけ／穴あけ・タップ",
+    "desc": "【M】一定ペックの深穴あけ固定サイクル。【8055T】穴あけ固定サイクル（未確定）"
+  },
+  "G84": {
+    "title": "タップ／円弧旋削サイクル",
+    "desc": "【M】タップ固定サイクル。【T】円弧部の旋削固定サイクル（未確定）"
+  },
+  "G85": {
+    "title": "リーマ／円弧端面サイクル",
+    "desc": "【M】リーマ固定サイクル。【T】円弧部の端面固定サイクル（未確定）"
+  },
+  "G86": {
+    "title": "ボーリング／縦ねじ切りサイクル",
+    "desc": "【M】ボーリング固定サイクル（G00で戻る）。【T】縦ねじ切り固定サイクル（未確定）"
+  },
+  "G87": {
+    "title": "矩形ポケット／端面ねじ切り",
+    "desc": "【M】矩形ポケット固定サイクル。【T】端面ねじ切り固定サイクル（未確定）"
+  },
+  "G88": {
+    "title": "円形ポケット／X軸溝入れ",
+    "desc": "【M】円形ポケット固定サイクル。【T】X軸方向の溝入れ固定サイクル（未確定）"
+  },
+  "G89": {
+    "title": "ボーリング(G01戻り)／Z軸溝入れ",
+    "desc": "【8055M】G01で退避するボーリング固定サイクル。【T】Z軸方向の溝入れ固定サイクル（未確定）"
+  },
+  "G90": {
+    "title": "アブソリュート指令",
+    "desc": "絶対値での座標指定"
+  },
+  "G91": {
+    "title": "インクレメンタル指令",
+    "desc": "相対値での座標指定"
+  },
+  "G92": {
+    "title": "座標プリセット",
+    "desc": "【8055系M/T】座標プリセット / 主軸速度制限（主軸速度制限も兼ねる）（未確定）"
+  },
+  "G93": {
+    "title": "極原点プリセット",
+    "desc": "【8055系M/T】極原点プリセット（未確定）"
+  },
+  "G94": {
+    "title": "分送り",
+    "desc": "送り速度 mm/分（inch/分）（未確定）"
+  },
+  "G95": {
+    "title": "回転送り",
+    "desc": "送り速度 mm/回転（inch/回転）（未確定）"
+  },
+  "G96": {
+    "title": "周速一定",
+    "desc": "【8055T】周速一定。【8055M】切削点速度一定（未確定）"
+  },
+  "G97": {
+    "title": "定回転／工具中心速度一定",
+    "desc": "【8055T】主軸速度（RPM）。【8055M】工具中心速度一定（未確定）"
+  },
+  "G98": {
+    "title": "初期平面戻り",
+    "desc": "【Mモデル】固定サイクル終了時に開始面へ退避（未確定）"
+  },
+  "G99": {
+    "title": "R平面戻り",
+    "desc": "【Mモデル】固定サイクル終了時に基準面へ退避（未確定）"
+  },
+  "G145": {
+    "title": "接線制御凍結／一時キャンセル",
+    "desc": "【8055系M/T】接線制御の一時キャンセル（未確定）"
+  },
+  "G151": {
+    "title": "直径指令",
+    "desc": "直径で指令（8055TはX軸を直径で指令）。8055Mは未確定"
+  },
+  "G152": {
+    "title": "半径指令",
+    "desc": "半径で指令（8055TはX軸を半径で指令）。8055Mは未確定"
+  },
+  "G159": {
+    "title": "追加絶対原点オフセット",
+    "desc": "【8055系M/T】絶対原点オフセット。N1〜N20（未確定）",
+    "example": "G159 N_"
+  },
+  "G180": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G181": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G182": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G183": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G184": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G185": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G186": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G187": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G188": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G189": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G180〜G189。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G210": {
+    "title": "ボアフライスサイクル",
+    "desc": "【Mモデル】ボアフライス固定サイクル（未確定）"
+  },
+  "G211": {
+    "title": "内ねじフライスサイクル",
+    "desc": "【Mモデル】内ねじフライスサイクル（未確定）"
+  },
+  "G212": {
+    "title": "外ねじフライスサイクル",
+    "desc": "【Mモデル】外ねじフライスサイクル（未確定）"
+  },
+  "G233": {
+    "title": "ねじ切り中断時軸退避",
+    "desc": "電子ねじ切り中断時の軸退避（8055T: ねじ切り中断時の軸退避）（未確定）"
+  },
+  "G380": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G381": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G382": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G383": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G384": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G385": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G386": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G387": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G388": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G389": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G390": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G391": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G392": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G393": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G394": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G395": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G396": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G397": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G398": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  },
+  "G399": {
+    "title": "OEMサブルーチン実行",
+    "desc": "G380〜G399。対応付けられたOEM/ユーザグローバルサブルーチン実行（未確定）"
+  }
 }
