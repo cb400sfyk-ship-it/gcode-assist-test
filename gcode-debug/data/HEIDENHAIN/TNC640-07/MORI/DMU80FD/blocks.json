@@ -1,0 +1,18 @@
+{
+    "blocks": [
+        {
+            "start": ";",
+            "end": "\n",
+            "role": "comment",
+            "checkNesting": false,
+            "errorMessage": ""
+        },
+        {
+            "start": "(",
+            "end": ")",
+            "role": "expression",
+            "checkNesting": false,
+            "errorMessage": ""
+        }
+    ]
+}

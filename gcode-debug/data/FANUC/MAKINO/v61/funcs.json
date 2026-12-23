@@ -1,152 +1,152 @@
 {
     "ABS": {
         "title": "絶対値",
-        "desc": "絶対値",
+        "desc": "絶対値を返す",
         "example": "ABS[式]",
         "exampleStyle": "0"
     },
     "ACOS": {
         "title": "逆余弦",
-        "desc": "逆余弦",
+        "desc": "逆余弦を返す。引数は-1〜1",
         "example": "ACOS[式]",
         "exampleStyle": "0"
     },
     "ADP": {
         "title": "小数点有無判定",
-        "desc": "小数点有無判定",
+        "desc": "小数点の有無を判定する（小数点ありで1、なしで0）",
         "example": "ADP[式]",
         "exampleStyle": "0"
     },
     "ASIN": {
         "title": "逆正弦",
-        "desc": "逆正弦",
+        "desc": "逆正弦を返す。引数は-1〜1",
         "example": "ASIN[式]",
         "exampleStyle": "0"
     },
     "ATAN": {
         "title": "逆正接",
-        "desc": "逆正接",
+        "desc": "逆正接を返す",
         "example": "ATAN[式]",
         "exampleStyle": "0"
     },
     "AXNUM": {
         "title": "軸番号",
-        "desc": "軸番号",
+        "desc": "軸アドレスから軸番号を返す",
         "example": "AXNUM[軸名]",
         "exampleStyle": "0"
     },
     "BCD": {
         "title": "BINからBCDへ変換",
-        "desc": "BINからBCDへ変換",
+        "desc": "BIN形式からBCD形式へ変換する",
         "example": "BCD[式]",
         "exampleStyle": "0"
     },
     "BIN": {
         "title": "BCDからBINへ変換",
-        "desc": "BCDからBINへ変換",
+        "desc": "BCD形式からBIN形式へ変換する",
         "example": "BIN[式]",
         "exampleStyle": "0"
     },
     "COS": {
         "title": "余弦",
-        "desc": "余弦",
+        "desc": "余弦を返す。引数の単位は度",
         "example": "COS[式]",
         "exampleStyle": "0"
     },
     "EXP": {
         "title": "指数",
-        "desc": "指数",
+        "desc": "指数（eのべき乗）を返す",
         "example": "EXP[式]",
         "exampleStyle": "0"
     },
     "FIX": {
         "title": "小数部切捨て",
-        "desc": "小数部切捨て",
+        "desc": "小数部を切り捨てる",
         "example": "FIX[式]",
         "exampleStyle": "0"
     },
     "FUP": {
         "title": "小数部切上げ",
-        "desc": "小数部切上げ",
+        "desc": "小数部を切り上げる",
         "example": "FUP[式]",
         "exampleStyle": "0"
     },
     "LN": {
         "title": "自然対数",
-        "desc": "自然対数",
+        "desc": "自然対数を返す",
         "example": "LN[式]",
         "exampleStyle": "0"
     },
     "POW": {
         "title": "べき乗",
-        "desc": "べき乗",
+        "desc": "べき乗を返す",
         "example": "POW[式,式]",
         "exampleStyle": "0"
     },
     "PRM": {
         "title": "パラメータ読取り",
-        "desc": "パラメータ読取り",
+        "desc": "パラメータの値を読み取る",
         "example": "PRM[番号]",
         "exampleStyle": "0"
     },
     "ROUND": {
         "title": "四捨五入",
-        "desc": "四捨五入",
+        "desc": "四捨五入する",
         "example": "ROUND[式]",
         "exampleStyle": "0"
     },
     "SIN": {
         "title": "正弦",
-        "desc": "正弦",
+        "desc": "正弦を返す。引数の単位は度",
         "example": "SIN[式]",
         "exampleStyle": "0"
     },
     "SQRT": {
         "title": "平方根",
-        "desc": "平方根",
+        "desc": "平方根を返す",
         "example": "SQRT[式]",
         "exampleStyle": "0"
     },
     "TAN": {
         "title": "正接",
-        "desc": "正接",
+        "desc": "正接を返す。引数の単位は度",
         "example": "TAN[式]",
         "exampleStyle": "0"
     },
     "AND": {
         "title": "論理積",
-        "desc": "論理積"
+        "desc": "論理積（ビットごとのAND）"
     },
     "OR": {
         "title": "論理和",
-        "desc": "論理和"
+        "desc": "論理和（ビットごとのOR）"
     },
     "XOR": {
         "title": "排他的論理和",
-        "desc": "排他的論理和"
+        "desc": "排他的論理和（ビットごとのXOR）"
     },
     "EQ": {
         "title": "等しい",
-        "desc": "等しい"
+        "desc": "等しい（比較演算子）"
     },
     "NE": {
         "title": "等しくない",
-        "desc": "等しくない"
+        "desc": "等しくない（比較演算子）"
     },
     "GT": {
         "title": "より大きい",
-        "desc": "より大きい"
+        "desc": "より大きい（比較演算子）"
     },
     "LT": {
         "title": "より小さい",
-        "desc": "より小さい"
+        "desc": "より小さい（比較演算子）"
     },
     "GE": {
         "title": "以上",
-        "desc": "以上"
+        "desc": "以上（比較演算子）"
     },
     "LE": {
         "title": "以下",
-        "desc": "以下"
+        "desc": "以下（比較演算子）"
     }
 }
