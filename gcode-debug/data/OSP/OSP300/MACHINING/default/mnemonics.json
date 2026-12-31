@@ -45,7 +45,10 @@
   },
   "MITCAN": {
     "title": "手動シフト量キャンセル",
-    "desc": ""
+    "desc": "",
+    "conflicts": {
+      "alone": true
+    }
   },
   "TRDL": {
     "title": "ネジ切り複合固定サイクル平面第一軸方向",
@@ -159,16 +162,23 @@
   },
   "GOTO": {
     "title": "分岐命令無条件ジャンプ",
-    "desc": "",
+    "desc": "スペース後のNから始まるシーケンスへジャンプ。ユーザータスク3仕様では式も可（スペース必須、値は四捨五入して1～99999、仕様がない機械ではアラーム2637）",
+    "checkSpace": true,
+    "format": {
+      "optional": " N"
+    },
     "macroArgs": {
-      "required": " N"
+      "required": " N,<>"
     }
   },
   "IF": {
     "title": "分岐命令条件ジャンプ",
     "desc": "比較演算子LT/LE/EQ/NE/GT/GEの両側にスペース。GOTO省略可。MDI不可。B運転メインは英数字ラベル必須、S指定時不可",
     "example": "IF [VC1 LT 5] N100\nIF [VC1 LT 5] GOTO N100",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    }
   },
   "DEF": {
     "title": "動画グラフィック機能UGC（ユーザーグラフィックコマンド）登録宣言文",
@@ -452,15 +462,42 @@
   },
   "WHILE": {
     "title": "WHILE DO m～END m指令",
-    "desc": "未確定"
+    "desc": "条件式はLT/LE/EQ/NE/GT/GE。条件が満たされる間DO m～END mを実行。mは識別番号1～3、3重まで。交差・同じ識別番号の入子はアラーム。DO・ENDとmの間にスペース必須。条件式を省略すると無限ループ。B・S運転のメインプログラムでは使用不可（ユーザータスク3機能）",
+    "macroArgs": {
+      "required": "[]"
+    }
   },
   "DO": {
     "title": "WHILE DO m～END m指令",
-    "desc": "未確定"
+    "desc": "WHILE文の繰返し開始。mは識別番号1～3（それ以外はアラーム）。DOとmの間にスペース必須（ユーザータスク3機能）",
+    "checkSpace": true,
+    "format": {
+      "optional": " 1, 2, 3"
+    },
+    "macroArgs": {
+      "required": "0",
+      "allowedValues": {
+        "0": [
+          "1~3"
+        ]
+      }
+    }
   },
   "END": {
     "title": "WHILE DO m～END m指令",
-    "desc": "未確定"
+    "desc": "DO mに対応する繰返し終了。mは識別番号1～3（それ以外はアラーム）。ENDとmの間にスペース必須（ユーザータスク3機能）",
+    "checkSpace": true,
+    "format": {
+      "optional": " 1, 2, 3"
+    },
+    "macroArgs": {
+      "required": "0",
+      "allowedValues": {
+        "0": [
+          "1~3"
+        ]
+      }
+    }
   },
   "CASCME": {
     "title": "素材モデルファイル指定（アンチクラッシュシステム）",

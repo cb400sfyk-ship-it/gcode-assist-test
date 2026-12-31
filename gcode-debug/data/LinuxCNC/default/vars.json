@@ -1,10 +1,1108 @@
 {
-    "R1": {
-        "title": "始点側半径",
-        "desc": "G02・G03始点から円弧中心までの半径（未検証）"
+    "entries": {
+        "#5061": {
+            "title": "G38プローブ結果（X）",
+            "desc": "G38プローブ結果のX座標。プローブ実行時の座標系での値。揮発性",
+            "access": "readWrite"
+        },
+        "#5062": {
+            "title": "G38プローブ結果（Y）",
+            "desc": "G38プローブ結果のY座標。プローブ実行時の座標系での値。揮発性",
+            "access": "readWrite"
+        },
+        "#5063": {
+            "title": "G38プローブ結果（Z）",
+            "desc": "G38プローブ結果のZ座標。プローブ実行時の座標系での値。揮発性",
+            "access": "readWrite"
+        },
+        "#5064": {
+            "title": "G38プローブ結果（A）",
+            "desc": "G38プローブ結果のA座標。プローブ実行時の座標系での値。揮発性",
+            "access": "readWrite"
+        },
+        "#5065": {
+            "title": "G38プローブ結果（B）",
+            "desc": "G38プローブ結果のB座標。プローブ実行時の座標系での値。揮発性",
+            "access": "readWrite"
+        },
+        "#5066": {
+            "title": "G38プローブ結果（C）",
+            "desc": "G38プローブ結果のC座標。プローブ実行時の座標系での値。揮発性",
+            "access": "readWrite"
+        },
+        "#5067": {
+            "title": "G38プローブ結果（U）",
+            "desc": "G38プローブ結果のU座標。プローブ実行時の座標系での値。揮発性",
+            "access": "readWrite"
+        },
+        "#5068": {
+            "title": "G38プローブ結果（V）",
+            "desc": "G38プローブ結果のV座標。プローブ実行時の座標系での値。揮発性",
+            "access": "readWrite"
+        },
+        "#5069": {
+            "title": "G38プローブ結果（W）",
+            "desc": "G38プローブ結果のW座標。プローブ実行時の座標系での値。揮発性",
+            "access": "readWrite"
+        },
+        "#5070": {
+            "title": "G38プローブ成否",
+            "desc": "G38プローブの結果。1=成功、0=プローブが閉じなかった（失敗）。G38.3・G38.5で使用。揮発性",
+            "access": "readWrite"
+        },
+        "#5161": {
+            "title": "G28ホーム位置（X）",
+            "desc": "G28ホーム位置のX座標。永続",
+            "access": "readWrite"
+        },
+        "#5162": {
+            "title": "G28ホーム位置（Y）",
+            "desc": "G28ホーム位置のY座標。永続",
+            "access": "readWrite"
+        },
+        "#5163": {
+            "title": "G28ホーム位置（Z）",
+            "desc": "G28ホーム位置のZ座標。永続",
+            "access": "readWrite"
+        },
+        "#5164": {
+            "title": "G28ホーム位置（A）",
+            "desc": "G28ホーム位置のA座標。永続",
+            "access": "readWrite"
+        },
+        "#5165": {
+            "title": "G28ホーム位置（B）",
+            "desc": "G28ホーム位置のB座標。永続",
+            "access": "readWrite"
+        },
+        "#5166": {
+            "title": "G28ホーム位置（C）",
+            "desc": "G28ホーム位置のC座標。永続",
+            "access": "readWrite"
+        },
+        "#5167": {
+            "title": "G28ホーム位置（U）",
+            "desc": "G28ホーム位置のU座標。永続",
+            "access": "readWrite"
+        },
+        "#5168": {
+            "title": "G28ホーム位置（V）",
+            "desc": "G28ホーム位置のV座標。永続",
+            "access": "readWrite"
+        },
+        "#5169": {
+            "title": "G28ホーム位置（W）",
+            "desc": "G28ホーム位置のW座標。永続",
+            "access": "readWrite"
+        },
+        "#5181": {
+            "title": "G30ホーム位置（X）",
+            "desc": "G30ホーム位置のX座標。永続",
+            "access": "readWrite"
+        },
+        "#5182": {
+            "title": "G30ホーム位置（Y）",
+            "desc": "G30ホーム位置のY座標。永続",
+            "access": "readWrite"
+        },
+        "#5183": {
+            "title": "G30ホーム位置（Z）",
+            "desc": "G30ホーム位置のZ座標。永続",
+            "access": "readWrite"
+        },
+        "#5184": {
+            "title": "G30ホーム位置（A）",
+            "desc": "G30ホーム位置のA座標。永続",
+            "access": "readWrite"
+        },
+        "#5185": {
+            "title": "G30ホーム位置（B）",
+            "desc": "G30ホーム位置のB座標。永続",
+            "access": "readWrite"
+        },
+        "#5186": {
+            "title": "G30ホーム位置（C）",
+            "desc": "G30ホーム位置のC座標。永続",
+            "access": "readWrite"
+        },
+        "#5187": {
+            "title": "G30ホーム位置（U）",
+            "desc": "G30ホーム位置のU座標。永続",
+            "access": "readWrite"
+        },
+        "#5188": {
+            "title": "G30ホーム位置（V）",
+            "desc": "G30ホーム位置のV座標。永続",
+            "access": "readWrite"
+        },
+        "#5189": {
+            "title": "G30ホーム位置（W）",
+            "desc": "G30ホーム位置のW座標。永続",
+            "access": "readWrite"
+        },
+        "#5210": {
+            "title": "G52/G92適用フラグ",
+            "desc": "G52またはG92オフセットが適用中なら1、そうでなければ0。既定では永続（INIのDISABLE_G92_PERSISTENCE=1で揮発性）",
+            "access": "readWrite"
+        },
+        "#5211": {
+            "title": "G52/G92オフセット（X）",
+            "desc": "G52とG92で共有されるオフセットのX成分",
+            "access": "readWrite"
+        },
+        "#5212": {
+            "title": "G52/G92オフセット（Y）",
+            "desc": "G52とG92で共有されるオフセットのY成分",
+            "access": "readWrite"
+        },
+        "#5213": {
+            "title": "G52/G92オフセット（Z）",
+            "desc": "G52とG92で共有されるオフセットのZ成分",
+            "access": "readWrite"
+        },
+        "#5214": {
+            "title": "G52/G92オフセット（A）",
+            "desc": "G52とG92で共有されるオフセットのA成分",
+            "access": "readWrite"
+        },
+        "#5215": {
+            "title": "G52/G92オフセット（B）",
+            "desc": "G52とG92で共有されるオフセットのB成分",
+            "access": "readWrite"
+        },
+        "#5216": {
+            "title": "G52/G92オフセット（C）",
+            "desc": "G52とG92で共有されるオフセットのC成分",
+            "access": "readWrite"
+        },
+        "#5217": {
+            "title": "G52/G92オフセット（U）",
+            "desc": "G52とG92で共有されるオフセットのU成分",
+            "access": "readWrite"
+        },
+        "#5218": {
+            "title": "G52/G92オフセット（V）",
+            "desc": "G52とG92で共有されるオフセットのV成分",
+            "access": "readWrite"
+        },
+        "#5219": {
+            "title": "G52/G92オフセット（W）",
+            "desc": "G52とG92で共有されるオフセットのW成分",
+            "access": "readWrite"
+        },
+        "#5220": {
+            "title": "現在の座標系番号",
+            "desc": "現在の座標系の番号。1〜9（G54〜G59.3）。永続",
+            "access": "readWrite"
+        },
+        "#5221": {
+            "title": "座標系1（G54）オフセット（X）",
+            "desc": "座標系1（G54）のオフセットのX成分。永続",
+            "access": "readWrite"
+        },
+        "#5222": {
+            "title": "座標系1（G54）オフセット（Y）",
+            "desc": "座標系1（G54）のオフセットのY成分。永続",
+            "access": "readWrite"
+        },
+        "#5223": {
+            "title": "座標系1（G54）オフセット（Z）",
+            "desc": "座標系1（G54）のオフセットのZ成分。永続",
+            "access": "readWrite"
+        },
+        "#5224": {
+            "title": "座標系1（G54）オフセット（A）",
+            "desc": "座標系1（G54）のオフセットのA成分。永続",
+            "access": "readWrite"
+        },
+        "#5225": {
+            "title": "座標系1（G54）オフセット（B）",
+            "desc": "座標系1（G54）のオフセットのB成分。永続",
+            "access": "readWrite"
+        },
+        "#5226": {
+            "title": "座標系1（G54）オフセット（C）",
+            "desc": "座標系1（G54）のオフセットのC成分。永続",
+            "access": "readWrite"
+        },
+        "#5227": {
+            "title": "座標系1（G54）オフセット（U）",
+            "desc": "座標系1（G54）のオフセットのU成分。永続",
+            "access": "readWrite"
+        },
+        "#5228": {
+            "title": "座標系1（G54）オフセット（V）",
+            "desc": "座標系1（G54）のオフセットのV成分。永続",
+            "access": "readWrite"
+        },
+        "#5229": {
+            "title": "座標系1（G54）オフセット（W）",
+            "desc": "座標系1（G54）のオフセットのW成分。永続",
+            "access": "readWrite"
+        },
+        "#5230": {
+            "title": "座標系1（G54）オフセット（R）",
+            "desc": "座標系1（G54）のオフセットのR成分。XY平面のZ軸まわりの回転角。永続",
+            "access": "readWrite"
+        },
+        "#5241": {
+            "title": "座標系2（G55）オフセット（X）",
+            "desc": "座標系2（G55）のオフセットのX成分。永続",
+            "access": "readWrite"
+        },
+        "#5242": {
+            "title": "座標系2（G55）オフセット（Y）",
+            "desc": "座標系2（G55）のオフセットのY成分。永続",
+            "access": "readWrite"
+        },
+        "#5243": {
+            "title": "座標系2（G55）オフセット（Z）",
+            "desc": "座標系2（G55）のオフセットのZ成分。永続",
+            "access": "readWrite"
+        },
+        "#5244": {
+            "title": "座標系2（G55）オフセット（A）",
+            "desc": "座標系2（G55）のオフセットのA成分。永続",
+            "access": "readWrite"
+        },
+        "#5245": {
+            "title": "座標系2（G55）オフセット（B）",
+            "desc": "座標系2（G55）のオフセットのB成分。永続",
+            "access": "readWrite"
+        },
+        "#5246": {
+            "title": "座標系2（G55）オフセット（C）",
+            "desc": "座標系2（G55）のオフセットのC成分。永続",
+            "access": "readWrite"
+        },
+        "#5247": {
+            "title": "座標系2（G55）オフセット（U）",
+            "desc": "座標系2（G55）のオフセットのU成分。永続",
+            "access": "readWrite"
+        },
+        "#5248": {
+            "title": "座標系2（G55）オフセット（V）",
+            "desc": "座標系2（G55）のオフセットのV成分。永続",
+            "access": "readWrite"
+        },
+        "#5249": {
+            "title": "座標系2（G55）オフセット（W）",
+            "desc": "座標系2（G55）のオフセットのW成分。永続",
+            "access": "readWrite"
+        },
+        "#5250": {
+            "title": "座標系2（G55）オフセット（R）",
+            "desc": "座標系2（G55）のオフセットのR成分。XY平面のZ軸まわりの回転角。永続",
+            "access": "readWrite"
+        },
+        "#5261": {
+            "title": "座標系3（G56）オフセット（X）",
+            "desc": "座標系3（G56）のオフセットのX成分。永続",
+            "access": "readWrite"
+        },
+        "#5262": {
+            "title": "座標系3（G56）オフセット（Y）",
+            "desc": "座標系3（G56）のオフセットのY成分。永続",
+            "access": "readWrite"
+        },
+        "#5263": {
+            "title": "座標系3（G56）オフセット（Z）",
+            "desc": "座標系3（G56）のオフセットのZ成分。永続",
+            "access": "readWrite"
+        },
+        "#5264": {
+            "title": "座標系3（G56）オフセット（A）",
+            "desc": "座標系3（G56）のオフセットのA成分。永続",
+            "access": "readWrite"
+        },
+        "#5265": {
+            "title": "座標系3（G56）オフセット（B）",
+            "desc": "座標系3（G56）のオフセットのB成分。永続",
+            "access": "readWrite"
+        },
+        "#5266": {
+            "title": "座標系3（G56）オフセット（C）",
+            "desc": "座標系3（G56）のオフセットのC成分。永続",
+            "access": "readWrite"
+        },
+        "#5267": {
+            "title": "座標系3（G56）オフセット（U）",
+            "desc": "座標系3（G56）のオフセットのU成分。永続",
+            "access": "readWrite"
+        },
+        "#5268": {
+            "title": "座標系3（G56）オフセット（V）",
+            "desc": "座標系3（G56）のオフセットのV成分。永続",
+            "access": "readWrite"
+        },
+        "#5269": {
+            "title": "座標系3（G56）オフセット（W）",
+            "desc": "座標系3（G56）のオフセットのW成分。永続",
+            "access": "readWrite"
+        },
+        "#5270": {
+            "title": "座標系3（G56）オフセット（R）",
+            "desc": "座標系3（G56）のオフセットのR成分。XY平面のZ軸まわりの回転角。永続",
+            "access": "readWrite"
+        },
+        "#5281": {
+            "title": "座標系4（G57）オフセット（X）",
+            "desc": "座標系4（G57）のオフセットのX成分。永続",
+            "access": "readWrite"
+        },
+        "#5282": {
+            "title": "座標系4（G57）オフセット（Y）",
+            "desc": "座標系4（G57）のオフセットのY成分。永続",
+            "access": "readWrite"
+        },
+        "#5283": {
+            "title": "座標系4（G57）オフセット（Z）",
+            "desc": "座標系4（G57）のオフセットのZ成分。永続",
+            "access": "readWrite"
+        },
+        "#5284": {
+            "title": "座標系4（G57）オフセット（A）",
+            "desc": "座標系4（G57）のオフセットのA成分。永続",
+            "access": "readWrite"
+        },
+        "#5285": {
+            "title": "座標系4（G57）オフセット（B）",
+            "desc": "座標系4（G57）のオフセットのB成分。永続",
+            "access": "readWrite"
+        },
+        "#5286": {
+            "title": "座標系4（G57）オフセット（C）",
+            "desc": "座標系4（G57）のオフセットのC成分。永続",
+            "access": "readWrite"
+        },
+        "#5287": {
+            "title": "座標系4（G57）オフセット（U）",
+            "desc": "座標系4（G57）のオフセットのU成分。永続",
+            "access": "readWrite"
+        },
+        "#5288": {
+            "title": "座標系4（G57）オフセット（V）",
+            "desc": "座標系4（G57）のオフセットのV成分。永続",
+            "access": "readWrite"
+        },
+        "#5289": {
+            "title": "座標系4（G57）オフセット（W）",
+            "desc": "座標系4（G57）のオフセットのW成分。永続",
+            "access": "readWrite"
+        },
+        "#5290": {
+            "title": "座標系4（G57）オフセット（R）",
+            "desc": "座標系4（G57）のオフセットのR成分。XY平面のZ軸まわりの回転角。永続",
+            "access": "readWrite"
+        },
+        "#5301": {
+            "title": "座標系5（G58）オフセット（X）",
+            "desc": "座標系5（G58）のオフセットのX成分。永続",
+            "access": "readWrite"
+        },
+        "#5302": {
+            "title": "座標系5（G58）オフセット（Y）",
+            "desc": "座標系5（G58）のオフセットのY成分。永続",
+            "access": "readWrite"
+        },
+        "#5303": {
+            "title": "座標系5（G58）オフセット（Z）",
+            "desc": "座標系5（G58）のオフセットのZ成分。永続",
+            "access": "readWrite"
+        },
+        "#5304": {
+            "title": "座標系5（G58）オフセット（A）",
+            "desc": "座標系5（G58）のオフセットのA成分。永続",
+            "access": "readWrite"
+        },
+        "#5305": {
+            "title": "座標系5（G58）オフセット（B）",
+            "desc": "座標系5（G58）のオフセットのB成分。永続",
+            "access": "readWrite"
+        },
+        "#5306": {
+            "title": "座標系5（G58）オフセット（C）",
+            "desc": "座標系5（G58）のオフセットのC成分。永続",
+            "access": "readWrite"
+        },
+        "#5307": {
+            "title": "座標系5（G58）オフセット（U）",
+            "desc": "座標系5（G58）のオフセットのU成分。永続",
+            "access": "readWrite"
+        },
+        "#5308": {
+            "title": "座標系5（G58）オフセット（V）",
+            "desc": "座標系5（G58）のオフセットのV成分。永続",
+            "access": "readWrite"
+        },
+        "#5309": {
+            "title": "座標系5（G58）オフセット（W）",
+            "desc": "座標系5（G58）のオフセットのW成分。永続",
+            "access": "readWrite"
+        },
+        "#5310": {
+            "title": "座標系5（G58）オフセット（R）",
+            "desc": "座標系5（G58）のオフセットのR成分。XY平面のZ軸まわりの回転角。永続",
+            "access": "readWrite"
+        },
+        "#5321": {
+            "title": "座標系6（G59）オフセット（X）",
+            "desc": "座標系6（G59）のオフセットのX成分。永続",
+            "access": "readWrite"
+        },
+        "#5322": {
+            "title": "座標系6（G59）オフセット（Y）",
+            "desc": "座標系6（G59）のオフセットのY成分。永続",
+            "access": "readWrite"
+        },
+        "#5323": {
+            "title": "座標系6（G59）オフセット（Z）",
+            "desc": "座標系6（G59）のオフセットのZ成分。永続",
+            "access": "readWrite"
+        },
+        "#5324": {
+            "title": "座標系6（G59）オフセット（A）",
+            "desc": "座標系6（G59）のオフセットのA成分。永続",
+            "access": "readWrite"
+        },
+        "#5325": {
+            "title": "座標系6（G59）オフセット（B）",
+            "desc": "座標系6（G59）のオフセットのB成分。永続",
+            "access": "readWrite"
+        },
+        "#5326": {
+            "title": "座標系6（G59）オフセット（C）",
+            "desc": "座標系6（G59）のオフセットのC成分。永続",
+            "access": "readWrite"
+        },
+        "#5327": {
+            "title": "座標系6（G59）オフセット（U）",
+            "desc": "座標系6（G59）のオフセットのU成分。永続",
+            "access": "readWrite"
+        },
+        "#5328": {
+            "title": "座標系6（G59）オフセット（V）",
+            "desc": "座標系6（G59）のオフセットのV成分。永続",
+            "access": "readWrite"
+        },
+        "#5329": {
+            "title": "座標系6（G59）オフセット（W）",
+            "desc": "座標系6（G59）のオフセットのW成分。永続",
+            "access": "readWrite"
+        },
+        "#5330": {
+            "title": "座標系6（G59）オフセット（R）",
+            "desc": "座標系6（G59）のオフセットのR成分。XY平面のZ軸まわりの回転角。永続",
+            "access": "readWrite"
+        },
+        "#5341": {
+            "title": "座標系7（G59.1）オフセット（X）",
+            "desc": "座標系7（G59.1）のオフセットのX成分。永続",
+            "access": "readWrite"
+        },
+        "#5342": {
+            "title": "座標系7（G59.1）オフセット（Y）",
+            "desc": "座標系7（G59.1）のオフセットのY成分。永続",
+            "access": "readWrite"
+        },
+        "#5343": {
+            "title": "座標系7（G59.1）オフセット（Z）",
+            "desc": "座標系7（G59.1）のオフセットのZ成分。永続",
+            "access": "readWrite"
+        },
+        "#5344": {
+            "title": "座標系7（G59.1）オフセット（A）",
+            "desc": "座標系7（G59.1）のオフセットのA成分。永続",
+            "access": "readWrite"
+        },
+        "#5345": {
+            "title": "座標系7（G59.1）オフセット（B）",
+            "desc": "座標系7（G59.1）のオフセットのB成分。永続",
+            "access": "readWrite"
+        },
+        "#5346": {
+            "title": "座標系7（G59.1）オフセット（C）",
+            "desc": "座標系7（G59.1）のオフセットのC成分。永続",
+            "access": "readWrite"
+        },
+        "#5347": {
+            "title": "座標系7（G59.1）オフセット（U）",
+            "desc": "座標系7（G59.1）のオフセットのU成分。永続",
+            "access": "readWrite"
+        },
+        "#5348": {
+            "title": "座標系7（G59.1）オフセット（V）",
+            "desc": "座標系7（G59.1）のオフセットのV成分。永続",
+            "access": "readWrite"
+        },
+        "#5349": {
+            "title": "座標系7（G59.1）オフセット（W）",
+            "desc": "座標系7（G59.1）のオフセットのW成分。永続",
+            "access": "readWrite"
+        },
+        "#5350": {
+            "title": "座標系7（G59.1）オフセット（R）",
+            "desc": "座標系7（G59.1）のオフセットのR成分。XY平面のZ軸まわりの回転角。永続",
+            "access": "readWrite"
+        },
+        "#5361": {
+            "title": "座標系8（G59.2）オフセット（X）",
+            "desc": "座標系8（G59.2）のオフセットのX成分。永続",
+            "access": "readWrite"
+        },
+        "#5362": {
+            "title": "座標系8（G59.2）オフセット（Y）",
+            "desc": "座標系8（G59.2）のオフセットのY成分。永続",
+            "access": "readWrite"
+        },
+        "#5363": {
+            "title": "座標系8（G59.2）オフセット（Z）",
+            "desc": "座標系8（G59.2）のオフセットのZ成分。永続",
+            "access": "readWrite"
+        },
+        "#5364": {
+            "title": "座標系8（G59.2）オフセット（A）",
+            "desc": "座標系8（G59.2）のオフセットのA成分。永続",
+            "access": "readWrite"
+        },
+        "#5365": {
+            "title": "座標系8（G59.2）オフセット（B）",
+            "desc": "座標系8（G59.2）のオフセットのB成分。永続",
+            "access": "readWrite"
+        },
+        "#5366": {
+            "title": "座標系8（G59.2）オフセット（C）",
+            "desc": "座標系8（G59.2）のオフセットのC成分。永続",
+            "access": "readWrite"
+        },
+        "#5367": {
+            "title": "座標系8（G59.2）オフセット（U）",
+            "desc": "座標系8（G59.2）のオフセットのU成分。永続",
+            "access": "readWrite"
+        },
+        "#5368": {
+            "title": "座標系8（G59.2）オフセット（V）",
+            "desc": "座標系8（G59.2）のオフセットのV成分。永続",
+            "access": "readWrite"
+        },
+        "#5369": {
+            "title": "座標系8（G59.2）オフセット（W）",
+            "desc": "座標系8（G59.2）のオフセットのW成分。永続",
+            "access": "readWrite"
+        },
+        "#5370": {
+            "title": "座標系8（G59.2）オフセット（R）",
+            "desc": "座標系8（G59.2）のオフセットのR成分。XY平面のZ軸まわりの回転角。永続",
+            "access": "readWrite"
+        },
+        "#5381": {
+            "title": "座標系9（G59.3）オフセット（X）",
+            "desc": "座標系9（G59.3）のオフセットのX成分。永続",
+            "access": "readWrite"
+        },
+        "#5382": {
+            "title": "座標系9（G59.3）オフセット（Y）",
+            "desc": "座標系9（G59.3）のオフセットのY成分。永続",
+            "access": "readWrite"
+        },
+        "#5383": {
+            "title": "座標系9（G59.3）オフセット（Z）",
+            "desc": "座標系9（G59.3）のオフセットのZ成分。永続",
+            "access": "readWrite"
+        },
+        "#5384": {
+            "title": "座標系9（G59.3）オフセット（A）",
+            "desc": "座標系9（G59.3）のオフセットのA成分。永続",
+            "access": "readWrite"
+        },
+        "#5385": {
+            "title": "座標系9（G59.3）オフセット（B）",
+            "desc": "座標系9（G59.3）のオフセットのB成分。永続",
+            "access": "readWrite"
+        },
+        "#5386": {
+            "title": "座標系9（G59.3）オフセット（C）",
+            "desc": "座標系9（G59.3）のオフセットのC成分。永続",
+            "access": "readWrite"
+        },
+        "#5387": {
+            "title": "座標系9（G59.3）オフセット（U）",
+            "desc": "座標系9（G59.3）のオフセットのU成分。永続",
+            "access": "readWrite"
+        },
+        "#5388": {
+            "title": "座標系9（G59.3）オフセット（V）",
+            "desc": "座標系9（G59.3）のオフセットのV成分。永続",
+            "access": "readWrite"
+        },
+        "#5389": {
+            "title": "座標系9（G59.3）オフセット（W）",
+            "desc": "座標系9（G59.3）のオフセットのW成分。永続",
+            "access": "readWrite"
+        },
+        "#5390": {
+            "title": "座標系9（G59.3）オフセット（R）",
+            "desc": "座標系9（G59.3）のオフセットのR成分。XY平面のZ軸まわりの回転角。永続",
+            "access": "readWrite"
+        },
+        "#5399": {
+            "title": "M66の結果",
+            "desc": "M66（入力の確認・待機）の結果。揮発性",
+            "access": "readWrite"
+        },
+        "#5400": {
+            "title": "工具番号",
+            "desc": "工具番号。揮発性",
+            "access": "readWrite"
+        },
+        "#5401": {
+            "title": "工具オフセット（X）",
+            "desc": "工具オフセットのX成分。G43で設定される。揮発性",
+            "access": "readWrite"
+        },
+        "#5402": {
+            "title": "工具オフセット（Y）",
+            "desc": "工具オフセットのY成分。G43で設定される。揮発性",
+            "access": "readWrite"
+        },
+        "#5403": {
+            "title": "工具オフセット（Z）",
+            "desc": "工具オフセットのZ成分。G43で設定される。揮発性",
+            "access": "readWrite"
+        },
+        "#5404": {
+            "title": "工具オフセット（A）",
+            "desc": "工具オフセットのA成分。G43で設定される。揮発性",
+            "access": "readWrite"
+        },
+        "#5405": {
+            "title": "工具オフセット（B）",
+            "desc": "工具オフセットのB成分。G43で設定される。揮発性",
+            "access": "readWrite"
+        },
+        "#5406": {
+            "title": "工具オフセット（C）",
+            "desc": "工具オフセットのC成分。G43で設定される。揮発性",
+            "access": "readWrite"
+        },
+        "#5407": {
+            "title": "工具オフセット（U）",
+            "desc": "工具オフセットのU成分。G43で設定される。揮発性",
+            "access": "readWrite"
+        },
+        "#5408": {
+            "title": "工具オフセット（V）",
+            "desc": "工具オフセットのV成分。G43で設定される。揮発性",
+            "access": "readWrite"
+        },
+        "#5409": {
+            "title": "工具オフセット（W）",
+            "desc": "工具オフセットのW成分。G43で設定される。揮発性",
+            "access": "readWrite"
+        },
+        "#5410": {
+            "title": "工具径",
+            "desc": "工具径。揮発性",
+            "access": "readWrite"
+        },
+        "#5411": {
+            "title": "工具前面角",
+            "desc": "工具前面角。揮発性",
+            "access": "readWrite"
+        },
+        "#5412": {
+            "title": "工具背面角",
+            "desc": "工具背面角。揮発性",
+            "access": "readWrite"
+        },
+        "#5413": {
+            "title": "工具姿勢",
+            "desc": "工具姿勢（オリエンテーション）。揮発性",
+            "access": "readWrite"
+        },
+        "#5420": {
+            "title": "現在位置（X）",
+            "desc": "現在位置のX座標。有効な座標系での相対位置（全オフセット込み）。揮発性",
+            "access": "readWrite"
+        },
+        "#5421": {
+            "title": "現在位置（Y）",
+            "desc": "現在位置のY座標。有効な座標系での相対位置（全オフセット込み）。揮発性",
+            "access": "readWrite"
+        },
+        "#5422": {
+            "title": "現在位置（Z）",
+            "desc": "現在位置のZ座標。有効な座標系での相対位置（全オフセット込み）。揮発性",
+            "access": "readWrite"
+        },
+        "#5423": {
+            "title": "現在位置（A）",
+            "desc": "現在位置のA座標。有効な座標系での相対位置（全オフセット込み）。揮発性",
+            "access": "readWrite"
+        },
+        "#5424": {
+            "title": "現在位置（B）",
+            "desc": "現在位置のB座標。有効な座標系での相対位置（全オフセット込み）。揮発性",
+            "access": "readWrite"
+        },
+        "#5425": {
+            "title": "現在位置（C）",
+            "desc": "現在位置のC座標。有効な座標系での相対位置（全オフセット込み）。揮発性",
+            "access": "readWrite"
+        },
+        "#5426": {
+            "title": "現在位置（U）",
+            "desc": "現在位置のU座標。有効な座標系での相対位置（全オフセット込み）。揮発性",
+            "access": "readWrite"
+        },
+        "#5427": {
+            "title": "現在位置（V）",
+            "desc": "現在位置のV座標。有効な座標系での相対位置（全オフセット込み）。揮発性",
+            "access": "readWrite"
+        },
+        "#5428": {
+            "title": "現在位置（W）",
+            "desc": "現在位置のW座標。有効な座標系での相対位置（全オフセット込み）。揮発性",
+            "access": "readWrite"
+        },
+        "#5599": {
+            "title": "DEBUG出力フラグ",
+            "desc": "(DEBUG,)文の出力を制御するフラグ。1=出力、0=出力なし。既定値1。揮発性",
+            "access": "readWrite"
+        },
+        "#5600": {
+            "title": "工具交換故障表示",
+            "desc": "工具交換装置の故障表示（iocontrol-v2用）。1=故障、0=正常。揮発性",
+            "access": "readWrite"
+        },
+        "#5601": {
+            "title": "工具交換故障コード",
+            "desc": "工具交換装置の故障コード（iocontrol-v2用）。故障時のtoolchanger-reason HALピンの値。揮発性",
+            "access": "readWrite"
+        },
+        "#<_vmajor>": {
+            "title": "パッケージ主バージョン",
+            "desc": "LinuxCNCパッケージの主バージョン",
+            "access": "readOnly"
+        },
+        "#<_vminor>": {
+            "title": "パッケージ副バージョン",
+            "desc": "LinuxCNCパッケージの副バージョン",
+            "access": "readOnly"
+        },
+        "#<_line>": {
+            "title": "行番号",
+            "desc": "実行中のGコードファイルの現在の行番号",
+            "access": "readOnly"
+        },
+        "#<_motion_mode>": {
+            "title": "モーション・モード",
+            "desc": "インタプリタの現在のモーション・モード（G1=10、G2=20、G3=30等、モードごとの定義値）",
+            "access": "readOnly"
+        },
+        "#<_plane>": {
+            "title": "現在の平面",
+            "desc": "現在の平面を表す値（G17=170、G18=180、G19=190、G17.1=171、G18.1=181、G19.1=191）",
+            "access": "readOnly"
+        },
+        "#<_ccomp>": {
+            "title": "カッタ補正の状態",
+            "desc": "カッタ補正の状態を表す値（G40=400、G41=410、G41.1=411、G42=420、G42.1=421）",
+            "access": "readOnly"
+        },
+        "#<_metric>": {
+            "title": "メートル系フラグ",
+            "desc": "G21が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_imperial>": {
+            "title": "インチ系フラグ",
+            "desc": "G20が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_absolute>": {
+            "title": "絶対指令フラグ",
+            "desc": "G90が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_incremental>": {
+            "title": "増分指令フラグ",
+            "desc": "G91が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_inverse_time>": {
+            "title": "インバースタイムフラグ",
+            "desc": "G93（インバースタイム送り）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_units_per_minute>": {
+            "title": "毎分送りフラグ",
+            "desc": "G94（毎分単位送り）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_units_per_rev>": {
+            "title": "毎回転送りフラグ",
+            "desc": "G95（毎回転単位送り）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_coord_system>": {
+            "title": "現在の座標系",
+            "desc": "現在の座標系を表す値（G54=540、G55=550、G56=560、G57=570、G58=580、G59=590、G59.1=591、G59.2=592、G59.3=593）",
+            "access": "readOnly"
+        },
+        "#<_tool_offset>": {
+            "title": "工具長補正フラグ",
+            "desc": "G43（工具長補正）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_retract_r_plane>": {
+            "title": "R点復帰フラグ",
+            "desc": "G98が設定されていれば1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_retract_old_z>": {
+            "title": "旧Z復帰フラグ",
+            "desc": "G99が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_spindle_rpm_mode>": {
+            "title": "主軸回転数モードフラグ",
+            "desc": "G97（主軸回転数モード）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_spindle_css_mode>": {
+            "title": "周速一定モードフラグ",
+            "desc": "G96（周速一定モード）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_ijk_absolute_mode>": {
+            "title": "円弧IJK絶対モードフラグ",
+            "desc": "G90.1（円弧距離の絶対モード）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_lathe_diameter_mode>": {
+            "title": "旋盤直径モードフラグ",
+            "desc": "旋盤構成でG7（直径モード）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_lathe_radius_mode>": {
+            "title": "旋盤半径モードフラグ",
+            "desc": "旋盤構成でG8（半径モード）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_spindle_on>": {
+            "title": "主軸回転フラグ",
+            "desc": "主軸が回転中（M3またはM4）なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_spindle_cw>": {
+            "title": "主軸正転フラグ",
+            "desc": "主軸の回転方向が正転（M3）なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_mist>": {
+            "title": "ミストフラグ",
+            "desc": "ミスト（M7）が有効なら1",
+            "access": "readOnly"
+        },
+        "#<_flood>": {
+            "title": "フラッドフラグ",
+            "desc": "フラッド（M8）が有効なら1",
+            "access": "readOnly"
+        },
+        "#<_speed_override>": {
+            "title": "速度オーバーライドフラグ",
+            "desc": "送りオーバーライド（M48またはM50 P1）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_feed_override>": {
+            "title": "送りオーバーライドフラグ",
+            "desc": "送りオーバーライド（M48またはM51 P1）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_adaptive_feed>": {
+            "title": "アダプティブ送りフラグ",
+            "desc": "アダプティブ送り（M52またはM52 P1）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_feed_hold>": {
+            "title": "送りホールドフラグ",
+            "desc": "送りホールドスイッチ（M53 P1）が有効なら1、そうでなければ0",
+            "access": "readOnly"
+        },
+        "#<_feed>": {
+            "title": "送り速度Fの値",
+            "desc": "Fの現在値。実際の送り速度ではない",
+            "access": "readOnly"
+        },
+        "#<_rpm>": {
+            "title": "主軸回転数Sの値",
+            "desc": "Sの現在値。実際の主軸回転数ではない",
+            "access": "readOnly"
+        },
+        "#<_x>": {
+            "title": "現在相対位置（X）",
+            "desc": "現在の相対X座標（全オフセット込み）。#5420と同じ。旋盤構成のXは常に半径値",
+            "access": "readOnly"
+        },
+        "#<_y>": {
+            "title": "現在相対位置（Y）",
+            "desc": "現在の相対Y座標（全オフセット込み）。#5421と同じ",
+            "access": "readOnly"
+        },
+        "#<_z>": {
+            "title": "現在相対位置（Z）",
+            "desc": "現在の相対Z座標（全オフセット込み）。#5422と同じ",
+            "access": "readOnly"
+        },
+        "#<_a>": {
+            "title": "現在相対位置（A）",
+            "desc": "現在の相対A座標（全オフセット込み）。#5423と同じ",
+            "access": "readOnly"
+        },
+        "#<_b>": {
+            "title": "現在相対位置（B）",
+            "desc": "現在の相対B座標（全オフセット込み）。#5424と同じ",
+            "access": "readOnly"
+        },
+        "#<_c>": {
+            "title": "現在相対位置（C）",
+            "desc": "現在の相対C座標（全オフセット込み）。#5425と同じ",
+            "access": "readOnly"
+        },
+        "#<_u>": {
+            "title": "現在相対位置（U）",
+            "desc": "現在の相対U座標（全オフセット込み）。#5426と同じ",
+            "access": "readOnly"
+        },
+        "#<_v>": {
+            "title": "現在相対位置（V）",
+            "desc": "現在の相対V座標（全オフセット込み）。#5427と同じ",
+            "access": "readOnly"
+        },
+        "#<_w>": {
+            "title": "現在相対位置（W）",
+            "desc": "現在の相対W座標（全オフセット込み）。#5428と同じ",
+            "access": "readOnly"
+        },
+        "#<_abs_x>": {
+            "title": "現在絶対位置（X）",
+            "desc": "現在の絶対X座標（G53、オフセットなし）",
+            "access": "readOnly"
+        },
+        "#<_abs_y>": {
+            "title": "現在絶対位置（Y）",
+            "desc": "現在の絶対Y座標（G53、オフセットなし）",
+            "access": "readOnly"
+        },
+        "#<_abs_z>": {
+            "title": "現在絶対位置（Z）",
+            "desc": "現在の絶対Z座標（G53、オフセットなし）",
+            "access": "readOnly"
+        },
+        "#<_abs_a>": {
+            "title": "現在絶対位置（A）",
+            "desc": "現在の絶対A座標（G53、オフセットなし）",
+            "access": "readOnly"
+        },
+        "#<_abs_b>": {
+            "title": "現在絶対位置（B）",
+            "desc": "現在の絶対B座標（G53、オフセットなし）",
+            "access": "readOnly"
+        },
+        "#<_abs_c>": {
+            "title": "現在絶対位置（C）",
+            "desc": "現在の絶対C座標（G53、オフセットなし）",
+            "access": "readOnly"
+        },
+        "#<_current_tool>": {
+            "title": "現在の工具番号",
+            "desc": "主軸にある現在の工具の番号。#5400と同じ",
+            "access": "readOnly"
+        },
+        "#<_current_pocket>": {
+            "title": "現在の工具ポケット",
+            "desc": "現在の工具の工具データ・インデックス",
+            "access": "readOnly"
+        },
+        "#<_selected_tool>": {
+            "title": "選択済み工具番号",
+            "desc": "Tコードで選択された工具の番号。既定値-1",
+            "access": "readOnly"
+        },
+        "#<_selected_pocket>": {
+            "title": "選択済みポケット",
+            "desc": "Tコードで選択されたポケットの工具データ・インデックス。既定値-1（未選択）",
+            "access": "readOnly"
+        },
+        "#<_value>": {
+            "title": "戻り値",
+            "desc": "直前のOワードreturn/endsubの戻り値。式が無ければ0。プログラム開始時に0に初期化",
+            "access": "readOnly"
+        },
+        "#<_value_returned>": {
+            "title": "戻り値有無フラグ",
+            "desc": "直前のOワードreturn/endsubが値を返したら1.0、そうでなければ0。次のOワード呼出しでクリア",
+            "access": "readOnly"
+        },
+        "#<_task>": {
+            "title": "milltaskフラグ",
+            "desc": "実行中のインタプリタがmilltaskの一部なら1.0、そうでなければ0.0",
+            "access": "readOnly"
+        },
+        "#<_call_level>": {
+            "title": "呼出しネストレベル",
+            "desc": "Oワード手続きの現在のネストレベル。デバッグ用",
+            "access": "readOnly"
+        },
+        "#<_remap_level>": {
+            "title": "リマップレベル",
+            "desc": "リマップスタックの現在のレベル。デバッグ用",
+            "access": "readOnly"
+        }
     },
-    "R2": {
-        "title": "終点側半径",
-        "desc": "G02・G03終点から円弧中心までの半径（未検証）"
-    }
+    "patterns": [
+        {
+            "range": [
+                "#1",
+                "#30"
+            ],
+            "title": "サブルーチンパラメータ",
+            "desc": "サブルーチン呼出しの引数（ローカル）。揮発性",
+            "access": "readWrite"
+        },
+        {
+            "range": [
+                "#31",
+                "#5000"
+            ],
+            "title": "ユーザパラメータ",
+            "desc": "Gコード用ユーザパラメータ（グローバル）。揮発性",
+            "access": "readWrite"
+        }
+    ],
+    "namePatterns": [
+        {
+            "form": "o<{name}>",
+            "slots": {
+                "name": {
+                    "kind": "name"
+                }
+            },
+            "title": "サブプログラム名",
+            "desc": "o<名前>の形で書くサブプログラム名",
+            "example": "o<{name}>"
+        },
+        {
+            "form": "o{n}",
+            "slots": {
+                "n": {
+                    "kind": "number"
+                }
+            },
+            "title": "サブプログラム番号",
+            "desc": "o番号の形で書くサブプログラム番号",
+            "example": "o{n}"
+        }
+    ]
 }

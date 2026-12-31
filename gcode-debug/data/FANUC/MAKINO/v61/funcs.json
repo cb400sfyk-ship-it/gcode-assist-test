@@ -12,8 +12,8 @@
         "exampleStyle": "0"
     },
     "ADP": {
-        "title": "小数点有無判定",
-        "desc": "小数点の有無を判定する（小数点ありで1、なしで0）",
+        "title": "小数点付加",
+        "desc": "小数点付加。小数点なしで受け渡された引数に小数点を付加する",
         "example": "ADP[式]",
         "exampleStyle": "0"
     },
@@ -25,7 +25,7 @@
     },
     "ATAN": {
         "title": "逆正接",
-        "desc": "逆正接を返す",
+        "desc": "逆正接を返す。ATNでも可",
         "example": "ATAN[式]",
         "exampleStyle": "0"
     },
@@ -91,7 +91,7 @@
     },
     "ROUND": {
         "title": "四捨五入",
-        "desc": "四捨五入する",
+        "desc": "四捨五入する。RNDでも可",
         "example": "ROUND[式]",
         "exampleStyle": "0"
     },
@@ -103,7 +103,7 @@
     },
     "SQRT": {
         "title": "平方根",
-        "desc": "平方根を返す",
+        "desc": "平方根を返す。SQRでも可",
         "example": "SQRT[式]",
         "exampleStyle": "0"
     },
@@ -148,5 +148,21 @@
     "LE": {
         "title": "以下",
         "desc": "以下（比較演算子）"
+    },
+    "MOD": {
+        "title": "余り",
+        "desc": "余りを求める（両辺を整数に丸めてから余りを求める）"
+    },
+    "ATN": {
+        "title": "逆正接",
+        "desc": "逆正接を返す。ATANの別名"
+    },
+    "SQR": {
+        "title": "平方根",
+        "desc": "平方根を返す。SQRTの別名"
+    },
+    "RND": {
+        "title": "四捨五入",
+        "desc": "四捨五入する。ROUNDの別名"
     }
 }

@@ -3,7 +3,7 @@
   {
    "access": "readWrite",
    "id": "argument",
-   "note": "サブへの引数。lexical scoping が仕様で定義され、サブのローカルは呼出側から見えない。",
+   "note": "サブへの引数。lexical scoping が仕様で定義され、サブのローカルは呼出側から見えない。帯域 #1〜#30 は Doc 2.9 §11.4.3.2 で検証済み。",
    "patterns": [
     "^#([1-9]|[12][0-9]|30)$"
    ],
@@ -11,11 +11,21 @@
    "scope": "subprogram"
   },
   {
+   "access": "readWrite",
    "id": "namedGlobal",
-   "note": "名前付きグローバル。先頭の _ が標識。未初期化のものを式で使うとエラーになる。#<_hal[...]>（HAL 読取り）と #<_ini[...]>（INI 読取り）はバージョン不詳（未検証）。",
+   "note": "名前付きグローバル。先頭の _ が標識。未初期化のものを式で使うとエラーになる。サブルーチンは名前付きグローバルを変更・作成でき、結果の返却にも使う（Doc 2.9 §11.4.3 と NGCGUI の名前付きグローバルの注記で検証済み）。",
    "patterns": [
-    "^#<_[a-z][a-z0-9_]*>$",
-    "^#<_hal\\[.+\\]>$",
+    "^#<_[a-z][a-z0-9_]*>$"
+   ],
+   "persistence": "volatile",
+   "scope": "global"
+  },
+  {
+   "access": "readOnly",
+   "id": "halIniAccess",
+   "note": "#<_hal[item]>（HAL 読取り）と #<_ini[section]name>（INI 読取り）。Doc 2.9 §11.4.4 で検証済み（いずれも読取り専用。HAL 側は Variable access is read-only と明記。HAL名は全て小文字のもののみアクセス可）。",
+   "patterns": [
+    "^#<_hal\\[[a-z0-9_.\\-]+\\]>$",
     "^#<_ini\\[.+\\][a-z0-9_]*>$"
    ],
    "persistence": "volatile",
@@ -34,7 +44,7 @@
   {
    "access": "readWrite",
    "id": "userGlobal",
-   "note": "ユーザーグローバル（揮発）。帯域は #31〜#5000（未検証）。",
+   "note": "ユーザーグローバル（揮発）。帯域は #31〜#5000（Doc 2.9 §11.4.3.1 で検証済み。正規表現は 31〜5000 のみと一致することを確認）。",
    "patterns": [
     "^#(3[1-9]|[4-9][0-9]|[1-9][0-9]{2}|[1-4][0-9]{3}|5000)$"
    ],
@@ -44,8 +54,8 @@
  ],
  "meta": {
   "controller": "LinuxCNC (RS274NGC)",
-  "notes": "ユーザ変数（番号付き変数・名前付き変数）の定義データのみを持つ別辞書。本体（gcode-debug）のヘルプ・チェックとマクロエンジンの双方が使う前提で、macro_rules の variables.categories と variables.note から定義データを移した（2026-12-07）。評価意味論は本ファイルには持たず、macro_rules 側が正。根拠は Web のメーカー公式文書のみで未検証（provenance: web-unverified）。バージョン差が実在する項目があるため、辞書として使う際は対象バージョンを固定して再検証が必要",
-  "provenance": "web-unverified",
+  "notes": "ユーザ変数（番号付き変数・名前付き変数）の定義データのみを持つ別辞書。本体（gcode-debug）のヘルプ・チェックとマクロエンジンの双方が使う前提で、macro_rules の variables.categories と variables.note から定義データを移した（2026-12-07）。評価意味論は本ファイルには持たず、macro_rules 側が正。2026-12-24 に手元の LinuxCNC Documentation 2.9（V2.9.7）本文 §11.4.3・§11.4.4 に対して全カテゴリ・帯域・形を検証した（旧 provenance: web-unverified は解消）。未検証として残る項目は無し。",
+  "provenance": "manual-verified: LinuxCNC Documentation 2.9 (V2.9.7) §11.4.3, §11.4.4 (local text, 2026-12-24)",
   "schemaVersion": 2,
   "scope": "LinuxCNC/default"
  },

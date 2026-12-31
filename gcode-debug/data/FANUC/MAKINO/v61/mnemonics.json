@@ -1,9 +1,12 @@
 {
     "IF": {
         "title": "条件分岐",
-        "desc": "条件分岐。条件が成立すればTHENに続く文を、成立しなければELSEに続く文を実行する",
+        "desc": "条件分岐。条件式が成立すれば分岐（GOTOn）、THENに続くマクロ文、又はTHEN〜ENDIF間のブロックを実行し、成立しなければELSE側を実行する。ELSE・ENDIFが使えるかはパラメータESE（No.11648#2）に依存する",
         "example": "IF[条件式]GOTOn\nIF[条件式]THEN マクロ文",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "[]"
+        }
     },
     "THEN": {
         "title": "条件成立時実行",
@@ -15,31 +18,61 @@
         "title": "無条件分岐",
         "desc": "無条件分岐。指定したシーケンス番号のブロックへ分岐する",
         "example": "GOTOn",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "0,<>",
+            "allowedValues": {
+                "0": [
+                    "1~99999999"
+                ]
+            }
+        }
     },
     "WHILE": {
         "title": "条件付繰返し",
         "desc": "条件付繰返し。条件が成立している間、DO〜ENDの間を繰返す。m=1〜3",
         "example": "WHILE[条件式]DOm",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "[]"
+        }
     },
     "DO": {
         "title": "繰返し開始",
         "desc": "繰返しの開始。mは繰返しの識別番号（1〜3）",
         "example": "DOm",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "0",
+            "allowedValues": {
+                "0": [
+                    "1~3"
+                ]
+            }
+        }
     },
     "END": {
         "title": "繰返し終了",
         "desc": "繰返しの終了。対応するDOと対になる。m=1〜3",
         "example": "ENDm",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "0",
+            "allowedValues": {
+                "0": [
+                    "1~3"
+                ]
+            }
+        }
     },
     "SETVN": {
         "title": "変数名設定",
         "desc": "変数名設定。変数に名前を付ける",
         "example": "SETVNn[名前]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "0"
+        }
     },
     "POPEN": {
         "title": "外部出力開始",
@@ -49,20 +82,92 @@
     },
     "BPRNT": {
         "title": "外部出力",
-        "desc": "外部出力。ブロックの実行に合わせて文字と変数の値を出力する",
+        "desc": "外部出力。文字の出力および変数値のバイナリ出力を行う",
         "example": "BPRNT[文字列 式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "[]"
+        }
     },
     "DPRNT": {
         "title": "外部出力",
-        "desc": "外部出力。指令した時点で文字と変数の値を出力する",
+        "desc": "外部出力。文字の出力および変数値の桁ごとの数値の出力を行う",
         "example": "DPRNT[文字列 式]",
-        "exampleStyle": "0"
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "[]"
+        }
     },
     "AX": {
-        "title": "軸名展開",
-        "desc": "軸名展開。軸アドレスを変数で展開する",
-        "example": "AX[式]",
+        "title": "間接軸アドレス指令",
+        "desc": "間接軸アドレス指令。軸名称を直接指令するのではなく、AX[（軸番号）]=（数値）で軸番号により間接的に軸へ指令する。軸番号は1〜制御軸数",
+        "example": "AX[1]=100.0",
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "[]"
+        }
+    },
+    "LGOTO": {
+        "title": "ラベル指定無条件分岐",
+        "desc": "ラベル指定無条件分岐。LBL[ラベル]で指定したラベルへ無条件に分岐する。ラベルは大文字英字・数字・_で最大31文字、先頭に数字は使えない",
+        "example": "LGOTO[ラベル]",
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "[]"
+        }
+    },
+    "LBL": {
+        "title": "ラベル",
+        "desc": "ラベル。LGOTO文の分岐先を示す",
+        "example": "LBL[ラベル]",
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "[]"
+        }
+    },
+    "SWITCH": {
+        "title": "多方向分岐（選択）",
+        "desc": "多方向分岐。式の演算結果を保存し、CASE文の式との比較に使う",
+        "example": "SWITCH[式]",
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "[]"
+        }
+    },
+    "CASE": {
+        "title": "多方向分岐（場合）",
+        "desc": "多方向分岐。SWITCH文で保存した値と式が一致すればGOTOnを実行する",
+        "example": "CASE[式]GOTOn",
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "[]"
+        }
+    },
+    "DEFAULT": {
+        "title": "多方向分岐（既定）",
+        "desc": "多方向分岐。SWITCH文で保存した値にどのCASE文の式も一致しない場合にGOTOnを実行する。括弧内には何も入れない",
+        "example": "DEFAULT[ ]GOTOn",
+        "exampleStyle": "0",
+        "macroArgs": {
+            "required": "[]"
+        }
+    },
+    "ELSE": {
+        "title": "条件不成立時実行",
+        "desc": "条件分岐。IF文の条件式が成立しないときにELSE以降を実行する。パラメータESE（No.11648#2）が1のとき使用できる",
+        "example": "ELSE",
+        "exampleStyle": "0"
+    },
+    "ENDIF": {
+        "title": "条件分岐終了",
+        "desc": "条件分岐の終了。IF〜THENの複数ブロック指令を閉じる。パラメータESE（No.11648#2）が1のとき使用できる",
+        "example": "ENDIF",
+        "exampleStyle": "0"
+    },
+    "PCLOS": {
+        "title": "外部出力終了",
+        "desc": "外部出力の終了。BPRNT、DPRNTによる出力の後に指令し、外部入出力機器との結合を解く",
+        "example": "PCLOS",
         "exampleStyle": "0"
     }
 }

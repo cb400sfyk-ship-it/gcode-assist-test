@@ -60,7 +60,7 @@
  },
  "controlFlow": {
   "goto": {
-   "note": "P300 では GOTO N___ のみ記載。式形式の記載なし。",
+   "note": "標準は GOTO N___（MJ33-022 第11章）。ユーザータスク3仕様（MJ32-123 23-1）では GOTO <式> も可（スペース必須、値は四捨五入して1～99999、仕様がない機械ではアラーム2637）。",
    "targetForms": [
     "sequenceName"
    ]
@@ -69,7 +69,7 @@
    "forms": [
     "goto"
    ],
-   "note": "P300 ではジャンプ形のみ記載。"
+   "note": "標準はジャンプ形のみ（MJ33-022 第11章）。ユーザータスク3仕様（MJ32-123 23-2）では IF[条件式]THEN <処理> の形も可（THENと処理の間にスペース必須）。"
   },
   "label": {
    "forms": [
@@ -81,7 +81,7 @@
    "spaceAfterLabel": true
   },
   "while": {
-   "note": "P300 に WHILE の書式記載なし。予約語一覧に WHILE/DO/END/THEN はあるが、分岐は「GOTO文とIF文の2つ」と明記されており、P300 だけでは使用可否を確定できない（未確認・要実機確認）。",
+   "note": "MJ33-022 本文の分岐機能は「GOTO文とIF文の2つ」で、WHILE の書式は本文にない（予約語一覧 15-4 とニーモニック一覧 15-2 には WHILE/DO/END/THEN がある）。ユーザータスク3仕様（MJ32-123 23-3）に WHILE[条件式]DO m～END m の書式がある（m=1～3、DO・ENDとmの間にスペース必須、仕様がない機械ではアラーム2637）。",
    "status": "notDescribedInMainText"
   }
  },

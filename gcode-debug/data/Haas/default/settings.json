@@ -49,5 +49,8 @@
    "prefix": "N",
    "charset": "number"
   }
- ]
+ ],
+ "programName": {
+  "namePattern": "^[Oo][0-9]{5}$"
+ }
 }

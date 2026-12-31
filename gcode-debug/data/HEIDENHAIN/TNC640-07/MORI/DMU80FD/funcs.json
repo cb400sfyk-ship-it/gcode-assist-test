@@ -123,10 +123,6 @@
     "title": "エラーメッセージの出力（D14）",
     "example": "N180 D14 P01 1000*"
   },
-  "D15": {
-    "desc": "Qパラメータをファイルへ出力（FN15のISO形、530のみ）",
-    "title": "PRINT（D15）"
-  },
   "D16": {
     "desc": "DIN/ISO。テキストおよびQパラメータ値を書式設定して出力する。平文 FN 16。",
     "title": "テキストおよびQパラメータ値を書式設定して出力（D16）"
@@ -169,14 +165,6 @@
   "D29": {
     "desc": "DIN/ISO。数値またはQパラメータを8つまでPLCに転送できる。平文 FN 29。",
     "title": "値をPLCに転送（D29）"
-  },
-  "D31": {
-    "desc": "FN31のISO形。定義なし（530のみ）",
-    "title": "RANGE SELECT（D31）"
-  },
-  "D32": {
-    "desc": "FN32のISO形。定義なし（530のみ）",
-    "title": "PLC PRESET（D32）"
   },
   "D37": {
     "desc": "DIN/ISO。ローカルのQパラメータまたはQSパラメータを呼び出すプログラムにエクスポートする。平文 FN 37。",
@@ -230,12 +218,24 @@
   "FN 0": {
     "desc": "値を直接割当て。未定義値の転送可（FN 0なしの未定義Q転送は「無効な値」エラー）。DIN/ISO D00。",
     "title": "割当て（FN 0）",
-    "example": "FN 0: Q5 = +60\nFN 0: Q5 SET UNDEFINED"
+    "example": "FN 0: Q5 = +60\nFN 0: Q5 SET UNDEFINED",
+    "format": {
+      "postRequired": ":"
+    },
+    "macroArgs": {
+      "optional": "0"
+    }
   },
   "FN 1": {
     "desc": "2つの値の和を割り当てる。DIN/ISO D01。",
     "title": "加算（FN 1）",
-    "example": "FN 1: Q1 = -Q2 + -5"
+    "example": "FN 1: Q1 = -Q2 + -5",
+    "format": {
+      "postRequired": ":"
+    },
+    "macroArgs": {
+      "optional": "0"
+    }
   },
   "FN 10": {
     "desc": "両方の値またはパラメータが等しくない場合は指定のラベルにジャンプする。DIN/ISO D10。",
@@ -288,11 +288,6 @@
     "format": {
       "postRequired": "ERROR"
     }
-  },
-  "FN 15": {
-    "desc": "iTNC530のみ（TNC640 SW07に無い、未検証）。Qパラメータをファイル出力。実行=%FN15RUN.A、テスト=%FN15SIM.A。/区切りで最大6個。",
-    "title": "PRINT（FN 15）",
-    "example": "FN 15: PRINT Q1611 / Q1612 / Q1613"
   },
   "FN 16": {
     "desc": "テキストおよびQパラメータ値を書式設定して出力する。出力書式を指定するテキストファイル（拡張子.A）を別にプログラミングし、FN16ブロックで書式ファイルと出力先ファイルを指定する。出力されるファイルの最大サイズは20 KB。出力先にSCREEN:を指定するとスクリーン上のポップアップウィンドウに出力でき、SCLR:でプログラム制御によりウィンドウを閉じる。書式ファイルでは二重引用符の間にテキストと変数の出力書式を指定し、%9.3F（全部で9桁・小数位3桁の浮動小数点、Q/QL/QR用）、%+7.3F（右揃え）、%S（テキスト変数QS用）、%Dまたは%I（整数形式）、,（書式とパラメータの区切り）、;（ブロック末尾・行の終了）、\\n（改行）、+（右揃え）、-（左揃え）を使う。プロトコルファイル出力用のキーワードはCALL_PATH、M_CLOSE、M_APPEND、M_APPEND_MAX、M_TRUNCATE、ダイアログ言語別のL_ENGLISH、L_GERMAN、L_CZECH、L_FRENCH、L_ITALIAN、L_SPANISH、L_PORTUGUE、L_SWEDISH、L_DANISH、L_FINNISH、L_DUTCH、L_POLISH、L_HUNGARIA、L_CHINESE、L_CHINESE_TRAD、L_SLOVENIAN、L_NORWEGIAN、L_ROMANIAN、L_SLOVAK、L_TURKISH、L_ALL、リアルタイムのHOUR、MIN、SEC、DAY、MONTH、STR_MONTH、YEAR2、YEAR4。DIN/ISO D16。",
@@ -456,7 +451,13 @@
   "FN 2": {
     "desc": "2つの値の差を割り当てる。DIN/ISO D02。",
     "title": "減算（FN 2）",
-    "example": "FN 2: Q1 = +10 - +5"
+    "example": "FN 2: Q1 = +10 - +5",
+    "format": {
+      "postRequired": ":"
+    },
+    "macroArgs": {
+      "optional": "0"
+    }
   },
   "FN 20": {
     "desc": "NCとPLCの同期化。条件成立まで処理中止。SYNCは前計算を止め、実到達後に次ブロック実行。機械メーカーと相談の上で使用。DIN/ISO D20。",
@@ -481,11 +482,6 @@
     "format": {
       "postRequired": "CDATA"
     }
-  },
-  "FN 25": {
-    "desc": "iTNC530のみ（TNC640 SW07に無い、未検証）。原点シフト。シフト量でなく現座標系の座標値と新座標系の座標値を設定。プリセット表は不変。取消は無く、逆値で再実行。",
-    "title": "PRESET（FN 25）",
-    "example": "FN 25: PRESET X= /+20 / +10"
   },
   "FN 26": {
     "desc": "自由定義可能な表を開きFN27書込/FN28読取に使用。NCで開ける表は常時1つ、新しいFN26は最後に開いた表を自動で閉じる。表名末尾は拡張子.TAB要。DIN/ISO D26。",
@@ -521,15 +517,13 @@
   "FN 3": {
     "desc": "2つの値の積を割り当てる。DIN/ISO D03。",
     "title": "乗算（FN 3）",
-    "example": "FN 3: Q1 = +3 * +3"
-  },
-  "FN 31": {
-    "desc": "iTNC530名称のみ(TNC640 SW07に無い)。DIN/ISO D31。TNC640はインポート時ERRORブロック生成せず、シミュレーション/処理時に中断・エラー表示。引数・作用未確定。",
-    "title": "RANGE SELECT（FN 31）"
-  },
-  "FN 32": {
-    "desc": "iTNC530名称のみ(TNC640 SW07に無い)。DIN/ISO D32。TNC640はインポート時ERRORブロック生成せず、シミュレーション/処理時に中断・エラー表示。引数・作用未確定。",
-    "title": "PLC PRESET（FN 32）"
+    "example": "FN 3: Q1 = +3 * +3",
+    "format": {
+      "postRequired": ":"
+    },
+    "macroArgs": {
+      "optional": "0"
+    }
   },
   "FN 37": {
     "desc": "TNC640のみ（iTNC530に無い）。ローカルQ/QSを呼出し元へエクスポート。独自サイクル統合に必要。機械メーカーと相談の上で使用。DIN/ISO D37。",
@@ -551,7 +545,10 @@
     "title": "除算（FN 4）",
     "example": "FN 4: Q4 = +8 DIV +Q2",
     "format": {
-      "postRequired": "DIV"
+      "postRequired": "DIV,:"
+    },
+    "macroArgs": {
+      "optional": "0"
     }
   },
   "FN 5": {
@@ -559,7 +556,15 @@
     "title": "根（FN 5）",
     "example": "FN 5: Q20 = SQRT 4",
     "format": {
-      "postRequired": "SQRT"
+      "postRequired": "SQRT,:"
+    },
+    "macroArgs": {
+      "optional": "0",
+      "allowedValues": {
+        "0": [
+          "0~"
+        ]
+      }
     }
   },
   "FN 6": {
@@ -767,10 +772,5 @@
   "WAIT": {
     "desc": "FN 20: WAIT FOR形式でNCとPLCの同期化を表す語。",
     "title": "WAIT FOR（FN 20の語）"
-  },
-  "||": {
-    "desc": "複数のストリングパラメータを結合させる結合演算子。",
-    "title": "ストリング結合演算子",
-    "example": "QS10 = QS12 || QS13 || QS14"
   }
 }

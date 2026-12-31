@@ -10,11 +10,6 @@
   "backgroundColor": "#1e1e1e",
   "textColor": "#f0f0f0"
  },
- "axisOrder": [
-  "X",
-  "Y",
-  "Z"
- ],
  "axisRules": {
   "X": {
    "requireDecimal": false
@@ -56,7 +51,12 @@
    "requireDecimal": false
   }
  },
- "syntaxRules": {},
+ "syntaxRules": {
+  "fileNameRules": {
+   "allowedChars": "^O\\d{4}\\(.*\\)\\.nc$",
+   "errorMessage": "ファイル名は 'O1234(任意の文字列).nc' の形式である必要があります。"
+  }
+ },
  "syntaxHighlight": {
   "gcode": {
    "enabled": true,
@@ -88,15 +88,4 @@
    "textColor": "#707b7c",
    "backgroundColor": "transparent"
   }
- },
- "machineNameTargetLine": [
-  4,
-  5
- ],
- "labels": [
-  {
-   "prefix": "N",
-   "charset": "number"
-  }
- ]
-}
+ }}

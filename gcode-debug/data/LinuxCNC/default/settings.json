@@ -44,5 +44,10 @@
    "backgroundColor": "transparent"
   }
  },
- "labels": []
+ "labels": [
+  {
+   "prefix": "N",
+   "charset": "number"
+  }
+ ]
 }

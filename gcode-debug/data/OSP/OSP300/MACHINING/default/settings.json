@@ -55,7 +55,7 @@
       "minLen": 1,
       "maxLen": 16,
       "allowedChars": "^[A-Z][A-Z0-9-]+\\.[^.]+$",
-      "errorMessage": "主名2文字以上、英字始まり、英数字・ハイフン。ファイル名は16文字まで。"
+      "errorMessage": "主名は英字始まり、英数字・ハイフン。ファイル名は16文字まで。"
     }
   },
   "syntaxHighlight": {
@@ -122,9 +122,6 @@
       "positionCharsets": [
         "A-Za-z",
         "alnum"
-      ],
-      "reservedBodyPrefixes": [
-        "O"
       ]
     }
   ]

@@ -28,6 +28,7 @@
    "scope": "system"
   },
   {
+   "access": "readWrite",
    "band": [
     200,
     1199
@@ -149,6 +150,7 @@
    "scope": "system"
   },
   {
+   "access": "readWrite",
    "band": [
     200,
     1199

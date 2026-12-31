@@ -12,7 +12,7 @@
  },
  "caseSensitive": true,
  "controller": "HEIDENHAIN",
- "labels": [],
+ "labels": [{"prefix": "N", "charset": "number"}],
  "operators": [
   "+",
   "-",

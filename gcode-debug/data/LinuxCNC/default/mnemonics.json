@@ -1,132 +1,143 @@
 {
     "BREAK": {
         "title": "ループ脱出",
-        "desc": "ループ脱出（未検証）",
+        "desc": "while/doループを直ちに抜ける",
         "example": "o<番号／名前> break"
     },
     "CALL": {
         "title": "サブプログラム呼び出し",
-        "desc": "サブプログラム呼出し（未検証）",
-        "example": "o<番号／名前> call"
+        "desc": "サブプログラムを呼び出す。引数は[ ]で最大30個まで渡せる",
+        "example": "o<番号／名前> call",
+        "macroArgs": {
+            "optional": "[]"
+        }
     },
     "CONTINUE": {
         "title": "ループ継続",
-        "desc": "ループ次繰返しへ（未検証）",
+        "desc": "ループの次の繰返し（条件評価）へ進む",
         "example": "o<番号／名前> continue"
     },
     "DEBUG": {
         "title": "デバッグ出力（コメント指令）",
-        "desc": "デバッグ情報出力（未検証）",
-        "example": "DEBUG, …"
+        "desc": "コメント形式でメッセージを表示する。パラメータ値を展開する",
+        "example": "(DEBUG, …)"
     },
     "DO": {
         "title": "do-whileループ開始",
-        "desc": "後判定ループ（未検証）",
-        "example": "o<番号／名前> do\n…\no<番号／名前> while"
+        "desc": "後判定ループの開始。終端はwhile",
+        "example": "o<番号／名前> do"
     },
     "ELSE": {
         "title": "条件分岐（else）",
-        "desc": "if条件不成立側（未検証）",
+        "desc": "if/elseifの条件が全て不成立のときに実行される側",
         "example": "o<番号／名前> else"
     },
     "ELSEIF": {
         "title": "条件分岐（elseif）",
-        "desc": "if追加条件。バージョンにより有無が異なる（未検証）",
-        "example": "o<番号／名前> elseif …"
+        "desc": "追加の条件分岐。先行する条件が不成立のときに条件を評価する",
+        "example": "o<番号／名前> elseif [条件]",
+        "macroArgs": {
+            "required": "[]"
+        }
     },
     "ENDIF": {
         "title": "条件分岐終了",
-        "desc": "if分岐終了（未検証）",
+        "desc": "if分岐を終了する",
         "example": "o<番号／名前> endif"
     },
     "ENDREPEAT": {
         "title": "repeatループ終了",
-        "desc": "repeatループ終了（未検証）",
+        "desc": "repeatループを終了する",
         "example": "o<番号／名前> endrepeat"
     },
     "ENDSUB": {
         "title": "サブプログラム終了",
-        "desc": "サブプログラム定義終了（未検証）",
-        "example": "o<番号／名前> endsub"
+        "desc": "サブプログラム定義を終了する。戻り値の式を付けられる",
+        "example": "o<番号／名前> endsub",
+        "macroArgs": {
+            "optional": "[]"
+        }
     },
     "ENDWHILE": {
         "title": "whileループ終了",
-        "desc": "whileループ終了（未検証）",
+        "desc": "whileループを終了する",
         "example": "o<番号／名前> endwhile"
-    },
-    "G10 L0": {
-        "title": "工具テーブル再読込",
-        "desc": "工具テーブル再読込（未検証）"
-    },
-    "G10 L1": {
-        "title": "工具テーブル設定",
-        "desc": "P=工具。テーブル値を指令値で設定（未検証）",
-        "example": "G10 L1 P_ …",
-        "macroArgs": {
-            "optional": "P"
-        }
-    },
-    "G10 L10": {
-        "title": "工具テーブル設定（ワーク基準計算）",
-        "desc": "現在位置・現座標系オフセットから工具テーブル値計算・設定（未検証）",
-        "example": "G10 L10 …"
-    },
-    "G10 L11": {
-        "title": "工具テーブル設定（治具基準計算）",
-        "desc": "G59.3座標系、G52/G92オフセットなし基準で工具テーブル値計算・設定（未検証）",
-        "example": "G10 L11 …"
-    },
-    "G10 L2": {
-        "title": "ワーク座標系原点設定",
-        "desc": "P=ワーク座標系。原点を機械原点からのオフセットで設定（未検証）",
-        "example": "G10 L2 P_ …",
-        "macroArgs": {
-            "optional": "P"
-        }
-    },
-    "G10 L20": {
-        "title": "ワーク座標系原点設定（計算）",
-        "desc": "現在座標が指令値になるようワーク座標系原点計算・設定（未検証）",
-        "example": "G10 L20 …"
     },
     "IF": {
         "title": "条件分岐（if）",
-        "desc": "条件分岐（未検証）",
-        "example": "o<番号／名前> if [条件]"
+        "desc": "条件分岐。条件が真のときに続く文を実行する",
+        "example": "o<番号／名前> if [条件]",
+        "macroArgs": {
+            "required": "[]"
+        }
     },
     "LOG": {
         "title": "ログ出力（コメント指令）",
-        "desc": "ログ出力（未検証）",
-        "example": "LOG, …"
+        "desc": "コメント形式で、開いているログファイルへ書き出す。パラメータ値を展開する",
+        "example": "(LOG, …)"
+    },
+    "LOGAPPEND": {
+        "title": "ログファイル追加開始（コメント指令）",
+        "desc": "コメント形式でログファイルを追記モードで開く",
+        "example": "(LOGAPPEND, filename)"
+    },
+    "LOGCLOSE": {
+        "title": "ログファイル終了（コメント指令）",
+        "desc": "コメント形式で開いているログファイルを閉じる",
+        "example": "(LOGCLOSE)"
+    },
+    "LOGOPEN": {
+        "title": "ログファイル開始（コメント指令）",
+        "desc": "コメント形式でログファイルを開く（既存ファイルは切り捨て）",
+        "example": "(LOGOPEN, filename)"
     },
     "MSG": {
         "title": "メッセージ表示（コメント指令）",
-        "desc": "メッセージ表示（未検証）",
-        "example": "MSG, …"
+        "desc": "コメント形式でメッセージを表示する",
+        "example": "(MSG, …)"
     },
     "PRINT": {
         "title": "印字出力（コメント指令）",
-        "desc": "文字列・パラメータ値出力（未検証）",
-        "example": "PRINT, …"
+        "desc": "コメント形式で標準エラー出力へメッセージを出す。パラメータ値を展開する",
+        "example": "(PRINT, …)"
+    },
+    "PROBECLOSE": {
+        "title": "プローブ記録終了（コメント指令）",
+        "desc": "コメント形式でプローブ記録ファイルを閉じる",
+        "example": "(PROBECLOSE)"
+    },
+    "PROBEOPEN": {
+        "title": "プローブ記録開始（コメント指令）",
+        "desc": "コメント形式でプローブ記録ファイルを開く。成功したG38プローブの9軸座標を記録する",
+        "example": "(PROBEOPEN filename)"
     },
     "REPEAT": {
         "title": "repeatループ開始",
-        "desc": "指定回数繰返し（未検証）",
-        "example": "o<番号／名前> repeat [回数]"
+        "desc": "指定回数繰り返すループの開始",
+        "example": "o<番号／名前> repeat [回数]",
+        "macroArgs": {
+            "required": "[]"
+        }
     },
     "RETURN": {
         "title": "サブプログラム復帰",
-        "desc": "呼出し元へ復帰（未検証）",
-        "example": "o<番号／名前> return"
+        "desc": "呼出し元へ直ちに復帰する。戻り値の式を付けられる",
+        "example": "o<番号／名前> return",
+        "macroArgs": {
+            "optional": "[]"
+        }
     },
     "SUB": {
         "title": "サブプログラム開始",
-        "desc": "サブプログラム定義開始（未検証）",
+        "desc": "サブプログラム定義の開始",
         "example": "o<番号／名前> sub"
     },
     "WHILE": {
         "title": "whileループ",
-        "desc": "前判定ループ。do-while終端にも使用（未検証）",
-        "example": "o<番号／名前> while [条件]"
+        "desc": "前判定ループ。do-whileの終端にも使う",
+        "example": "o<番号／名前> while [条件]",
+        "macroArgs": {
+            "required": "[]"
+        }
     }
 }
