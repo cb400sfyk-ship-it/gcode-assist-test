@@ -1,6 +1,12 @@
 {
- "caseSensitive": true,
- "operators": ["+", "-", "*", "/", "="],
+  "caseSensitive": true,
+  "operators": [
+    "+",
+    "-",
+    "*",
+    "/",
+    "="
+  ],
   "controller": "OSP",
   "validators": {
     "finalNewlineCheck": true,
@@ -55,7 +61,7 @@
       "minLen": 1,
       "maxLen": 16,
       "allowedChars": "^[A-Z][A-Z0-9-]+\\.[^.]+$",
-      "errorMessage": "主名2文字以上、英字始まり、英数字・ハイフン。ファイル名は16文字まで。"
+      "errorMessage": "英字始まり、英数字・ハイフン。主名は16文字まで。"
     }
   },
   "syntaxHighlight": {
@@ -117,9 +123,6 @@
       "charsetSequence": [
         "A-Za-z",
         "0-9"
-      ],
-      "reservedBodyPrefixes": [
-        "O"
       ]
     }
   ]

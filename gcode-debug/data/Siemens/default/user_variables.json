@@ -2,10 +2,12 @@
  "categories": [
   {
    "id": "rParameter",
-   "note": "チャンネル固有の REAL 配列。R10 / R[10] の両形式、添字に式可。個数はマシンデータ MD28050 依存。",
+   "note": "チャンネル固有の REAL 配列。R10 / R[10] の両形式、添字に式可。メインプログラム実行時（同期アクション等）は $R10 / $R[10]。個数はマシンデータ MD28050 依存。",
    "patterns": [
     "^R[0-9]+$",
-    "^R\\[[^\\]]+\\]$"
+    "^R\\[[^\\]]+\\]$",
+    "^\\$R[0-9]+$",
+    "^\\$R\\[[^\\]]+\\]$"
    ],
    "persistence": "na",
    "scope": "channel",
@@ -13,9 +15,9 @@
   },
   {
    "id": "rParameterGlobal",
-   "note": "全チャンネル共有の R パラメータ。",
+   "note": "全チャンネル共有の R パラメータ。書式は RG[添字] のみ（添字に式可）。",
    "patterns": [
-    "^RG[0-9]+$"
+    "^RG\\[[^\\]]+\\]$"
    ],
    "persistence": "na",
    "scope": "global",
@@ -25,7 +27,7 @@
    "id": "userGlobal",
    "note": "GUD: 定義ファイルで宣言（DEF NCK / DEF CHAN）。電源断でも保持。",
    "patterns": [
-    "^([A-Za-z_][A-Za-z_][A-Za-z0-9_]*|[A-Za-z_])$"
+    "^[A-Za-z_][A-Za-z_][A-Za-z0-9_]{0,29}$"
    ],
    "persistence": "retained",
    "scope": "global"
@@ -34,7 +36,7 @@
    "id": "userLocal",
    "note": "DEF で型宣言されたユーザー変数（LUD: サブプログラム内ローカル）。型は INT/REAL/BOOL/CHAR/STRING/AXIS/FRAME。名前形式は一般形であり、システム変数・予約語との切り分けは前端側で行う。",
    "patterns": [
-    "^([A-Za-z_][A-Za-z_][A-Za-z0-9_]*|[A-Za-z_])$"
+    "^[A-Za-z_][A-Za-z_][A-Za-z0-9_]{0,29}$"
    ],
    "persistence": "volatile",
    "scope": "subprogram",
@@ -44,7 +46,7 @@
    "id": "userProgram",
    "note": "PUD: メインプログラム全体で有効。可視性は MD11120 で変動する。",
    "patterns": [
-    "^([A-Za-z_][A-Za-z_][A-Za-z0-9_]*|[A-Za-z_])$"
+    "^[A-Za-z_][A-Za-z_][A-Za-z0-9_]{0,29}$"
    ],
    "persistence": "volatile",
    "scope": "mainProgram",

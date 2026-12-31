@@ -18,8 +18,18 @@
   "CALL": {
     "title": "サブプログラム 単純呼び出し",
     "desc": "",
+    "checkSpace": true,
+    "format": {
+      "optional": " O"
+    },
     "macroArgs": {
-      "required": " O"
+      "required": " O",
+      "optional": "Q",
+      "allowedValues": {
+        "Q": [
+          "1~9999"
+        ]
+      }
     }
   },
   "CALOUT": {
@@ -104,7 +114,19 @@
   },
   "DO": {
     "title": "WHILE DO m～END m指令",
-    "desc": ""
+    "desc": "",
+    "checkSpace": true,
+    "format": {
+      "optional": " 1, 2, 3"
+    },
+    "macroArgs": {
+      "required": "0",
+      "allowedValues": {
+        "0": [
+          "1~3"
+        ]
+      }
+    }
   },
   "DRAW": {
     "title": "動画グラフィック機能 素材描画",
@@ -116,7 +138,19 @@
   },
   "END": {
     "title": "WHILE DO m～END m指令",
-    "desc": ""
+    "desc": "",
+    "checkSpace": true,
+    "format": {
+      "optional": " 1, 2, 3"
+    },
+    "macroArgs": {
+      "required": "0",
+      "allowedValues": {
+        "0": [
+          "1~3"
+        ]
+      }
+    }
   },
   "FMILF": {
     "title": "領域加工機能 フェイスミル（仕上げ）",
@@ -143,8 +177,17 @@
     "desc": "式はコモン・ローカル・システム変数可、四捨五入、1〜99999。N0…へは不可",
     "example": "GOTO N…\nGOTO 式",
     "exampleStyle": "0",
+    "checkSpace": true,
+    "format": {
+      "optional": " N"
+    },
     "macroArgs": {
-      "required": " N,<>"
+      "required": " N,<>",
+      "allowedValues": {
+        "N": [
+          "1~99999"
+        ]
+      }
     }
   },
   "GRCI": {
@@ -203,7 +246,10 @@
     "title": "分岐命令  条件ジャンプ",
     "desc": "比較演算子LT/LE/EQ/NE/GT/GEの両側にスペース。GOTO省略可。ローカル変数名のみは定義済み判定。THEN後は変数指令・CALL・GOTO・MODIN・MODOUT・G/Mマクロのみ",
     "example": "IF [V1 EQ 10] GOTO N2000\nIF [V1 EQ 10] N2000\nIF ABC GOTO N2000\nIF ABC N2000\nIF [V1 LT 10] THEN V2=20 V3=30",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    }
   },
   "LAA": {
     "title": "座標計算機能 ラインアットアングル",
@@ -240,8 +286,18 @@
   "MODIN": {
     "title": "サブプログラム 軸移動呼び出しモード“入”",
     "desc": "",
+    "checkSpace": true,
+    "format": {
+      "optional": " O"
+    },
     "macroArgs": {
-      "required": " O"
+      "required": " O",
+      "optional": "Q",
+      "allowedValues": {
+        "Q": [
+          "1~9999"
+        ]
+      }
     }
   },
   "MODOUT": {
@@ -476,22 +532,14 @@
     "title": "WHILE DO m～END m指令",
     "desc": "比較演算子LT/LE/EQ/NE/GT/GEの両側にスペース。m=1～3,3重まで。DO/ENDとmの間スペース必須,DO m後・END m前で改行。同番号の入子・交差不可。LAP・リングバッファ・MDI不可。WHILE省略時無限実行",
     "example": "WHILE [V1 LE 3] DO 1\nV1=V1+1\nEND 1\n\nDO 1\nV1=V1+1\nEND 1",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    }
   },
   "WRITE": {
     "title": "READ/WRITE  GET/PUT機能 外部機器への書込み",
     "desc": ""
-  },
-  "CALL OO69E": {
-    "desc": "基準Z位置から工具オフセットZ方向を測定・自動設定。PEI基準Z位置,PEL基準長(基準工具長+ブロックゲージ長),PLIセンサ長-基準長,PTXセンサXオフセット量34mm(オフセット形のみ)。B軸0°,B軸モード切,TD指令,A刃物台",
-    "macroArgs": {
-      "optional": "PEI=,PEL=,PLI=,PTX="
-    },
-    "title": "タッチセンサ工具オフセットZ方向測定"
-  },
-  "CALL OO69F": {
-    "desc": "基準球直上から工具オフセットX/Y方向と位置補正を測定・自動設定。TOOL-ID仕様は計測工具用径補正番号6～10も自動設定。引数なし。B軸0°、B軸モード切、TD指令、A刃物台。",
-    "title": "タッチセンサ工具オフセットX/Y方向・位置補正測定"
   },
   "AA": {
     "title": "溝隣接形状の角度",
@@ -1172,5 +1220,414 @@
   "ZF": {
     "title": "振止め軸",
     "desc": "振止めの軸の一つ（XD/XE/XF/ZD/ZE/ZF）"
+  },
+  "PSELECT": {
+    "title": "スケジュールプログラム メインプログラム選択",
+    "desc": "指定したメインプログラムファイルからメインプログラムを選択し、指令した回数だけ繰返し実行する",
+    "macroArgs": {
+      "optional": "A-Z,0"
+    }
+  },
+  "VSET": {
+    "title": "スケジュールプログラム 変数設定",
+    "desc": "スケジュールプログラムで変数を設定する。左辺はコモン変数・システム変数・出力変数のみ"
+  },
+  "CALL ODIAY": {
+    "title": "内径直径計測（Y軸計測）",
+    "desc": "Y軸計測による内径の直径計測。呼出形式の引数は XP1= ZP1= ZP2= MSP= APP= IMP= DNG= DOK= TOF1= TOF2= TOFN= AIR= AIR2=、APPS= は省略可。工具寿命管理仕様では TOF1=/TOF2=/TOFN= の代わりに TDN1=/TDN2=/TDN= または ATG= AOG= ABT= (TRCT=) を使う形もある。",
+    "macroArgs": {
+      "optional": "XP1=,ZP1=,ZP2=,MSP=,APP=,APPS=,IMP=,DNG=,DOK=,TOF1=,TOF2=,TOFN=,AIR=,AIR2="
+    }
+  },
+  "CALL ODOAY": {
+    "title": "外径直径計測（Y軸計測）",
+    "desc": "Y軸計測による外径の直径計測。呼出形式の引数は XP1= XP2=（または ZP2=） ZP1= YP1= MSP= APP= IMP= DNG= DOK= TOF1= TOF2= TOFN= AIR= AIR2=、APPS= は省略可。工具寿命管理仕様の別形式もある。",
+    "macroArgs": {
+      "optional": "XP1=,XP2=,ZP2=,ZP1=,YP1=,MSP=,APP=,APPS=,IMP=,DNG=,DOK=,TOF1=,TOF2=,TOFN=,AIR=,AIR2="
+    }
+  },
+  "CALL OJUDY": {
+    "title": "計測結果判定サイクル",
+    "desc": "呼出形式 CALL OJUDY MSP= MRE= JNG= JOK=。",
+    "macroArgs": {
+      "optional": "MSP=,MRE=,JNG=,JOK="
+    }
+  },
+  "CALL OKIYA": {
+    "title": "キー溝位置補正サイクル",
+    "desc": "呼出形式の引数は YSP= KH= APP= XP1= ZP1= XP2=（または ZP2=） IMP= DNG= DOK= TOF1= TOF2= TOFN= APO= AIR= AIR2=、APPS= は省略可。工具寿命管理仕様の別形式もある。",
+    "macroArgs": {
+      "optional": "YSP=,KH=,APP=,APPS=,XP1=,ZP1=,XP2=,ZP2=,IMP=,DNG=,DOK=,TOF1=,TOF2=,TOFN=,APO=,AIR=,AIR2="
+    }
+  },
+  "CALL OKIYR": {
+    "title": "キー溝幅補正サイクル",
+    "desc": "引数構成は OKIYA と同形（YSP= KH= APP= (APPS=) XP1= ZP1= XP2= または ZP2= IMP= DNG= DOK= TOF1= TOF2= TOFN= APO= AIR= AIR2=）。",
+    "macroArgs": {
+      "optional": "YSP=,KH=,APP=,APPS=,XP1=,ZP1=,XP2=,ZP2=,IMP=,DNG=,DOK=,TOF1=,TOF2=,TOFN=,APO=,AIR=,AIR2="
+    }
+  },
+  "CALL OKOYA": {
+    "title": "キー位置補正サイクル",
+    "desc": "呼出形式の引数は YSP= KH= DYP= APP= XP1= ZP1= XP2=（または ZP2=） IMP= DNG= DOK= TOF1= TOF2= TOFN= APO= AIR= AIR2=、APPS= は省略可。",
+    "macroArgs": {
+      "optional": "YSP=,KH=,DYP=,APP=,APPS=,XP1=,ZP1=,XP2=,ZP2=,IMP=,DNG=,DOK=,TOF1=,TOF2=,TOFN=,APO=,AIR=,AIR2="
+    }
+  },
+  "CALL OKOYR": {
+    "title": "キー幅補正サイクル",
+    "desc": "引数構成は OKOYA と同形（YSP= KH= DYP= APP= (APPS=) XP1= ZP1= XP2= または ZP2= IMP= DNG= DOK= TOF1= TOF2= TOFN= APO= AIR= AIR2=）。",
+    "macroArgs": {
+      "optional": "YSP=,KH=,DYP=,APP=,APPS=,XP1=,ZP1=,XP2=,ZP2=,IMP=,DNG=,DOK=,TOF1=,TOF2=,TOFN=,APO=,AIR=,AIR2="
+    }
+  },
+  "CALL OWMYA": {
+    "title": "ワーク計測Y軸工具オフセット補正サイクル",
+    "desc": "呼出形式 CALL OWMYA MSP= APP= (APPS=) IMP= DNG= DOK= TOFN= APO= AIR= AIR2=。工具寿命管理仕様では ATG= AOG= ABT= (TRCT=) の形もある。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,DNG=,DOK=,TOFN=,APO=,AIR=,AIR2="
+    }
+  },
+  "CALL OWMYR": {
+    "title": "ワーク計測工具径補正サイクル",
+    "desc": "呼出形式 CALL OWMYR MSP= APP= (APPS=) IMP= DNG= DOK= TOFN= APO= AIR= AIR2=。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,DNG=,DOK=,TOFN=,APO=,AIR=,AIR2="
+    }
+  },
+  "CALL OZORY": {
+    "title": "Y軸原点オフセットサイクル",
+    "desc": "呼出形式 CALL OZORY MSP= APP= (APPS=) IMP= DNG= DOK=。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,DNG=,DOK="
+    }
+  },
+  "CALL OPWON": {
+    "title": "光学式センサ入",
+    "desc": "光学式タッチセンサの電源入（センサ切→センサ入）。確認時間は CKTM=（秒）で変更可、省略時は M270 指令後1.5秒。",
+    "macroArgs": {
+      "optional": "CKTM="
+    }
+  },
+  "CALL OPWOF": {
+    "title": "光学式センサ切",
+    "desc": "光学式タッチセンサの電源切（センサ入→センサ切）。"
+  },
+  "CALL OXMS": {
+    "title": "機外計測処理サブプログラム",
+    "desc": "機外計測（5段階信号BCD方式・5段階信号・7段階信号）の処理。呼出形式 CALL OXMS (TWCP=)。",
+    "macroArgs": {
+      "optional": "TWCP="
+    }
+  },
+  "CALL OXMRA": {
+    "title": "機外計測データ転送サブプログラムA",
+    "desc": "RS232Cによる機外計測データ転送。呼出形式・引数とも OXMS と同様（TWCP=）。",
+    "macroArgs": {
+      "optional": "TWCP="
+    }
+  },
+  "CALL OXMRB": {
+    "title": "機外計測データ転送サブプログラムB",
+    "desc": "RS232Cによる機外計測データ転送。呼出形式、引数とも OXMRA と同様です（同書の明記）。",
+    "macroArgs": {
+      "optional": "TWCP="
+    }
+  },
+  "CALL OTFRD": {
+    "title": "タッチセッタ計測 読出しサイクル",
+    "desc": "刃先計測の読出しサイクル（Aタレット側。Bタレット側は OTFRC）。引数 APPS は省略可能。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPZ=,APP=,APPS=,IMP=,DNG=,DOK=,TLN=,XP1=,ZP1=,XP2=,ZP2=,XP3=,ZP3="
+    }
+  },
+  "CALL OTFRC": {
+    "title": "タッチセッタ計測 読出しサイクル（Bタレット側）",
+    "desc": "OTFRD のBタレット側呼出し名。引数は OTFRD と同じ。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPZ=,APP=,APPS=,IMP=,DNG=,DOK=,TLN=,XP1=,ZP1=,XP2=,ZP2=,XP3=,ZP3="
+    }
+  },
+  "CALL OTFRF": {
+    "title": "タッチセッタ計測 読出しサイクル（NG時アラームにしない形）",
+    "desc": "工具寿命管理機能ありの場合、OTFRD の代わりに使うと計測結果が±NGでもアラームBとせず工具寿命管理テーブルの計測欄をNGとする。引数・計測動作は OTFRD と同じ。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPZ=,APP=,APPS=,IMP=,DNG=,DOK=,TLN=,XP1=,ZP1=,XP2=,ZP2=,XP3=,ZP3="
+    }
+  },
+  "CALL OTFRE": {
+    "title": "タッチセッタ計測 読出しサイクル（Bタレット側・NG時アラームにしない形）",
+    "desc": "OTFRF のBタレット側呼出し名。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPZ=,APP=,APPS=,IMP=,DNG=,DOK=,TLN=,XP1=,ZP1=,XP2=,ZP2=,XP3=,ZP3="
+    }
+  },
+  "CALL OTLLS": {
+    "title": "タッチセッタ計測 欠損サイクル",
+    "desc": "刃先の欠損・大幅な摩耗の監視のみで補正はしない（Aタレット側。Bタレット側は OTLLC）。引数は全て読出しサイクル OTFRD と同じ。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPZ=,APP=,APPS=,IMP=,DNG=,DOK=,TLN=,XP1=,ZP1=,XP2=,ZP2=,XP3=,ZP3="
+    }
+  },
+  "CALL OTLLC": {
+    "title": "タッチセッタ計測 欠損サイクル（Bタレット側）",
+    "desc": "OTLLS のBタレット側呼出し名。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPZ=,APP=,APPS=,IMP=,DNG=,DOK=,TLN=,XP1=,ZP1=,XP2=,ZP2=,XP3=,ZP3="
+    }
+  },
+  "CALL OTLLF": {
+    "title": "タッチセッタ計測 欠損サイクル（NG時アラームにしない形）",
+    "desc": "工具寿命管理機能ありの場合に OTLLS の代わりに使う形。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPZ=,APP=,APPS=,IMP=,DNG=,DOK=,TLN=,XP1=,ZP1=,XP2=,ZP2=,XP3=,ZP3="
+    }
+  },
+  "CALL OTLLE": {
+    "title": "タッチセッタ計測 欠損サイクル（Bタレット側・NG時アラームにしない形）",
+    "desc": "OTLLF のBタレット側呼出し名。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPZ=,APP=,APPS=,IMP=,DNG=,DOK=,TLN=,XP1=,ZP1=,XP2=,ZP2=,XP3=,ZP3="
+    }
+  },
+  "CALL OSNCA": {
+    "title": "センサ位置計測サブプログラム",
+    "desc": "基準工具をタッチセッタで計測しセンサ位置パラメータを補正する。Aタレット側。引数 APPS は省略可能。引数は OSNCA/OSNCC/OSNCB/OSNCM すべてに共通。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPZ=,APP=,APPS=,IMP=,DNG=,DOK=,TLN=,XP1=,ZP1=,XP2=,ZP2=,XP3=,ZP3="
+    }
+  },
+  "CALL OSNCC": {
+    "title": "センサ位置計測サブプログラム（Bタレット側）",
+    "desc": "基準工具をタッチセッタで計測しセンサ位置パラメータを補正する。Bタレット側呼出し名。引数 APPS は省略可能。引数は OSNCA/OSNCC/OSNCB/OSNCM すべてに共通。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPZ=,APP=,APPS=,IMP=,DNG=,DOK=,TLN=,XP1=,ZP1=,XP2=,ZP2=,XP3=,ZP3="
+    }
+  },
+  "CALL OSNCB": {
+    "title": "センサ位置計測サブプログラム（タッチセッタIA仕様・Bサドル側）",
+    "desc": "基準工具をタッチセッタで計測しセンサ位置パラメータを補正する。タッチセッタIA仕様（大型機用）の場合はBサドル側で呼び出す。引数 APPS は省略可能。引数は OSNCA/OSNCC/OSNCB/OSNCM すべてに共通。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPZ=,APP=,APPS=,IMP=,DNG=,DOK=,TLN=,XP1=,ZP1=,XP2=,ZP2=,XP3=,ZP3="
+    }
+  },
+  "CALL OSNCM": {
+    "title": "センサ位置計測サブプログラム（ミラーイメージ仕様・Bサドル側）",
+    "desc": "基準工具をタッチセッタで計測しセンサ位置パラメータを補正する。ミラーイメージ仕様の場合はBサドル側で呼び出す。引数 APPS は省略可能。引数は OSNCA/OSNCC/OSNCB/OSNCM すべてに共通。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPZ=,APP=,APPS=,IMP=,DNG=,DOK=,TLN=,XP1=,ZP1=,XP2=,ZP2=,XP3=,ZP3="
+    }
+  },
+  "CALL ORGIA": {
+    "title": "基準リング内径計測",
+    "desc": "内径基準リングの計測を行い、原点オフセットX,Z値の補正を行う（Aタレット側で呼び出す）。引数 APPS,DNG,DOK,AIR,AIR2 は省略可能。",
+    "macroArgs": {
+      "optional": "TLN=,TOF1=,TOF2=,APP=,APPS=,IMP=,ZP1=,ZP2=,DNG=,DOK=,AIR=,AIR2="
+    }
+  },
+  "CALL ORGOA": {
+    "title": "基準リング外径計測",
+    "desc": "外径基準リングの計測を行い、原点オフセットX,Z値の補正を行う（Aタレット側で呼び出す）。引数 APPS,DNG,DOK,AIR,AIR2 は省略可能。",
+    "macroArgs": {
+      "optional": "TLN=,TOF=,APP=,APPS=,IMP=,DNG=,DOK=,AIR=,AIR2="
+    }
+  },
+  "CALL ORNGB": {
+    "title": "基準リング計測（B側原点オフセット補正）",
+    "desc": "A側で計測したデータをもとに、B側の原点オフセットX,Z値の補正を行う（B側で呼び出す）。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,TOFN=,AIR=,AIR2=,DNG=,DOK="
+    }
+  },
+  "CALL ORNGC": {
+    "title": "基準リング計測（C側原点オフセット補正）",
+    "desc": "A側で計測したデータをもとに、C側の原点オフセットX,Z値の補正を行う（3サドル仕様でC側で呼び出す）。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,TOFN=,AIR=,AIR2=,DNG=,DOK="
+    }
+  },
+  "CALL OWMXA": {
+    "title": "ワーク計測X方向（Aタレット）",
+    "desc": "加工したワークのX方向を計測し、切削工具のオフセット値を補正する（Aタレット側で呼び出す）。例: CALL OWMXA MSP=96 APP=2 IMP=2 DNG=0.04 DOK=0.02 TOFN=1。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,TOFN=,AIR=,AIR2=,DNG=,DOK="
+    }
+  },
+  "CALL OWMZA": {
+    "title": "ワーク計測Z方向（Aタレット）",
+    "desc": "加工したワークのZ方向を計測し、切削工具のオフセット値を補正する（Aタレット側で呼び出す）。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,DNG=,DOK=,TOFN=,AIR=,AIR2="
+    }
+  },
+  "CALL OWXBA": {
+    "title": "ワーク計測X方向（Bタレット工具補正・A側呼出し）",
+    "desc": "2サドル仕様でBタレット側の工具を補正する場合にAタレット側で呼び出す。OWXBB と対で使用。引数の詳細は OWMXA を参照と同書に明記。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,TOFN=,AIR=,AIR2=,DNG=,DOK="
+    }
+  },
+  "CALL OWXBB": {
+    "title": "ワーク計測X方向（Bタレット工具補正・B側呼出し）",
+    "desc": "A側で呼ばれる OWXBA と対で使用し、Bタレット側で呼び出す。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,TOFN=,AIR=,AIR2=,DNG=,DOK="
+    }
+  },
+  "CALL OWZBA": {
+    "title": "ワーク計測Z方向（Bタレット工具補正・A側呼出し）",
+    "desc": "2サドル仕様でBタレット側の工具を補正する場合にAタレット側で呼び出す。OWZBB と対で使用。引数の詳細は OWMZA を参照と同書に明記。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,DNG=,DOK=,TOFN=,AIR=,AIR2="
+    }
+  },
+  "CALL OWZBB": {
+    "title": "ワーク計測Z方向（Bタレット工具補正・B側呼出し）",
+    "desc": "A側で呼ばれる OWZBA と対で使用し、Bタレット側で呼び出す。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,DNG=,DOK=,TOFN=,AIR=,AIR2="
+    }
+  },
+  "CALL ODOAA": {
+    "title": "外径直径計測（Aタレット）",
+    "desc": "加工したワーク外径の直径（X方向）を計測し、切削工具のオフセット値Xを補正する（Aタレット側で呼び出す）。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,DNG=,DOK=,TOF1=,TOF2=,TOFN=,ZP2=,AIR=,AIR2="
+    }
+  },
+  "CALL ODOBA": {
+    "title": "外径直径計測（B/Cタレット工具補正・A側呼出し）",
+    "desc": "BまたはCタレット側の工具を補正する場合にAタレット側で呼び出す。引数の詳細は ODOAA と同形。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,DNG=,DOK=,TOF1=,TOF2=,TOFN=,ZP2=,AIR=,AIR2="
+    }
+  },
+  "CALL ODMBB": {
+    "title": "直径計測（B/Cタレット側呼出し）",
+    "desc": "BまたはCタレット側で呼び出す直径計測。A側の呼出しと対で使用。引数は ODOAA と同形。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,DNG=,DOK=,TOF1=,TOF2=,TOFN=,ZP2=,AIR=,AIR2="
+    }
+  },
+  "CALL ODIAA": {
+    "title": "内径直径計測（Aタレット）",
+    "desc": "加工したワーク内径の直径（X方向）を計測し、切削工具のオフセット値Xを補正する（Aタレット側で呼び出す）。引数の詳細は ODOAA を参照と同書に明記。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,DNG=,DOK=,TOF1=,TOF2=,TOFN=,ZP2=,AIR=,AIR2="
+    }
+  },
+  "CALL ODIBA": {
+    "title": "内径直径計測（Bタレット工具補正・A側呼出し）",
+    "desc": "2サドル仕様でBタレット側の工具を補正する場合にAタレット側で呼び出す。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,DNG=,DOK=,TOF1=,TOF2=,TOFN=,ZP2=,AIR=,AIR2="
+    }
+  },
+  "CALL OZOFA": {
+    "title": "自動原点オフセット（A側）",
+    "desc": "タッチセンサによりZ軸方向の計測を行い、Z軸方向原点オフセットを自動補正する（A側処理）。",
+    "macroArgs": {
+      "optional": "MSP=,APP=,APPS=,IMP=,DNG=,DOK="
+    }
+  },
+  "CALL OZOFB": {
+    "title": "自動原点オフセット（B側）",
+    "desc": "B側のZ方向原点オフセットを、A側の OZOFA での計測結果を使用して自動補正する。",
+    "macroArgs": {
+      "optional": "COF=,CMW=,APP=,APPS="
+    }
+  },
+  "CALL OZOFC": {
+    "title": "C軸自動原点オフセット キーみぞ片側計測",
+    "desc": "キーみぞ片側計測方式によるC軸原点オフセット補正。",
+    "macroArgs": {
+      "optional": "COF=,CMW=,APP=,APPS="
+    }
+  },
+  "CALL OZOFD": {
+    "title": "C軸自動原点オフセット キーみぞ両側計測",
+    "desc": "キーみぞ両側計測方式によるC軸原点オフセット補正。",
+    "macroArgs": {
+      "optional": "COF=,CMW=,APP=,APPS="
+    }
+  },
+  "CALL OZOFE": {
+    "title": "C軸自動原点オフセット キー片側計測",
+    "desc": "キー片側計測方式によるC軸原点オフセット補正。",
+    "macroArgs": {
+      "optional": "COF=,APPS="
+    }
+  },
+  "CALL OZOFF": {
+    "title": "C軸自動原点オフセット キー両側計測",
+    "desc": "キー両側計測方式によるC軸原点オフセット補正。",
+    "macroArgs": {
+      "optional": "COF=,CKW=,APP=,APPS=,RTX="
+    }
+  },
+  "CALL OCPFI": {
+    "title": "みぞ位置割り出し（Z軸方向みぞ）",
+    "desc": "Z軸方向のみぞ位置割り出しサイクル。",
+    "macroArgs": {
+      "optional": "MSP=,IMP=,APP=,CFW=,COF="
+    }
+  },
+  "CALL OCPFX": {
+    "title": "みぞ位置割り出し（X軸方向みぞ）",
+    "desc": "X軸方向のみぞ位置割り出しサイクル。引数は OCPFI と同形。",
+    "macroArgs": {
+      "optional": "MSP=,IMP=,APP=,CFW=,COF="
+    }
+  },
+  "CALL OCNCK": {
+    "title": "計測入条件カウンタサブプログラム",
+    "desc": "何回加工するごとに計測を行うかを計画するサブプログラム。引数なし。"
+  },
+  "CALL OMSSF": {
+    "title": "計測入条件解除サブプログラム",
+    "desc": "計測入条件カウンタもしくは機内ワーク計測ファンクションメニューによってONされた計測入条件をすべてOFFする。引数なし。"
+  },
+  "CALL OTRCK": {
+    "title": "初品計測入条件チェックサブプログラム",
+    "desc": "工具寿命管理の工具グループ内で工具自動インデックスが行なわれた場合、初品計測入条件をONする。引数なし。"
+  },
+  "CALL OTST": {
+    "title": "タッチセッタ自動計測入条件チェック",
+    "desc": "工具自動インデックスに計測入条件カウンタを組み合わせて使うための入条件チェック。引数なし。"
+  },
+  "CALL ORWMA": {
+    "title": "ワーク計測サイクル（Y軸傾斜加工モード）",
+    "desc": "呼出しフォーマット CALL ORWMA MSPX= 又は MSPY= 又は MSPZ= APP= (APPS=) IMP= AIR= AIR2=。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPY=,MSPZ=,APP=,APPS=,IMP=,AIR=,AIR2="
+    }
+  },
+  "CALL ORHM": {
+    "title": "穴径計測・穴中心位置計測サイクル（Y軸傾斜加工モード）",
+    "desc": "呼出しフォーマット（TDモード） CALL ORHM MSP= XP1= YP1= ZP1= XP2=（又は YP2= 又は ZP2=） APP= (APPS=) IMP= MEP= TDX1= TDX2= TDY1= TDY2= TDZ1= TDZ2= AIR= AIR2=。TLモードでは TD系の代わりに TOX1= TOX2= TOY1= TOY2= TOZ1= TOZ2=。",
+    "macroArgs": {
+      "optional": "MSP=,XP1=,YP1=,ZP1=,XP2=,YP2=,ZP2=,APP=,APPS=,IMP=,MEP=,TDX1=,TDX2=,TDY1=,TDY2=,TDZ1=,TDZ2=,TOX1=,TOX2=,TOY1=,TOY2=,TOZ1=,TOZ2=,AIR=,AIR2="
+    }
+  },
+  "CALL ORODM": {
+    "title": "円筒径計測・円筒中心位置計測サイクル（Y軸傾斜加工モード）",
+    "desc": "呼出しフォーマット（TDモード） CALL ORODM MSP= XP1= YP1= ZP1= XP2=（又は YP2= 又は ZP2=） MSPS= APP= (APPS=) IMP= MEP= TDX1= TDX2= TDY1= TDY2= TDZ1= TDZ2= AIR= AIR2=。TLモードでは TO系引数。",
+    "macroArgs": {
+      "optional": "MSP=,XP1=,YP1=,ZP1=,XP2=,YP2=,ZP2=,MSPS=,APP=,APPS=,IMP=,MEP=,TDX1=,TDX2=,TDY1=,TDY2=,TDZ1=,TDZ2=,TOX1=,TOX2=,TOY1=,TOY2=,TOZ1=,TOZ2=,AIR=,AIR2="
+    }
+  },
+  "CALL ORJCT": {
+    "title": "工具オフセットの補正（Y軸傾斜加工モード）",
+    "desc": "呼出しフォーマット CALL ORJCT MSPX= MSPY= MSPZ= AX= DNG= DOK= TDN=（TDモード）／TOFN=（TLモード）。工具寿命管理仕様では ATDG=（TD）／ATG= AOG= ABT=（TL）。",
+    "macroArgs": {
+      "optional": "MSPX=,MSPY=,MSPZ=,AX=,DNG=,DOK=,TDN=,TOFN=,ATDG=,ATG=,AOG=,ABT="
+    }
+  },
+  "CALL ORJCN": {
+    "title": "工具径の補正（Y軸傾斜加工モード）",
+    "desc": "呼出しフォーマット CALL ORJCN MSP= AX= DNG= DOK= TDN=（TDモード）／TOFN=（TLモード）。工具寿命管理仕様では ATDG=／ATG= AOG= ABT=。",
+    "macroArgs": {
+      "optional": "MSP=,AX=,DNG=,DOK=,TDN=,TOFN=,ATDG=,ATG=,AOG=,ABT="
+    }
   }
 }

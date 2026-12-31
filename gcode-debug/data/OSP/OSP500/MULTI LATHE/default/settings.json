@@ -54,7 +54,7 @@
   "syntaxRules": {
     "fileNameRules": {
       "allowedChars": "^[A-Z][A-Z0-9-]+\\.[^.]+$",
-      "errorMessage": "主名2文字以上、英字始まり、英数字・ハイフン。ファイル名は16文字まで。",
+      "errorMessage": "英字始まり、英数字・ハイフン。ファイル名は16文字まで。",
       "maxLen": 16,
       "minLen": 1
     }
@@ -117,9 +117,6 @@
       "charsetSequence": [
         "A-Za-z",
         "0-9"
-      ],
-      "reservedBodyPrefixes": [
-        "O"
       ]
     }
   ]

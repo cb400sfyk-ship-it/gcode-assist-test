@@ -2,32 +2,65 @@
     "BPRNT": {
         "title": "外部出力指令（バイナリ出力）",
         "desc": "文字とマクロ変数値のバイナリ出力。POPEN〜PCLOS間",
-        "example": "BPRNT[文字 #変数[小数点以下の有効桁数] …];"
+        "example": "BPRNT[文字 #変数[小数点以下の有効桁数] …];",
+        "macroArgs": {
+            "required": "[]"
+        }
     },
     "DO": {
         "title": "繰返し開始",
         "desc": "繰返し開始。m=1〜4。WHILE省略時は無限繰返し",
-        "example": "WHILE[条件式]DOm;"
+        "example": "DOm;",
+        "macroArgs": {
+            "required": "0",
+            "allowedValues": {
+                "0": [
+                    "1~4"
+                ]
+            }
+        }
     },
     "DPRNT": {
         "title": "外部出力指令（文字列出力）",
         "desc": "文字とマクロ変数値の文字列出力。POPEN〜PCLOS間",
-        "example": "DPRNT[文字 #変数[小数点以上の有効桁数 小数点以下の有効桁数] …];"
+        "example": "DPRNT[文字 #変数[小数点以上の有効桁数 小数点以下の有効桁数] …];",
+        "macroArgs": {
+            "required": "[]"
+        }
     },
     "END": {
         "title": "繰返し終了",
         "desc": "繰返し終了。m=1〜4、DOと1対1",
-        "example": "ENDm;"
+        "example": "ENDm;",
+        "macroArgs": {
+            "required": "0",
+            "allowedValues": {
+                "0": [
+                    "1~4"
+                ]
+            }
+        }
     },
     "GOTO": {
         "title": "無条件分岐",
         "desc": "シーケンス番号nへ無条件分岐。nは式可。同一プログラム内のみ。終端方向の最初、無ければ先頭から検索",
-        "example": "GOTO n;\nGOTO #10;"
+        "example": "GOTO n;\nGOTO #10;",
+        "macroArgs": {
+            "required": "0,<>",
+            "allowedValues": {
+                "0": [
+                    "1~999999"
+                ]
+            }
+        }
     },
     "IF": {
         "title": "条件分岐",
         "desc": "条件成立時にnへ分岐、不成立時は次ブロック。THENなし",
-        "example": "IF[条件式]GOTO n;"
+        "example": "IF[条件式]GOTO n;",
+        "macroArgs": {
+            "required": "[]"
+        }
     },
     "PCLOS": {
         "title": "外部出力終了",
@@ -42,6 +75,9 @@
     "WHILE": {
         "title": "繰返し",
         "desc": "条件成立中DO〜END間を繰返し。m=1〜4、4重まで",
-        "example": "WHILE[条件式]DOm;"
+        "example": "WHILE[条件式]DOm;",
+        "macroArgs": {
+            "required": "[]"
+        }
     }
 }
