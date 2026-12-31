@@ -131,7 +131,7 @@ export function getImportHtmlContent(machineDirs: string[]): string {
 
                     const typeSpan = document.createElement('span');
                     typeSpan.className = 'item-type';
-                    typeSpan.innerText = item.dictType === '__namePatterns__' ? '名前形式' : item.dictType === '__structuredJson__' ? item.structuredType + ' 構造保持' : item.dictType || '辞書タイプ未指定（保存不可）';
+                    typeSpan.innerText = item.dictType === '__namePatterns__' ? '名前形式' : item.dictType === '__varsPatterns__' ? '番号帯' : item.dictType === '__structuredJson__' ? item.structuredType + ' 構造保持' : item.dictType || '辞書タイプ未指定（保存不可）';
 
                     const titleSpan = document.createElement('span');
                     titleSpan.className = 'item-title';
