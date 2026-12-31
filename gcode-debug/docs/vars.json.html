@@ -27,7 +27,7 @@
     "#5001": { "title": "現在位置", "desc": "個別定義" }
   },
   "patterns": [
-    { "range": [1000, 1031], "title": "入力信号{v0}", "desc": "番号帯",
+    { "range": ["#1000", "#1031"], "title": "入力信号{v0}", "desc": "番号帯",
       "vars": { "v0": { "pad": 3 } } }
   ],
   "namePatterns": [
@@ -55,13 +55,14 @@
 
     <h2>3. patterns (番号帯)</h2>
     <ul>
-        <li>各要素は<code>range: [開始, 終了]</code>、文字列の<code>title</code> / <code>desc</code>、任意の<code>vars</code>。範囲は<code>0 &lt;= 開始 &lt;= 終了</code>の整数で、対象は先行ゼロの無い<code>#番号</code>だけ。</li>
+        <li>各要素は<code>range: [始まりのキー, 終わりのキー]</code>（文字列。両端は数値部以外が同じ形で、数値は始まり &lt;= 終わり）、文字列の<code>title</code> / <code>desc</code>、任意の<code>vars</code>。対象は両端の形に合うキーだけ。先行ゼロは両端の桁数が作る帯の正準形で、桁数の違う書き方は帯のキーにならない。</li>
         <li>帯同士が重なれば配列で先の帯が勝つ。<code>range</code> / <code>vars</code>以外の項目欄は既知・未知を問わず生成項目へ渡るので、<code>example</code>、<code>format</code>、<code>access</code>等を帯全体に付けられる。配列・入れ子は生成のたびに複製する。個別定義が有る番号は帯を止める。</li>
         <li>項目欄の文字列（入れ子・配列の中も）の<code>{名前}</code>は、<code>title</code> / <code>desc</code>と同じ規則で置換する。</li>
-        <li><code>i = 番号 - range[0]</code>。通常の計算は<code>mul*i+add</code>（既定<code>mul: 1</code>、<code>add: 0</code>）。<code>period</code>付きは<code>divMul*floor((i+phase)/period)+modMul*((i+phase)%period)+add</code>で、剰余は非負。</li>
-        <li><code>period</code>有りでは<code>mul</code>、無しでは<code>phase</code> / <code>divMul</code> / <code>modMul</code>を使えない。<code>pad</code>は非負整数のゼロ埋め幅で、係数は整数にする。</li>
+        <li><code>i = 番号 - 開始キーの数値</code>。通常の計算は<code>mul*i+add</code>（既定<code>mul: 1</code>、<code>add: 0</code>）。<code>period</code>付きは<code>divMul*floor((i+phase)/period)+modMul*((i+phase)%period)+add</code>で、剰余は非負。</li>
+        <li><code>period</code>有りでは<code>mul</code>、無しでは<code>phase</code> / <code>divMul</code> / <code>modMul</code>を使えない。<code>pad</code>は非負整数のゼロ埋め幅。<code>pad</code>が有るときだけ、係数は整数でなければならない。</li>
         <li><code>{axisName}</code>は<code>vars.axis</code>の値から作る。軸文字は<a href="settings.json.html"><code>settings.json</code></a>の<code>axisOrder</code>だけで決まり、宣言なし・範囲外は軸文字なし。</li>
-        <li>未知の置換名、閉じていない波括弧、範囲・計算宣言の不正は二層形式全体の構成エラーとなり、<code>vars</code>は空扱い。</li>
+        <li>Excel取込では<code>varsPattern</code>行で帯を宣言できる（帯範囲開始／帯範囲終了＝<code>range</code>、タイトル／説明、帯生成宣言＝<code>vars</code>のJSONオブジェクト、記入例・<code>format</code>・<code>conflicts</code>・<code>checkSpace</code>）。帯は全体置換で、他欄が全て空の<code>varsPattern</code>行1行だけなら帯を全て削除する。平らな形式のファイルへ帯を保存すると二層形式へ移る。マクロ欄と<code>access</code>／<code>writePrograms</code>は帯行では扱わない（書込み保護はマクロ側の宣言で、Excelの対象外）。</li>
+        <li>帯の未知の置換名、閉じていない波括弧、範囲・計算宣言の不正は二層形式全体の構成エラーとなり、<code>vars</code>は空扱い。個別定義の不正はその項目だけを止めて構成エラーにし、そのキーは帯生成へも戻さない（正常な項目と帯は使う）。</li>
     </ul>
 
     <h2>4. namePatterns (名前形式)</h2>
@@ -71,7 +72,7 @@
         <li><code>number</code>: 数字列。任意で<code>min</code> / <code>max</code> / <code>minDigits</code> / <code>maxDigits</code>。</li>
         <li><code>name</code>: 既定は英字・<code>_</code>で始まる英数字・<code>_</code>の列。任意で<code>firstCharacters</code>（先頭）、<code>characters</code>（2文字目以降。先頭宣言が無ければ先頭にも効く）、<code>minLength</code> / <code>maxLength</code>。</li>
         <li><code>choice</code>: <code>values</code>のいずれか。</li>
-        <li>固定部・選択肢・文字種は大小を同一視する。コメント・文字列内、語の途中は拾わない。個別登録が形式全体を覆えば個別登録を出し、形式同士は固定部の合計長が長い方を採る。同順位で複数が当たれば構成エラー。</li>
+        <li>固定部・選択肢・文字種の大小は<a href="settings.json.html"><code>settings.json</code></a>の<code>caseSensitive</code>に従う（区別しない宣言では同一視する）。コメント・文字列内、語の途中は拾わない。個別登録が形式全体を覆えば個別登録を出し、形式同士は固定部の合計長が長い方を採る。同順位で複数が当たれば構成エラー。</li>
         <li>本体表示では、宣言不正で名前形式だけを空にして構成エラーを出し、<code>entries</code> / <code>patterns</code>は使う。編集・取込の全体検証も同じ。</li>
         <li>アドオンへは<code>getDictionaryFiles</code>の同じ戻りの<code>validatedVars.namePatterns</code>で渡す。宣言なしは<code>absent</code>、空配列は宣言0件の<code>ok</code>、配列でない・二層構造が成立しない・<code>vars.json</code>不在や破損は<code>invalidContainer</code>。<code>ok</code>では不正1件、重複<code>form</code>、明白な同順位の関係宣言だけを外して正常宣言とエラー一覧を返し、個別キー全件を検証済み宣言へ全体照合した重なり（キー、当たった宣言全件、個別の<code>access</code> / <code>writePrograms</code>）も付ける。番号帯のキーは重なりに含めない。戻りは辞書キャッシュから切り離したコピーで、契約版は持たない。</li>
     </ul>
@@ -80,7 +81,7 @@
     <ul>
         <li>システム変数タブは<code>namePatterns</code>の<code>form</code>を先頭に出し、続けて<code>entries</code>と番号帯のキーを出す。帯の説明は要求時に生成する。</li>
         <li>ヒントと変数色は個別キー、番号帯、名前形式を読む。名前形式内部の短い部分一致より形式全体を出す。</li>
-        <li>未知警告は、辞書キーと受理された名前形式の範囲を未知にしない。<code>user_variables.json</code>だけに有る名前は、この除外の対象ではない。</li>
+        <li>未知警告は、辞書キーと受理された名前形式の範囲を未知にしない。<code>user_variables.json</code>の定義に当たる範囲も未知にしない。</li>
         <li>個別定義と番号帯生成分の共通項目は、辞書キーがコマンドワードとして拾われた場合に通常の行検査でも読む。名前形式には共通項目が無い。</li>
         <li>存在・値・実行可否の判定は本体表示とは別で、別マクロエンジンが辞書宣言から行う。</li>
     </ul>

@@ -354,55 +354,58 @@ function lookupHintDetail(loaded, cacheEntry, currentLineText, charIdx, selected
     let cursorOnCommentOnly = false;
     const individualMatches = [];
     let cursorIndividual;
-    (0, keyTrie_1.scanKeyTrie)(cmdTrie, currentLineText, undefined, match => {
-        // commentOnly はコメント外では通常コードとして拾わない。
-        // 一致範囲ごと読み飛ばし、カーソルが固定部上なら下の
-        // フォールバックでも関係ないヘルプを出さない
-        // (カーソルがコメント内なら上で処理済み)。
-        if (commentDirectiveSet.has(directiveFold(match.text))) {
-            if (containsCursorOrSelection(match)) {
-                cursorOnCommentOnly = true;
-            }
-            return;
-        }
-        individualMatches.push(match);
-        if (!cursorIndividual && containsCursorOrSelection(match)) {
-            cursorIndividual = match;
-            targetCommand = match.text.toUpperCase();
-        }
-    });
-    let hintData = (targetCommand && dictData[targetCommand]) ? dictData[targetCommand] : null;
-    // vars の名前形式 namePatterns。個別登録が形式全体を覆えば個別登録、
-    // 次に固定部最長 (findNamePatternsInLine)。コメント・文字列内は拾わない。
-    // 形式内部の短い部分一致よりは形式全体を出し、同順位複数では関係ない
-    // ヘルプを出さない (構成エラー自体は診断側で表面化する)。
-    let namePatternShown = false;
-    let namePatternHint = null;
-    let namePatternCommand = '';
+    // [試行B] 辞書キーと vars の名前形式を1回の統合走査で競わせる。
+    // 一致は重ならないので、カーソルを含む一致はキーか形式のどちらか
+    // 一方だけになる。commentOnly はコメント外では通常コードとして
+    // 拾わない (一致範囲ごと読み飛ばし、カーソルが固定部上なら下の
+    // フォールバックでも関係ないヘルプを出さない。カーソルが
+    // コメント内なら上で処理済み)。
+    let cursorPattern;
     let cursorOnNamePatternError = false;
-    if (!cursorOnCommentOnly && varsDictionary.namePatterns.patterns.length > 0) {
-        const found = (0, namePatterns_1.findNamePatternsInLine)(currentLineText, varsDictionary.namePatterns, commentSpecs, individualMatches);
-        const match = found.matches.find(containsCursorOrSelection);
-        const error = found.errors.find(containsCursorOrSelection);
-        const range = match ?? error;
-        const individualInside = !cursorIndividual || !range
-            || (cursorIndividual.start >= range.start && cursorIndividual.end <= range.end);
-        if (range && individualInside) {
-            hintData = null;
-            if (match) {
-                namePatternShown = true;
-                namePatternCommand = match.text;
-                namePatternHint = {
-                    title: match.pattern.title,
-                    desc: match.pattern.desc,
-                    example: match.pattern.example || null,
-                    format: match.pattern.form,
-                };
+    for (const item of (0, namePatterns_1.scanKeysAndNamePatterns)(cmdTrie, currentLineText, varsDictionary.namePatterns, commentSpecs)) {
+        if (item.kind === 'key') {
+            if (commentDirectiveSet.has(directiveFold(item.text))) {
+                if (containsCursorOrSelection(item)) {
+                    cursorOnCommentOnly = true;
+                }
+                continue;
             }
-            else {
+            individualMatches.push(item);
+            if (!cursorIndividual && containsCursorOrSelection(item)) {
+                cursorIndividual = item;
+                targetCommand = item.text.toUpperCase();
+            }
+        }
+        else if (item.kind === 'pattern') {
+            if (containsCursorOrSelection(item.match)) {
+                cursorPattern = item.match;
+            }
+        }
+        else {
+            if (containsCursorOrSelection(item.error)) {
                 cursorOnNamePatternError = true;
             }
         }
+    }
+    let hintData = (targetCommand && dictData[targetCommand]) ? dictData[targetCommand] : null;
+    // vars の名前形式 namePatterns。統合走査でカーソルを含む一致が
+    // 形式だった場合にだけ形式のヒントを出す (キーと形式は重ならない
+    // ため、個別登録との優先付けは走査側で決まっている)。同順位複数
+    // の構成エラー上にカーソルがあれば関係ないヘルプを出さない
+    // (構成エラー自体は診断側で表面化する)。
+    let namePatternShown = false;
+    let namePatternHint = null;
+    let namePatternCommand = '';
+    if (!cursorOnCommentOnly && cursorPattern) {
+        hintData = null;
+        namePatternShown = true;
+        namePatternCommand = cursorPattern.text;
+        namePatternHint = {
+            title: cursorPattern.pattern.title,
+            desc: cursorPattern.pattern.desc,
+            example: cursorPattern.pattern.example || null,
+            format: cursorPattern.pattern.form,
+        };
     }
     // 辞書の完全一致が無い場合のみ、user_variables.json の帯域定義へフォールバックする（完全一致が常に優先）。
     // フォールバック分は編集ビューへの送信対象にしない（本体辞書の定義ではないため）。

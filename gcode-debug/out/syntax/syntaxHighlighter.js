@@ -552,38 +552,8 @@ function updateDecorations(editor, context, visibleRanges) {
                 occupied[i] = true;
             } });
         }
-        // 名前形式は変数色。個別登録が全体を覆う形は個別登録側で
-        // 色付けし、形式内部の短い部分一致には形式を優先するため
-        // 統合 trie 走査より先に置く。コメント・文字列内は拾わず、
-        // 同順位複数は無色で占有だけする (構成エラーは診断側)。
-        if (varsDictionary.namePatterns.patterns.length > 0) {
-            const found = (0, namePatterns_1.findNamePatternsInLine)(line, varsDictionary.namePatterns, commentSpecs, () => (0, namePatterns_1.individualKeyRanges)(line, cmdTrie, commentDirectives, varsDictionary.namePatterns.caseInsensitive !== false));
-            for (const error of found.errors) {
-                for (let i = error.start; i < error.end; i++) {
-                    occupied[i] = true;
-                }
-            }
-            // 同順位構成エラー (上) は変数色の有無によらず遮断するが、
-            // 通常一致は変数色が無ければ占有しない。内側の部分色だけは
-            // 個別登録と同じく variableRanges で止める。
-            variableRanges.push(...found.matches.map(match => [match.start, match.end]));
-            for (const match of decorations.variable ? found.matches : []) {
-                let isOverlap = false;
-                for (let i = match.start; i < match.end; i++) {
-                    if (occupied[i]) {
-                        isOverlap = true;
-                        break;
-                    }
-                }
-                if (!isOverlap) {
-                    ranges.variable.push(new vscode.Range(index, match.start, index, match.end));
-                    for (let i = match.start; i < match.end; i++) {
-                        occupied[i] = true;
-                    }
-                }
-            }
-        }
-        // 辞書キーと設定の語は、統合 trie を1回走査する。最も早い開始
+        // [試行B] 辞書キーと名前形式は統合走査 (scanKeysAndNamePatterns)
+        // で1回で競わせる。最も早い開始
         // 位置の最長一致が残るので、登録変数名の内側のコード状の部分も、
         // 短い先行コードが長い登録名を食う形も、順序ではなく一致の長さで
         // 決まる。変数の一致は色の有無によらず variableRanges へ集め、
@@ -604,7 +574,7 @@ function updateDecorations(editor, context, visibleRanges) {
             }
             return upperKeyToSlot.has(text.toUpperCase()) || fallbackFolded.has(folded);
         };
-        (0, keyTrie_1.scanKeyTrie)(scanTrie, line, acceptKey, match => {
+        const handleKeyMatch = (match) => {
             const info = classMap.get(foldKeyText(match.text));
             if (!info) {
                 // 辞書キーでない一致は、設定の語としてそのスロットで塗る。
@@ -655,7 +625,39 @@ function updateDecorations(editor, context, visibleRanges) {
                     occupied[i] = true;
                 }
             }
-        });
+        };
+        // 統合走査の dispatch。キー一致は従来の色付け (handleKeyMatch)、
+        // 形式一致は変数色で塗り variableRanges へ入れる (内側の部分色を
+        // 止める)。同順位構成エラーは無色で占有だけする (診断側で表面化)。
+        for (const item of (0, namePatterns_1.scanKeysAndNamePatterns)(scanTrie, line, varsDictionary.namePatterns, commentSpecs, acceptKey)) {
+            if (item.kind === 'key') {
+                handleKeyMatch(item);
+            }
+            else if (item.kind === 'patternError') {
+                for (let i = item.error.start; i < item.error.end; i++) {
+                    occupied[i] = true;
+                }
+            }
+            else {
+                const match = item.match;
+                variableRanges.push([match.start, match.end]);
+                if (decorations.variable) {
+                    let isOverlap = false;
+                    for (let i = match.start; i < match.end; i++) {
+                        if (occupied[i]) {
+                            isOverlap = true;
+                            break;
+                        }
+                    }
+                    if (!isOverlap) {
+                        ranges.variable.push(new vscode.Range(index, match.start, index, match.end));
+                        for (let i = match.start; i < match.end; i++) {
+                            occupied[i] = true;
+                        }
+                    }
+                }
+            }
+        }
         // ユーザ変数はヒントと同じ判定 (userVariables.ts) で範囲を取り、
         // 専用スロットで色付けする。辞書の一致が占有した範囲には付けない
         // (辞書優先はヒントと同じ)。範囲は変数名と同じく内側の部分色を

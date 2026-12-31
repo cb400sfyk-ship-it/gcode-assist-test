@@ -27,17 +27,20 @@ class SyntaxRulesValidator {
             diagnostics.push(diag);
         };
         const firstLine = lines.length > 0 ? lines[0] : '';
-        // --- fileNameRules: ファイル名 (拡張子含む) の長さと文字種 ---
+        // --- fileNameRules: 主名 (拡張子を除く部分) の長さと、ファイル名全体の文字種 ---
         const fn = rules.fileNameRules;
         if (fn && typeof fn === 'object' && fileName) {
             const message = typeof fn.errorMessage === 'string' && fn.errorMessage
                 ? fn.errorMessage
                 : `ファイル名「${fileName}」が規則に合いません。`;
             let ok = true;
-            if (typeof fn.minLen === 'number' && fileName.length < fn.minLen) {
+            // minLen / maxLen は主名の文字数。主名は最後の '.' より前 ('.' が無ければ全体)
+            const dotIndex = fileName.lastIndexOf('.');
+            const baseName = dotIndex >= 0 ? fileName.slice(0, dotIndex) : fileName;
+            if (typeof fn.minLen === 'number' && baseName.length < fn.minLen) {
                 ok = false;
             }
-            if (typeof fn.maxLen === 'number' && fileName.length > fn.maxLen) {
+            if (typeof fn.maxLen === 'number' && baseName.length > fn.maxLen) {
                 ok = false;
             }
             if (typeof fn.allowedChars === 'string' && fn.allowedChars) {

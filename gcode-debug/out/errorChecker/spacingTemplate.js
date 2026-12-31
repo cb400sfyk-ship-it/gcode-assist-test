@@ -1,16 +1,15 @@
 "use strict";
 // spacingTemplate.ts
-// 辞書の format 記述を「スペース込みのテンプレート」として扱うための純粋関数群。
-// カンマが項目の区切り、スペースは文字そのもの（期待するスペース）として解釈する。
-// VS Code API に依存しないので、単体テストが可能。
+// 辞書の format 記述と macroArgs 宣言を読むための純粋関数群。
+// カンマが項目の区切り、スペースは文字そのもの（書かれたスペース）
+// として解釈する。VS Code API に依存しないので、単体テストが可能。
+// 間隔の測定はしない（スペースの問いは、スペース込みの形との
+// 比べ直しで答える。commandFormatValidator のスペース照合）。
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.splitCommaList = splitCommaList;
 exports.brokenMacroArgsListFields = brokenMacroArgsListFields;
 exports.readMacroArgs = readMacroArgs;
 exports.parseTemplateFragment = parseTemplateFragment;
-exports.locateInOrder = locateInOrder;
-exports.checkPrecedingGaps = checkPrecedingGaps;
-exports.checkFollowingGaps = checkFollowingGaps;
 /** カンマ区切りのリスト文字列を項目配列にする（各項目の前後スペースは除去、項目内のスペースは保持） */
 function splitCommaList(str) {
     if (!str) {
@@ -70,75 +69,5 @@ function parseTemplateFragment(str) {
     }
     gaps.push(buf);
     return { items, gaps };
-}
-const isAllSpaces = (s) => /^ *$/.test(s);
-/**
- * 項目ごとの候補範囲（領域座標）から、並び順にカーソルを進めて
- * 各項目の位置を決める。候補は呼び出し側が宣言項目の共有範囲から渡す。
- */
-function locateInOrder(candidates) {
-    const located = [];
-    let cursor = 0;
-    for (const list of candidates) {
-        const found = list.find(h => h.start >= cursor) ?? null;
-        located.push(found);
-        if (found) {
-            cursor = found.end;
-        }
-    }
-    return located;
-}
-function checkPrecedingGaps(region, frag, located) {
-    const issues = [];
-    let cursor = 0;
-    frag.items.forEach((item, i) => {
-        const found = located[i];
-        if (!found) {
-            return;
-        }
-        const actual = region.substring(cursor, found.start);
-        if (isAllSpaces(actual)) {
-            const expected = frag.gaps[i];
-            if (actual !== expected) {
-                issues.push({
-                    start: cursor, end: found.start, expected, actual,
-                    prevItem: i > 0 ? frag.items[i - 1] : undefined,
-                    nextItem: item
-                });
-            }
-        }
-        cursor = found.end;
-    });
-    return issues;
-}
-function checkFollowingGaps(region, frag, located) {
-    const issues = [];
-    frag.items.forEach((item, i) => {
-        const f = located[i];
-        if (!f) {
-            return;
-        }
-        let nextStart = region.length;
-        let nextItem;
-        for (let j = i + 1; j < located.length; j++) {
-            if (located[j]) {
-                nextStart = located[j].start;
-                nextItem = frag.items[j];
-                break;
-            }
-        }
-        const actual = region.substring(f.end, nextStart);
-        if (isAllSpaces(actual)) {
-            const expected = frag.gaps[i + 1];
-            if (actual !== expected) {
-                issues.push({
-                    start: f.end, end: nextStart, expected, actual,
-                    prevItem: item,
-                    nextItem
-                });
-            }
-        }
-    });
-    return issues;
 }
 //# sourceMappingURL=spacingTemplate.js.map

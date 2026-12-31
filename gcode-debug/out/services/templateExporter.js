@@ -26,6 +26,7 @@ async function exportExcelTemplate() {
         "マクロ必須", "マクロ任意", "マクロ値制限", "スペースチェック", "ユーザ変数区分", "コメント内のみ",
         "名前形式記入例宣言", "置換部名", "置換部種類", "最小", "最大", "最小桁数", "最大桁数",
         "先頭文字", "後続文字", "最小長", "最大長", "選択肢", "書込み可否", "書込み例外プログラム",
+        "帯範囲開始", "帯範囲終了", "帯生成宣言",
     ];
     sheet1.addRow(headers);
     // ヘッダー行の装飾（スタイリッシュなネイビーブルーの背景に白文字、中央揃え）
@@ -56,7 +57,7 @@ async function exportExcelTemplate() {
         cell.alignment = { vertical: 'middle', horizontal: 'center' };
     });
     const rules = [
-        ["辞書タイプ", "gcode／mcode／vars／funcs／mnemonics／user_variables／namePatterns／namePatternSlot（必須）。user_variablesはタイトル・説明のみ、他欄は空欄", "gcode"],
+        ["辞書タイプ", "gcode／mcode／vars／funcs／mnemonics／user_variables／namePatterns／namePatternSlot／varsPattern（必須）。user_variablesはタイトル・説明のみ、他欄は空欄", "gcode"],
         ["ユーザ変数区分", "user_variablesのみ。使い方メモ=個別変数（新規可）。カテゴリ定義=既存定義の書戻し。空欄=既存照合、無ければ使い方メモ", "使い方メモ"],
         ["コード名", "NCコード（空白入り可）", "G65 / CALL OO10"],
         ["タイトル", "名称", "マクロ呼び出し"],
@@ -80,7 +81,10 @@ async function exportExcelTemplate() {
         ["置換部", "namePatternSlot: コード名=対象form。number=最小／最大／桁数、name=先頭／後続文字／長さ、choice=選択肢JSON文字列配列。空欄=宣言なし", "axis / name"],
         ["書込み可否", "namePatternsのみ（access）。readOnly／writeOnly／readWrite／readWriteCaution／reserved。空欄=宣言なし。通常行では扱わない", "readOnly"],
         ["書込み例外プログラム", "namePatternsのみ（writePrograms）。JSON文字列配列。空欄=宣言なし", '["O1000"]'],
-        ["飛び先（マクロ必須欄）", "接頭辞（N等）=ラベル、先頭スペース=スペース必須、0=数字、#=変数、[]=式、<>=裸式、A-Z=文字列。ラベル形式の宣言はsettings.json labels（本体は読まない。positionCharsets／charsetSequence併用不可、minValue、trailingSpaceOrTabRequired、reservedBodyPrefixes）", " N（OSP形式） / 0（FANUC形式、任意欄に # , []）"],
+        ["帯", "varsPattern: vars.jsonの番号帯（patterns）を全体置換で宣言する。帯範囲開始／終了・タイトル・説明が本体で、記入例・形式・禁止・スペースチェックも帯へ付けられる（マクロ欄と書込み可否・例外プログラムは帯では扱わない）。他欄が全て空のvarsPattern行1行のみ=帯を全て削除", "#1000"],
+        ["帯範囲開始 / 帯範囲終了", "帯のrange（文字列ペア）。両端は数値部以外が同じ形で、数値は開始<=終了", "#1000 / #1031"],
+        ["帯生成宣言", "帯のvars（JSONオブジェクト）。各値はperiod／phase／divMul／modMul／mul／add／padの数値だけ。空欄=生成宣言なし", '{"v0":{"pad":3}}'],
+        ["飛び先（マクロ必須欄）", "接頭辞（N等）=ラベル、先頭スペース=スペース必須、0=数字、#=変数、[]=式、<>=裸式、A-Z=文字列。ラベル形式の宣言はsettings.json labels（本体は読まない。positionCharsets／charsetSequence併用不可、minValue、trailingSpaceOrTabRequired）", " N（OSP形式） / 0（FANUC形式、任意欄に # , []）"],
     ];
     rules.forEach(r => sheet2.addRow(r));
     sheet2.columns = [

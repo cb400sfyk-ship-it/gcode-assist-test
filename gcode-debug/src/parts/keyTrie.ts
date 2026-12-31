@@ -89,6 +89,32 @@ export function mergeKeyTries(tries: (KeyTrie | null)[]): KeyTrie | null {
     return { root, maxKeyLength, caseSensitive };
 }
 
+// [試行B] line の start 位置から始まる最長キー一致の終了位置を返す。
+// scanKeyTrie の1開始位置分の意味論 (accept を通る最長) と同じ。
+// 一致が無ければ -1。名前形式との統合走査から使う。
+export function matchKeyTrieAt(
+    trie: KeyTrie,
+    line: string,
+    start: number,
+    accept?: (start: number, end: number) => boolean
+): number {
+    const { root, maxKeyLength } = trie;
+    const fold = trie.caseSensitive ? (ch: string) => ch : foldCaseChar;
+    let node: TrieNode | undefined = root.children.get(fold(line[start]));
+    if (!node) { return -1; }
+    let best = -1;
+    const limit = Math.min(line.length, start + maxKeyLength);
+    for (let end = start + 1; end <= limit; end++) {
+        if (end > start + 1) {
+            const nextNode: TrieNode | undefined = node.children.get(fold(line[end - 1]));
+            if (!nextNode) { break; }
+            node = nextNode;
+        }
+        if (node.terminal && (!accept || accept(start, end))) { best = end; }
+    }
+    return best;
+}
+
 // line 中の一致を順に onMatch へ渡す。onMatch が false を返したら止める
 // (カーソルを含む一致で打ち切るヒント側用)。accept が渡された場合は、
 // それを通る一致だけを候補にする (コメント内専用指令の除外等)。

@@ -80,21 +80,31 @@ export function parseBlockSpecs(blocks: any): CommentSpec[] {
 
 /** 行コメントの開始記号（複数あれば最初の宣言）。無ければ空文字 */
 /**
- * blocks.json のペア宣言から、役割が式のもの（式括弧のペア）を1つ読む。
+ * blocks.json のペア宣言から、役割が式のもの（式括弧のペア）を全て読む。
  * blocks 配列そのものでも、blocks.json の内容（{ blocks: [...] }）でも受ける。
- * 宣言が無ければ null（式の形は読まない）。
+ * 宣言が無ければ空配列（式の形は読まない）。コメントのペアと同じく、
+ * 式のペアも複数宣言でき、宣言されたものは全て読み手に渡る。
  */
-export function parseExpressionPair(blocks: any): { start: string; end: string } | null {
+export function parseExpressionPairs(blocks: any): { start: string; end: string }[] {
     const pairs = Array.isArray(blocks) ? blocks
         : (blocks && Array.isArray(blocks.blocks) ? blocks.blocks : []);
+    const out: { start: string; end: string }[] = [];
     for (const pair of pairs) {
         if (!pair || pair.role !== 'expression') { continue; }
         const { start, end } = pair;
         if (typeof start !== 'string' || start.length === 0) { continue; }
         if (typeof end !== 'string' || end.length === 0) { continue; }
-        return { start, end };
+        out.push({ start, end });
     }
-    return null;
+    return out;
+}
+
+/**
+ * 式括弧のペアを1つだけ要る読み手向け: 宣言順の最初のもの。
+ * 宣言が無ければ null。
+ */
+export function parseExpressionPair(blocks: any): { start: string; end: string } | null {
+    return parseExpressionPairs(blocks)[0] ?? null;
 }
 
 export interface CommentRange {
@@ -174,7 +184,8 @@ export function extractCommentContent(text: string, specs: CommentSpec[]): strin
  * コメント内特殊指令のキー。辞書エントリの commentOnly: true 宣言だけで
  * 決める (制御盤名・指令文字列をコードに直書きしない)。宣言は
  * mnemonics.json のエントリに置く想定で、呼び出し側はそのキー集合を渡す。
- * ヒントと色付けだけが読む宣言であり、エラーチェックとマクロでは
+ * ヒントと色付けがコメント内の指令として読み、検査器も同じ集合を
+ * 読み、コメントの外で使われた一致に警告を出す。マクロでは
  * コメントのまま (コメント除去・マスクの経路は変えない)。
  */
 export function commentOnlyKeys(keys: string[], dict: { [key: string]: any }): string[] {

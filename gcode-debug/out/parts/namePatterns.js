@@ -51,6 +51,7 @@ exports.parseNamePatterns = parseNamePatterns;
 exports.validateNamePatterns = validateNamePatterns;
 exports.matchNamePatternToken = matchNamePatternToken;
 exports.findNamePatternsInLine = findNamePatternsInLine;
+exports.scanKeysAndNamePatterns = scanKeysAndNamePatterns;
 exports.individualKeyRanges = individualKeyRanges;
 const keyTrie_1 = require("./keyTrie");
 const commentSpec_1 = require("./commentSpec");
@@ -754,6 +755,62 @@ function findNamePatternsInLine(line, set, commentSpecs, individualRanges = []) 
         matches: matches.filter(notCovered),
         errors: errors.filter(notCovered),
     };
+}
+/**
+ * [試行B] 辞書キーと名前形式を1回の走査で競わせる統合走査。
+ * 形式は固定文字列ではないので trie のノードには入れられない。
+ * 代わりに各開始位置で、trie の最長キー一致 (matchKeyTrieAt) と
+ * その位置から始まる形式一致 (matchPatternAt) を並べて比べる。
+ * - 走査は最も早い開始位置から進む。その位置にキーと形式の両方の
+ *   一致があれば長い方を採る。同長なら個別登録のキーを採る
+ *   (同順位の形式同士は従来どおり構成エラーとして返す)。
+ * - 採用した一致の末尾から再開する。したがってキー内部の位置から
+ *   形式が始まることも、形式内部からキーが始まることもない
+ *   (GOTO100 では GOTO が [0,4) を消費し、O100 は候補にならない)。
+ * - コメント範囲に触れる形式一致は候補にしない
+ *   (findNamePatternsInLine と同じ)。キー一致は従来どおり全て返し、
+ *   コメント内の遮断は呼び出し側の占有判定に任せる。
+ */
+function scanKeysAndNamePatterns(trie, line, set, commentSpecs, acceptKey) {
+    const results = [];
+    const comments = set.patterns.length > 0 ? (0, commentSpec_1.findCommentRanges)(line, commentSpecs) : [];
+    const touchesComment = (start, end) => comments.some(r => start < r.end && r.start < end);
+    const ci = set.caseInsensitive !== false;
+    let pos = 0;
+    while (pos < line.length) {
+        let emitted = false;
+        for (let start = pos; start < line.length && !emitted; start++) {
+            const keyEnd = (0, keyTrie_1.matchKeyTrieAt)(trie, line, start, acceptKey);
+            let picked = {};
+            if (set.patterns.length > 0) {
+                const candidates = (set.byFirstChar.get((0, keyTrie_1.foldCaseChar)(line[start])) ?? [])
+                    .map(p => matchPatternAt(p, line, start, () => true, ci))
+                    .filter((m) => m !== undefined)
+                    .filter(m => !touchesComment(m.start, m.end));
+                picked = pickLongestFixed(candidates);
+            }
+            if (keyEnd < 0 && !picked.match && !picked.error) {
+                continue;
+            }
+            if (picked.error && (keyEnd < 0 || keyEnd <= picked.error.end)) {
+                results.push({ kind: 'patternError', error: picked.error });
+                pos = picked.error.end;
+            }
+            else if (picked.match && picked.match.end > keyEnd) {
+                results.push({ kind: 'pattern', match: picked.match });
+                pos = picked.match.end;
+            }
+            else {
+                results.push({ kind: 'key', start, end: keyEnd, text: line.slice(start, keyEnd) });
+                pos = keyEnd;
+            }
+            emitted = true;
+        }
+        if (!emitted) {
+            break;
+        }
+    }
+    return results;
 }
 /** 個別登録キーの行内一致範囲 (ヒント照合と同じ trie の最長一致)。 */
 function individualKeyRanges(line, trie, excludedKeys = [], caseInsensitive = true) {

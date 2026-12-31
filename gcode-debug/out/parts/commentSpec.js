@@ -16,6 +16,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseCommentSpecs = parseCommentSpecs;
 exports.blockPairErrors = blockPairErrors;
 exports.parseBlockSpecs = parseBlockSpecs;
+exports.parseExpressionPairs = parseExpressionPairs;
 exports.parseExpressionPair = parseExpressionPair;
 exports.findCommentRanges = findCommentRanges;
 exports.maskComments = maskComments;
@@ -93,13 +94,15 @@ function parseBlockSpecs(blocks) {
 }
 /** 行コメントの開始記号（複数あれば最初の宣言）。無ければ空文字 */
 /**
- * blocks.json のペア宣言から、役割が式のもの（式括弧のペア）を1つ読む。
+ * blocks.json のペア宣言から、役割が式のもの（式括弧のペア）を全て読む。
  * blocks 配列そのものでも、blocks.json の内容（{ blocks: [...] }）でも受ける。
- * 宣言が無ければ null（式の形は読まない）。
+ * 宣言が無ければ空配列（式の形は読まない）。コメントのペアと同じく、
+ * 式のペアも複数宣言でき、宣言されたものは全て読み手に渡る。
  */
-function parseExpressionPair(blocks) {
+function parseExpressionPairs(blocks) {
     const pairs = Array.isArray(blocks) ? blocks
         : (blocks && Array.isArray(blocks.blocks) ? blocks.blocks : []);
+    const out = [];
     for (const pair of pairs) {
         if (!pair || pair.role !== 'expression') {
             continue;
@@ -111,9 +114,16 @@ function parseExpressionPair(blocks) {
         if (typeof end !== 'string' || end.length === 0) {
             continue;
         }
-        return { start, end };
+        out.push({ start, end });
     }
-    return null;
+    return out;
+}
+/**
+ * 式括弧のペアを1つだけ要る読み手向け: 宣言順の最初のもの。
+ * 宣言が無ければ null。
+ */
+function parseExpressionPair(blocks) {
+    return parseExpressionPairs(blocks)[0] ?? null;
 }
 /**
  * 行テキスト中のコメント範囲を列挙する。宣言なしは空配列。

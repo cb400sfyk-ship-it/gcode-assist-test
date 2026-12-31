@@ -31,13 +31,13 @@
             <tr><td><code>meta</code></td><td>辞書の範囲等。本体の定義ノード収集では除く。</td></tr>
             <tr><td><code>locals</code> / <code>commons</code> / <code>special</code></td><td>ローカル、コモン、特殊変数の定義。</td></tr>
             <tr><td><code>categories</code></td><td><code>id</code>、<code>scope</code>、<code>patterns</code>、通常カテゴリの書込み可否<code>access</code>、<code>vars.json</code>名前形式への完全一致リンク<code>namePatternForm</code>等で分けるカテゴリ定義。名前の上限や装着範囲を持つ文法も有る。</td></tr>
-            <tr><td><code>range</code> / <code>ranges</code></td><td><code>#</code>番号の帯。<code>[開始, 終了]</code>で、終了の<code>null</code>は上限なしとして本体表示が読む。</td></tr>
-            <tr><td><code>patterns</code></td><td>変数トークンへ当てる正規表現の配列。全体一致は<code>^</code>と<code>$</code>で宣言する。本体は大小を同一視して照合し、不正な正規表現は表示照合から外す。</td></tr>
+            <tr><td><code>range</code> / <code>ranges</code></td><td>番号の帯。<code>[始まりのキー, 終わりのキー]</code>（文字列。両端は数値部以外が同じ形）で、終了の<code>null</code>は上限なしとして本体表示が読む。</td></tr>
+            <tr><td><code>patterns</code></td><td>変数トークンへ当てる正規表現の配列。全体一致は<code>^</code>と<code>$</code>で宣言する。照合の大小は<code>settings.json</code>の<code>caseSensitive</code>に従い、不正な正規表現は表示照合から外す。</td></tr>
             <tr><td><code>name</code> / <code>token</code></td><td>個別変数の完全一致名。</td></tr>
             <tr><td><code>id</code> / <code>title</code> / <code>note</code> / <code>desc</code></td><td>識別名と表示。説明は<code>desc</code>が有れば<code>note</code>より優先する。</td></tr>
             <tr><td><code>addressArguments</code> / <code>addressAssignments</code> / <code>argumentAssignments</code></td><td>アドレス引数と変数の対応。要素は文法により<code>letter</code>または<code>address</code>と、<code>variable</code>または<code>variables</code>を持つ。</td></tr>
             <tr><td><code>installedCounts</code> / <code>capacity</code></td><td>装着構成・範囲の選択肢。<code>setting</code>が<code>settings.json</code>の項目名を指し、<code>options</code>と<code>default</code>を持つ。</td></tr>
-            <tr><td><code>reservedWords</code> / <code>reservedWordValues</code></td><td>予約語と、値として読める予約語の宣言。本体は予約語を名前パターンのユーザ変数ヒントから外す。</td></tr>
+            <tr><td><code>reservedWords</code> / <code>reservedWordValues</code></td><td>予約語と、値として読める予約語の宣言（別マクロエンジン用）。本体はこの一覧自体を読まない（定義ノード収集の対象にもしない）。</td></tr>
             <tr><td><code>usageNotes</code></td><td>使い方メモ。下記。</td></tr>
         </tbody>
     </table>
@@ -55,14 +55,14 @@
     <p>上は位置関係の最小例で、特定制御盤の実行用辞書ではない。</p>
 
     <h2>3. 使い方メモ</h2>
-    <p><code>usageNotes</code>はトップレベルの<code>[{ "code", "title", "desc" }]</code>。個別変数へ利用者が決めた使い方を書く説明専用項目で、動作・範囲・実行可否は変えない。<code>code</code>は空でない文字列、大小を同一視して重複不可。保存経路では、その辞書のユーザ変数として定義されたコードだけに新規追加できる。</p>
+    <p><code>usageNotes</code>はトップレベルの<code>[{ "code", "title", "desc" }]</code>。個別変数へ利用者が決めた使い方を書く説明専用項目で、動作・範囲・実行可否は変えない。<code>code</code>は空でない文字列、重複不可（大小の扱いは<code>caseSensitive</code>に従う）。保存経路では、その辞書のユーザ変数として定義されたコードだけに新規追加できる。</p>
 
     <h2>4. 本体での使い方</h2>
     <ul>
         <li>ユーザ変数タブへカテゴリ定義、アドレス対応、使い方メモを出す。同じ表示コードの定義が複数有れば先頭だけを出し、使い方メモは別件として出す。</li>
-        <li>ヒントは本体辞書の完全一致と<code>vars.json</code>の名前形式を先に見る。無ければ、個別名、番号帯、名前パターンの順で本ファイルを見る。既知の辞書語と予約語には名前パターンを当てない。</li>
+        <li>ヒントは本体辞書の完全一致と<code>vars.json</code>の名前形式を先に見る。無ければ、個別名、番号帯、名前パターンの順で本ファイルを見る。既知の辞書語には番号帯と名前パターンを当てない（個別名の完全一致は当てる）。</li>
         <li>使い方メモは、定義ヒントへ併記するか、メモだけでも出す。</li>
-        <li>色付け用のキー集合は持たない。未知警告の除外対象でもない。</li>
+        <li>色付けは<code>settings.json</code>の<code>syntaxHighlight.userVariable</code>分類で、定義に当たる範囲を塗る。未知警告でも定義に当たる範囲は除外する。</li>
         <li>無い、または空の場合は本体のユーザ変数表示が無い。別マクロエンジンは文法に合う定義が無ければ実行用辞書として受け付けない場合がある。</li>
     </ul>
 

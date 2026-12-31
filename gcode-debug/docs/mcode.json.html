@@ -50,7 +50,7 @@
             <tr><td><code>conflicts.postForbidden</code></td><td>array</td><td>-</td><td>コードの後に置けない相手。</td></tr>
             <tr><td><code>conflicts.alone</code></td><td>boolean</td><td>-</td><td>単独行。自分のコード、宣言されたシーケンス、自分の宣言引数・項目とその値、行末の <code>format.suffix</code>、空白、コメント以外が残ればエラー。</td></tr>
             <tr><td><code>macroArgs</code></td><td>object</td><td>-</td><td>コードの後の引数宣言。引数名は大文字で書く。</td></tr>
-            <tr><td><code>macroArgs.required</code></td><td>string</td><td>-</td><td>必須の引数（カンマ区切り）。形式トークンだけの宣言は飛び先の書式になる（下記）。</td></tr>
+            <tr><td><code>macroArgs.required</code></td><td>string</td><td>-</td><td>必須の引数（カンマ区切り）。固定トークンを含む宣言は代替形式として読む（下記）。</td></tr>
             <tr><td><code>macroArgs.optional</code></td><td>string</td><td>-</td><td>任意の引数（カンマ区切り）。</td></tr>
             <tr><td><code>macroArgs.allowedValues</code></td><td>object</td><td>-</td><td>引数ごとの値制限。値は文字列の配列で、列挙 <code>{"A": ["1", "2"]}</code> または範囲 <code>{"B": ["0~100"]}</code>。値は書かれたトークンのまま照合する（列挙は文字列の一致、範囲は数値の大小）。リストに <code>{USER}</code> を入れると、そのトークンがユーザー変数辞書（user_variables.json）に変数名として登録されている場合も許可される。変数か式か数値かという種別による免除は無い。</td></tr>
         </tbody>
@@ -59,9 +59,10 @@
     <h2>4. 宣言の約束</h2>
     <ul>
         <li>検査は語・行単位。コメントは除いて見る。引数の意味やプログラム全体の正しさは判定しない。<code>gcode.validators.commandFormatCheck</code>、または <code>settings.json</code> の <code>validators.commandFormatCheck</code> が <code>false</code> なら行検査をしない。</li>
-        <li><code>checkSpace</code>: <code>format</code> の文字列中のスペースがそのまま正解のスペース（例: <code>" P"</code> はコードとの間にスペース1つ）。対象は <code>preRequired</code> / <code>preOptional</code> / <code>required</code> / <code>postRequired</code> / <code>optional</code> と、空白入り <code>requireOneOf</code> の表記。<code>suffix</code> は対象外。見つからない項目、間に別のトークンが有る箇所はスペース照合をしない。照合の中では <code>__</code> は数値部だが、必須の有無は項目名そのもので見るので、必須項目に <code>__</code> を付けない。</li>
-        <li><code>macroArgs</code> は飛び先を除き、コードの後、次の登録コードの手前までを見る。数値、<code>#</code> 変数、角括弧の式などを引数の値として読む。</li>
-        <li>飛び先: <code>macroArgs.required</code> が形式トークンだけなら、そのコードは飛び先を取る語として書式を検査する。トークンは <a href="settings.json.html"><code>settings.json</code></a> の <code>labels</code> の接頭辞、<code>0</code>=数字、<code>[]</code>=角括弧式、<code>&lt;&gt;</code>=裸式、<code>A-Z</code>=文字列。文字列の先頭にスペースを置くと、コードと飛び先の間のスペースが必須になる。<code>optional</code> の形式トークンは許す形式を足す。本体は書式までで、飛び先の実在は判定しない。</li>
+        <li><code>checkSpace</code>: <code>format</code> の文字列中のスペースがそのまま正解のスペース（例: <code>" P"</code> はコードとの間にスペース1つ）。対象は <code>preRequired</code> / <code>preOptional</code> / <code>required</code> / <code>postRequired</code> / <code>optional</code> と、空白入り <code>requireOneOf</code> の表記。<code>suffix</code> は対象外。見つからない項目、間に別のトークンが有る箇所はスペース照合をしない。項目は宣言された名前そのままで探し、数値部のプレースホルダ記法は無い。</li>
+        <li>名前の並び（<code>conflicts</code> の相手、<code>macroArgs</code> の名前と <code>allowedValues</code> のキー、<code>format</code> の項目）には、範囲指定も書ける。前置部＋数値の両端（例: <code>"M00~M99"</code>）か、単一英字の両端（例: <code>"A~Z"</code>）の形で、その範囲の名前全てを指す。範囲の形にならない書かれ方は、従来どおり名前そのものとして読む。<code>format.suffix</code>（行末の文字列そのもの）は対象外。</li>
+        <li><code>macroArgs</code> はコードの後ろ全体から宣言名を探す（次の登録コードで区切らない）。値は、名前に直結した数値（空白を挟んでもよい）と、コロンの後の値を引数の値として読む。</li>
+        <li>飛び先・形式: <code>macroArgs.required</code> に固定トークン（<code>0</code>=数字で始まる塊、<code>[]</code>=<code>blocks.json</code> の <code>role: "expression"</code> のペアで始まる塊、<code>&lt;&gt;</code>=何らかの塊、<code>A-Z</code>=英字で始まる塊、<code>{USER}</code>=ユーザー変数として登録された語）が1つでも有れば、<code>required</code> 全体を代替形式として読む。同じ欄の名前引数（<code>N</code>、<code>O</code> 等）も代替の一つで、コードの後ろ全体の塊のどれかがどれかに当たれば満たす。形式の中身や飛び先の実在は判定しない。文字列の先頭にスペースを置くと、コードと飛び先の間のスペースが必須になる。</li>
         <li>ラベル自体の形式は <a href="settings.json.html"><code>settings.json</code></a> の <code>labels</code> で宣言する。エントリ内の <code>label</code> 宣言は読まない。</li>
         <li>禁止相手はJSONでは配列の要素そのもの（空白・カンマ入り名も要素のまま）。辞書編集画面・Excelのカンマ区切り欄では、カンマ入り名を二重引用符で囲む。Excelでは空白入り名も囲む。</li>
         <li>可変部を持つ変数名はここへ並べず、<a href="vars.json.html"><code>vars.json</code></a> の <code>namePatterns</code> で宣言する。ここは固定した登録名のみ。</li>

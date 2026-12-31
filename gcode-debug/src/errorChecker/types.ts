@@ -14,7 +14,7 @@ export interface DictionaryItem {
     // 💡 追加：記入例と色指定
     example?: string;       // 記入例（フォーマット領域に表示される実データ）
     customColor?: string;   // 指定色（HEXコード。空の場合はエディタのテーマ色に準拠）
-    checkSpace?: boolean;   // スペースチェック（format の記述通りのスペースか、有無・個数まで照合する）
+    checkSpace?: boolean;   // スペースチェック（format にスペース込みで書かれた形と合うかを比べ直す。不足だけを見る）
 
     // 【記入フォーマット制約】
     format?: {

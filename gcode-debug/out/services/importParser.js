@@ -523,6 +523,177 @@ function parseExcelNamePatterns(dataRows, headers, headerRow) {
     }
     return { item: itemFor(declarations), rowNumbers };
 }
+// Excelの番号帯 (varsPattern) も名前形式と同じく宣言全体を置き換える。
+// 帯は通常行の項目へ潰せないため、対象外欄・重複ヘッダー・不正な生成宣言は
+// 行番号付きで中止する。帯で扱う欄は、帯の項目欄として生成項目へ渡るもの
+// (タイトル・説明・記入例・形式・禁止・スペースチェック) と range / vars の
+// 専用欄だけ。マクロ欄と書込み可否・例外プログラム (マクロ側の保護宣言) は
+// 帯では扱わない。
+function parseExcelVarsPatterns(dataRows, headers, headerRow) {
+    const typeColumns = [];
+    headers.forEach((header, column) => {
+        if (header === '辞書タイプ') {
+            typeColumns.push(column);
+        }
+    });
+    const bandRows = [];
+    for (const dataRow of dataRows) {
+        for (const column of typeColumns) {
+            const value = dataRow.row.getCell(column).value;
+            if (typeof value === 'string' && value.trim().toLowerCase() === 'varspattern') {
+                bandRows.push(dataRow);
+                break;
+            }
+        }
+    }
+    if (bandRows.length === 0) {
+        return null;
+    }
+    headerRow.eachCell((cell, column) => {
+        if (!isEmptyExcelCell(cell.value) && typeof cell.value === 'object') {
+            throw excelImportError(1, `${column}列目のヘッダーは文字列必須（日付・数式・リッチテキスト等は不可）`);
+        }
+    });
+    const columns = new Map();
+    headers.forEach((header, column) => {
+        if (!header) {
+            return;
+        }
+        if (columns.has(header)) {
+            throw excelImportError(1, `ヘッダー「${header}」が重複しています`);
+        }
+        columns.set(header, column);
+    });
+    const valueByHeader = (row, header) => {
+        const column = columns.get(header);
+        return column === undefined ? undefined : row.getCell(column).value;
+    };
+    const checkCells = (dataRow, allowed) => {
+        for (const cell of excelRowCells(dataRow.row)) {
+            const header = headers[cell.column] || '';
+            const label = header ? `「${header}」` : `${cell.column}列目（ヘッダーなし）`;
+            if (typeof cell.value === 'object') {
+                throw excelImportError(dataRow.rowNumber, `${label}のセルは値必須（日付・数式・リッチテキスト・ハイパーリンク等は不可）`);
+            }
+            if (!allowed.includes(header)) {
+                throw excelImportError(dataRow.rowNumber, `対象外／未知の列${label}に値があります`);
+            }
+        }
+    };
+    const itemFor = (declarations) => ({
+        id: '__varsPatterns__',
+        dictType: '__varsPatterns__',
+        code: '(番号帯)',
+        title: `Excel vars patterns（${declarations.length}件）`,
+        varsPatterns: declarations,
+    });
+    const rowNumbers = new Set(bandRows.map(r => r.rowNumber));
+    // 他欄が全て空の varsPattern 1行だけが帯の全削除。名前形式と同じ扱い。
+    const emptyBands = bandRows.filter(r => excelRowCells(r.row).every(cell => headers[cell.column] === '辞書タイプ'));
+    if (emptyBands.length > 0) {
+        if (dataRows.filter(r => excelRowCells(r.row).length > 0).length !== 1) {
+            throw excelImportError(emptyBands[0].rowNumber, '他欄が空のvarsPattern行（帯の全削除）は他行と混在できません');
+        }
+        return { item: itemFor([]), rowNumbers };
+    }
+    const allowed = ['辞書タイプ', 'タイトル', '説明', '記入例',
+        '必須引数', '前必須', '前任意', '後必須', '後任意', '最後尾', '最低1つ選択必須',
+        '行内禁止', '前禁止', '後禁止', '単独行のみ', 'スペースチェック',
+        '帯範囲開始', '帯範囲終了', '帯生成宣言'];
+    const declarations = [];
+    for (const dataRow of bandRows) {
+        checkCells(dataRow, allowed);
+        const text = (header) => excelTextCell(valueByHeader(dataRow.row, header), dataRow.rowNumber, header);
+        const title = text('タイトル');
+        if (title === undefined || title === '') {
+            throw excelImportError(dataRow.rowNumber, 'タイトル必須');
+        }
+        const rangeStart = text('帯範囲開始')?.trim();
+        const rangeEnd = text('帯範囲終了')?.trim();
+        if (!rangeStart || !rangeEnd) {
+            throw excelImportError(dataRow.rowNumber, '帯範囲開始／帯範囲終了必須');
+        }
+        const declaration = {
+            range: [rangeStart, rangeEnd],
+            title,
+            desc: text('説明') ?? '',
+        };
+        // 生成宣言 vars はJSONオブジェクト。各値の検証は VarsDictionary に任せる。
+        const varsCell = valueByHeader(dataRow.row, '帯生成宣言');
+        if (!isEmptyExcelCell(varsCell)) {
+            if (typeof varsCell !== 'string') {
+                throw excelImportError(dataRow.rowNumber, '「帯生成宣言」はJSONオブジェクト文字列必須');
+            }
+            let parsedVars;
+            try {
+                parsedVars = JSON.parse(varsCell);
+            }
+            catch {
+                throw excelImportError(dataRow.rowNumber, '「帯生成宣言」はJSONオブジェクト文字列必須');
+            }
+            if (!isPlainObject(parsedVars)) {
+                throw excelImportError(dataRow.rowNumber, '「帯生成宣言」はJSONオブジェクト文字列必須');
+            }
+            declaration.vars = parsedVars;
+        }
+        const example = text('記入例');
+        if (example) {
+            declaration.example = example;
+        }
+        const format = {};
+        const formatFields = [
+            ['必須引数', 'required'], ['前必須', 'preRequired'], ['前任意', 'preOptional'],
+            ['後必須', 'postRequired'], ['後任意', 'optional'], ['最後尾', 'suffix'],
+            ['最低1つ選択必須', 'requireOneOf'],
+        ];
+        for (const [header, field] of formatFields) {
+            const value = text(header)?.trim();
+            if (value) {
+                format[field] = value;
+            }
+        }
+        if (Object.keys(format).length > 0) {
+            declaration.format = format;
+        }
+        const conflicts = {};
+        const forbiddenFields = [
+            ['行内禁止', 'anywhere'], ['前禁止', 'preForbidden'], ['後禁止', 'postForbidden'],
+        ];
+        for (const [header, field] of forbiddenFields) {
+            const raw = text(header)?.trim();
+            if (raw) {
+                let names;
+                try {
+                    names = (0, forbiddenField_1.parseForbiddenList)((0, forbiddenField_1.parseExcelForbiddenField)(raw, header), header);
+                }
+                catch (e) {
+                    throw excelImportError(dataRow.rowNumber, String(e?.message ?? e));
+                }
+                if (names.length > 0) {
+                    conflicts[field] = names;
+                }
+            }
+        }
+        if (excelBooleanCell(valueByHeader(dataRow.row, '単独行のみ'), dataRow.rowNumber, '単独行のみ') === true) {
+            conflicts.alone = true;
+        }
+        if (Object.keys(conflicts).length > 0) {
+            declaration.conflicts = conflicts;
+        }
+        if (excelBooleanCell(valueByHeader(dataRow.row, 'スペースチェック'), dataRow.rowNumber, 'スペースチェック') === true) {
+            declaration.checkSpace = true;
+        }
+        declarations.push(declaration);
+    }
+    // range・生成宣言・置換の検証は現行モジュールに任せ、Excel取込エラーとして出す。
+    try {
+        new varsDictionary_1.VarsDictionary({ entries: {}, patterns: declarations }, []);
+    }
+    catch (e) {
+        throw new Error(`Excel取込が不正（番号帯）: ${String(e?.message ?? e)}。取込中止。`);
+    }
+    return { item: itemFor(declarations), rowNumbers };
+}
 async function parseExcel(base64Data, fileName) {
     const items = [];
     // =========================================================================
@@ -628,9 +799,11 @@ async function parseExcel(base64Data, fileName) {
     });
     // 名前形式行は先に全件検証し、不正なら通常行も含め取込全体を中止する。
     const namePatterns = parseExcelNamePatterns(dataRows, headers, worksheet.getRow(1));
+    // 番号帯行も同様に先に全件検証する。
+    const varsPatterns = parseExcelVarsPatterns(dataRows, headers, worksheet.getRow(1));
     let rowNumber = 2;
     for (const { row, rowNumber: rowNum } of dataRows) {
-        if (namePatterns?.rowNumbers.has(rowNum)) {
+        if (namePatterns?.rowNumbers.has(rowNum) || varsPatterns?.rowNumbers.has(rowNum)) {
             rowNumber++;
             continue;
         }
@@ -723,6 +896,9 @@ async function parseExcel(base64Data, fileName) {
     }
     if (namePatterns) {
         items.push(namePatterns.item);
+    }
+    if (varsPatterns) {
+        items.push(varsPatterns.item);
     }
     return items;
 }

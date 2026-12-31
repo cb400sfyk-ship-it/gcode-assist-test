@@ -5,12 +5,15 @@
 // 字形の使い分け:
 // - 軸ワード: 対象軸文字1字＋次の英字までの区間。対象は settings.axisRules
 //   定義済み軸と標準軸13字（未定義軸検出用）の和集合だけ。全アルファベットは
-//   検索しない。空白は区切りとして使わない。区間の中は数字・点・# 以外の
-//   文字で区切られ、数字と点だけの区切りが数値として扱われる（複数あれば
-//   全てが判定の対象。# を含む区切りは変数参照として数えない）。
-//   字形の誤りかどうかは検査側が判定する。
+//   検索しない。空白は区切りとして使わない。切り出した区間（軸語）が
+//   材料であり、その中身の判定はここではしない。
 //   切り出す範囲は呼び出し側が決める
 //   （軸検査は辞書と一致した範囲を除いた残りに対して呼ぶ）。
+// - 数値の判定と演算記号の照合: 材料に対して並列に行う組。演算記号の
+//   照合は settings の宣言から来た記号だけを材料の中で探し、数値の
+//   判定は演算記号で分かれた部分をプラットフォームの数値処理へ渡して
+//   成立するかと値を得る。どちらも相手の入力を切らない。結果の使い方は
+//   呼び出し側の判定（小数点・字形・値の照合）が決める。
 // - スペーステンプレートの数値プレースホルダ '__': マクロ引数の数値部と同じ字形。
 //
 // 行テキストの共通部品（名前の畳み込み、区間の切り出し）もここに置く。
@@ -32,10 +35,10 @@ export const STANDARD_AXES: readonly string[] = ['X', 'Y', 'Z', 'A', 'B', 'C', '
  */
 export function extractAxisWordMatches(
     text: string, targetAxes: ReadonlySet<string>, caseSensitive = false
-): { word: string; start: number; end: number; pieces: { text: string; start: number; end: number }[] }[] {
+): { word: string; start: number; end: number }[] {
     const letters = new Set([...targetAxes].filter(l => /^[A-Z]$/.test(l)));
     if (letters.size === 0) { return []; }
-    const out: { word: string; start: number; end: number; pieces: { text: string; start: number; end: number }[] }[] = [];
+    const out: { word: string; start: number; end: number }[] = [];
     let i = 0;
     while (i < text.length) {
         const ch = text[i];
@@ -47,31 +50,80 @@ export function extractAxisWordMatches(
         let j = i + 1;
         while (j < text.length && !/^[A-Za-z]$/.test(text[j])) { j++; }
         if (!/[^ \t]/.test(text.slice(i + 1, j))) { i++; continue; }
-        // 区間の中を、数字・点・# 以外の文字（演算子・括弧など）で区切る。
-        // 空白は区切りの途中でも素通りする。# を含む区切りは変数参照として
-        // 数値に数えず、数字と点だけの区切りを数値として見る
-        // （複数あれば全てが対象）。
-        const pieces: { text: string; start: number; end: number }[] = [];
-        let k = i + 1;
-        while (k < j) {
-            if (text[k] === ' ' || text[k] === '\t') { k++; continue; }
-            if (!/[0-9.#]/.test(text[k])) { k++; continue; }
-            const ps = k;
-            let piece = '';
-            while (k < j) {
-                const c = text[k];
-                if (c === ' ' || c === '\t') { k++; continue; }
-                if (!/[0-9.#]/.test(c)) { break; }
-                piece += c; k++;
-            }
-            if (!piece.includes('#') && /[0-9]/.test(piece)) {
-                pieces.push({ text: piece, start: ps, end: k });
-            }
-        }
-        out.push({ word: text.slice(i, j), start: i, end: j, pieces });
+        out.push({ word: text.slice(i, j), start: i, end: j });
         i = j;
     }
     return out;
+}
+
+/**
+ * 演算記号の照合: 材料の中で、宣言された演算記号と合う範囲を探す。
+ * 記号同士が重なる場合は長い方を優先する（最長一致）。相手の処理の
+ * 入力を切るためのものではなく、結果の範囲だけを返す。
+ */
+export function findOperatorSpans(
+    material: string, symbols: readonly string[]
+): { start: number; end: number }[] {
+    const sorted = [...new Set(symbols)].filter(s => s.length > 0)
+        .sort((a, b) => b.length - a.length);
+    const spans: { start: number; end: number }[] = [];
+    if (sorted.length === 0) { return spans; }
+    let pos = 0;
+    while (pos < material.length) {
+        const hit = sorted.find(s => material.startsWith(s, pos));
+        if (hit) {
+            spans.push({ start: pos, end: pos + hit.length });
+            pos += hit.length;
+        } else { pos++; }
+    }
+    return spans;
+}
+
+/**
+ * 数値の判定: 材料をプラットフォームの数値処理に渡し、成立するかと
+ * 値を返す。それだけをする。材料が無ければ成立しない。
+ */
+export function judgeNumber(material: string): { stands: boolean; value: number } {
+    if (material === '') { return { stands: false, value: NaN }; }
+    const value = Number(material);
+    return { stands: !Number.isNaN(value), value };
+}
+
+/** 材料のうち、演算記号の外にある部分1つと、その数値の判定結果 */
+export interface MaterialPart {
+    text: string; // 空白を除いた材料（数値の判定へ渡した形）
+    start: number; // 材料内での範囲（前後の空白を除いた位置）
+    end: number;
+    stands: boolean; // 数値として成立するか
+    value: number;
+}
+
+/**
+ * 材料に対する並列の組: 演算記号の照合と数値の判定を、同じ材料に
+ * 対して行う。演算記号の範囲は切り分けにだけ使い、数値の判定は
+ * 演算記号の外にある部分ごとにプラットフォームへ渡す。部分の中の
+ * 空白は材料に数えない（軸語の区間と同じ扱い）。
+ */
+export function judgeMaterial(
+    material: string, operatorSymbols: readonly string[]
+): { operatorSpans: { start: number; end: number }[]; parts: MaterialPart[] } {
+    const operatorSpans = findOperatorSpans(material, operatorSymbols);
+    const parts: MaterialPart[] = [];
+    for (const seg of segmentsOutside(material, operatorSpans)) {
+        const text = seg.text.replace(/[ \t]/g, '');
+        if (text === '') { continue; }
+        const first = seg.text.search(/[^ \t]/);
+        const last = seg.text.length - seg.text.match(/[ \t]*$/)![0].length;
+        const j = judgeNumber(text);
+        parts.push({
+            text,
+            start: seg.start + first,
+            end: seg.start + last,
+            stands: j.stands,
+            value: j.value,
+        });
+    }
+    return { operatorSpans, parts };
 }
 
 /** keyTrie と同じ大小同一視で名前を畳む（長さは変わらない） */

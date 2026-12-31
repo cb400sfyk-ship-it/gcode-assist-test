@@ -595,6 +595,10 @@ function loadDictionaryTarget(target: ResolvedTarget, activeDocument: boolean): 
             // user_variables は列挙には出さず直接参照でだけ生データを返す
             // (blocks と同じ予約名の扱い)。{USER} 指定の判定が使う。
             if (prop === 'user_variables') { return userVariables; }
+            // namePatterns は vars の予約名。列挙には出さず直接参照でだけ
+            // VarsDictionary の照合用集合を返す (blocks / user_variables と
+            // 同じ予約名の扱い)。行検査が名前形式を読むための経路。
+            if (prop === 'namePatterns') { return varsDictionary.namePatterns; }
             if (Object.prototype.hasOwnProperty.call(highPriorityData, prop)) {
                 return highPriorityData[prop];
             }

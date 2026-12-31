@@ -246,7 +246,7 @@ function getHtmlContent(machineDirs, styleMap, dataDir = path.join(__dirname, '.
             <input type="checkbox" id="checkSpace">
             <label for="checkSpace" class="checkbox-label">スペースチェック（有無・個数）</label>
             <input type="checkbox" id="commentOnly" onchange="commentOnlyChanged()">
-            <label for="commentOnly" class="checkbox-label">コメント内のみ</label>
+            <label for="commentOnly" class="checkbox-label">コメント内のみ（ニーモニックのみ有効）</label>
         </div>
 
         <div class="form-group">
@@ -305,7 +305,7 @@ function getHtmlContent(machineDirs, styleMap, dataDir = path.join(__dirname, '.
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="formatSuffix">最後尾<br>（スペース区切り）</label>
+                            <label for="formatSuffix">最後尾<br>（カンマ区切り）</label>
                             <input type="text" id="formatSuffix" placeholder="例: M">
                         </div>
                         <div class="form-group">
@@ -776,7 +776,7 @@ function getHtmlContent(machineDirs, styleMap, dataDir = path.join(__dirname, '.
                         '先頭文字 firstCharacters', slot.firstCharactersPresent, slot.firstCharacters, 1,
                         v => { slot.firstCharactersPresent = v; }, v => { slot.firstCharacters = v; }));
                     container.appendChild(namePatternOptionalField(
-                        '2文字目以降 characters', slot.charactersPresent, slot.characters, 1,
+                        '2文字目以降 characters（先頭文字なし時は先頭にも）', slot.charactersPresent, slot.characters, 1,
                         v => { slot.charactersPresent = v; }, v => { slot.characters = v; }));
                     container.appendChild(namePatternRow([
                         namePatternNumberField(slot, 'minLength', '最小長 minLength'),
@@ -1184,13 +1184,6 @@ function getHtmlContent(machineDirs, styleMap, dataDir = path.join(__dirname, '.
                     || typeof r.trailingSpaceOrTabRequired === 'boolean';
                 const trailingText = r.trailingSpaceOrTabRequired === undefined ? ''
                     : (trailingShapeOk ? String(r.trailingSpaceOrTabRequired) : JSON.stringify(r.trailingSpaceOrTabRequired));
-                const reserved = r.reservedBodyPrefixes;
-                const reservedShapeOk = reserved === undefined
-                    || (Array.isArray(reserved) && reserved.length > 0
-                        && reserved.every(v => typeof v === 'string' && v !== '' && !/\\s/.test(v))
-                        && new Set(reserved).size === reserved.length);
-                const reservedText = reserved === undefined ? ''
-                    : (reservedShapeOk ? reserved.join(' ') : JSON.stringify(reserved));
                 return {
                     raw: r,
                     prefix: typeof r.prefix === 'string' ? r.prefix : '',
@@ -1202,9 +1195,7 @@ function getHtmlContent(machineDirs, styleMap, dataDir = path.join(__dirname, '.
                     minValueText: minValueText,
                     minValueInvalidText: minValueShapeOk ? null : minValueText,
                     trailingText: trailingText,
-                    trailingInvalidText: trailingShapeOk ? null : trailingText,
-                    reservedText: reservedText,
-                    reservedInvalidText: reservedShapeOk ? null : reservedText
+                    trailingInvalidText: trailingShapeOk ? null : trailingText
                 };
             }
             function loadLabelsForMachine() {
@@ -1281,14 +1272,12 @@ function getHtmlContent(machineDirs, styleMap, dataDir = path.join(__dirname, '.
                         + '<input type="text" inputmode="numeric" value="' + escapeHtml(entry.minValueText || '') + '" placeholder="例: 1" oninput="updateLabelField(' + i + ',\\'minValueText\\',this.value)">'
                         + '<label>直後スペース／タブ必須（true／false）</label>'
                         + '<input type="text" value="' + escapeHtml(entry.trailingText || '') + '" placeholder="例: true" oninput="updateLabelField(' + i + ',\\'trailingText\\',this.value)">'
-                        + '<label>予約接頭辞（後続文字必須）</label>'
-                        + '<input type="text" value="' + escapeHtml(entry.reservedText || '') + '" placeholder="例: O" oninput="updateLabelField(' + i + ',\\'reservedText\\',this.value)">'
                         + '<button class="delete-btn" onclick="removeLabelEntry(' + i + ')">削除</button>'
                         + '</div>';
                 }).join('');
             }
             function addLabelEntry() {
-                labelEntries.push({ raw: {}, prefix: '', charset: '', maxLength: 0, positions: [], sequenceText: '', minValueText: '', trailingText: '', reservedText: '' });
+                labelEntries.push({ raw: {}, prefix: '', charset: '', maxLength: 0, positions: [], sequenceText: '', minValueText: '', trailingText: '' });
                 renderLabelEntries();
             }
             function removeLabelEntry(i) {
@@ -1362,14 +1351,6 @@ function getHtmlContent(machineDirs, styleMap, dataDir = path.join(__dirname, '.
                     if (trailingText && trailingText !== 'true' && trailingText !== 'false') {
                         return { error: 'ラベル' + (i + 1) + '件目: 直後スペース／タブ必須はtrue／false。' };
                     }
-                    const reservedText = (entry.reservedText || '').trim();
-                    if (entry.reservedInvalidText != null && reservedText === entry.reservedInvalidText) {
-                        return { error: 'ラベル' + (i + 1) + '件目: 予約接頭辞が不正。空白区切りで入力。' };
-                    }
-                    const reserved = reservedText ? reservedText.split(/\\s+/) : [];
-                    if (new Set(reserved).size !== reserved.length) {
-                        return { error: 'ラベル' + (i + 1) + '件目: 予約接頭辞が重複。' };
-                    }
                     const obj = Object.assign({}, entry.raw, { prefix: prefix, charset: charset });
                     if (entry.maxLength > 0) { obj.maxLength = entry.maxLength; } else { delete obj.maxLength; }
                     if (positions.some(p => p !== '')) {
@@ -1380,7 +1361,6 @@ function getHtmlContent(machineDirs, styleMap, dataDir = path.join(__dirname, '.
                     if (sequence.length > 0) { obj.charsetSequence = sequence; } else { delete obj.charsetSequence; }
                     if (minValue !== null) { obj.minValue = minValue; } else { delete obj.minValue; }
                     if (trailingText) { obj.trailingSpaceOrTabRequired = trailingText === 'true'; } else { delete obj.trailingSpaceOrTabRequired; }
-                    if (reserved.length > 0) { obj.reservedBodyPrefixes = reserved; } else { delete obj.reservedBodyPrefixes; }
                     labels.push(obj);
                 }
                 return { labels: labels };

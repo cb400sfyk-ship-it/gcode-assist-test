@@ -59,7 +59,7 @@
       "minLen": 10,
       "maxLen": 16,
       "allowedChars": "^O\\d{4}\\(.*\\)\\.nc$",
-      "errorMessage": "ファイル名は 'O1234(任意の文字列).nc' の形式で、拡張子を含め16文字までである必要があります。"
+      "errorMessage": "ファイル名は 'O1234(任意の文字列).nc' の形式で、主名（拡張子を除く部分）は16文字までである必要があります。"
     },
     "matchProgramName": true
   },
@@ -139,9 +139,6 @@
       "charsetSequence": [
         "A-Za-z",
         "0-9"
-      ],
-      "reservedBodyPrefixes": [
-        "O"
       ]
     }
   ],

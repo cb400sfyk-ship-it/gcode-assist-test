@@ -19,7 +19,6 @@ const dictionaryJson_1 = require("../parts/dictionaryJson");
 const dictTypes_1 = require("../parts/dictTypes");
 const varsDictionary_1 = require("../parts/varsDictionary");
 const userVariables_1 = require("../parts/userVariables");
-const labelCheck_1 = require("../parts/labelCheck");
 const namePatterns_1 = require("../parts/namePatterns");
 const dictionaryBackup_1 = require("./dictionaryBackup");
 const forbiddenField_1 = require("./forbiddenField");
@@ -41,7 +40,7 @@ class DictionaryManager {
         if (typeof machineName !== 'string') {
             return '辞書保存入力が不正（machineName）: 文字列必須。保存中止。';
         }
-        const specialTypes = ['__labels__', '__axisOrder__', '__namePatterns__', importParser_1.STRUCTURED_JSON_IMPORT_TYPE];
+        const specialTypes = ['__labels__', '__axisOrder__', '__namePatterns__', '__varsPatterns__', importParser_1.STRUCTURED_JSON_IMPORT_TYPE];
         for (let i = 0; i < items.length; i++) {
             const item = items[i];
             const place = `項目${i + 1}`;
@@ -130,7 +129,7 @@ class DictionaryManager {
             }
             if (structuredItems.filter(other => other.structuredType === type).length > 1
                 || items.some(other => other.dictType === type)
-                || (type === 'vars' && items.some(other => other.dictType === '__namePatterns__'))) {
+                || (type === 'vars' && items.some(other => other.dictType === '__namePatterns__' || other.dictType === '__varsPatterns__'))) {
                 vscode.window.showErrorMessage(`${type}.jsonの構造保持取込と同種の個別保留は同時に保存できません。保存中止（分けて保存）。`);
                 return;
             }
@@ -192,9 +191,10 @@ class DictionaryManager {
         const labelItems = effectiveItems.filter(item => item.dictType === '__labels__');
         const axisOrderItems = effectiveItems.filter(item => item.dictType === '__axisOrder__');
         const namePatternsItems = effectiveItems.filter(item => item.dictType === '__namePatterns__');
-        const dictItems = effectiveItems.filter(item => item.dictType !== '__labels__' && item.dictType !== '__axisOrder__' && item.dictType !== '__namePatterns__');
+        const varsPatternItems = effectiveItems.filter(item => item.dictType === '__varsPatterns__');
+        const dictItems = effectiveItems.filter(item => item.dictType !== '__labels__' && item.dictType !== '__axisOrder__' && item.dictType !== '__namePatterns__' && item.dictType !== '__varsPatterns__');
         let settingsToSave = null;
-        if (labelItems.length > 1 || axisOrderItems.length > 1 || namePatternsItems.length > 1) {
+        if (labelItems.length > 1 || axisOrderItems.length > 1 || namePatternsItems.length > 1 || varsPatternItems.length > 1) {
             vscode.window.showErrorMessage('設定保留項目が重複。保存中止（各1件）。');
             return;
         }
@@ -240,6 +240,69 @@ class DictionaryManager {
             }
             namePatternsToSave = { declarations: item.namePatterns, existing };
         }
+        // vars.json の番号帯 patterns も専用保留項目で届き、宣言全体を置き換える。
+        // 土台 (baseRaw) は常に二層形式で用意する: 既存が平らな形式なら
+        // 登録名を entries へ移し (namePatterns は予約キーのまま残す)、
+        // ファイルが無ければ空の二層から作る。帯だけの保存でも、vars通常項目と
+        // 同時でも、書き込みはこの土台の patterns を差し替えて行う。
+        let varsPatternsToSave = null;
+        if (varsPatternItems.length === 1) {
+            const item = varsPatternItems[0];
+            const normalizeDir = (value) => value.replace(/\\/g, '/').replace(/\/+$/, '');
+            if (item.machineName !== undefined
+                && (typeof item.machineName !== 'string'
+                    || normalizeDir(item.machineName) !== normalizeDir(machineName))) {
+                vscode.window.showErrorMessage(`反映先（${item.machineName ?? '未指定'}）と保存先（${machineName}）が不一致。保存中止。`);
+                return;
+            }
+            if (!Array.isArray(item.varsPatterns)) {
+                vscode.window.showErrorMessage('varsPatternsは配列必須。保存中止。');
+                return;
+            }
+            try {
+                new varsDictionary_1.VarsDictionary({ entries: {}, patterns: item.varsPatterns }, []);
+            }
+            catch (e) {
+                vscode.window.showErrorMessage(`vars patterns不正。保存中止: ${e?.message ?? e}`);
+                return;
+            }
+            const varsPath = path.join(targetDir, 'vars.json');
+            let existing = null;
+            if (fs.existsSync(varsPath)) {
+                try {
+                    existing = (0, dictionaryJson_1.readDictionaryJsonObject)(varsPath, languageId);
+                    const existingDict = new varsDictionary_1.VarsDictionary(existing);
+                    existingDict.assertEntriesValid();
+                }
+                catch (e) {
+                    vscode.window.showErrorMessage(`vars.json不正。保存中止: ${e?.message ?? e}`);
+                    return;
+                }
+            }
+            let baseRaw;
+            if (existing === null || Object.keys(existing).length === 0) {
+                baseRaw = { entries: {}, patterns: [] };
+            }
+            else if ((0, varsDictionary_1.isTwoLayerVars)(existing)) {
+                baseRaw = JSON.parse(JSON.stringify(existing));
+            }
+            else if ('entries' in existing || 'patterns' in existing) {
+                // 片方だけ・型違いは上の VarsDictionary で中止済みのはず。
+                vscode.window.showErrorMessage('vars.json不正。保存中止: entries／patternsの形が不正です。');
+                return;
+            }
+            else {
+                const { namePatterns: existingNamePatterns, ...flatEntries } = existing;
+                baseRaw = { entries: flatEntries, patterns: [] };
+                if (existingNamePatterns !== undefined) {
+                    baseRaw.namePatterns = existingNamePatterns;
+                }
+            }
+            varsPatternsToSave = {
+                declarations: JSON.parse(JSON.stringify(item.varsPatterns)),
+                baseRaw,
+            };
+        }
         if (labelItems.length === 1 || axisOrderItems.length === 1) {
             const normalizeDir = (value) => value.replace(/\\/g, '/').replace(/\/+$/, '');
             for (const item of [...labelItems, ...axisOrderItems]) {
@@ -251,13 +314,13 @@ class DictionaryManager {
             }
             const labelItem = labelItems[0];
             if (labelItem) {
+                // 形ガード（配列であること）だけは保存の仕組みに必要なので
+                // 残す: labels は配列として settings.json へ書かれる。
+                // 宣言内容の検証（パース件数の不一致での保存中止）はしない。
+                // 宣言は書かれたとおり保存され、形式の判定は本体の検査側が
+                // 読みの時点で行う（2026-12-28 の裁定）。
                 if (!Array.isArray(labelItem.labels)) {
                     vscode.window.showErrorMessage('labelsは配列必須。保存中止。');
-                    return;
-                }
-                const parsed = (0, labelCheck_1.parseSettingsLabels)({ labels: labelItem.labels });
-                if (parsed.rawCount !== parsed.specs.length) {
-                    vscode.window.showErrorMessage('labelsが不正。保存中止（prefix・charset必須。positionCharsets／charsetSequenceは空でない配列・併用不可。minValueは0以上の整数、trailingSpaceOrTabRequiredは真偽値、reservedBodyPrefixesは空白なし文字列の配列）。');
                     return;
                 }
             }
@@ -378,6 +441,11 @@ class DictionaryManager {
                     return;
                 }
             }
+            // 番号帯の置換がある場合、vars の土台は二層形式の baseRaw に差し替える
+            // (平らな既存でも通常項目を entries 側へ合流させるため)。
+            if (type === 'vars' && varsPatternsToSave) {
+                existing = JSON.parse(JSON.stringify(varsPatternsToSave.baseRaw));
+            }
             prepared[type] = { existing };
             if (type === 'user_variables') {
                 // 表示項目の書き戻しは複製に対して先に全件検証する。対応付け
@@ -447,6 +515,9 @@ class DictionaryManager {
                 // 二層形式vars: patternsとトップレベルの未知キーは保持したまま
                 // entriesだけを更新する。
                 const dict = this.buildTwoLayerVarsForSave(prepared[type].existing, prepared[type].varsTwoLayer.withAxis, prepared[type].varsTwoLayer.noAxis, typeItems);
+                if (varsPatternsToSave) {
+                    dict.patterns = varsPatternsToSave.declarations;
+                }
                 if (namePatternsToSave) {
                     this.applyNamePatterns(dict, namePatternsToSave.declarations);
                 }
@@ -485,7 +556,15 @@ class DictionaryManager {
         for (const type of Object.keys(structuredToSave)) {
             await (0, dictionaryBackup_1.writeFileAtomic)(path.join(targetDir, `${type}.json`), JSON.stringify(structuredToSave[type], null, 4));
         }
-        if (namePatternsToSave && !categorized.vars) {
+        if (varsPatternsToSave && !categorized.vars) {
+            const dict = JSON.parse(JSON.stringify(varsPatternsToSave.baseRaw));
+            dict.patterns = varsPatternsToSave.declarations;
+            if (namePatternsToSave) {
+                this.applyNamePatterns(dict, namePatternsToSave.declarations);
+            }
+            await (0, dictionaryBackup_1.writeFileAtomic)(path.join(targetDir, 'vars.json'), JSON.stringify(dict, null, 4));
+        }
+        if (namePatternsToSave && !categorized.vars && !varsPatternsToSave) {
             const dict = { ...namePatternsToSave.existing };
             this.applyNamePatterns(dict, namePatternsToSave.declarations);
             await (0, dictionaryBackup_1.writeFileAtomic)(path.join(targetDir, 'vars.json'), JSON.stringify(dict, null, 4));
@@ -822,7 +901,7 @@ class DictionaryManager {
         }
         if (item.macroArgsAllowedValues) {
             const allowed = {};
-            const regex = /([A-Z]+[^()]*?)\s*\(([^)]+)\)/gi;
+            const regex = /(\[\]|<>|0|[A-Z]+[^()]*?)\s*\(([^)]+)\)/gi;
             let match;
             while ((match = regex.exec(item.macroArgsAllowedValues)) !== null) {
                 const arg = match[1].toUpperCase().trim();

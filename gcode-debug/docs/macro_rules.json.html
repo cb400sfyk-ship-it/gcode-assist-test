@@ -28,7 +28,7 @@
         <thead><tr><th style="width: 36%;">宣言</th><th>本体での使い方</th></tr></thead>
         <tbody>
             <tr><td><code>expressions.brackets.comment</code></td><td>本体は読まない。コメント形式は <a href="blocks.json.html"><code>blocks.json</code></a> のペアの <code>role: "comment"</code> で宣言する。こちらの宣言は別マクロエンジン側のもの。</td></tr>
-            <tr><td><code>expressions.operators</code> / <code>expressions.assignment</code></td><td>本体は読まない。演算子の色は <code>funcs.json</code> に登録された記号項目で決まる（代入は演算子ではないので <code>=</code> は対象にしない）。こちらの宣言は別マクロエンジン側のもの。</td></tr>
+            <tr><td><code>expressions.operators</code> / <code>expressions.assignment</code></td><td>本体は読まない。演算記号の集合と色は <code>settings.json</code> の <code>operators</code> 一覧で決まる（<code>=</code> も一覧に書けば演算記号になる）。こちらの宣言は別マクロエンジン側のもの。</td></tr>
             <tr><td><code>controlFlow.label</code></td><td>本体は読まない。ラベル形式の宣言は <code>settings.json</code> の <code>labels</code> にあるが、そちらも本体は読まない。実際にラベルとして働くか、飛び先が有るかは本体で判定しない。こちらの宣言は別マクロエンジン側のもの。</td></tr>
             <tr><td><code>calls.bareNameCall</code></td><td>本体は読まない。プログラム名の形式宣言は <code>settings.json</code> の <code>programName</code> に置く。こちらの宣言は別マクロエンジン側のもの。</td></tr>
             <tr><td><code>programs.definitionPattern</code></td><td>本体は読まない。開いているプログラムとの照合は別マクロエンジン側の仕事で、本体はプログラム名を辞書照合の対象にしない。</td></tr>
@@ -64,6 +64,8 @@
             <tr><td><code>addresses</code> / <code>operationLines</code></td><td>アドレスや動作行の形式をこのファイルで宣言する文法だけ。</td></tr>
             <tr><td><code>parameters</code></td><td>実機パラメータの番号・ビット・役割・既定値等 (<code>name</code> は表示用)。機械ごとの値は<code>settings.json</code>の<code>parameter.&lt;番号#ビット&gt;</code>。</td></tr>
             <tr><td><code>settingUnits</code></td><td>設定単位の<code>default</code>、アドレス別、整数引数への適用等。機械ごとの上書きは<code>settings.json</code>の<code>settingUnit</code>。</td></tr>
+            <tr><td><code>retention</code></td><td>操作行アドレス値の保持。どの指令がどの読み名の値を決めるかの対応表。</td></tr>
+            <tr><td><code>makinoAssignments</code> / <code>reassignedBands</code></td><td>FANUC系MAKINO辞書だけの節。前者はMAKINO指令（M483等）の代入対応、後者はFANUC側と異なる帯域割当の記録。</td></tr>
         </tbody>
     </table>
     <p>必須節、許可キー、各宣言の形は文法ごとに別エンジンが検証する。本体文書では実行意味を固定しない。読むコードの無いキーを追加しても機能にはならない。</p>

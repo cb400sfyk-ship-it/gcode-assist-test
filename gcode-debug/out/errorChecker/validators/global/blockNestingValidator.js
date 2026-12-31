@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BlockNestingValidator = void 0;
 const vscode = require("vscode");
+const keyTrie_1 = require("../../../parts/keyTrie");
 class BlockNestingValidator {
     id = 'blockNestingCheck';
     blocksConfig = [];
@@ -30,33 +31,31 @@ class BlockNestingValidator {
                     : new vscode.Range(line, col, line, col + len);
             };
             const stack = [];
+            // 開始・終了の出現は、宣言文字列そのものをキーとする走査で
+            // 取る（自前の1文字走査はしない）。大小は区別する
+            // （宣言文字列との文字どおりの一致）。
+            const trie = (0, keyTrie_1.buildKeyTrie)([startStr, endStr], true);
             lines.forEach((lineText, lineIndex) => {
-                let colIndex = 0;
-                while (colIndex < lineText.length) {
-                    if (lineText.startsWith(startStr, colIndex)) {
+                (0, keyTrie_1.scanKeyTrie)(trie, lineText, undefined, (m) => {
+                    if (m.text === startStr) {
                         if (!allowNesting && stack.length > 0) {
-                            const diag = new vscode.Diagnostic(makeRange(lineIndex, colIndex, startStr.length), block.nestingErrorMessage || `'${startStr}' の入れ子は許可されていません。`, vscode.DiagnosticSeverity.Error);
+                            const diag = new vscode.Diagnostic(makeRange(lineIndex, m.start, startStr.length), block.nestingErrorMessage || `'${startStr}' の入れ子は許可されていません。`, vscode.DiagnosticSeverity.Error);
                             diag.source = 'gcode-global';
                             diagnostics.push(diag);
                         }
-                        stack.push({ line: lineIndex, col: colIndex });
-                        colIndex += startStr.length;
+                        stack.push({ line: lineIndex, col: m.start });
                     }
-                    else if (lineText.startsWith(endStr, colIndex)) {
+                    else if (m.text === endStr) {
                         if (stack.length > 0) {
                             stack.pop();
                         }
                         else {
-                            const diag = new vscode.Diagnostic(makeRange(lineIndex, colIndex, endStr.length), block.unmatchedEndMessage || block.errorMessage || `対応する開き文字 '${startStr}' がありません。`, vscode.DiagnosticSeverity.Error);
+                            const diag = new vscode.Diagnostic(makeRange(lineIndex, m.start, endStr.length), block.unmatchedEndMessage || block.errorMessage || `対応する開き文字 '${startStr}' がありません。`, vscode.DiagnosticSeverity.Error);
                             diag.source = 'gcode-global';
                             diagnostics.push(diag);
                         }
-                        colIndex += endStr.length;
                     }
-                    else {
-                        colIndex++;
-                    }
-                }
+                });
             });
             stack.forEach((pos) => {
                 const diag = new vscode.Diagnostic(makeRange(pos.line, pos.col, startStr.length), block.errorMessage || `'${endStr}' が閉じられていません。`, vscode.DiagnosticSeverity.Error);

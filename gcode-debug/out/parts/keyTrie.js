@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.foldCaseChar = foldCaseChar;
 exports.buildKeyTrie = buildKeyTrie;
 exports.mergeKeyTries = mergeKeyTries;
+exports.matchKeyTrieAt = matchKeyTrieAt;
 exports.scanKeyTrie = scanKeyTrie;
 // RegExp の 'i' フラグ (u フラグなし) の大文字小文字同一視に合わせる。
 // 単純な toLowerCase だと K→k のように正規表現では一致しない組まで
@@ -84,6 +85,32 @@ function mergeKeyTries(tries) {
         maxKeyLength = Math.max(maxKeyLength, present[i].maxKeyLength);
     }
     return { root, maxKeyLength, caseSensitive };
+}
+// [試行B] line の start 位置から始まる最長キー一致の終了位置を返す。
+// scanKeyTrie の1開始位置分の意味論 (accept を通る最長) と同じ。
+// 一致が無ければ -1。名前形式との統合走査から使う。
+function matchKeyTrieAt(trie, line, start, accept) {
+    const { root, maxKeyLength } = trie;
+    const fold = trie.caseSensitive ? (ch) => ch : foldCaseChar;
+    let node = root.children.get(fold(line[start]));
+    if (!node) {
+        return -1;
+    }
+    let best = -1;
+    const limit = Math.min(line.length, start + maxKeyLength);
+    for (let end = start + 1; end <= limit; end++) {
+        if (end > start + 1) {
+            const nextNode = node.children.get(fold(line[end - 1]));
+            if (!nextNode) {
+                break;
+            }
+            node = nextNode;
+        }
+        if (node.terminal && (!accept || accept(start, end))) {
+            best = end;
+        }
+    }
+    return best;
 }
 // line 中の一致を順に onMatch へ渡す。onMatch が false を返したら止める
 // (カーソルを含む一致で打ち切るヒント側用)。accept が渡された場合は、

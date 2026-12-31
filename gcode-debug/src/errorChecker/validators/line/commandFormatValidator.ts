@@ -1,12 +1,13 @@
 import * as vscode from 'vscode';
 import { ILineValidator, DictionaryItem} from '../../types';
-import { brokenMacroArgsListFields, readMacroArgs, splitCommaList, parseTemplateFragment, checkPrecedingGaps, checkFollowingGaps, locateInOrder, SpacingIssue, TemplateFragment} from '../../spacingTemplate';
-import { BARE_EXPRESSION_TOKEN} from '../../../parts/labelCheck';
-import { CommentSpec, parseBlockSpecs, parseCommentSpecs, parseExpressionPair, findCommentRanges } from '../../../parts/commentSpec';
-import { STANDARD_AXES, buildKeyByFolded, extractAxisWordMatches, foldName, rangeOverlaps, segmentsOutside} from '../../../parts/wordShape';
+import { brokenMacroArgsListFields, readMacroArgs, splitCommaList, parseTemplateFragment, MacroArgsDeclaration, parseNameRange, expandNameRange, nameInRange} from '../../spacingTemplate';
+import { BARE_EXPRESSION_TOKEN, LabelSpec, LabelToken, parseSettingsLabels, checkLabelBody, findLabelTokens, missingRequiredTrailingSpaceOrTab, describeLabelSpec } from '../../../parts/labelCheck';
+import { CommentSpec, parseBlockSpecs, parseCommentSpecs, parseExpressionPairs, findCommentRanges, commentOnlyKeys } from '../../../parts/commentSpec';
+import { STANDARD_AXES, buildKeyByFolded, extractAxisWordMatches, findOperatorSpans, foldName, judgeNumber, segmentsOutside} from '../../../parts/wordShape';
 import { readOperatorSymbols } from '../../../parts/operatorSpec';
-import { KeyTrie, buildKeyTrie, scanKeyTrie} from '../../../parts/keyTrie';
+import { KeyTrie, buildKeyTrie, mergeKeyTries, scanKeyTrie} from '../../../parts/keyTrie';
 import { findUserVariableDefinition, findUserVariableRangesInLine } from '../../../parts/userVariables';
+import { findNamePatternsInLine, NamePatternSet } from '../../../parts/namePatterns';
 
 /** 共有索引の形を満たす場合だけ KeyTrie として受ける（それ以外は呼び出し側の別データ） */
 function asKeyTrie(value: any): KeyTrie | undefined {
@@ -23,81 +24,61 @@ start: number; // 行内の範囲（マスク済み行＝元の行の位置）
 end: number;
 }
 
-/** 辞書で宣言された引数の、行内での一つの範囲 */
-interface DeclaredArgRange {
+/** 宣言された名前の、行内での一つの一致。走査の区切りとして得たものだけを数える */
+interface NameMatch {
 start: number;
-end: number;
+end: number; // 値の終わり（値が無ければ nameEnd と同じ）
 nameEnd: number; // 宣言名の終わり（値はこの後ろに付く）
-letter: string; // 大文字化した宣言名
+letter: string; // 台帳名（ユニットのケース設定に従う。ledgerName）
 valueStr: string; // 直結した数値、またはコロンの後の値（無ければ空）
 }
 
-// 宣言された名前を行から探して範囲を作る、唯一の探し。引数の欄からも
-// 書式の欄からもこれを使う。名前の形による条件は付けない: 宣言された
-// 名前を書かれたまま探し、値が付けば (コロンでつないだ語や数値、
-// 空白を挟んだ数値) 値の範囲と文字列も返す。前の文字が英字・_・.・
-// -・:・#・$ の場合は別の名前の一部として拾わない。値が読めない
-// 場合は、後ろの文字が名前の続きになるものも拾わない。
-// 空白入り登録名の中の拾いもそのまま返す。使う側は位置で絞るため、
-// 内側の当たりが判定に使われることはない。
-function findDeclaredNameRanges(
-text: string, name: string,
-regionStart: number, regionEnd: number,
-fold = true
-): DeclaredArgRange[] {
-if (!name) { return [];}
-const foldedText = fold? foldName(text): text;
-const foldedName = fold? foldName(name): name;
-const ranges: DeclaredArgRange[] = [];
-let from = regionStart;
-for (;;) {
-const start = foldedText.indexOf(foldedName, from);
-if (start === -1 || start + name.length > regionEnd) { return ranges;}
-from = start + 1;
-if (start > 0 && /[A-Za-z_.\-:#$]/.test(text[start - 1])) { continue;}
-const nameEnd = start + name.length;
-const rest = text.substring(nameEnd, regionEnd);
-let end = nameEnd;
-let valueStr = '';
-const colon = /^:([+-]?(?:\d+(?:\.\d*)?|\.\d+)|[A-Za-z]+[0-9]*)/.exec(rest);
-if (colon) {
-end = nameEnd + colon[0].length;
-valueStr = colon[1];
-} else {
-const num = /^[ \t]*([+-]?(?:\d+(?:\.\d*)?|\.\d+))/.exec(rest);
-if (num) {
-end = nameEnd + num[0].length;
-valueStr = num[1];
-}
-}
-if (valueStr === '') {
-const next = nameEnd < text.length? text[nameEnd]: '';
-const last = name[name.length - 1];
-if (/[A-Za-z_]/.test(last) && /[A-Za-z_]/.test(next)) { continue;}
-if (/[0-9]/.test(last) && (/[0-9_]/.test(next)
-|| (next === '.' && /[0-9]/.test(text[nameEnd + 1] || '')))) { continue;}
-}
-ranges.push({ start, end, nameEnd, letter: name.toUpperCase(), valueStr});
-}
+/** 形式トークンが、書かれた単位から取った一致 */
+interface FormMatch {
+token: string; // 大文字化した形式トークン
+value: string; // 形式の読みで取った値
+start: number; // 一致の範囲（0 は数値の並び、[] は対の全体、それ以外は単位全体）
+end: number;
+unitStart: number; // 書かれた単位（空白で区切られた並び）の範囲
+unitEnd: number;
+overlapsName: boolean; // 宣言名の一致と重なる単位か（値照合は名前側の担当）
 }
 
-/** 同じ場所に重なる宣言は長いものを採る */
-function longestRanges<T extends DeclaredArgRange>(ranges: T[]): T[] {
-const kept: T[] = [];
-for (const r of [...ranges].sort((a, b) => a.start - b.start || b.end - a.end)) {
-if (!kept.some(k => rangeOverlaps(r, k))) { kept.push(r);}
+/** 形式トークン（名前ではない、宣言された形） */
+const FORM_TOKENS = new Set(['0', '[]', BARE_EXPRESSION_TOKEN, 'A-Z', '{USER}']);
+
+// 名前の一致の直後にある値を読む（I-3 の位置規則そのまま）。コロンの
+// 後の値（語または数値）、または空白・タブを挟んでもよい直結の数値
+// だけを、その名前の値とする。探しはしない: 一致が決まった位置から
+// 後ろを読むだけである。
+function readValueAfter(
+text: string, nameEnd: number, regionEnd: number
+): { end: number; valueStr: string} {
+const rest = text.substring(nameEnd, regionEnd);
+const colon = /^:([+-]?(?:\d+(?:\.\d*)?|\.\d+)|[A-Za-z]+[0-9]*)/.exec(rest);
+if (colon) {
+return { end: nameEnd + colon[0].length, valueStr: colon[1] };
 }
-return kept;
+const num = /^[ \t]*([+-]?(?:\d+(?:\.\d*)?|\.\d+))/.exec(rest);
+if (num) {
+return { end: nameEnd + num[0].length, valueStr: num[1] };
+}
+return { end: nameEnd, valueStr: '' };
 }
 
 /** 辞書・settings だけで決まる検査準備。検査中は書き換えない */
 interface CommandFormatPreparation {
 commentSpecs: CommentSpec[];
 blockSpecs: CommentSpec[];
-expressionPair: { start: string; end: string} | null;
+expressionPairs: { start: string; end: string}[];
 macroArgsConfigIssues: string[];
 isUserVariable: (token: string) => boolean;
 userVariableRangesInLine: (line: string) => { start: number; end: number}[];
+labelSpecs: LabelSpec[];
+labelConfigIssue: string | null;
+programNamePattern: RegExp | null;
+namePatternSet: NamePatternSet;
+commentOnlyKeySet: Set<string>;
 }
 
 // 検査準備の使い回し。loadDictionary は署名（候補ファイル群の mtime+size、
@@ -113,7 +94,7 @@ const preparationCache = new WeakMap<object, { settings: any; preparation: Comma
 function buildPreparation(settings: any, dict: any): CommandFormatPreparation {
 const commentSpecs = parseCommentSpecs(dict?.blocks);
 const blockSpecs = parseBlockSpecs(dict?.blocks);
-const expressionPair = parseExpressionPair(dict?.blocks);
+const expressionPairs = parseExpressionPairs(dict?.blocks);
 // {USER} 指定の判定は、ヒント側と同じ userVariables の読みを使う
 // （変数名として登録されているもの全て。範囲・個別とも）。
 const userVariables = dict?.user_variables ?? null;
@@ -129,7 +110,36 @@ return fields.length > 0
 ? [`[構成エラー] ${code} macroArgs.${fields.join('／')}は文字列が必要。このマクロ引数宣言だけ停止。`]
 : [];
 });
-return { commentSpecs, blockSpecs, expressionPair, macroArgsConfigIssues, isUserVariable, userVariableRangesInLine};
+// ラベル形式は settings.json の labels（複数可）。パーサは辞書編集側と
+// 共有の1つだけを使う。不正な要素はパーサが除外するので、件数の差で
+// 構成エラーとして表面化する（既定へ落とさない）。
+const parsedLabels = parseSettingsLabels(settings);
+const labelSpecs = parsedLabels.specs;
+const labelConfigIssue = parsedLabels.rawCount > parsedLabels.specs.length
+? '[ラベル設定エラー] labelsが不正（prefix・charset必須。positionCharsets／charsetSequenceは空でない配列・併用不可。minValueは0以上の整数、trailingSpaceOrTabRequiredは真偽値）。'
+: null;
+// プログラム名の形式は settings.json の programName（namePattern）。
+// 正規表現として読めない宣言は、形式が無いものとして扱う。
+let programNamePattern: RegExp | null = null;
+const pnPattern = settings?.programName?.namePattern;
+if (typeof pnPattern === 'string' && pnPattern) {
+try { programNamePattern = new RegExp(pnPattern); } catch { programNamePattern = null; }
+}
+// 名前形式 (vars.json の namePatterns) の照合用集合は、統合辞書の
+// 予約名 namePatterns 経由で VarsDictionary から届く (blocks /
+// user_variables と同じ経路)。形を満たさない場合は宣言なしとして
+// 空集合にする。照合そのものは namePatterns.ts の既存の読みを使う。
+const rawNamePatterns: any = dict?.namePatterns;
+const namePatternSet: NamePatternSet = rawNamePatterns && Array.isArray(rawNamePatterns.patterns) && rawNamePatterns.byFirstChar instanceof Map
+? rawNamePatterns as NamePatternSet
+: { patterns: [], byFirstChar: new Map() };
+// コメント内専用項目 (commentOnly: true) の集合。ヒント・色付けと
+// 同じ commentOnlyKeys の読みで、辞書の宣言だけから決める (項目名や
+// 制御盤の事情をここに書かない)。宣言の置き場は mnemonics の項目
+// で、統合辞書の項目にも宣言が残るため、キーは統合辞書の全キー
+// から拾う (宣言は mnemonics 以外のファイルには現れない)。
+const commentOnlyKeySet = new Set(commentOnlyKeys(Object.keys(dict || {}), dict || {}));
+return { commentSpecs, blockSpecs, expressionPairs, macroArgsConfigIssues, isUserVariable, userVariableRangesInLine, labelSpecs, labelConfigIssue, programNamePattern, namePatternSet, commentOnlyKeySet };
 }
 
 function preparationFor(settings: any, dict: any): CommandFormatPreparation {
@@ -143,6 +153,19 @@ preparationCache.set(dict, entries);
 return preparation;
 }
 
+/** format の主項目（接尾だけの項目を除く全欄）の並び */
+function formatMainItems(fmt: NonNullable<DictionaryItem['format']>): string[] {
+const items: string[] = [];
+for (const list of [fmt.required, fmt.preRequired, fmt.preOptional,
+fmt.postRequired, fmt.optional, fmt.requireOneOf]) {
+for (const item of splitCommaList(list)) { items.push(item); }
+}
+return items;
+}
+
+/** スペース照合の形1件（辞書にスペース込みで書かれた形） */
+interface SpaceFormRecord { entry: string; form: string; }
+
 export class CommandFormatValidator implements ILineValidator {
 public readonly id = 'commandFormatCheck';
 private dict: { [key: string]: DictionaryItem} = {};
@@ -150,7 +173,7 @@ private warnUnknown: boolean = false;
 private macroArgsConfigIssues: string[] = [];
 private commentSpecs: CommentSpec[] = [];
 private blockSpecs: CommentSpec[] = [];
-private expressionPair: { start: string; end: string} | null = null;
+private expressionPairs: { start: string; end: string}[] = [];
 private cmdTrie: KeyTrie = buildKeyTrie([]);
 /** 畳んだ名前 → 辞書の実キー（走査の一致を実キーへ引き直す） */
 private keyByFolded: Map<string, string> = new Map();
@@ -159,6 +182,18 @@ private axisTargets: Set<string> = new Set(STANDARD_AXES);
 private operatorSymbols: string[] = [];
 private isUserVariable: (token: string) => boolean = () => false;
 private userVariableRangesInLine: (line: string) => { start: number; end: number}[] = () => [];
+private labelSpecs: LabelSpec[] = [];
+private labelConfigIssue: string | null = null;
+private programNamePattern: RegExp | null = null;
+private namePatternSet: NamePatternSet = { patterns: [], byFirstChar: new Map() };
+private commentOnlyKeySet: Set<string> = new Set();
+/** 宣言名ごとの照合用 trie（共有 trie にその名前だけを足したもの）の使い回し */
+private nameTrieCache: Map<string, KeyTrie> = new Map();
+/** スペース照合: スペース込みの形と、ツリー側のスペースを除いた形 */
+private spaceTrie: KeyTrie | null = null;
+private spaceStrippedTrie: KeyTrie | null = null;
+private spaceFormByText: Map<string, SpaceFormRecord> = new Map();
+private spaceFormByStripped: Map<string, SpaceFormRecord[]> = new Map();
 
 public prepare(settings: any, dict: any, cmdTrie?: KeyTrie): void {
 this.dict = dict;
@@ -171,17 +206,257 @@ this.operatorSymbols = readOperatorSymbols(settings);
 // 構築関数で辞書から作る。
 this.cmdTrie = asKeyTrie(cmdTrie)?? buildKeyTrie(Object.keys(dict || {}), this.caseSensitive);
 this.keyByFolded = buildKeyByFolded(dict);
+this.nameTrieCache = new Map();
 // 辞書全件列挙を含む準備は実体の組ごとに使い回す。失敗すれば
 // 例外のまま呼び出し側へ出て、この検査だけが止まる（従来どおり）。
 const preparation = preparationFor(settings, dict);
 this.commentSpecs = preparation.commentSpecs;
 this.blockSpecs = preparation.blockSpecs;
-this.expressionPair = preparation.expressionPair;
+this.expressionPairs = preparation.expressionPairs;
 this.macroArgsConfigIssues = preparation.macroArgsConfigIssues;
 this.isUserVariable = preparation.isUserVariable;
 this.userVariableRangesInLine = preparation.userVariableRangesInLine;
+this.labelSpecs = preparation.labelSpecs;
+this.labelConfigIssue = preparation.labelConfigIssue;
+this.programNamePattern = preparation.programNamePattern;
+this.namePatternSet = preparation.namePatternSet;
+this.commentOnlyKeySet = preparation.commentOnlyKeySet;
+this.buildSpaceForms(dict);
 const globalConfig = vscode.workspace.getConfiguration('gcode.validators');
 this.warnUnknown = globalConfig.get<boolean>('warnUnknownCommands', false);
+}
+
+// スペースの問いの形を作る。checkSpace がオンの項目について、その
+// format にスペース込みで書かれた形（コード＋スペース＋項目、前の
+// 項目は項目＋スペース＋コード）を集める。比べ直しは validateLine 側。
+private buildSpaceForms(dict: any): void {
+const forms: SpaceFormRecord[] = [];
+for (const [key, item] of Object.entries<any>(dict || {})) {
+if (!item || typeof item!== 'object' || !item.checkSpace || !item.format) { continue;}
+const fmt = item.format as NonNullable<DictionaryItem['format']>;
+for (const fstr of [fmt.required, fmt.postRequired, fmt.optional, fmt.requireOneOf]) {
+if (!fstr) { continue;}
+const frag = parseTemplateFragment(fstr);
+frag.items.forEach((itemName, i) => {
+const form = key + frag.gaps[i] + itemName;
+if (form.includes(' ')) { forms.push({ entry: key, form }); }
+});
+}
+for (const fstr of [fmt.preRequired, fmt.preOptional]) {
+if (!fstr) { continue;}
+const frag = parseTemplateFragment(fstr);
+frag.items.forEach((itemName, i) => {
+const form = itemName + frag.gaps[i + 1] + key;
+if (form.includes(' ')) { forms.push({ entry: key, form }); }
+});
+}
+}
+const cs = this.cmdTrie.caseSensitive;
+const foldKey = (s: string) => cs? s: foldName(s);
+this.spaceFormByText = new Map();
+this.spaceFormByStripped = new Map();
+for (const rec of forms) {
+if (!this.spaceFormByText.has(foldKey(rec.form))) { this.spaceFormByText.set(foldKey(rec.form), rec);}
+const strippedKey = foldKey(rec.form.replace(/ /g, ''));
+const list = this.spaceFormByStripped.get(strippedKey) || [];
+list.push(rec);
+this.spaceFormByStripped.set(strippedKey, list);
+}
+this.spaceTrie = forms.length > 0? buildKeyTrie(forms.map(f => f.form), cs): null;
+this.spaceStrippedTrie = forms.length > 0? buildKeyTrie(forms.map(f => f.form.replace(/ /g, '')), cs): null;
+}
+
+/** 宣言名1つの照合用 trie（共有 trie とその名前の trie の統合） */
+private trieForName(name: string): KeyTrie {
+let trie = this.nameTrieCache.get(name);
+if (!trie) {
+trie = mergeKeyTries([this.cmdTrie, buildKeyTrie([name], this.cmdTrie.caseSensitive)])!;
+this.nameTrieCache.set(name, trie);
+}
+return trie;
+}
+
+// 宣言名の台帳名: 一致した引数を数えるための名前の比べ方。
+// ユニットのケース設定に従う（conflicts の名前の比べ方と同じ）:
+// 区別するユニットでは宣言されたとおりの名前が台帳であり、
+// ケースの違う名前は別の名前として数える。区別しないユニット
+// では名前照合と同じ畳み（foldName）で数える。
+private ledgerName(name: string): string {
+return this.caseSensitive? name: foldName(name);
+}
+
+// 宣言名の問い: その名前が、指定範囲の中で「それ自体として」合うか。
+// 共有 trie に宣言名だけを足した trie で範囲を走査し、区切りが宣言名
+// そのものになった一致だけを数える。辞書キーが最長一致で消費した
+// 内側の文字は、区切りにならないので数えない。文字種による選別は
+// しない。一致したら、その直後の値を位置規則で読む。
+private matchDeclaredName(
+text: string, name: string,
+regionStart: number, regionEnd: number
+): NameMatch[] {
+if (!name || regionStart >= regionEnd) { return [];}
+const trie = this.trieForName(name);
+const region = text.substring(regionStart, regionEnd);
+const foldedName = foldName(name);
+const out: NameMatch[] = [];
+scanKeyTrie(trie, region, undefined, (m) => {
+const hit = trie.caseSensitive? m.text === name: foldName(m.text) === foldedName;
+if (!hit) { return;}
+const start = regionStart + m.start;
+const nameEnd = regionStart + m.end;
+const v = readValueAfter(text, nameEnd, regionEnd);
+out.push({ start, end: v.end, nameEnd, letter: this.ledgerName(name), valueStr: v.valueStr});
+});
+return out;
+}
+
+// 宣言の指定1件の問い: 名前そのものか、範囲指定かで読む。
+// 範囲指定（"M00~M99" の形）は、それが指す名前全てを共有 trie に
+// 足した trie で同じ走査を行い、範囲の名前のどれかとして立った
+// 一致だけを数える。一致の letter は実際に合った名前（台帳名）。
+// 範囲でない書かれ方は従来どおり名前そのものとして読む。
+private matchDeclaredDesignation(
+text: string, entry: string,
+regionStart: number, regionEnd: number
+): NameMatch[] {
+const range = parseNameRange(entry);
+if (!range) { return this.matchDeclaredName(text, entry, regionStart, regionEnd); }
+if (regionStart >= regionEnd) { return [];}
+let trie = this.nameTrieCache.get(entry);
+if (!trie) {
+trie = mergeKeyTries([this.cmdTrie, buildKeyTrie(expandNameRange(range), this.cmdTrie.caseSensitive)])!;
+this.nameTrieCache.set(entry, trie);
+}
+const names = expandNameRange(range);
+const nameSet = new Set(trie.caseSensitive? names: names.map(n => foldName(n)));
+const region = text.substring(regionStart, regionEnd);
+const out: NameMatch[] = [];
+scanKeyTrie(trie, region, undefined, (m) => {
+const hit = trie.caseSensitive? nameSet.has(m.text): nameSet.has(foldName(m.text));
+if (!hit) { return;}
+const start = regionStart + m.start;
+const nameEnd = regionStart + m.end;
+const v = readValueAfter(text, nameEnd, regionEnd);
+out.push({ start, end: v.end, nameEnd, letter: this.ledgerName(m.text), valueStr: v.valueStr});
+});
+return out;
+}
+
+// 形式トークンの読み: 書かれた単位1つについて、その形式が取る本文と
+// 値を返す。合わなければ null。
+// 0 は単位全体を数値の判定に渡して成立すれば単位そのもの、[] は
+// 宣言された対の中身、それ以外（<>・A-Z・{USER}）は単位そのもの。
+private readFormToken(
+token: string, unitText: string, unitStart: number
+): FormMatch | null {
+const unitEnd = unitStart + unitText.length;
+if (token === '[]') {
+// 式のペアは宣言されたもの全てが候補（宣言順に試し、単位の
+// 開始記号に合ったペアで読む）。1つだけに決めない。
+for (const pair of this.expressionPairs) {
+if (!unitText.startsWith(pair.start)) { continue;}
+const inner = unitText.substring(pair.start.length);
+const close = inner.indexOf(pair.end);
+const value = close === -1? inner: inner.substring(0, close);
+const end = close === -1? unitEnd: unitStart + pair.start.length + close + pair.end.length;
+return { token, value, start: unitStart, end, unitStart, unitEnd, overlapsName: false };
+}
+return null;
+}
+if (token === '{USER}') {
+return this.isUserVariable(unitText)
+? { token, value: unitText, start: unitStart, end: unitEnd, unitStart, unitEnd, overlapsName: false }
+: null;
+}
+if (token === '0') {
+// 書かれた単位が材料であり、数値として成立するかは数値の判定
+// （プラットフォームの数値処理）で見る。符号つきの単位も、単位
+// 全体が1つの数値として成立すればそのまま値になる。成立しない
+// 単位はこの形式では取らない。
+const j = judgeNumber(unitText);
+if (!j.stands) { return null;}
+return { token, value: unitText, start: unitStart, end: unitEnd, unitStart, unitEnd, overlapsName: false };
+}
+if (token === 'A-Z') {
+return /^[A-Za-z]/.test(unitText)
+? { token, value: unitText, start: unitStart, end: unitEnd, unitStart, unitEnd, overlapsName: false }
+: null;
+}
+if (token === BARE_EXPRESSION_TOKEN) {
+return { token, value: unitText, start: unitStart, end: unitEnd, unitStart, unitEnd, overlapsName: false };
+}
+return null;
+}
+
+// 出現1件のマクロ引数の問い: 宣言名の一致と、形式トークンの一致を、
+// その出現の後ろの本文について得る。一致は問いごとに得るもので、
+// 他の検査と共有しない（未知の問いも自分のために改めて問う）。
+private askMacroArgs(
+text: string, occ: CommandOccurrence, decl: MacroArgsDeclaration
+): { nameMatches: NameMatch[]; formMatches: FormMatch[]} {
+const declared = [...new Set([...decl.required,...decl.optional,...Object.keys(decl.allowedValues)])];
+const nameMatches: NameMatch[] = [];
+for (const name of declared) {
+if (FORM_TOKENS.has(name.toUpperCase())) { continue;}
+nameMatches.push(...this.matchDeclaredDesignation(text, name, occ.end, text.length));
+}
+nameMatches.sort((a, b) => a.start - b.start);
+// 台帳名が同じになる一致が重なる場合（ケース不問ユニットで同じ
+// 名前をケース違いで二重に宣言した場合）、台帳の上では同じ
+// 引数なので、位置と台帳名が同じ一致は1つに畳む（値の照合が
+// 二重に出ない）。ケース区別ユニットではケースの違う名前は台帳
+// も違うため畳まれず、別の名前としてそれぞれ数える。
+for (let i = nameMatches.length - 1; i > 0; i--) {
+const m = nameMatches[i];
+const dup = nameMatches.slice(0, i).some(o => o.start === m.start && o.end === m.end && o.letter === m.letter);
+if (dup) { nameMatches.splice(i, 1); }
+}
+const tokens = [...new Set(declared.map(s => s.toUpperCase()))]
+.filter(t => FORM_TOKENS.has(t));
+const formMatches: FormMatch[] = [];
+if (tokens.length > 0) {
+const regionText = text.substring(occ.end);
+for (const m of regionText.matchAll(/\S+/g)) {
+const unitStart = occ.end + (m.index?? 0);
+const unitText = m[0];
+const unitEnd = unitStart + unitText.length;
+for (const t of tokens) {
+const fm = this.readFormToken(t, unitText, unitStart);
+if (fm) {
+fm.overlapsName = nameMatches.some(nm => unitStart < nm.end && nm.start < unitEnd);
+formMatches.push(fm);
+}
+}
+}
+}
+return { nameMatches, formMatches};
+}
+
+// 値と選択肢の照合。名前キーでも形式トークンでも同じ比較を使う:
+// 列挙は文字列の一致、範囲（~）は数値の大小、{USER} はユーザー
+// 変数辞書への登録。範囲の片端が空なら、その側は制限なし。
+private matchesAllowedValue(valueStr: string, validList: string[]): boolean {
+return validList.some(v => {
+if (v === '{USER}') { return this.isUserVariable(valueStr.replace(/^[+-]/, ''));}
+if (v === valueStr) { return true;}
+if (v.includes('~')) {
+const parts = v.split('~');
+if (parts.length === 2) {
+const valNum = parseFloat(valueStr);
+if (isNaN(valNum)) { return false;}
+const minText = parts[0].trim();
+const maxText = parts[1].trim();
+const min = minText === ''? NaN: parseFloat(minText);
+const max = maxText === ''? NaN: parseFloat(maxText);
+if (minText !== '' && isNaN(min)) { return false;}
+if (maxText !== '' && isNaN(max)) { return false;}
+if (!isNaN(min) && valNum < min) { return false;}
+if (!isNaN(max) && valNum > max) { return false;}
+return true;
+}
+}
+return false;
+});
 }
 
 public validateLine(text: string, lineIndex: number): vscode.Diagnostic[] {
@@ -190,6 +465,11 @@ if (lineIndex === 0) {
 diagnostics.push(...this.macroArgsConfigIssues.map(message => new vscode.Diagnostic(
 new vscode.Range(lineIndex, 0, lineIndex, text.length),
 message, vscode.DiagnosticSeverity.Warning)));
+}
+if (lineIndex === 0 && this.labelConfigIssue) {
+diagnostics.push(new vscode.Diagnostic(
+new vscode.Range(lineIndex, 0, lineIndex, text.length),
+this.labelConfigIssue, vscode.DiagnosticSeverity.Warning));
 }
 // 渡される行は管理側でマスク済み（文字数を維持した空白置換）。
 // 位置は元の行のままなので、除去や位置対応は持たない。ブロック
@@ -205,7 +485,9 @@ const blockRanges = findCommentRanges(cleanText, this.commentSpecs);
 // 出現は共有 trie 走査の最長一致のうち、辞書の項目として
 // 解決できたものだけ。コメントは管理側でマスク済みの
 // ため、コメント内の一致はそもそも起きない。
-// commentOnly の区別は検査ではしない（必要なのはヒントだけ）。
+// 出現の収集では commentOnly の区別はしない (宣言された項目として
+// の一致・消費は通常の項目と同じ)。commentOnly の問いは、出現と
+// コメント範囲が揃った後で別に行う (下記)。
 // 空白入り登録名も同じ走査で一つの出現になる。
 const occurrences: CommandOccurrence[] = [];
 scanKeyTrie(this.cmdTrie, cleanText,
@@ -221,20 +503,147 @@ occurrences.push({ word: m.text, cmd: key as string, info, start: m.start, end: 
 });
 occurrences.sort((a, b) => a.start - b.start);
 
-// 未知の判定は、辞書に一致した部分・blocks.json で宣言された
-// 記号（コメント・式のペアの開始と終了の文字列）・settings で
-// 指定された演算記号・ユーザー変数として判定される範囲・
-// 軸の語を取り除いた残りを見る。
+// 名前形式 (vars.json の namePatterns) の問い。帯パターンが生成キー
+// として検査に届くのと同じく、宣言された名前形式に合う本文は宣言
+// された本文として消費する (未知にしない)。照合はヒント・色付けと
+// 同じ namePatterns.ts の読みを使い、個別登録が全体を覆う一致は
+// 個別登録を優先する (呼び出し側の優先付けはモジュールの契約)。
+// 同順位で複数の形式が当たる構成エラーは、その範囲を消費した上で
+// 診断としてここで表面化する (色付け側は占有だけして診断側へ回す)。
+// 実行可否と値の判定はしない (マクロ側の仕事)。
+const namePatternSpans: { start: number; end: number}[] = [];
+const namePatternDiags: vscode.Diagnostic[] = [];
+if (this.namePatternSet.patterns.length > 0) {
+const npResult = findNamePatternsInLine(cleanText, this.namePatternSet, this.commentSpecs,
+occurrences.map(o => ({ start: o.start, end: o.end })));
+for (const m of npResult.matches) { namePatternSpans.push({ start: m.start, end: m.end }); }
+for (const e of npResult.errors) {
+namePatternSpans.push({ start: e.start, end: e.end });
+namePatternDiags.push(new vscode.Diagnostic(
+new vscode.Range(lineIndex, e.start, lineIndex, e.end),
+`[構成エラー] ${e.message}`, vscode.DiagnosticSeverity.Warning));
+}
+}
+
+// コメント内専用項目 (commentOnly) の問い。対象の項目集合は辞書の
+// commentOnly 宣言だけから得たもの (検査準備の commentOnlyKeySet、
+// ヒント・色付けと同じ commentOnlyKeys の読み) であり、コメント
+// 範囲は blocks 宣言から求めた blockRanges だけである (コメント
+// 形式の文字列をここに書かない)。その項目の出現がどのコメント
+// 範囲にも入らなければ、宣言された項目としての一致・消費は変えず
+// (未知にはしない)、コメントの外で使われたことだけを警告する。
+// コメント範囲の中の出現には何もしない。宣言の無い辞書では集合が
+// 空であり、問いは起きない。診断は ⑤ で出す。warnUnknown の
+// スイッチには連動しない ([未登録] と同じく、宣言と置かれた場所
+// の不一致であるため)。
+const commentOnlyDiags: vscode.Diagnostic[] = [];
+if (this.commentOnlyKeySet.size > 0) {
+for (const occ of occurrences) {
+if (!this.commentOnlyKeySet.has(occ.cmd)) { continue;}
+const insideComment = blockRanges.some(r => occ.start < r.end && r.start < occ.end);
+if (insideComment) { continue;}
+commentOnlyDiags.push(new vscode.Diagnostic(
+new vscode.Range(lineIndex, occ.start, lineIndex, occ.end),
+`[コメント専用] ${occ.word}はコメントの中で使う項目です。`, vscode.DiagnosticSeverity.Warning));
+}
+}
+
+// ラベル（シーケンス番号・プログラム名）の形式の問い。対象は行頭
+// （先行する空白・タブを除いた先頭位置）に立つ、宣言接頭辞で始まる
+// トークンだけであり、行の途中の引数や飛び先は見ない。宣言が無ければ
+// 問わない。形式に合うトークンは宣言された本文として消費し、合わない
+// トークンは [ラベル] を出して消費する（[未知] にはしない）。診断は
+// ⑤で出す。引数としての利用や飛び先の判定はしない。
+const labelSpans: { start: number; end: number}[] = [];
+const labelDiags: vscode.Diagnostic[] = [];
+if (this.labelSpecs.length > 0) {
+const head = /^[ \t]*/.exec(cleanText)?.[0].length?? 0;
+if (head < cleanText.length) {
+interface LabelCandidate { tok: LabelToken; spec: LabelSpec }
+const candidates: LabelCandidate[] = [];
+for (const spec of this.labelSpecs) {
+for (const tok of findLabelTokens(cleanText, spec)) {
+if (tok.index === head) { candidates.push({ tok, spec }); }
+}
+}
+// 行頭のトークン全体が辞書の出現として解決できている場合は、その
+// 項目の話であり、ラベルとして読み直さない。
+const covered = candidates.length > 0
+&& occurrences.some(o => o.start === head && o.end >= Math.max(...candidates.map(c => c.tok.index + c.tok.token.length)));
+if (candidates.length > 0 && !covered) {
+// 候補は英数字連続を広く拾うため、宣言本体の文字種に合う部分の
+// 直後で、本体に入らない文字から登録コードが始まる場合だけその
+// 境界で切る（N10G01）。全体が本体文字種に入る融合形は役割を
+// 推測して分けず、未登録の続きや本体途中の不正文字も切らない。
+// 桁数・下限・直後空白は切った本体で判定する。
+const registeredStarts = occurrences.map(o => o.start);
+const cut = (c: LabelCandidate): LabelCandidate => {
+const bodyStart = c.tok.index + c.tok.token.length - c.tok.body.length;
+const end = c.tok.index + c.tok.token.length;
+for (const boundary of registeredStarts) {
+if (boundary <= bodyStart || boundary >= end) { continue; }
+const body = c.tok.body.substring(0, boundary - bodyStart);
+if (checkLabelBody(body, c.spec) !== 'charset'
+&& checkLabelBody(body + cleanText[boundary], c.spec) === 'charset') {
+return { tok: { token: c.tok.token.substring(0, boundary - c.tok.index), body, index: c.tok.index }, spec: c.spec };
+}
+}
+return c;
+};
+const judged = candidates.map(cut);
+// 同じトークンが複数specに一致する場合は、どれか1つでも合えば
+// 通す。全部合わないときだけ、接頭辞が最も長いspec（同点は先に
+// 宣言されたもの）の判定で1件だけ出す（重複診断にしない）。
+const byPrefixDesc = (a: LabelCandidate, b: LabelCandidate) => b.spec.prefix.length - a.spec.prefix.length;
+const passing = judged.filter(c => checkLabelBody(c.tok.body, c.spec) === null);
+if (passing.length > 0) {
+const chosen = [...passing].sort(byPrefixDesc)[0];
+labelSpans.push({ start: head, end: Math.max(...passing.map(c => c.tok.index + c.tok.token.length)) });
+if (passing.every(c => missingRequiredTrailingSpaceOrTab(cleanText, c.tok, c.spec))) {
+// 合う全宣言が直後空白を求め、実際に別の文字が続く場合だけ
+// ワード形式エラー。
+labelDiags.push(new vscode.Diagnostic(
+new vscode.Range(lineIndex, chosen.tok.index, lineIndex, chosen.tok.index + chosen.tok.token.length),
+`[ラベル] 「${chosen.tok.token}」の次にスペース／タブが必要。`, vscode.DiagnosticSeverity.Error));
+}
+} else {
+const chosen = [...judged].sort(byPrefixDesc)[0];
+const kind = checkLabelBody(chosen.tok.body, chosen.spec);
+labelSpans.push({ start: head, end: chosen.tok.index + chosen.tok.token.length });
+if (kind) {
+const msg = kind === 'length'
+? `[ラベル] 「${chosen.tok.token}」は最大${chosen.spec.maxLength}桁。`
+: kind === 'minValue'
+? `[ラベル] 「${chosen.tok.token}」は${chosen.spec.minValue}以上。`
+: `[ラベル] 「${chosen.tok.token}」は${describeLabelSpec(chosen.spec)}。`;
+labelDiags.push(new vscode.Diagnostic(
+new vscode.Range(lineIndex, chosen.tok.index, lineIndex, chosen.tok.index + chosen.tok.token.length),
+msg, vscode.DiagnosticSeverity.Error));
+}
+}
+}
+}
+}
+
+// 残りの塊は、辞書の何とも合わなかった部分から作る。一致には、
+// 出現（辞書キー）・blocks.json で宣言された記号（コメント・式の
+// ペアの開始と終了の文字列）・ユーザー変数として判定される範囲・
+// 各出現の宣言項目の一致（宣言名と形式、その出現の問いで得た
+// もの）・行頭のラベル トークン（settings の labels で宣言された
+// 形式の問い）・軸の語・演算記号が入る。
+// 軸の語は、演算記号で切られていない残りに対して判定する（軸語の
+// 判定が先）。演算記号の照合は行全体に対して独立に行い、その結果
+// を後で合成する（軸語の内側の演算記号は軸語の範囲と重なるだけ
+// で、軸語を切らない）。
 // ペアの範囲ごとは除かない（中身は残る）。
-// 残りは空白で分かれた塊のまま警告するが、数値として
-// 成立する塊は除く（様子見の形、2026-12-20）。
-if (this.warnUnknown) {
+// 残りは空白で分かれた塊にする。この塊の集合は [未登録] の判定が
+// スイッチにかかわらず要るため、warnUnknown のオンオフにかかわ
+// らず作る（塊の作り方自体は従来どおり）。
 const declaredStrings: string[] = [];
 for (const spec of this.blockSpecs) {
 if (spec.start) { declaredStrings.push(spec.start);}
 if (spec.end) { declaredStrings.push(spec.end);}
 }
-declaredStrings.push(...this.operatorSymbols);
 const stringSpans: { start: number; end: number}[] = [];
 for (const str of declaredStrings) {
 let pos = 0;
@@ -245,148 +654,109 @@ stringSpans.push({ start: idx, end: idx + str.length });
 pos = idx + str.length;
 }
 }
-const matchedSpans = [...occurrences.map(o => ({ start: o.start, end: o.end })),...stringSpans,...this.userVariableRangesInLine(cleanText)]
-.sort((a, b) => a.start - b.start);
-for (const seg of segmentsOutside(cleanText, matchedSpans)) {
-const axisMatches = extractAxisWordMatches(seg.text, this.axisTargets, this.caseSensitive);
-for (const part of segmentsOutside(seg.text, axisMatches)) {
-let i = 0;
-while (i < part.text.length) {
-if (/\s/.test(part.text[i])) { i++; continue;}
-let j = i;
-while (j < part.text.length &&!/\s/.test(part.text[j])) { j++;}
-const chunk = part.text.substring(i, j);
-if (Number.isFinite(Number(chunk))) { i = j; continue;}
-const start = seg.start + part.start + i;
-diagnostics.push(new vscode.Diagnostic(
-new vscode.Range(lineIndex, start, lineIndex, start + chunk.length),
-`[未知] ${chunk}は辞書にありません。`, vscode.DiagnosticSeverity.Warning));
-i = j;
-}
-}
-}
-}
-
-
-// 宣言項目の範囲は、出現ごとに1回だけ作り、全ての判定で共有する。
-// 対象はその出現が宣言した項目 (macroArgs の名前と format の項目)。
-// 探しは唯一の宣言名探しで、行全体を探す。使う側は位置で絞る。
-// 出現自身の範囲に重なる当たりは除く。
-interface DeclaredItemRanges { macro: DeclaredArgRange[]; format: DeclaredArgRange[]; suffix: DeclaredArgRange[]; }
-const itemRanges = new Map<CommandOccurrence, DeclaredItemRanges>();
-occurrences.forEach(o => {
-const info = o.info;
-if (!info) { return;}
-const collect = (names: Set<string>): DeclaredArgRange[] =>
-longestRanges([...names].flatMap(name =>
-findDeclaredNameRanges(cleanText, name, 0, cleanText.length, !this.caseSensitive)))
-.filter(hit => (hit.start >= o.end || hit.nameEnd <= o.start));
-const entry: DeclaredItemRanges = { macro: [], format: [], suffix: [] };
-const decl = readMacroArgs(info?.macroArgs);
+const matchedSpans = [...occurrences.map(o => ({ start: o.start, end: o.end })),...stringSpans,...this.userVariableRangesInLine(cleanText),...labelSpans,...namePatternSpans];
+for (const occ of occurrences) {
+if (!occ.info) { continue;}
+const decl = readMacroArgs(occ.info.macroArgs);
 if (decl) {
-entry.macro = collect(new Set([...decl.required,
-...decl.optional,...Object.keys(decl.allowedValues)]));
+const ask = this.askMacroArgs(cleanText, occ, decl);
+for (const m of ask.nameMatches) { matchedSpans.push({ start: m.start, end: m.end }); }
+for (const fm of ask.formMatches) { matchedSpans.push({ start: fm.start, end: fm.end }); }
 }
-if (info.format) {
-const fmt = info.format;
-const main = new Set<string>();
-for (const list of [fmt.required, fmt.preRequired, fmt.preOptional,
-fmt.postRequired, fmt.optional, fmt.requireOneOf]) {
-for (const item of splitCommaList(list)) { main.add(item); }
-}
-const suffixOnly = new Set(splitCommaList(fmt.suffix).filter(item =>!main.has(item)));
-entry.format = collect(main);
-entry.suffix = collect(suffixOnly);
-}
-itemRanges.set(o, entry);
-});
-
-// macroArgs の引数範囲は、未知警告と必須・値検査で共有する。
-// 引数は宣言コマンドの後ろ全体から照合し、区間では切らない。
-// 範囲（コードから最後に照合できた宣言引数まで）の中に引数として
-// 登録されていないものがあれば、引数未登録として警告する。
-const buildMacroArgContext = (occ: CommandOccurrence) => {
-const decl = readMacroArgs(occ.info?.macroArgs);
-if (!decl) { return null;}
-const reqArgs = decl.required;
-const optArgs = decl.optional;
-const allowedValues = decl.allowedValues;
-
-
-
-// 範囲は出現ごとに作った共有の宣言項目の範囲 (macroArgs の分) を
-// そのまま使う。形式トークンは対象にしない。
-const forms = new Set(['0', '[]', BARE_EXPRESSION_TOKEN, 'A-Z', '{USER}']);
-const declaredNames = [...new Set([...reqArgs,...optArgs,...Object.keys(allowedValues)])]
-.filter(name =>!forms.has(name.toUpperCase()));
-// 引数はコードの後ろ全体から探す（例: A1.0, B2, SB=500,
-// HA:10）。区間では切らない。範囲の終わり（spanEnd）は、宣言
-// 引数として照合できたもののうち最も後ろの終わりで、必須・
-// 値制限の判定と引数未登録の警告はこの範囲で見る。
-const regionEnd = cleanText.length;
-const ranges = (itemRanges.get(occ)?.macro || [])
-.filter(r => occ.end <= r.start && r.start < regionEnd);
-
-const declaredLetterSet = new Set(declaredNames.map(name => name.toUpperCase()));
-let spanEnd = occ.end;
-for (const r of ranges) {
-if (declaredLetterSet.has(r.letter)) {
-spanEnd = Math.max(spanEnd, r.end);
-}
-}
-
-return { reqArgs, optArgs, allowedValues, declaredNames,
-regionEnd, spanEnd, ranges};
-};
-const macroArgContexts = new Map<CommandOccurrence,
-NonNullable<ReturnType<typeof buildMacroArgContext>>>();
-occurrences.forEach(o => {
-const context = buildMacroArgContext(o);
-if (context) { macroArgContexts.set(o, context);}
-});
-const aloneReported = new Set<string>();
-
-// 引数未登録の警告。範囲はコードから、そのコードの宣言引数として
-// 照合できた最後のものの終わりまで。その範囲から宣言引数の範囲と
-// コメントの範囲を除いた残りを、空白で区切った塊ごとに、その
-// コードの引数として登録されていないものとして警告する。辞書に
-// ある語かどうかは区別しない。同じコードの format の項目に一致
-// する塊は、そのコード自身の指定なので対象にしない。
-const argWarnedRanges: { start: number; end: number}[] = [];
-const sortedContexts = [...macroArgContexts].sort((a, b) => a[0].start - b[0].start);
-for (const [owner, context] of sortedContexts) {
-if (context.spanEnd <= owner.end) { continue;}
-const ownRanges = context.ranges;
-const fmt = owner.info?.format;
-const formatItems = new Set<string>();
-if (fmt) {
-for (const list of [fmt.required, fmt.preRequired, fmt.postRequired, fmt.optional, fmt.requireOneOf, fmt.suffix]) {
-for (const item of splitCommaList(list)) {
-formatItems.add(this.caseSensitive? item: foldName(item));
+if (occ.info.format) {
+for (const item of formatMainItems(occ.info.format)) {
+for (const hit of this.matchDeclaredDesignation(cleanText, item, 0, cleanText.length)) {
+if (hit.start >= occ.end || hit.nameEnd <= occ.start) {
+matchedSpans.push({ start: hit.start, end: hit.end });
 }
 }
 }
-const spans = [...ownRanges,...blockRanges].sort((a, b) => a.start - b.start);
-for (const seg of segmentsOutside(cleanText, spans)) {
-const segStart = Math.max(seg.start, owner.end);
-const segEnd = Math.min(seg.start + seg.text.length, context.spanEnd);
-let i = segStart;
-while (i < segEnd) {
-if (/\s/.test(cleanText[i])) { i++; continue;}
+}
+}
+matchedSpans.sort((a, b) => a.start - b.start);
+// 軸語の判定: 上の一致で覆われていない残りに対して行い、軸語の
+// 範囲を覆いに加える。
+for (const seg of segmentsOutside(cleanText, matchedSpans)) {
+for (const aw of extractAxisWordMatches(seg.text, this.axisTargets, this.caseSensitive)) {
+matchedSpans.push({ start: seg.start + aw.start, end: seg.start + aw.end });
+}
+}
+// 演算記号の照合の結果を合成する。
+for (const span of findOperatorSpans(cleanText, this.operatorSymbols)) {
+matchedSpans.push(span);
+}
+matchedSpans.sort((a, b) => a.start - b.start);
+const chunks: { text: string; start: number; end: number}[] = [];
+for (const seg of segmentsOutside(cleanText, matchedSpans)) {
+let i = 0;
+while (i < seg.text.length) {
+if (/\s/.test(seg.text[i])) { i++; continue;}
 let j = i;
-while (j < segEnd &&!/\s/.test(cleanText[j])) { j++;}
-const chunk = cleanText.substring(i, j);
-if (!formatItems.has(this.caseSensitive? chunk: foldName(chunk))
-&&!argWarnedRanges.some(r => rangeOverlaps({ start: i, end: j }, r))) {
-argWarnedRanges.push({ start: i, end: j });
-diagnostics.push(new vscode.Diagnostic(
-new vscode.Range(lineIndex, i, lineIndex, j),
-`[引数未登録] '${chunk}'は${owner.cmd}の引数として登録されていません。`, vscode.DiagnosticSeverity.Warning));
-}
+while (j < seg.text.length &&!/\s/.test(seg.text[j])) { j++;}
+const start = seg.start + i;
+chunks.push({ text: seg.text.substring(i, j), start, end: start + (j - i) });
 i = j;
 }
 }
+
+// 未登録の判定は、未知より先に行う（スイッチにかかわらず出す）。
+// 対象は macroArgs 宣言を持つ出現だけ。終端は、その出現について
+// この問いが得る一致（宣言名・形式トークン・format の主項目の
+// 一致）の終わりの最大値であり、範囲は先に決めない。範囲内に
+// 収まる塊は [未登録] として出し、消費済みとする。
+const consumedChunks = new Set<number>();
+for (const occ of occurrences) {
+if (!occ.info) { continue;}
+const decl = readMacroArgs(occ.info.macroArgs);
+if (!decl) { continue;}
+const ask = this.askMacroArgs(cleanText, occ, decl);
+let lastEnd = -1;
+for (const m of ask.nameMatches) { lastEnd = Math.max(lastEnd, m.end); }
+for (const fm of ask.formMatches) { lastEnd = Math.max(lastEnd, fm.end); }
+if (occ.info.format) {
+for (const item of formatMainItems(occ.info.format)) {
+for (const hit of this.matchDeclaredDesignation(cleanText, item, occ.end, cleanText.length)) {
+lastEnd = Math.max(lastEnd, hit.end);
 }
+}
+}
+if (lastEnd < 0) { continue;}
+chunks.forEach((chunk, ci) => {
+if (chunk.start >= occ.end && chunk.end <= lastEnd) {
+consumedChunks.add(ci);
+diagnostics.push(new vscode.Diagnostic(
+new vscode.Range(lineIndex, chunk.start, lineIndex, chunk.end),
+`[未登録] ${chunk.text}は${occ.cmd}の引数として宣言されていません。`, vscode.DiagnosticSeverity.Warning));
+}
+});
+}
+
+// プログラム名の形式（settings の programName）: 行頭に立つ語の塊が
+// 宣言された形式に合えば、プログラム名として宣言された本文であり、
+// 未知とはしない。形式に合わない語はプログラム名として指定されて
+// いないので、従来どおり未知のままにする（役割を推測して形式違反
+// にはしない）。
+if (this.programNamePattern) {
+const head = /^[ \t]*/.exec(cleanText)?.[0].length?? 0;
+chunks.forEach((chunk, ci) => {
+if (consumedChunks.has(ci)) { return;}
+if (chunk.start !== head) { return;}
+if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(chunk.text)) { return;}
+if (this.programNamePattern!.test(chunk.text)) { consumedChunks.add(ci); }
+});
+}
+
+// 未知の判定は、未登録の後に残った塊について行う。
+if (this.warnUnknown) {
+chunks.forEach((chunk, ci) => {
+if (consumedChunks.has(ci)) { return;}
+diagnostics.push(new vscode.Diagnostic(
+new vscode.Range(lineIndex, chunk.start, lineIndex, chunk.end),
+`[未知] ${chunk.text}は辞書にありません。`, vscode.DiagnosticSeverity.Warning));
+});
+}
+
+const aloneReported = new Set<string>();
 
 occurrences.forEach(occ => {
 const word = occ.word;
@@ -398,19 +768,14 @@ const range = new vscode.Range(lineIndex, occ.start, lineIndex, occ.end);
 
 if (!info) { return;}
 
-// format の必須項目は、宣言項目一つの
-// 書式の項目の有無は、宣言名の唯一の探しで見る (当たった範囲が
-// あるかどうか)。
-const isPresentIn = (from: number, to: number, item: string): boolean => {
-if (!item) { return false;}
-const letter = item.toUpperCase();
-return (itemRanges.get(occ)?.format || [])
-.some(hit => hit.letter === letter && from <= hit.start && hit.nameEnd <= to);
-};
-// 除外するのはこの出現の範囲だけ。同じコードが別に再出現すれば、
-// 行全体の必須でもその出現を見る。
+// format の必須項目の有無は、その項目の名前の問いで見る（一致が
+// あるかどうか）。除外するのはこの出現の範囲だけ。同じコードが
+// 別に再出現すれば、行全体の必須でもその出現を見る。
+const isPresentIn = (from: number, to: number, item: string): boolean =>
+this.matchDeclaredDesignation(cleanText, item, from, to).length > 0;
 const isPresent = (item: string) =>
-isPresentIn(0, occ.start, item) || isPresentIn(occ.end, cleanText.length, item);
+this.matchDeclaredDesignation(cleanText, item, 0, cleanText.length)
+.some(hit => hit.start >= occ.end || hit.nameEnd <= occ.start);
 
 // ---------------------------------------------------------
 // ① フォーマット制約（必須・前後位置）の検査
@@ -448,24 +813,28 @@ if (info.conflicts) {
 const cnf = info.conflicts;
 if (cnf.alone &&!aloneReported.has(foldName(cmd))) {
 // ワード抽出ではなく残存で見る。検査中の出現、
-// このコード自身の宣言引数・項目（直結値・
+// このコード自身の宣言項目の一致（直結値・
 // コロン値を含む）、行末の宣言接尾、空白以外が残れば違反。
+// 宣言項目の一致は、この出現の問いとして行全体から得る。
 // コメントはマスク済みで、内側は空白、範囲は blockRanges。
 // 位置・順序や値の正否は各検査の担当で、ここでは構文や
 // 意味を判定しない。
 const allowed: { start: number; end: number}[] = [occ,...blockRanges];
-// 宣言項目の範囲は、出現ごとに作った共有の範囲をそのまま使う
-// (探し直さない)。形式トークンは引数の項目に数えない。行末の
-// 接尾だけは末尾の位置で別に見る。
-const itemRangeSet = itemRanges.get(occ);
-if (itemRangeSet) {
-const forms = new Set(['0', '[]', BARE_EXPRESSION_TOKEN, 'A-Z', '{USER}']);
-for (const hit of itemRangeSet.macro) {
-if (!forms.has(hit.letter)) { allowed.push({ start: hit.start, end: hit.end}); }
+const pushItemMatches = (name: string) => {
+for (const hit of this.matchDeclaredDesignation(cleanText, name, 0, cleanText.length)) {
+if (hit.start >= occ.end || hit.nameEnd <= occ.start) {
+allowed.push({ start: hit.start, end: hit.end });
 }
-for (const hit of itemRangeSet.format) {
-allowed.push({ start: hit.start, end: hit.end});
 }
+};
+const declForAlone = readMacroArgs(info.macroArgs);
+if (declForAlone) {
+for (const name of [...declForAlone.required,...declForAlone.optional,...Object.keys(declForAlone.allowedValues)]) {
+if (!FORM_TOKENS.has(name.toUpperCase())) { pushItemMatches(name); }
+}
+}
+if (info.format) {
+for (const item of formatMainItems(info.format)) { pushItemMatches(item); }
 }
 const fmtForSuffix = info.format;
 if (fmtForSuffix) {
@@ -491,31 +860,46 @@ if (cnf.anywhere || cnf.preForbidden || cnf.postForbidden) {
 // 禁止相手は辞書の登録名そのもの。判定は行の出現（辞書照合の結果）
 // に対して行い、宣言の文字列を行テキストから探し直さない。
 // 宣言は名前の並びとして、書かれたとおりに読む（重複も
-// 畳まない）。名前に当たらないものには意味を与えない
+// 畳まない）。並びは配列でもカンマ区切りの文字列でも同じに読む
+// （macroArgs の欄と同じ）。名前の比べ方はユニットのケース
+// 設定に従う: ケースを区別するユニットでは書かれたとおり、
+// 区別しないユニットでは畳んで比べる（名前照合と同じ）。
+// 名前に当たらないものには意味を与えない
 // （名前に変えず、エラーにもしない）。
+const fold = this.caseSensitive? (s: string) => s: foldName;
 const declaredNames = (list: unknown): string[] =>
-(Array.isArray(list)? list: []).filter((x): x is string => typeof x === 'string').map(x => foldName(x));
+(Array.isArray(list)? list: (typeof list === 'string'? splitCommaList(list): []))
+.filter((x): x is string => typeof x === 'string').map(x => fold(x));
 const anywhere = declaredNames(cnf.anywhere);
 const preForbidden = declaredNames(cnf.preForbidden);
 const postForbidden = declaredNames(cnf.postForbidden);
+// 相手の指定は名前そのものか、範囲指定（"M00~M99" の形）かで
+// 読む。範囲は出現のキー（辞書の登録名）を分解して比べる。
+// 並びもキーも同じ畳みを通した文字列同士で比べる（上の名前の
+// 比べ方と同じ）。範囲でない書かれ方は従来どおり名前そのもの。
+const declaredMatches = (name: string, key: string): boolean => {
+if (name === key) { return true; }
+const r = parseNameRange(name);
+return r !== undefined && nameInRange(r, key);
+};
 for (const other of occurrences) {
 if (other === occ) { continue;}
-const key = foldName(other.cmd);
+const key = fold(other.cmd);
 for (const name of anywhere) {
-if (name === key) {
+if (declaredMatches(name, key)) {
 diagnostics.push(new vscode.Diagnostic(range, `[競合] ${cmd}と${other.cmd}は同行不可。`, vscode.DiagnosticSeverity.Error));
 }
 }
 if (other.end <= occ.start) {
 for (const name of preForbidden) {
-if (name === key) {
+if (declaredMatches(name, key)) {
 diagnostics.push(new vscode.Diagnostic(range, `[順序] ${other.cmd}は${cmd}の前禁止。`, vscode.DiagnosticSeverity.Error));
 }
 }
 }
 if (other.start >= occ.end) {
 for (const name of postForbidden) {
-if (name === key) {
+if (declaredMatches(name, key)) {
 diagnostics.push(new vscode.Diagnostic(range, `[順序] ${other.cmd}は${cmd}の後禁止。`, vscode.DiagnosticSeverity.Error));
 }
 }
@@ -525,43 +909,39 @@ diagnostics.push(new vscode.Diagnostic(range, `[順序] ${other.cmd}は${cmd}の
 }
 
 // ---------------------------------------------------------
-// ③ マクロ引数の検査（厳格モード ＆ Enum値チェック）
+// ③ マクロ引数の検査（必須・値の照合）
 // ---------------------------------------------------------
-if (macroArgContexts.has(occ)) {
-const { reqArgs, allowedValues, ranges} = macroArgContexts.get(occ)!;
+const decl = readMacroArgs(info.macroArgs);
+if (decl) {
+const reqArgs = decl.required;
+const allowedValues = decl.allowedValues;
+const ask = this.askMacroArgs(cleanText, occ, decl);
+const { nameMatches, formMatches } = ask;
 
 const foundArgs = new Set<string>();
-for (const arg of ranges) {
-const letter = arg.letter;
-const valueStr = arg.valueStr;
-foundArgs.add(letter);
+for (const arg of nameMatches) {
+foundArgs.add(arg.letter);
 const argRange = new vscode.Range(lineIndex,
 arg.start, lineIndex, arg.end);
 
 // 指定された値が選択肢の中にあるか。値は書かれたトークンの
 // まま照合する: 列挙は文字列の一致、範囲（~）は数値の大小、
 // {USER} はユーザー変数辞書への登録。変数か式か数値かという
-// 種別による免除は無い。
-if (allowedValues[letter] && valueStr !== '') {
-const validList = allowedValues[letter];
-const isValid = validList.some(v => {
-if (v === '{USER}') { return this.isUserVariable(valueStr.replace(/^[+-]/, ''));}
-if (v === valueStr) { return true;}
-if (v.includes('~')) {
-const parts = v.split('~');
-if (parts.length === 2) {
-const min = parseFloat(parts[0]);
-const max = parseFloat(parts[1]);
-const valNum = parseFloat(valueStr);
-if (!isNaN(min) &&!isNaN(max) &&!isNaN(valNum)) {
-return valNum >= min && valNum <= max;
-}
-}
-}
-return false;
-});
+// 種別による免除は無い。選択肢のキーは、一致した名前の台帳名で
+// 引く（台帳名そのもののキーがあれば、それがその引数の選択肢）。
+// 台帳名のキーが無い場合だけ、ケースだけが違うキーを同じ宣言の
+// 書き違いとして引く（名前の側が大文字・キーの側が小文字でも、
+// その逆でも、同じ選択肢に届く）。範囲キーは畳んで比べる。
+const validList = allowedValues[arg.letter]
+?? Object.entries(allowedValues).find(([k]) => foldName(k) === foldName(arg.letter))?.[1]
+?? Object.entries(allowedValues).find(([k]) => {
+const r = parseNameRange(k.toUpperCase());
+return r !== undefined && nameInRange(r, foldName(arg.letter));
+})?.[1];
+if (validList && arg.valueStr !== '') {
+const isValid = this.matchesAllowedValue(arg.valueStr, validList);
 if (!isValid) {
-diagnostics.push(new vscode.Diagnostic(argRange, `[マクロ値] '${letter}'は[ ${validList.join(', ')} ]のみ。`, vscode.DiagnosticSeverity.Error));
+diagnostics.push(new vscode.Diagnostic(argRange, `[マクロ値] '${arg.letter}'は[ ${validList.join(', ')} ]のみ。`, vscode.DiagnosticSeverity.Error));
 }
 }
 }
@@ -569,37 +949,23 @@ diagnostics.push(new vscode.Diagnostic(argRange, `[マクロ値] '${letter}'は[
 // 必須引数の有無はここで判定する。固定形式トークン
 // （0・[]・<>・A-Z）を含む required は、そのコードの
 // 引数が取り得る形式の並び（代替形式）として読む:
-// コードの後ろの範囲にある塊のどれかが、宣言された形式の
-// どれか、または宣言された名前の引数として書かれていれば
-// 満たす。他の引数と同じく、範囲全体を見る（直後だけでは
-// ない）。形式の中身や、飛び先・プログラム名かどうかは
-// 判定しない。
-const FORM_TOKENS = new Set(['0', '[]', BARE_EXPRESSION_TOKEN, 'A-Z', '{USER}']);
-if (reqArgs.some(r => FORM_TOKENS.has(r.toUpperCase()))) {
-const chunks = cleanText.substring(occ.end, macroArgContexts.get(occ)!.regionEnd)
-.split(/\s+/).filter(c => c.length > 0);
-const satisfied = reqArgs.some(req => {
-const t = req.toUpperCase();
-if (foundArgs.has(req)) { return true;}
-// 宣言された1文字の引数名で始まる直結形（OO10 等）も
-// その引数が書かれた形として扱う。
-if (/^[A-Za-z]$/.test(req)
-&& chunks.some(c => c.length > 1 && c.toUpperCase().startsWith(t))) { return true;}
-if (t === '[]') {
-// 式の形は宣言されたペアで判定する（文字どおりの
-// [ ではない）。宣言が無ければ式の形は読まない。
-const pair = this.expressionPair;
-return pair? chunks.some(c => c.startsWith(pair.start)): false;
-}
-if (t === '{USER}') {
-// {USER} は、語がユーザー変数辞書に変数名として登録されて
-// いる場合にだけ満たす（範囲・個別とも。判定は共通の読み）
-return chunks.some(c => this.isUserVariable(c));
-}
-if (t === '0') { return chunks.some(c => /^[0-9]/.test(c));}
-if (t === 'A-Z') { return chunks.some(c => /^[A-Za-z]/.test(c));}
-if (t === BARE_EXPRESSION_TOKEN) { return chunks.length > 0;}
+// コードの後ろの本文に、宣言された形式のどれか、または
+// 宣言された名前の引数が合えば満たす。形式の中身や、
+// 飛び先・プログラム名かどうかは判定しない。
+// 必須の指定1件が、見つかった引数で満たされるか。名前そのもの
+// のほか、範囲指定（"A~C" の形、台帳名で読む）でも満たされる。
+const reqSatisfied = (req: string): boolean => {
+if (foundArgs.has(this.ledgerName(req))) { return true;}
+const r = parseNameRange(this.ledgerName(req));
+if (r) { for (const a of foundArgs) { if (nameInRange(r, a)) { return true; } } }
 return false;
+};
+if (reqArgs.some(r => FORM_TOKENS.has(r.toUpperCase()))) {
+const satisfied = reqArgs.some(req => {
+if (reqSatisfied(req)) { return true;}
+const t = req.toUpperCase();
+if (!FORM_TOKENS.has(t)) { return false;}
+return formMatches.some(fm => fm.token === t);
 });
 if (!satisfied) {
 const required = Array.from(new Set(reqArgs));
@@ -609,58 +975,86 @@ const what = required.length === 1
 diagnostics.push(new vscode.Diagnostic(range, `[マクロ必須] ${cmd}には${what}が必要。`, vscode.DiagnosticSeverity.Error));
 }
 } else {
+// foundArgs の台帳名はユニットのケース設定に従う（ledgerName）。
+// 必須の有無も同じ台帳名で比べる: 宣言が小文字で書かれていても、
+// 書かれたとおりに合った引数は「ある」。ケース区別ユニットでは
+// ケースの違う名前の一致は別の引数のものであり、満たさない。
 reqArgs.forEach(req => {
-if (!foundArgs.has(req)) {
+if (!reqSatisfied(req)) {
 diagnostics.push(new vscode.Diagnostic(range, `[マクロ必須] ${cmd}には'${req}'が必要。`, vscode.DiagnosticSeverity.Error));
 }
 });
 }
+
+// 形式トークンをキーとする allowedValues がある場合、形式を
+// 満たした本文の値を、名前キーの値照合と同じ比較で照合する。
+// 照合の条件は、名前キーと同じく、その形式が本文に書かれて
+// いること（形式の一致があること）と、そのキーに allowedValues
+// があることだけである。required／optional／allowedValues のみ
+// のいずれの置き方でも同じに読み、必須の有無の判定（上の
+// [マクロ必須]）とは独立に行う。宣言された名前の引数の一致と
+// 重なる単位は、その名前の値照合の担当なので除く。
+const tokenChecks: { label: string; token: string; validList: string[]}[] = [];
+const seenToken = new Set<string>();
+const addTokenCheck = (raw: string) => {
+const t = raw.toUpperCase();
+if (!FORM_TOKENS.has(t) || seenToken.has(t)) { return;}
+const validList = allowedValues[raw] ?? allowedValues[t];
+if (!validList) { return;}
+seenToken.add(t);
+tokenChecks.push({ label: raw, token: t, validList});
+};
+for (const raw of [...reqArgs, ...decl.optional]) { addTokenCheck(raw);}
+for (const key of Object.keys(allowedValues)) { addTokenCheck(key);}
+for (const check of tokenChecks) {
+for (const fm of formMatches) {
+if (fm.token!== check.token || fm.overlapsName) { continue;}
+if (fm.value === '') { continue;}
+if (!this.matchesAllowedValue(fm.value, check.validList)) {
+diagnostics.push(new vscode.Diagnostic(
+new vscode.Range(lineIndex, fm.unitStart, lineIndex, fm.unitEnd),
+`[マクロ値] '${check.label}'は[ ${check.validList.join(', ')} ]のみ。`, vscode.DiagnosticSeverity.Error));
 }
+}
+}
+}
+});
 
 // ---------------------------------------------------------
 // ④ スペースチェック（辞書に checkSpace がある場合のみ）
-// format の記述をテンプレートとして、スペースの有無・個数まで照合する
+// 間隔は測らない。辞書にスペース込みで書かれた形と通常の走査で
+// 比べ、スイッチがオンの項目だけから作ったツリー（ツリー側の
+// スペースを除いたもの）で比べ直し、2回目だけに合ったものを
+// スペース不足とする。過剰は問わない。
 // ---------------------------------------------------------
-if (info.checkSpace && info.format) {
-const fmt = info.format;
-const preRegion = cleanText.substring(0, occ.start);
-const postRegion = cleanText.substring(occ.end);
-const pushIssue = (issue: SpacingIssue, side: 'pre' | 'post') => {
-const kind = issue.actual.length < issue.expected.length? 'スペース不足': 'スペース過剰';
-let where: string;
-if (issue.prevItem && issue.nextItem) {
-where = `${issue.prevItem} と ${issue.nextItem} の間`;
-} else if (issue.nextItem) {
-where = side === 'post'? `コードの直後（${issue.nextItem} の前）`: `${issue.nextItem} の前`;
-} else {
-where = side === 'pre'? `コードの直前（${issue.prevItem} の後）`: `${issue.prevItem} の後`;
-}
-diagnostics.push(new vscode.Diagnostic(range, `[${kind}] ${cmd} ${where}: ${issue.expected.length}個（現在${issue.actual.length}個）。`, vscode.DiagnosticSeverity.Error));
-};
-// 項目の位置は、出現ごとに作った宣言項目の共有範囲 (format) から取る
-const formatRanges = itemRanges.get(occ)?.format ?? [];
-const locateItems = (frag: TemplateFragment, side: 'pre' | 'post') => locateInOrder(frag.items.map(item => {
-const folded = foldName(item);
-return formatRanges
-.filter(r => r.letter === folded && (side === 'post'? r.start >= occ.end: r.nameEnd <= occ.start))
-.map(r => side === 'post'? { start: r.start - occ.end, end: r.end - occ.end}: { start: r.start, end: r.end});
-}));
-[fmt.postRequired, fmt.required, fmt.optional].forEach(fstr => {
-if (fstr) { const frag = parseTemplateFragment(fstr); checkPrecedingGaps(postRegion, frag, locateItems(frag, 'post')).forEach(issue => pushIssue(issue, 'post'));}
+if (this.spaceTrie && this.spaceStrippedTrie) {
+const foldKey = (s: string) => this.spaceTrie!.caseSensitive? s: foldName(s);
+const passed = new Set<string>();
+scanKeyTrie(this.spaceTrie, cleanText, undefined, (m) => {
+const rec = this.spaceFormByText.get(foldKey(m.text));
+if (rec) { passed.add(rec.entry + '@' + m.start); }
 });
-[fmt.preRequired, fmt.preOptional].forEach(fstr => {
-if (fstr) { const frag = parseTemplateFragment(fstr); checkFollowingGaps(preRegion, frag, locateItems(frag, 'pre')).forEach(issue => pushIssue(issue, 'pre'));}
-});
-if (fmt.requireOneOf) {
-const stripped = cleanText.replace(/\s/g, '');
-const presentItem = splitCommaList(fmt.requireOneOf).find(opt => stripped.includes(opt.replace(/\s/g, '')));
-if (presentItem && presentItem.includes(' ') &&!formatRanges.some(r => r.letter === foldName(presentItem))) {
-diagnostics.push(new vscode.Diagnostic(range, `[スペース不一致] ${cmd}の「${presentItem}」は辞書どおりに記述。`, vscode.DiagnosticSeverity.Error));
-}
+scanKeyTrie(this.spaceStrippedTrie, cleanText, undefined, (m) => {
+const recs = this.spaceFormByStripped.get(foldKey(m.text));
+if (!recs) { return;}
+for (const rec of recs) {
+if (!passed.has(rec.entry + '@' + m.start)) {
+diagnostics.push(new vscode.Diagnostic(
+new vscode.Range(lineIndex, m.start, lineIndex, m.end),
+`[スペース不足] ${rec.entry}の「${rec.form}」は辞書どおりに記述。`, vscode.DiagnosticSeverity.Error));
 }
 }
 });
+}
 
+// ---------------------------------------------------------
+// ⑤ ラベル（シーケンス番号・プログラム名）の形式チェック、
+// 名前形式の構成エラー、コメント内専用項目の警告
+// 判定は未知の塊を作る前に行い、結果だけをここで出す。
+// ---------------------------------------------------------
+diagnostics.push(...labelDiags);
+diagnostics.push(...namePatternDiags);
+diagnostics.push(...commentOnlyDiags);
 
 diagnostics.forEach(d => d.source = 'gcode-line');
 return diagnostics;

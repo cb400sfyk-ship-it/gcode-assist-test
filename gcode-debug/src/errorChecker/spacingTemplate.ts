@@ -1,7 +1,9 @@
 // spacingTemplate.ts
-// 辞書の format 記述を「スペース込みのテンプレート」として扱うための純粋関数群。
-// カンマが項目の区切り、スペースは文字そのもの（期待するスペース）として解釈する。
-// VS Code API に依存しないので、単体テストが可能。
+// 辞書の format 記述と macroArgs 宣言を読むための純粋関数群。
+// カンマが項目の区切り、スペースは文字そのもの（書かれたスペース）
+// として解釈する。VS Code API に依存しないので、単体テストが可能。
+// 間隔の測定はしない（スペースの問いは、スペース込みの形との
+// 比べ直しで答える。commandFormatValidator のスペース照合）。
 
 /** カンマ区切りのリスト文字列を項目配列にする（各項目の前後スペースは除去、項目内のスペースは保持） */
 export function splitCommaList(str?: string): string[] {
@@ -45,6 +47,81 @@ export function readMacroArgs(macroArgs: unknown): MacroArgsDeclaration | undefi
     };
 }
 
+export interface NameRangeDesignation {
+    prefix: string;   // 英字の前置部（文字範囲では空。前置部の大小は開始側の書かれ方で保持）
+    min: number;      // 数値範囲では数値、文字範囲では文字コード
+    max: number;
+    width: number;    // 数値部の桁数（開始側の書かれ方。展開時の 0 詰めに使う）
+    letters: boolean; // 単一英字同士の範囲か
+}
+
+/**
+ * 名前の並び（conflicts の相手、macroArgs の名前、format の項目、
+ * allowedValues のキー）における範囲指定の共有の読み。
+ * 範囲になるのは次の2形だけ:
+ *   - 前置部＋数値 ~ 前置部＋数値（前置部は同じ英字列。大小は
+ *     問わずに同じと見る）: 例 "M00~M99"、"X1~X30"
+ *   - 単一英字 ~ 単一英字: 例 "A~Z"
+ * それ以外（~ が無い・複数ある・片端が空・前置部が違う・数値の
+ * 大小が逆・数字だけの両端 等）は範囲ではなく undefined を返し、
+ * 呼び出し側は従来どおり名前そのものとして読む。新しいエラーは
+ * 作らない。
+ */
+export function parseNameRange(entry: string): NameRangeDesignation | undefined {
+    const parts = entry.split('~');
+    if (parts.length !== 2) { return undefined; }
+    const lo = parts[0].trim();
+    const hi = parts[1].trim();
+    if (!lo || !hi) { return undefined; }
+    const numRe = /^([A-Za-z]+)(\d+)$/;
+    const lm = numRe.exec(lo);
+    const hm = numRe.exec(hi);
+    if (lm && hm) {
+        if (lm[1].toUpperCase() !== hm[1].toUpperCase()) { return undefined; }
+        const min = parseInt(lm[2], 10);
+        const max = parseInt(hm[2], 10);
+        if (min > max) { return undefined; }
+        return { prefix: lm[1], min, max, width: lm[2].length, letters: false };
+    }
+    if (/^[A-Za-z]$/.test(lo) && /^[A-Za-z]$/.test(hi)) {
+        const min = lo.charCodeAt(0);
+        const max = hi.charCodeAt(0);
+        if (min > max) { return undefined; }
+        return { prefix: '', min, max, width: 0, letters: true };
+    }
+    return undefined;
+}
+
+/** 範囲が指す名前を全て書き出す（数値部は開始側の桁数で 0 詰めする） */
+export function expandNameRange(range: NameRangeDesignation): string[] {
+    const out: string[] = [];
+    if (range.letters) {
+        for (let c = range.min; c <= range.max; c++) { out.push(String.fromCharCode(c)); }
+        return out;
+    }
+    for (let n = range.min; n <= range.max; n++) {
+        out.push(range.prefix + String(n).padStart(range.width, '0'));
+    }
+    return out;
+}
+
+/**
+ * 候補の名前が範囲に入るか。候補を前置部＋数値（または単一英字）
+ * に分解して比べるので、桁数（M2 と M02）は問わない。前置部の
+ * 大小の扱いは呼び出し側の畳み方に従う（範囲・候補とも同じ畳みを
+ * 通した文字列同士で比べる前提）。
+ */
+export function nameInRange(range: NameRangeDesignation, name: string): boolean {
+    if (range.letters) {
+        return /^[A-Za-z]$/.test(name)
+            && name.charCodeAt(0) >= range.min && name.charCodeAt(0) <= range.max;
+    }
+    const m = /^([A-Za-z]+)(\d+)$/.exec(name);
+    if (!m || m[1] !== range.prefix) { return false; }
+    const n = parseInt(m[2], 10);
+    return n >= range.min && n <= range.max;
+}
+
 export interface TemplateFragment {
     items: string[]; // カンマで区切られた項目（前後のスペースは除去済み）
     gaps: string[];  // gaps[i] = items[i] の直前にあるスペース列。gaps[items.length] = 末尾のスペース列
@@ -70,84 +147,4 @@ export function parseTemplateFragment(str: string): TemplateFragment {
     }
     gaps.push(buf);
     return { items, gaps };
-}
-
-export interface SpacingIssue {
-    start: number;      // region 内のギャップ開始位置
-    end: number;        // region 内のギャップ終了位置
-    expected: string;   // 期待するスペース列
-    actual: string;     // 実際のギャップ文字列
-    prevItem?: string;  // ギャップの前にある項目（あれば）
-    nextItem?: string;  // ギャップの後ろにある項目（あれば）
-}
-
-const isAllSpaces = (s: string): boolean => /^ *$/.test(s);
-
-/**
- * 後方フラグメント用：各項目の「直前のギャップ」を照合する。
- * 項目が見つからない場合は対象外（内容の誤りは通常の精査が報告する）。
- * 間に別のトークンが挟まっている場合は隣接していないので照合しない。
- */
-export interface LocatedItem { start: number; end: number; }
-
-/**
- * 項目ごとの候補範囲（領域座標）から、並び順にカーソルを進めて
- * 各項目の位置を決める。候補は呼び出し側が宣言項目の共有範囲から渡す。
- */
-export function locateInOrder(candidates: LocatedItem[][]): (LocatedItem | null)[] {
-    const located: (LocatedItem | null)[] = [];
-    let cursor = 0;
-    for (const list of candidates) {
-        const found = list.find(h => h.start >= cursor) ?? null;
-        located.push(found);
-        if (found) { cursor = found.end; }
-    }
-    return located;
-}
-
-export function checkPrecedingGaps(region: string, frag: TemplateFragment, located: (LocatedItem | null)[]): SpacingIssue[] {
-    const issues: SpacingIssue[] = [];
-    let cursor = 0;
-    frag.items.forEach((item, i) => {
-        const found = located[i];
-        if (!found) { return; }
-        const actual = region.substring(cursor, found.start);
-        if (isAllSpaces(actual)) {
-            const expected = frag.gaps[i];
-            if (actual !== expected) {
-                issues.push({
-                    start: cursor, end: found.start, expected, actual,
-                    prevItem: i > 0 ? frag.items[i - 1] : undefined,
-                    nextItem: item
-                });
-            }
-        }
-        cursor = found.end;
-    });
-    return issues;
-}
-
-export function checkFollowingGaps(region: string, frag: TemplateFragment, located: (LocatedItem | null)[]): SpacingIssue[] {
-    const issues: SpacingIssue[] = [];
-    frag.items.forEach((item, i) => {
-        const f = located[i];
-        if (!f) { return; }
-        let nextStart = region.length;
-        let nextItem: string | undefined;
-        for (let j = i + 1; j < located.length; j++) {
-            if (located[j]) { nextStart = located[j]!.start; nextItem = frag.items[j]; break; }
-        }
-        const actual = region.substring(f.end, nextStart);
-        if (isAllSpaces(actual)) {
-            const expected = frag.gaps[i + 1];
-            if (actual !== expected) {
-                issues.push({
-                    start: f.end, end: nextStart, expected, actual,
-                    prevItem: item,
-                    nextItem
-                });
-            }
-        }
-    });
-    return issues;
 }

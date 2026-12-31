@@ -19,6 +19,8 @@ class AxisRuleValidator {
     commentSpecs = [];
     userVariableRangesInLine = () => [];
     cmdTrie = (0, keyTrie_1.buildKeyTrie)([]);
+    /** 宣言名ごとの照合用 trie（共有 trie にその名前だけを足したもの）の使い回し */
+    nameTrieCache = new Map();
     caseSensitive = true;
     /** 畳んだ名前 → 辞書の実キー（走査の一致を実キーへ引き直す） */
     keyByFolded = new Map();
@@ -31,6 +33,7 @@ class AxisRuleValidator {
         // 形を満たす場合だけ共有索引として受け、そうでなければ同じ
         // 構築関数で辞書から作る。
         this.cmdTrie = asKeyTrie(cmdTrie) ?? (0, keyTrie_1.buildKeyTrie)(Object.keys(dict || {}), this.caseSensitive);
+        this.nameTrieCache = new Map();
         this.keyByFolded = (0, wordShape_1.buildKeyByFolded)(dict);
         this.commentSpecs = (0, commentSpec_1.parseCommentSpecs)(dict?.blocks);
         // 軸の語の切り出しから除く範囲は、コマンド検査の未知判定と同じ
@@ -39,6 +42,25 @@ class AxisRuleValidator {
         const knownWords = new Set(Object.keys(dict || {}).map(k => k.toUpperCase()));
         const caseSensitive = this.caseSensitive;
         this.userVariableRangesInLine = (line) => (0, userVariables_1.findUserVariableRangesInLine)(line, userVariables, knownWords, caseSensitive);
+    }
+    // 宣言名の問い: その名前が行の中で「それ自体として」合う範囲。
+    // 共有 trie に宣言名だけを足した trie で走査し、区切りが宣言名
+    // そのものになった一致だけを返す。文字の並びを辿る選別はしない。
+    declaredNameSpans(line, name) {
+        let trie = this.nameTrieCache.get(name);
+        if (!trie) {
+            trie = (0, keyTrie_1.mergeKeyTries)([this.cmdTrie, (0, keyTrie_1.buildKeyTrie)([name], this.cmdTrie.caseSensitive)]);
+            this.nameTrieCache.set(name, trie);
+        }
+        const foldedName = (0, wordShape_1.foldName)(name);
+        const spans = [];
+        (0, keyTrie_1.scanKeyTrie)(trie, line, undefined, (m) => {
+            const hit = trie.caseSensitive ? m.text === name : (0, wordShape_1.foldName)(m.text) === foldedName;
+            if (hit) {
+                spans.push({ start: m.start, end: m.end });
+            }
+        });
+        return spans;
     }
     validateLine(text, lineIndex) {
         const diagnostics = [];
@@ -124,28 +146,19 @@ class AxisRuleValidator {
             const idx = axisMatch.start;
             // 💡 ここでマクロ引数のアルファベットなら、問答無用でチェックをスキップ！
             // 宣言名が複数文字の場合も、その名前の値として書かれた軸語は
-            // 対象外にする。軸語の直前から続く文字の並びと軸文字を合わせた
-            // ものが宣言名に一致すれば、その引数の値として書かれている。
-            let runStart = idx;
-            while (runStart > 0 && /[A-Za-z]/.test(cleanText.charAt(runStart - 1))) {
-                runStart--;
-            }
-            const nameRun = cleanText.substring(runStart, idx + 1).toUpperCase();
-            if (macroBypassNames.has(nameRun) || macroBypassNames.has(letter)) {
+            // 対象外にする。判定は宣言名との一致で問う: 宣言名の一致が
+            // 軸文字の位置を含んでいれば（名前が軸文字で終わる場合と、
+            // 数字を含む宣言名 DR2 のように名前が軸文字を含む場合）、
+            // その引数の値として書かれている。
+            if (macroBypassNames.has(letter)) {
                 return;
             }
-            // 数字を含む宣言名 (DR2 等) も含め、宣言された名前は全て対象外。
-            // 語の先頭から宣言名が書かれていて、その名前が軸文字を含んで
-            // いれば、その引数の値として書かれている。
-            let tokenStart = idx;
-            while (tokenStart > 0 && /[A-Za-z0-9]/.test(cleanText.charAt(tokenStart - 1))) {
-                tokenStart--;
-            }
             for (const name of macroBypassNames) {
-                if (name.length <= idx - tokenStart) {
+                if (name.length < 2) {
                     continue;
                 }
-                if (cleanText.substring(tokenStart, tokenStart + name.length).toUpperCase() === name) {
+                const spans = this.declaredNameSpans(cleanText, name);
+                if (spans.some(s => s.start <= idx && idx < s.end)) {
                     return;
                 }
             }
