@@ -3680,7 +3680,7 @@
         "#8470"
       ],
       "title": "カスタマイズデータ{v0}（工具管理）",
-      "desc": "工具管理機能（オプション）のカスタマイズデータ {v0}。カスタマイズデータ 1～40 が #8431～#8470 に対応する（16.2 一覧、属性 R）",
+      "desc": "工具管理機能（オプション）のカスタマイズデータ {v0}。カスタマイズデータ 1～40 が #8431～#8470 に対応する（属性 R）",
       "vars": {
         "v0": {
           "add": 1
@@ -4635,7 +4635,7 @@
       "title": "PMC D信号（ビット）",
       "desc": "RTM専用。PMC D信号、ビット単位読み書き。m=バイトアドレス、n=ビット0〜7。アドレス範囲はPMCメモリタイプ依存",
       "example": "#IOD[{m},{n}]",
-      "access": "readOnly"
+      "access": "readWrite"
     },
     {
       "form": "#IODB[{m}]",
@@ -4647,7 +4647,7 @@
       "title": "PMC D信号（バイト）",
       "desc": "RTM専用。PMC D信号、バイト単位読み書き。m=バイトアドレス。アドレス範囲はPMCメモリタイプ依存",
       "example": "#IODB[{m}]",
-      "access": "readOnly"
+      "access": "readWrite"
     },
     {
       "form": "#IODW[{m}]",
@@ -4659,7 +4659,7 @@
       "title": "PMC D信号（ワード）",
       "desc": "RTM専用。PMC D信号、ワード単位読み書き。m=偶数バイトアドレス。アドレス範囲はPMCメモリタイプ依存",
       "example": "#IODW[{m}]",
-      "access": "readOnly"
+      "access": "readWrite"
     },
     {
       "form": "#IODD[{m}]",
@@ -4671,7 +4671,7 @@
       "title": "PMC D信号（ダブルワード）",
       "desc": "RTM専用。PMC D信号、ダブルワード単位読み書き。m=4の倍数のバイトアドレス。アドレス範囲はPMCメモリタイプ依存",
       "example": "#IODD[{m}]",
-      "access": "readOnly"
+      "access": "readWrite"
     },
     {
       "form": "#IOR[{m},{n}]",
@@ -4688,7 +4688,7 @@
       "title": "PMC R信号（ビット）",
       "desc": "RTM専用。PMC R信号、ビット単位読み書き。m=バイトアドレス、n=ビット0〜7。アドレス範囲はPMCメモリタイプ依存",
       "example": "#IOR[{m},{n}]",
-      "access": "readOnly"
+      "access": "readWrite"
     },
     {
       "form": "#IORB[{m}]",
@@ -4700,7 +4700,7 @@
       "title": "PMC R信号（バイト）",
       "desc": "RTM専用。PMC R信号、バイト単位読み書き。m=バイトアドレス。アドレス範囲はPMCメモリタイプ依存",
       "example": "#IORB[{m}]",
-      "access": "readOnly"
+      "access": "readWrite"
     },
     {
       "form": "#IORW[{m}]",
@@ -4712,7 +4712,7 @@
       "title": "PMC R信号（ワード）",
       "desc": "RTM専用。PMC R信号、ワード単位読み書き。m=偶数バイトアドレス。アドレス範囲はPMCメモリタイプ依存",
       "example": "#IORW[{m}]",
-      "access": "readOnly"
+      "access": "readWrite"
     },
     {
       "form": "#IORD[{m}]",
@@ -4724,7 +4724,7 @@
       "title": "PMC R信号（ダブルワード）",
       "desc": "RTM専用。PMC R信号、ダブルワード単位読み書き。m=4の倍数のバイトアドレス。アドレス範囲はPMCメモリタイプ依存",
       "example": "#IORD[{m}]",
-      "access": "readOnly"
+      "access": "readWrite"
     },
     {
       "form": "O{n}",
@@ -4732,12 +4732,25 @@
         "n": {
           "kind": "number",
           "min": 1,
-          "max": 99999999
+          "max": 9999
         }
       },
       "title": "プログラム番号",
-      "desc": "プログラム先頭の識別番号。Oに続く数値（1～99999999）",
+      "desc": "プログラム先頭の識別番号。Oに続く数値（1～9999）",
       "example": "O{n}"
+    },
+    {
+      "form": ":{n}",
+      "slots": {
+        "n": {
+          "kind": "number",
+          "min": 1,
+          "max": 9999
+        }
+      },
+      "title": "プログラム番号",
+      "desc": "プログラム先頭の識別番号。:に続く数値（1～9999）",
+      "example": ":{n}"
     },
     {
       "form": "<{name}>",

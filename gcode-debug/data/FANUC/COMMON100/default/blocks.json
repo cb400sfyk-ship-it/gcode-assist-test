@@ -1,0 +1,18 @@
+{
+    "blocks": [
+        {
+            "start": "[",
+            "end": "]",
+            "role": "expression",
+            "checkNesting": true,
+            "errorMessage": "角括弧 [ ] のペア"
+        },
+        {
+            "start": "(",
+            "end": ")",
+            "role": "comment",
+            "checkNesting": true,
+            "errorMessage": "丸括弧 ( ) のペア"
+        }
+    ]
+}

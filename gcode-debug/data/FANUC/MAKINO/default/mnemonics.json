@@ -47,36 +47,59 @@
     "desc": "軸番号で軸へ指令。軸番号1〜制御軸数",
     "example": "AX[(軸番号)]=(数値)",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    },
     "title": "間接軸アドレス指令"
   },
   "BPRNT": {
     "desc": "文字と変数値をバイナリ出力。POPEN〜PCLOS間",
     "example": "BPRNT[文字 #変数[小数点以下の有効桁数] …]",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    },
     "title": "外部出力指令（バイナリ出力）"
   },
   "CASE": {
     "desc": "SWITCH保存値と<式>一致でGOTO実行。先頭2文字への省略不可",
     "example": "CASE[<式>] GOTOn",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    },
     "title": "多方向分岐の比較"
   },
   "DEFAULT": {
     "desc": "どのCASEとも不一致の場合。GOTO省略時はSWITCH保存値クリアのみ。先頭2文字への省略不可",
     "example": "DEFAULT[ ]\nDEFAULT[ ] GOTOn",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    },
     "title": "多方向分岐の既定分岐"
   },
   "DO": {
     "desc": "繰返し開始（m=1〜3）。WHILE省略でDOmのみは無限ループ",
     "example": "WHILE[条件式] DOm … ENDm",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "0",
+      "allowedValues": {
+        "0": [
+          "1~3"
+        ]
+      }
+    },
     "title": "繰返し開始"
   },
   "DPRNT": {
     "desc": "文字と変数値を桁ごとの数値で出力。POPEN〜PCLOS間",
     "example": "DPRNT[文字 #変数[小数点以上の有効桁数 小数点以下の有効桁数] …]",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    },
     "title": "外部出力指令（文字列出力）"
   },
   "ELSE": {
@@ -89,6 +112,14 @@
     "desc": "繰返し終了（m=1〜3、DOの識別番号と対応）",
     "example": "WHILE[条件式] DOm … ENDm",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "0",
+      "allowedValues": {
+        "0": [
+          "1~3"
+        ]
+      }
+    },
     "title": "繰返し終了"
   },
   "ENDIF": {
@@ -419,24 +450,41 @@
     "desc": "シーケンス番号n（1〜99999999）へ無条件分岐。式も可",
     "example": "GOTOn\nGOTO #10",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "0,<>",
+      "allowedValues": {
+        "0": [
+          "1~99999999"
+        ]
+      }
+    },
     "title": "無条件分岐"
   },
   "IF": {
     "desc": "条件分岐。指令可能な形式はパラメータESE(No.11648#2)による",
     "example": "IF[条件式]GOTOn\nIF[条件式]THEN マクロ文\nIF[条件式] THEN; … ELSE; … ENDIF;",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    },
     "title": "条件分岐"
   },
   "LBL": {
     "desc": "ブロックに名前ラベル。大文字英字・数字・アンダーバーで最大31文字（先頭数字不可）。LGOTO分岐先",
     "example": "LBL[ラベル]",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    },
     "title": "ラベル"
   },
   "LGOTO": {
     "desc": "LBL[ラベル]のブロックへ無条件分岐。先頭2文字への省略不可",
     "example": "LGOTO[ラベル]",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    },
     "title": "ラベル指定無条件分岐"
   },
   "PCLOS": {
@@ -461,6 +509,9 @@
     "desc": "#500〜#549に名称（8文字以下、カスタムマクロ変数名称拡張有効時31文字以下）。設定名称は[#名称]で指令可",
     "example": "SETVN n[名称,名称,…]",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "0"
+    },
     "title": "コモン変数名称の設定"
   },
   "SPCAM=ON": {
@@ -488,6 +539,9 @@
     "desc": "<式>の演算結果を保存しCASE・DEFAULT比較に使う。先頭2文字への省略不可",
     "example": "SWITCH[<式>]",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    },
     "title": "多方向分岐"
   },
   "THEN": {
@@ -511,38 +565,84 @@
     "desc": "条件成立中DO〜END間を繰返し（m=1〜3、多重化3重まで）",
     "example": "WHILE[条件式] DOm … ENDm",
     "exampleStyle": "0",
+    "macroArgs": {
+      "required": "[]"
+    },
     "title": "繰返し"
   },
   "ZCANCEL": {
     "desc": "実行中モーダルRTMを削除。他のRTM文と同時指令不可",
     "example": "//n ZCANCEL",
     "exampleStyle": "0",
-    "title": "RTM削除"
+    "title": "RTM削除",
+    "conflicts": {
+      "anywhere": [
+        "ZDO",
+        "ZEDGE",
+        "ZEND",
+        "ZONCE",
+        "ZWHILE"
+      ]
+    }
   },
   "ZDO": {
     "desc": "ZDO～ZEND内を一つのRTM文とする。多重化不可",
-    "title": "RTM複文開始"
+    "title": "RTM複文開始",
+    "conflicts": {
+      "anywhere": [
+        "ZCANCEL"
+      ]
+    }
   },
   "ZEDGE": {
     "desc": "偽から真で実行。初回評価は偽",
     "example": "ZEDGE[条件式] RTM文",
     "exampleStyle": "0",
-    "title": "RTM条件遷移"
+    "macroArgs": {
+      "required": "[]"
+    },
+    "title": "RTM条件遷移",
+    "conflicts": {
+      "anywhere": [
+        "ZCANCEL"
+      ]
+    }
   },
   "ZEND": {
     "desc": "ZDO～ZEND内を一つのRTM文とする。多重化不可",
-    "title": "RTM複文終了"
+    "title": "RTM複文終了",
+    "conflicts": {
+      "anywhere": [
+        "ZCANCEL"
+      ]
+    }
   },
   "ZONCE": {
     "desc": "真なら実行、偽なら終了",
     "example": "ZONCE[条件式] RTM文",
     "exampleStyle": "0",
-    "title": "RTM条件分岐"
+    "macroArgs": {
+      "required": "[]"
+    },
+    "title": "RTM条件分岐",
+    "conflicts": {
+      "anywhere": [
+        "ZCANCEL"
+      ]
+    }
   },
   "ZWHILE": {
     "desc": "RTM（リアルタイムマクロ）用の繰返し。条件が成立している間、対応するENDまでを繰返す",
     "example": "ZWHILE[条件式] RTM文",
     "exampleStyle": "0",
-    "title": "RTM繰返し"
+    "macroArgs": {
+      "required": "[]"
+    },
+    "title": "RTM繰返し",
+    "conflicts": {
+      "anywhere": [
+        "ZCANCEL"
+      ]
+    }
   }
 }

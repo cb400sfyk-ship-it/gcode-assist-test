@@ -87,13 +87,23 @@
     "title": "高速サイクル加工 / AI輪郭制御（高精度輪郭制御互換指令） / 高速バイナリ運転",
     "desc": "高速サイクル:\nP10xxx=サイクル先頭番号(P10001〜10999),\nLxxx=繰返し(L1〜999,省略L1)。\nAI輪郭(高精度互換):P10000開始,P0終了。\n高速バイナリ:単独ブロックでオン,以後バイナリ移動,全軸移動量ゼロでオフ。外部プログラムはDNC/M198。\n牧野Pro.6:G05P10000/P0含むプログラム運転可だがP0でもスーパーGI.5保持,電源投入/リセット時自動でGI/スーパーGI.5。高速サイクル・高速バイナリはPro.6未確定",
     "example": "G05 P10xxx Lxxx;\nG05 P10000;\nG05 P0;\nG05;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G00~G326"
+      ]
+    }
   },
   "G05.1": {
     "title": "AI輪郭制御 / ナノスムージング / 滑らか補間 / スムーズトレランス制御",
     "desc": "AI輪郭:Q1オン,Q0オフ。\nナノスムージング:Q3 IP0オン,Q0オフ。\n滑らか補間:Q2オン,Q0オフ。\nスムーズトレランス:Q3 IP0オン/Q0オフ(Q3はナノと同指令),3軸はQ3 Xp0 Yp0 Zp0単独,5軸は回転軸α0 β0付。モード中トレランス変更G10.8 L4。\n牧野Pro.6:Q1でGI/スーパーGI.5オン,Q0オフ(単独)。スムーズ制御中フェアリングG5.1Q6オン,Q4オフ。ナノスムージング2とも",
     "example": "G05.1 Q1;\nG05.1 Q2;\nG05.1 Q3 IP0;\nG05.1 Q3 Xp0 Yp0 Zp0;\nG05.1 Q0;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G00~G326"
+      ]
+    }
   },
   "G05.4": {
     "title": "HRV3,4 オン／オフ",
@@ -121,7 +131,12 @@
     "title": "AI輪郭制御（先行制御互換指令）",
     "desc": "P1でAI輪郭制御モードオン、P0でオフ",
     "example": "G08 P1;\nG08 P0;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G00~G326"
+      ]
+    }
   },
   "G08.1": {
     "title": "加工条件簡単セッティングの設定パターン選択",
@@ -151,7 +166,12 @@
     "title": "プログラマブル内部データ変更",
     "desc": "L1スムーズTCP中トレランス変更:α=第1回転軸補正,β=第2回転軸補正,P0=両軸0,P1=パラメータNo.10486,10487。\nL2スムーズ制御:Q=工具先端経路,R=工具姿勢変化,Pn=パラメータ選択(n=0〜1)。\nL3機械構成選択:P=セット番号1〜10。\nL4スムーズトレランス中変更:I=直線軸コーナ,J=回転軸コーナ,Q=直線軸曲線,R=回転軸曲線。L4のみ既定No.19596,19597,11786,11787",
     "example": "G10.8 L1 {α_ β_/P_};\nG10.8 L2 Q_ R_;\nG10.8 L2 Pn;\nG10.8 L3 P_;\nG10.8 L4 I_ J_ Q_ R_;\nG10.8 L4;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G00~G326"
+      ]
+    }
   },
   "G10.9": {
     "title": "直径/半径指定プログラマブル切り換え",
@@ -163,13 +183,19 @@
     "title": "プログラマブルデータ入力モードキャンセル",
     "desc": "G10 L_で入ったプログラマブルデータ入力モード（パラメータ入力モード等を含む）をキャンセルする",
     "example": "G11;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "alone": true
+    }
   },
   "G12.1": {
     "title": "極座標補間",
     "desc": "極座標補間モードオン",
     "example": "G12.1;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "alone": true
+    }
   },
   "G12.4": {
     "title": "連続円運動による溝加工（時計回り）",
@@ -181,7 +207,10 @@
     "title": "極座標補間キャンセル",
     "desc": "極座標補間キャンセル",
     "example": "G13.1;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "alone": true
+    }
   },
   "G13.4": {
     "title": "連続円運動による溝加工（反時計回り）",
@@ -229,13 +258,23 @@
     "title": "インチ入力",
     "desc": "インチ/メトリック切換え。インチ入力",
     "example": "G20;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G44.1"
+      ]
+    }
   },
   "G21": {
     "title": "メトリック入力",
     "desc": "インチ/メトリック切換え。メトリック入力",
     "example": "G21;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G44.1"
+      ]
+    }
   },
   "G22": {
     "title": "ストアードストロークチェック",
@@ -253,7 +292,10 @@
     "title": "主軸速度変動検出オフ",
     "desc": "単独ブロック。主軸速度変動検出を無効にする。検出用パラメータは変化しない。第2〜第4主軸で使う場合はマルチスピンドル制御のオプション必要（検出自体は1主軸のみ）",
     "example": "G25;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "alone": true
+    }
   },
   "G26": {
     "title": "主軸速度変動検出オン",
@@ -473,13 +515,25 @@
     "title": "工具先端点制御（タイプ1）",
     "desc": "工具先端点制御TYPE1開始。IP=絶対時工具先端終点座標/増分時移動量,α,β=絶対時回転軸終点座標/増分時移動量,H=工具オフセット番号。牧野Pro.6(高速スムーズTCP):Lで回転軸補正オンオフ(G43.4 L1=補正オン+先端制御オン,L0=補正オフ+先端制御オン),Pでスムーズ制御オンオフ(P2=オン+先端制御オン,P0=オフ+先端制御オン)",
     "example": "G43.4 IP_ α_ β_ H_;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G92",
+        "G92.1"
+      ]
+    }
   },
   "G43.5": {
     "title": "工具先端点制御（タイプ2）",
     "desc": "工具先端点制御TYPE2開始。IP=絶対時工具先端終点座標/増分時移動量,I,J,K=プログラミング座標系から見た終点工具軸方向,H=工具オフセット番号,Q=工具傾斜角度(度)",
     "example": "G43.5 IP_ H_ Q_;\nIP_ I_ J_ K_;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G92",
+        "G92.1"
+      ]
+    }
   },
   "G43.7": {
     "title": "工具位置オフセット",
@@ -509,7 +563,13 @@
     "title": "工具位置オフセット変換",
     "desc": "マシニングセンタ系。H: 工具オフセット番号。P: 仮想刃先方向（省略可）",
     "example": "G44.1 H_ P_;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G20",
+        "G21"
+      ]
+    }
   },
   "G44.9": {
     "title": "スピンドルユニット補正有効",
@@ -561,19 +621,32 @@
     "title": "スケーリングキャンセル",
     "desc": "マシニングセンタ系のみ。スケーリングG51キャンセル",
     "example": "G50;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G53"
+      ]
+    }
   },
   "G50.1": {
     "title": "プログラマブルミラーイメージキャンセル",
     "desc": "プログラマブルミラーイメージキャンセル。G51.1で有効にしたミラーイメージを解除する",
     "example": "G50.1;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G53"
+      ]
+    }
   },
   "G50.2": {
     "title": "ポリゴン加工キャンセル",
     "desc": "単独ブロック。ポリゴン加工（G51.2）をキャンセルする",
     "example": "G50.2;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "alone": true
+    }
   },
   "G50.4": {
     "title": "プログラム指令による同期制御解除",
@@ -597,19 +670,38 @@
     "title": "軸移動中補助機能出力",
     "desc": "G50.9で絶対座標と補助機能(M,B)を指定し,直後移動ブロックで絶対座標が指定値を越えた時点で補助機能出力。IP_=出力開始点(絶対座標),M=補助機能(最大3個),B=第2補助機能。連続2ブロックまで可,開始点2点まで。増分指令不可",
     "example": "G50.9 IP_ M_B_;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "M98",
+        "M198",
+        "M03",
+        "M04",
+        "M05"
+      ]
+    }
   },
   "G51": {
     "title": "スケーリング",
     "desc": "マシニングセンタ系のみ。P,I,J,K: スケーリングの倍率。X,Y,Z: スケーリングの中心座標。G50: キャンセル",
     "example": "G51 X_Y_Z_ {P_/I_J_K_};",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G53"
+      ]
+    }
   },
   "G51.1": {
     "title": "プログラマブルミラーイメージ",
     "desc": "キャンセルはG50.1",
     "example": "G51.1 IP_;\nG50.1;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G53"
+      ]
+    }
   },
   "G51.2": {
     "title": "ポリゴン加工",
@@ -657,13 +749,26 @@
     "title": "機械座標系の選択",
     "desc": "牧野Pro.6では単独指令が先読み抑制",
     "example": "G53 IP_;\nG53;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G50",
+        "G51",
+        "G50.1",
+        "G51.1",
+        "G68",
+        "G69"
+      ]
+    }
   },
   "G53.1": {
     "title": "工具軸方向制御",
     "desc": "工具軸方向制御。工具軸の方向を指令した方向に保つ制御を行う",
     "example": "G53.1;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "alone": true
+    }
   },
   "G53.2": {
     "title": "送り速度指令による機械座標系選択",
@@ -762,22 +867,58 @@
     "exampleStyle": "0"
   },
   "G65": {
-    "title": "カスタムマクロ ワンショット呼出し",
     "desc": "P: プログラム番号。L: 繰返し回数",
     "example": "G65 P_ L_ <引数指定>;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "macroArgs": {
+      "required": "P",
+      "optional": "L,A,B,C,D,E,F,H,I,J,K,M,Q,R,S,T,U,V,W,X,Y,Z",
+      "allowedValues": {
+        "P": [
+          "1~9999"
+        ],
+        "L": [
+          "1~99999999"
+        ]
+      }
+    },
+    "title": "カスタムマクロ ワンショット呼出し"
   },
   "G66": {
-    "title": "カスタムマクロ モーダル呼出し（移動指令呼出し）",
     "desc": "移動指令呼出し。キャンセルG67",
     "example": "G66 P_ L_ <引数指定>;\nG67;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "macroArgs": {
+      "required": "P",
+      "optional": "L,A,B,C,D,E,F,H,I,J,K,M,Q,R,S,T,U,V,W,X,Y,Z",
+      "allowedValues": {
+        "P": [
+          "1~9999"
+        ],
+        "L": [
+          "1~99999999"
+        ]
+      }
+    },
+    "title": "カスタムマクロ モーダル呼出し（移動指令呼出し）"
   },
   "G66.1": {
-    "title": "カスタムマクロ モーダル呼出し（毎ブロック呼出し）",
     "desc": "毎ブロック呼出し。キャンセルG67",
     "example": "G66.1 P_ L_ <引数指定>;\nG67;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "macroArgs": {
+      "required": "P",
+      "optional": "L,A,B,C,D,E,F,H,I,J,K,M,Q,R,S,T,U,V,W,X,Y,Z",
+      "allowedValues": {
+        "P": [
+          "1~9999"
+        ],
+        "L": [
+          "1~99999999"
+        ]
+      }
+    },
+    "title": "カスタムマクロ モーダル呼出し（毎ブロック呼出し）"
   },
   "G67": {
     "title": "カスタムマクロ モーダル呼出しキャンセル",
@@ -789,7 +930,12 @@
     "title": "座標回転・3次元座標変換モードオン",
     "desc": "マシニングセンタ系。座標回転。I,J,Kありは3次元座標変換、無しは2次元座標回転。3次元: I,J,K=回転中心軸の方向、R=回転角度。キャンセルG69",
     "example": "G68 {G17 X_Y_/G18 Z_X_/G19 Y_Z_} R α_;\nG68 Xp_ Yp_ Zp_ I_ J_ K_ R_;\nG69;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G00~G326"
+      ]
+    }
   },
   "G68.2": {
     "title": "傾斜面割出し指令",
@@ -813,7 +959,12 @@
     "title": "座標回転・3次元座標変換キャンセル",
     "desc": "マシニングセンタ系。傾斜面割出し指令（G68.2/G68.4）、工具軸方向による傾斜面割出し指令（G68.3）もキャンセル",
     "example": "G69;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G00~G326"
+      ]
+    }
   },
   "G70": {
     "title": "インチ入力",
@@ -923,23 +1074,25 @@
     "title": "固定サイクルキャンセル／電子ギアボックス同期キャンセル",
     "desc": "マシニング系のみ。全穴あけ固定サイクル,R点レベル,Z点,その他穴加工データをキャンセルし通常動作へ。チョッピング/オシレーションもキャンセル。電子ギアボックス同期解除(未確定):EFX(No.7731#0)=0,単独ブロック",
     "example": "G80;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "alone": true
+    }
   },
   "G80.4": {
     "title": "電子ギアボックス同期キャンセル",
     "desc": "単独ブロック。パラメータEFX(No.7731#0)=1で穴あけ用固定サイクルと併用する場合に、EGB同期解除のG80の代わりに使う",
     "example": "G80.4;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "alone": true
+    }
   },
   "G80.5": {
     "title": "電子ギアボックス2組同期キャンセル",
     "desc": "β: 同期をキャンセルするスレーブ軸のアドレス（1ブロックに1軸のみ）。β0の指令がない場合は同期しているすべての軸の同期がキャンセルされる",
     "example": "G80.5 β0;",
     "exampleStyle": "0"
-  },
-  "G80.8": {
-    "title": "電子ギアボックス同期キャンセル",
-    "desc": "未確定"
   },
   "G81": {
     "title": "ドリルサイクル、スポットドリリング／電子ギアボックス同期開始",
@@ -1047,13 +1200,25 @@
     "title": "ワーク座標系の変更 / 主軸最高回転数クランプ",
     "desc": "マシニングセンタ系のみ。IPはワーク座標系の変更、Sは周速一定制御の主軸最高回転数クランプ",
     "example": "G92 IP_;\nG92 S_;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G43.4",
+        "G43.5"
+      ]
+    }
   },
   "G92.1": {
     "title": "ワーク座標系プリセット",
     "desc": "マシニングセンタ系のみ",
     "example": "G92.1 IP 0;",
-    "exampleStyle": "0"
+    "exampleStyle": "0",
+    "conflicts": {
+      "anywhere": [
+        "G43.4",
+        "G43.5"
+      ]
+    }
   },
   "G93": {
     "title": "インバースタイム送り",
@@ -1167,7 +1332,7 @@
   },
   "G126": {
     "title": "測定結果の外部出力",
-    "desc": "牧野固有。曲面形状測定(オプション)。R10=P-CODE変数への出力開始,R20=出力終了。測定ごとに結果を自動でP-CODE変数No.116から順次記録,No.10060以降(保持型)にもコピー。再度自動運転測定開始でNo.116番台を一度クリアしNo.116から記録。例のみR1./R2.表記。未確定",
+    "desc": "牧野固有。曲面形状測定(オプション)。R10=P-CODE変数への出力開始,R20=出力終了。測定ごとに結果を自動でP-CODE変数No.116から順次記録,No.10060以降(保持型)にもコピー。再度自動運転測定開始でNo.116番台を一度クリアしNo.116から記録。R1./R2.表記は未確認。未確定",
     "example": "G126 R_;",
     "exampleStyle": "0"
   },

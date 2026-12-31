@@ -1,0 +1,110 @@
+{
+ "caseSensitive": true,
+ "operators": ["+", "-", "*", "/", "="],
+ "controller": "FANUC",
+ "validators": {
+  "finalNewlineCheck": true,
+  "syntaxRulesCheck": true
+ },
+ "theme": {
+  "backgroundColor": "#1e1e1e",
+  "textColor": "#f0f0f0"
+ },
+ "axisOrder": [
+  "X",
+  "Y",
+  "Z",
+  "B"
+ ],
+ "axisRules": {
+  "X": {
+   "requireDecimal": true
+  },
+  "Y": {
+   "requireDecimal": true
+  },
+  "Z": {
+   "requireDecimal": true
+  },
+  "A": {
+   "requireDecimal": true
+  },
+  "B": {
+   "requireDecimal": true
+  },
+  "C": {
+   "requireDecimal": true
+  },
+  "I": {
+   "requireDecimal": true
+  },
+  "J": {
+   "requireDecimal": true
+  },
+  "K": {
+   "requireDecimal": true
+  },
+  "U": {
+   "requireDecimal": true
+  },
+  "V": {
+   "requireDecimal": true
+  },
+  "W": {
+   "requireDecimal": true
+  },
+  "R": {
+   "requireDecimal": false
+  }
+ },
+ "syntaxRules": {
+  "fileNameRules": {
+   "allowedChars": "^O\\d{4}\\(.*\\)\\.nc$",
+   "errorMessage": "ファイル名は 'O1234(任意の文字列).nc' の形式である必要があります。"
+  }
+ },
+ "syntaxHighlight": {
+  "gcode": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#5dade2"
+  },
+  "mcode": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#52be80"
+  },
+  "variable": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#e59866"
+  },
+  "userVariable": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#4ecdc4"
+  },
+  "function": {
+   "enabled": true,
+   "textColor": "#000000",
+   "backgroundColor": "#c4bc54"
+  },
+  "comment": {
+   "enabled": true,
+   "textColor": "#707b7c",
+   "backgroundColor": "transparent"
+  }
+ },
+ "machineNameTargetLine": [
+  4,
+  5
+ ],
+ "settingUnit": 1e-08,
+ "labels": [
+  {
+   "prefix": "N",
+   "charset": "number",
+   "maxLength": 8
+  }
+ ]
+}

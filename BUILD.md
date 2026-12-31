@@ -2,6 +2,8 @@
 
 3プロジェクト（本体 `gcode-debug` / 指紋 `gcode-fingerprint-engine` / マクロ `gcode-macro-engine`）とも TypeScript を `tsc` で `out/` に出す構成。ビルドツールはそれだけ。
 
+`gcode-syntax-engine` はこのルートの統合 launch / tasks の対象外で、単独で開いてビルド・テストする（`npm run compile` / `npm test` / `npm run verify`）。
+
 ## 前提
 
 - Node.js（LTS版）と VS Code。`engines` が `^1.107.0` なので VS Code はそれ以降。
